@@ -1,29 +1,30 @@
-## Updating Django CRM software
+## Cập Nhật Phần Mềm CRM
 
-Django CRM open source system is actively developing: existing functionality is being improved, new functionality is being added, and bugs are being fixed.
-In addition, the versions of software used by CRM are updated.
-Therefore, it is important to set up system updates based on new releases of [CRM softwares](https://github.com/NotJimmy97/crm-with-multi-agent-system/){target="_blank"}.
-Here are some tips on how to do it better:
+Hệ thống mã nguồn mở **crm-with-multi-agent-system** liên tục được tối ưu hóa, nâng cấp các phân hệ AI Agent và sửa lỗi.  
+Để đảm bảo hệ thống vận hành ổn định, bạn nên tuân thủ quy trình cập nhật chuẩn mực sau:
 
-- To prevent your system settings from being overwritten when you upgrade CRM software, it is recommended that you save them in a separate settings file, such as `local_settings.py`.
-In this file, add the line `from .settings import *` and save all your settings. In this way, the default project settings contained in the settings.py file will be overwritten by your settings.
-In the future, specify your settings file when launching CRM system.
-
-```cmd
+### 1. Tách Biệt Cấu Hình Cá Nhân Hóa (local_settings.py)
+Để tránh bị ghi đè các cấu hình riêng khi kéo mã nguồn mới về, hãy lưu cấu hình riêng vào tệp `webcrm/local_settings.py`. Trong tệp này, thêm dòng:
+```python
+from .settings import *
+# Khai báo các thiết lập ghi đè riêng của bạn ở đây
+```
+Khi khởi chạy hệ thống, chỉ định tệp cấu hình này:
+```bash
 python manage.py runserver --settings=webcrm.local_settings
 ```
 
-- The new release may contain database migration files, so you need to run the migration command.
-
-```cmd
+### 2. Áp Dụng Migration Cho Cơ Sở Dữ Liệu
+Mỗi bản phát hành mới có thể bổ sung các bảng hoặc trường dữ liệu mới. Luôn chạy lệnh áp dụng migration:
+```bash
 python manage.py migrate --settings=webcrm.local_settings
 ```
 
-- A new release may contain new or modified static files. Therefore, the static files collection command must be run on the production server.
-
-```cmd
-python manage.py collectstatic --settings=webcrm.local_settings
+### 3. Thu Thập Tệp Tĩnh (Static Files)
+Trên máy chủ sản xuất, sau khi cập nhật mã nguồn cần chạy lệnh thu thập static files:
+```bash
+python manage.py collectstatic --noinput --settings=webcrm.local_settings
 ```
 
-!!! Tip
-    Provide meaningful comments on the code you are modifying. This will help in case of conflict when merging your project with a new [Django-CRM releases](https://github.com/NotJimmy97/crm-with-multi-agent-system/releases){target="_blank"}.
+!!! Tip "Mẹo thực hành"
+    Luôn ghi chú rõ ràng các đoạn code mà bạn tự sửa đổi hoặc mở rộng. Điều này giúp việc giải quyết xung đột (conflict) khi merge phiên bản mới diễn ra nhanh chóng và an toàn.

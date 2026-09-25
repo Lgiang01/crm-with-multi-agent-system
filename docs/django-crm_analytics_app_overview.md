@@ -1,61 +1,55 @@
-<p align="right">
-<a href="https://github.com/NotJimmy97/crm-with-multi-agent-system/blob/main/docs/django-crm_analytics_app_overview.md">English</a> |
-<a href="https://github.com/NotJimmy97/crm-with-multi-agent-system/blob/main/docs/django-crm_analytics_app_overview-spanish.md">Español</a>
-</p>
+# Tổng Quan Phân Hệ Phân Tích & Báo Cáo Thống Kê (Analytics)
+
+Phân hệ **Phân tích (Analytics)** trong nền tảng [crm-with-multi-agent-system](https://github.com/NotJimmy97/crm-with-multi-agent-system) là công cụ đắc lực cung cấp góc nhìn chuyên sâu và đa chiều về toàn bộ hoạt động kinh doanh của doanh nghiệp.  
+Phân hệ này đặc biệt quan trọng đối với Ban Giám đốc và các Trưởng phòng kinh doanh, giúp chuyển hóa dữ liệu vận hành thô thành các báo cáo trực quan để ra quyết định chiến lược dựa trên dữ liệu thực tế (Data-driven Decision Making).
+
+Nền tảng Django kết hợp cùng cơ sở dữ liệu quan hệ đảm bảo việc tổng hợp, tính toán các chỉ số tài chính và phễu chuyển đổi diễn ra nhanh chóng, chính xác và có độ bảo mật cao.
 
 ---
 
-# Overview of the Analytics App in Django CRM
+## 1. Các Báo Cáo Phân Tích Trọng Yếu
 
-The **Analytics app** in the open source [eCRM software](https://github.com/NotJimmy97/crm-with-multi-agent-system) is a powerful tool designed to provide comprehensive insights into customer relationship management. This app is essential for company managers, sales managers to make data-driven decisions by offering various reports and visualizations.
-The Analytics application is an indispensable component of Django CRM, offering valuable insights that drive strategic decision-making and enhance overall business performance.
-Underpinning these robust analytical capabilities is the powerful Django framework. Its inherent strengths in security, scalability, and rapid development provide a reliable and efficient foundation for data processing and reporting.
+[<img src="https://github.com/NotJimmy97/crm-with-multi-agent-system/raw/main/docs/pics/income_summary_thumbnail.png" alt="Báo cáo phân tích CRM" align="right" width="190px" style="float: right"/>](https://github.com/NotJimmy97/crm-with-multi-agent-system/blob/main/docs/pics/income_summary_screenshot.png)
 
+### 1.1. Báo Cáo Tổng Hợp Doanh Thu (Income Summary Report)
+- Hiển thị chi tiết dòng tiền thực thu trong tháng hiện tại theo từng Cơ hội (Deal), danh mục sản phẩm và khối lượng thanh toán.
+- **Dự báo doanh thu tương lai**: Cung cấp bức tranh dự báo dòng tiền cho tháng hiện tại và 2 tháng tiếp theo, phân loại theo 3 mức độ xác thực:
+  - *Thanh toán đảm bảo (Guaranteed)*
+  - *Xác suất cao (High probability)*
+  - *Xác suất thấp (Low probability)*
+- **Biểu đồ so sánh trực quan**:
+  - Doanh thu 12 tháng gần nhất
+  - So sánh cùng kỳ năm trước
+  - Doanh thu tích lũy 12 tháng liên tục
 
-## Key Features
+### 1.2. Báo Cáo Phễu Bán Hàng (Sales Funnel Report)
+- Mô hình hóa trực quan từng giai đoạn của đường ống bán hàng từ lúc tiếp nhận Yêu cầu ➔ Đánh giá Tiềm năng ➔ Báo giá ➔ Đàm phán ➔ Ký hợp đồng.
+- Giúp lãnh đạo nhận diện chính xác "điểm nghẽn" (bottlenecks) - nơi các cơ hội thường xuyên bị rơi rụng nhiều nhất để kịp thời điều chỉnh kỹ năng của đội ngũ sales.
 
-[<img src="https://github.com/NotJimmy97/crm-with-multi-agent-system/raw/main/docs/pics/income_summary_thumbnail.png" alt="Analytical crm report" align="right" width="190px" style="float: right"/>](https://github.com/NotJimmy97/crm-with-multi-agent-system/blob/main/docs/pics/income_summary_screenshot.png)
-1. **Income Summary Report**
-   - Displays detailed information on deals, products, and payment volumes received in the current month.
-   - Provides forecasts for the current and next two months, categorizing payments into guaranteed, high probability, and low probability.
-   - Includes diagrams showing:
-     - Last 12 months' income
-     - Income for the same period in the previous year
-     - 12-month cumulative income
+### 1.3. Báo Cáo Nguồn Khách Hàng Tiềm Năng (Lead Source Summary)
+- Đánh giá hiệu quả sinh lời của từng kênh tiếp thị (Quảng cáo số, Website, Giới thiệu truyền miệng, Triển lãm hội chợ, Mạng xã hội).
+- Giúp doanh nghiệp tối ưu hóa ngân sách tiếp thị vào những kênh mang lại tỷ lệ chuyển đổi cao nhất.
 
-2. **Sales Funnel Report**
-   - Visualizes the stages of the sales process, helping to identify bottlenecks and opportunities for improvement.
+### 1.4. Báo Cáo Tỷ Lệ Chuyển Đổi (Conversion Summary)
+- Theo dõi xuyên suốt tỷ lệ chuyển hóa từ một Yêu cầu sơ bộ thành một Đơn hàng/Hợp đồng thành công, đo lường năng lực chốt deal của từng nhân viên kinh doanh.
 
-3. **Sales Report**
-   - Summarizes sales performance over a specified period, including total sales, average deal size, and other key metrics.
+### 1.5. Báo Cáo Lý Do Thất Bại & Đóng Deal (Closing Reason Summary)
+- Thống kê nguyên nhân các deal bị hủy hoặc thua đối thủ (ví dụ: Giá cao hơn đối thủ, Thiếu tính năng, Khách hàng dời ngân sách sang năm sau).
+- Cung cấp dữ liệu quý giá cho bộ phận Phát triển Sản phẩm và Chính sách giá.
 
-4. **Requests Summary**
-   - Provides an overview of commercial inquiries, including the number of requests, their status, and conversion rates.
-
-5. **Lead Source Summary**
-   - Analyzes the effectiveness of different lead sources, showing which sources generate the most leads and conversions.
-
-6. **Conversion Summary**
-   - Tracks the conversion of inquiries into successful deals, highlighting the success rate and identifying areas for improvement.
-
-7. **Closing Reason Summary**
-   - Summarizes the reasons for closing deals, whether successful or unsuccessful, to help understand common factors influencing deal outcomes.
-
-8. **Deal Summary**
-   - Provides a comprehensive overview of all deals, including their status, value, and associated products or services.
+### 1.6. Báo Cáo Tổng Hợp Yêu Cầu & Cơ Hội (Requests & Deals Summary)
+- Tổng hợp số lượng, trạng thái, cơ cấu giá trị và danh mục hàng hóa/dịch vụ của toàn bộ các giao dịch đang diễn ra trong hệ thống.
 
 ---
 
-## Access and Permissions
+## 2. Phân Quyền Truy Cập Báo Cáo
 
-- By default, company managers, sales managers, and CRM administrators have access to the Analytics section.
-- Reports contain both tables and diagrams, making it easy to interpret the data.
+- Mặc định, chỉ Ban Giám đốc công ty, Trưởng phòng kinh doanh và Quản trị viên hệ thống (Superuser) mới được phân quyền truy cập vào phân hệ Analytics.
+- Mọi báo cáo đều kết hợp song song giữa bảng số liệu chi tiết và biểu đồ trực quan, hỗ trợ xuất dữ liệu ra file phục vụ các cuộc họp giao ban định kỳ.
 
 ---
 
-## Integration and Customization
+## 3. Tích Hợp Đồng Bộ Thời Gian Thực
 
-- The Analytics app integrates seamlessly with other components of the Django CRM, ensuring that all relevant data is captured and analyzed.
-- Users can customize the reports to focus on specific metrics or time periods, providing flexibility to meet their unique business needs.
-
-The Analytics app is a crucial part within the Django [CRM suite](https://github.com/NotJimmy97/crm-with-multi-agent-system/), offering valuable insights that can drive strategic decision-making and improve overall business performance. By leveraging this app, businesses can enhance their customer relationship management and achieve better outcomes.
+- Phân hệ Analytics tự động trích xuất và tính toán dữ liệu trực tiếp từ các phân hệ CRM, Tasks và Massmail. Mọi giao dịch hoặc thanh toán mới phát sinh đều được phản ánh ngay lập tức trên dashboard quản trị.
+- Người dùng có thể tùy biến khoảng thời gian xem báo cáo (theo tháng, quý, năm hoặc khoảng ngày tùy chọn) phù hợp với chu kỳ tài chính của doanh nghiệp.

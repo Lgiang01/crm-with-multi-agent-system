@@ -1,64 +1,40 @@
-## Introduction
+## Giới Thiệu Tổng Quan Giao Diện & Trải Nghiệm CRM
 
-📈 Django CRM offers [powerful tools](guide_for_company_executives.md): the [**CRM Task management solution**](https://djangocrm.github.io/info/features/tasks-app-features/){target="_blank"} for company-wide task tracking and office memos,
-the **CRM Module** for managing customer data and launching targeted email campaigns, and [**CRM analytics software**](https://github.com/NotJimmy97/crm-with-multi-agent-system/){target="_blank"} for insights into sales and business performance.
-The use of CRM by companies allows them to improve the sales performance of their products and services.
-The more complex and time-consuming the sales process, the greater the improvement.  
+📈 Hệ thống **[crm-with-multi-agent-system](https://github.com/NotJimmy97/crm-with-multi-agent-system/){target="_blank"}** cung cấp bộ công cụ quản trị mạnh mẽ:
+- **Phân hệ Quản lý công việc (Tasks)** cho toàn thể nhân sự và quy trình Tờ trình nội bộ (Office Memo).
+- **Phân hệ CRM lõi** để quản lý dữ liệu khách hàng, cơ hội bán hàng và tiếp thị email đa kênh.
+- **Phân hệ Phân tích (Analytics)** cung cấp báo cáo phễu bán hàng và phân tích doanh thu chuyên sâu cho Ban Giám đốc.
 
-[Django-CRM](https://github.com/NotJimmy97/crm-with-multi-agent-system/){target="_blank"} is an application with a web interface. Therefore, you can use an internet browser on your computer, tablet and smartphone to work with it.
+Quy trình bán hàng càng phức tạp và đòi hỏi nhiều sự phối hợp, giá trị mà CRM mang lại càng vượt trội.
 
-To make your work easier, CRM provides help pages and tooltips when you hover your mouse over certain page elements such as icons, buttons, etc.  
-![CRM tooltip screenshot](https://github.com/NotJimmy97/crm-with-multi-agent-system/raw/main/docs/site/img/crm_tooltip_screenshot.png)
+### Giao Diện Web Đa Thiết Bị
+Hệ thống là ứng dụng web tương thích hoàn toàn trên máy tính để bàn, máy tính bảng và điện thoại thông minh qua trình duyệt web.
 
-Many pages have an <span style="vertical-align: baseline"><img src="../icons/question-mark.svg" alt="Question-mark icon" width="25" height="25"></span> icon in the upper right corner. Clicking on it will open the help page.
+### Hệ Thống Trợ Giúp & Chú Giải Ngữ Cảnh
+Để giúp người dùng làm quen nhanh nhất:
+- Mọi nút bấm, biểu tượng đều có chú giải (tooltips) xuất hiện khi rê chuột qua:
+  ![Ảnh minh họa tooltip](https://github.com/NotJimmy97/crm-with-multi-agent-system/raw/main/docs/site/img/crm_tooltip_screenshot.png)
+- Biểu tượng <span style="vertical-align: baseline"><img src="../icons/question-mark.svg" alt="Dấu hỏi" width="25" height="25"></span> ở góc trên bên phải của mọi trang sẽ mở trực tiếp tài liệu hướng dẫn nghiệp vụ của trang đó.
 
-CRM is a powerful software package that requires customization and integration with other services. If something does not work as expected - report it to your CRM administrator.
+---
 
-The CRM database can contain a large amount of business information.
-Therefore, a user's abilities and access to CRM sections are determined by a set of permissions (roles) assigned to the user by the administrator.
+### Khái Niệm Đối Tượng Dữ Liệu (Objects) Trong CRM
+Mọi dữ liệu trong hệ thống đều được quản lý dưới dạng các **Đối tượng (Objects)**: [Công việc (Task)](tasks_section.md#tasks), [Tờ trình (Memo)](tasks_section.md#memos), [Tiềm năng (Lead)](operator_and_sales_manager_roles.md#lead-object), [Cơ hội (Deal)](guide_for_sales_manager.md#deal-object), Email, Khách hàng...
 
-!!! Note
+Người dùng có thể sở hữu 4 quyền hạn cơ bản trên từng đối tượng:
+- *Thêm (Add)*
+- *Sửa (Change)*
+- *Xóa (Delete)*
+- *Xem (View)*
 
-    To gain access to the CRM system, please contact your administrator.
+Các quyền này có thể mang tính chất động. *Ví dụ:* Người tạo Tờ trình luôn có quyền xem, nhưng sẽ bị khóa quyền sửa/xóa sau khi tờ trình đã được cấp quản lý duyệt.
 
-Many **objects** are created and stored in database. Such as [**Tasks**](tasks_section.md#tasks), [**Memos**](tasks_section.md#memos), [**Leads**](operator_and_sales_manager_roles.md#lead-object), [**Deals**](guide_for_sales_manager.md#deal-object), **Emails**, etc.
-The CRM home page lists the sections and frequently used objects available to the user. To see all the available objects you need to click on the section title.
+### Định Danh Mã Số (ID) & Liên Kết Đối Tượng
+- Mọi đối tượng đều có một mã số **ID** duy nhất hiển thị trên trang chi tiết. Bạn có thể tìm nhanh đối tượng bằng cách gõ `ID` kèm số hiệu (ví dụ: `ID1234`) vào ô tìm kiếm.
+- Các đối tượng liên kết chặt chẽ với nhau: một Tờ trình có thể gắn với một Công việc và các tệp đính kèm.
 
-In relation to specific objects, a user may have all or only some of the following [permissions](adding_crm_users.md#permissions-for-users):
+### Lịch Sử Thay Đổi Dữ Liệu (History)
+Mọi thao tác chỉnh sửa đều được hệ thống ghi nhận vết kiểm toán (Audit Trail). Bằng cách nhấn nút **"LỊCH SỬ" (HISTORY)** ở góc trên trang chi tiết, bạn có thể kiểm tra ai đã sửa thông tin gì, vào thời điểm nào.
 
-- *add*
-- *change*
-- *delete*
-- *view*
-
-These permissions can be permanent and dynamic (*dependent on conditions*).  
-For example, the owner (*author*) of a memo can always see it.  
-But he loses the permissions to change it and the permissions to delete it after it has been reviewed by the manager.  
-Most objects have an owner. As a rule, it is the user who created this object. But some objects can be transferred to another user (*another owner is assigned*).
-
-All objects have an **ID**. It is indicated on the object page.  
-You can search for an object by its ID.  
-To do this, write "ID" and its value together in the search bar.
-
-Objects can have a link to other objects. For example, a memo object will have a relationship with the created task and attached files.  
-When you delete a memo, all linked objects will be deleted.  
-The list of deleted objects will be shown on the deleting confirmation page.
-
-### History of the object
-
-The history of changes to objects is saved. By clicking the "HISTORY" button (*see screenshot above*), you can see who changed what and when.
-The history of an object is retained even after it has been deleted.
-
-!!! Note
-
-    To view the history of a deleted object, contact the administrator (available from v1.5).
-
-### File object
-
-📎 Many objects (such as: Deal, Email, Task, Memo) allow you to attach files. In CRM, files are also stored as objects.
-The file object does not contain the file itself, but only a link to it. There can be many objects of the same file in the CRM system.  
-Therefore, when deleting a file object, only the reference to the file will be deleted.
-The file will be deleted when the last link to it is deleted in CRM.  
-For example, an office memo has an attached file. An object from this file will also be attached to a task created from it.
-If you delete a task, the file object will also be deleted, but not the file itself.
-Because there is still a file object attached to the memo. If this last file object is also deleted, then the file will be deleted.
+### Đối Tượng Tệp Đính Kèm (Files)
+📎 Các đối tượng (Deal, Task, Memo, Email) đều hỗ trợ đính kèm tệp tin. Tệp tin được quản lý khoa học dưới dạng đối tượng tham chiếu, giúp tối ưu dung lượng lưu trữ trên máy chủ và tránh nhân bản dữ liệu thừa.

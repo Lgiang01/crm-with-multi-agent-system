@@ -1,88 +1,64 @@
+# Thư Mục Tài Liệu crm-with-multi-agent-system
 
-# CRM Documentation Directory
-
-This directory contains all documentation-related resources for [crm-with-multi-agent-system](https://github.com/NotJimmy97/crm-with-multi-agent-system).  
-Whether you're a new user looking for installation instructions or a contributor preparing a pull request, this folder provides the structured documentation and supporting materials needed to work with the CRM platform effectively.
-
-## Directory Structure
-
-- `/README/`  
-  Translations of the repository's main `README.md` file into multiple languages.
-
-- `/pics/`  
-  Screenshot assets used in the translated README files and user documentation.
-
-- `/site/`  
-  Source files for the official [Django CRM documentation](https://django-crm-admin.readthedocs.io) site.  
-  Built with **Markdown** using the **Material for MkDocs** theme and hosted on **Read the Docs**.
-
-## Markdown Documentation Files
-
-The following guides are available in Markdown format:
-
-- **`installation_and_configuration_guide.md`**  
-  Step-by-step guide for installing and configuring Django CRM for local development or production deployment:
-
-    - [CRM software installation](https://github.com/NotJimmy97/crm-with-multi-agent-system/blob/main/docs/installation_and_configuration_guide.md#project-installation)
-    - [Configuration of the CRM application](https://github.com/NotJimmy97/crm-with-multi-agent-system/blob/main/docs/installation_and_configuration_guide.md#settings-of-django-crm)
-
-- **`django-crm_user_guide.md`**  
-  Comprehensive user manual for working with core CRM features such as leads, contacts, opportunities, and pipelines:
-
-    - [User guide for CRM](https://github.com/NotJimmy97/crm-with-multi-agent-system/blob/main/docs/django-crm_user_guide.md)
-    - [CRM Administrator's Guide](https://github.com/NotJimmy97/crm-with-multi-agent-system/blob/main/docs/django-crm_user_guide.md#table-of-contents#django-crm-administrators-guide)
-
-- **`crm_system_overview.md`**  
-  A [general overview of Django CRM](https://github.com/NotJimmy97/crm-with-multi-agent-system/blob/main/docs/crm_system_overview.md): its goals, main components, and how they integrate.
-
-- **`django-crm_analytics_app_overview.md`**  
-  Description of the built-in [Analytics application](https://github.com/NotJimmy97/crm-with-multi-agent-system/blob/main/docs/django-crm_analytics_app_overview.md): what it does and how it supports CRM reporting.
-
-- **`crm_app_features.md`**  
-  In-depth explanation of the primary [CRM app features](https://github.com/NotJimmy97/crm-with-multi-agent-system/blob/main/docs/crm_app_features.md), including lead and contact management.
-
-- **`django-crm_task_features.md`**  
-  Overview of [CRM Tasks](https://github.com/NotJimmy97/crm-with-multi-agent-system/blob/main/docs/django-crm_task_features.md) capabilities in Django CRM.
-
-- **`django-crm_memo_features.md`**  
-  Description of [memo/note-taking](https://github.com/NotJimmy97/crm-with-multi-agent-system/blob/main/docs/django-crm_memo_features.md) features integrated into the CRM.
-
-- **`pull_request_template.md`**  
-  Template to guide contributors in submitting effective pull requests to the repository.
-
-## For Contributors
-
-We welcome contributions! Here's how you can get involved:
-
-### Improving Documentation
-
-If you spot inaccuracies, unclear sections, or missing information, feel free to edit the appropriate Markdown files. All documentation updates should be consistent with the existing tone and structure.
-
-When editing or adding pages under `/site/`, make sure your changes render properly using MkDocs. To preview locally:
-
-```bash
-# Install dependencies
-pip install -r docs/site/requirements.txt
-
-# Serve the documentation site locally
-mkdocs serve
-````
-Then, open your browser and navigate to:  
-`http://127.0.0.1:8000/`
-
-### Adding Screenshots or Visual Aids
-
-Place all visual assets (screenshots, diagrams) into the `/pics/` subdirectory. Use relative paths when embedding them in documentation files.
-
-### Translating the README
-
-If you'd like to contribute a translation of the project’s main README, copy the original file into the `/README/` directory and follow the naming convention used for other translations. Include your language code in the filename (e.g., `README.fr.md` for French).
-
-## Hosting and Build Information
-
-* The documentation site is hosted on [Read the Docs](https://readthedocs.org/).
-* The site is generated using [MkDocs](https://www.mkdocs.org/) with the [Material for MkDocs](https://squidfunk.github.io/mkdocs-material/) theme.
+Thư mục này chứa toàn bộ tài nguyên tài liệu hướng dẫn kỹ thuật và vận hành cho dự án **[crm-with-multi-agent-system](https://github.com/NotJimmy97/crm-with-multi-agent-system)**.  
+Dù bạn là người dùng mới cần hướng dẫn cài đặt hay nhà phát triển muốn đóng góp tính năng, thư mục này cung cấp đầy đủ thông tin chi tiết và tài liệu cần thiết.
 
 ---
 
-Thank you for helping us improve Django CRM’s documentation!
+## 📁 Cấu Trúc Thư Mục
+
+- **/README/**:  
+  Chứa bản dịch tiếng Anh của tài liệu tổng quan chính (`README-english.md`).
+- **/pics/**:  
+  Các tệp hình ảnh, sơ đồ và ảnh chụp màn hình minh họa tính năng hệ thống.
+- **/site/**:  
+  Mã nguồn tài liệu chính thức được xây dựng bằng **MkDocs** với chủ đề Material / ReadTheDocs.
+- **`multi_agent_crm_upgrade_specification.md`**:  
+  Tài liệu thiết kế kiến trúc kỹ thuật nâng cấp hệ thống Multi-Agent AI 9 Agent chuyên biệt (phiên bản 8.0).
+
+---
+
+## 📚 Danh Mục Tài Liệu Hướng Dẫn Kỹ Thuật
+
+Các tài liệu chi tiết bằng tiếng Việt:
+
+1. **`multi_agent_crm_upgrade_specification.md`**:  
+   Đặc tả kiến trúc toàn diện 9 AI Agents, cơ chế Human Handoff, Staff Copilot, VoIP Telephony và Webhook Gateway đa kênh.
+2. **`installation_and_configuration_guide.md`**:  
+   Hướng dẫn chi tiết từng bước cài đặt và cấu hình hệ thống trên môi trường phát triển cục bộ và máy chủ sản xuất (Production).
+3. **`django-crm_user_guide.md`**:  
+   Cẩm nang người dùng toàn diện dành cho Quản trị viên (Admin), Ban Giám đốc, Nhân viên tiếp nhận (Operator) và Nhân viên Kinh doanh (Sales Rep).
+4. **`crm_system_overview.md`**:  
+   Tổng quan kiến trúc nền tảng CRM, các phân hệ cốt lõi và luồng dữ liệu nghiệp vụ.
+5. **`crm_app_features.md`**:  
+   Chi tiết các tính năng quản lý khách hàng, yêu cầu (Request), cơ hội bán hàng (Deal), thanh toán và vận chuyển.
+6. **`django-crm_task_features.md`**:  
+   Tính năng quản lý công việc phân cấp, dự án và phân quyền phòng ban.
+7. **`django-crm_memo_features.md`**:  
+   Quy trình xử lý Tờ trình nội bộ (Office Memo), phê duyệt và chuyển tiếp ý kiến.
+8. **`django-crm_analytics_app_overview.md`**:  
+   Hệ thống báo cáo quản trị, phễu bán hàng (Sales Funnel) và phân tích chuyển đổi doanh thu.
+9. **`pull_request_template.md`**:  
+   Mẫu chuẩn khi tạo yêu cầu kéo mã nguồn (Pull Request).
+
+---
+
+## 🛠️ Dành Cho Nhà Phát Triển Đóng Góp
+
+Mọi đóng góp nhằm hoàn thiện tài liệu và hệ thống đều được chào đón!
+
+### Xem Trước Tài Liệu Trực Tiếp (MkDocs Local Preview)
+
+```bash
+# Cài đặt thư viện mkdocs nếu chưa có
+pip install -r docs/site/requirements.txt
+
+# Khởi chạy máy chủ tài liệu cục bộ
+mkdocs serve
+```
+
+Truy cập trình duyệt tại: `http://127.0.0.1:8000/`.
+
+---
+
+**Tác giả & Duy trì dự án:** [Jimmy](https://github.com/NotJimmy97) — Email: nhattunguyen97@gmail.com

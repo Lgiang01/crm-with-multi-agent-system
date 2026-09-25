@@ -1,32 +1,13 @@
-## IMAP4 protocol client
+## Ứng Dụng Khách Giao Thức IMAP4 & Xác Thực OAuth2
 
-[Django CRM](https://github.com/NotJimmy97/crm-with-multi-agent-system/){target="_blank"} uses an IMAP4 protocol client to allow users to view, import and delete emails in their email account.  
+Hệ thống **[crm-with-multi-agent-system](https://github.com/NotJimmy97/crm-with-multi-agent-system/){target="_blank"}** sử dụng ứng dụng khách giao thức IMAP4 để đồng bộ, xem, nhập và quản lý thư điện tử trực tiếp từ máy chủ email của nhà cung cấp dịch vụ.
 
-!!! IMPORTANT
-    Unfortunately, the operation of the IMAP4 client depends on the mail service. Because not all email services strictly adhere to the [IMAP4 protocol](https://datatracker.ietf.org/doc/html/rfc3501){target="_blank"}.  
-In some cases, changing CRM settings will not help. You need to either make changes to the code or change the service provider. For example, if the service does not support IMAP4 or only supports some commands.
+### Cơ Chế Đồng Bộ IMAP4
+- Hệ thống định kỳ kết nối tới máy chủ IMAP để quét các thư mới.
+- Tự động nhận diện mã Ticket định dạng đặc biệt trong tiêu đề thư (ví dụ: `[#tWRMaat3n8Y]`) để phân loại chính xác thư vào hồ sơ Cơ hội (Deal) hoặc Yêu cầu (Request) tương ứng.
 
-The CRM settings related to IMAP4 client operation are in the file:  
-`<crmproject>/crm/settings.py`  
-In most cases, they do not need to be changed.
-
-## Configuring two-step OAuth 2.0 authentication
-
-In some cases, for CRM to access your Gmail account, you will need to set up access for third-party applications in your Gmail account and pass two-factor authentication once.
-This is not an easy procedure. So first, make sure that SRM really can't access your account without it.    
-Google APIs use the [OAuth 2.0 protocol](https://tools.ietf.org/html/rfc6749){target="_blank"} for authentication and authorization.  
-Visit the [Google API Console](https://console.developers.google.com/){target="_blank"}. Create "OAuth 2.0 Client IDs" settings
- for "Web application" to specify the Authorized redirect URI in the format:  
- `https://<yourCRM.domain>/OAuth-2/authorize/?user=<box_name>@gmail.com`
-
-And also get the credentials OAuth 2.0 "CLIENT_ID" and "CLIENT_SECRET". Save them in the project settings  
-`<crmproject>/webcrm/settings.py`
-
-Then on the desired [Email Account](setting_up_email_accounts.md) page  
- `(ADMIN) Home > Mass mail > Email Accounts`  
-In the upper right corner, click the button "Get or update a refresh token".  
-CRM will open the authorization page. After successful authorization, the "Refresh token" value will be received and CRM will get access to this account.
-
-!!! WARNING
-    To receive the refresh token, the CRM must be running on a server that supports the HTTPS scheme.
-You can also retrieve the refresh token separately from the CRM, for example, using curl.
+### Cấu Hình Xác Thực Hai Lớp OAuth 2.0 (Gmail / Microsoft 365)
+Đối với các nhà cung cấp hòm thư yêu cầu xác thực bảo mật OAuth2 hiện đại:
+1. Đăng ký ứng dụng trên Google Cloud Console hoặc Azure Portal để nhận **Client ID** và **Client Secret**.
+2. Khai báo các khóa xác thực trong cấu hình `webcrm/settings.py`.
+3. Nhấn nút "Nhận mã thông báo OAuth2" trên giao diện tài khoản email trong CRM để hoàn tất liên kết bảo mật an toàn mà không cần lưu trữ mật khẩu gốc.

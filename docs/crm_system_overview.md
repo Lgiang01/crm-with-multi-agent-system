@@ -1,179 +1,121 @@
-<p align="right">
-<a href="https://github.com/NotJimmy97/crm-with-multi-agent-system/blob/main/docs/crm_system_overview.md">English</a> |
-<a href="https://github.com/NotJimmy97/crm-with-multi-agent-system/blob/main/docs/crm_system_overview-spanish.md">Español</a>
-</p>
+# Tổng Quan Hệ Thống crm-with-multi-agent-system
 
-# Django-CRM Overview
+Nền tảng Quản trị Quan hệ Khách hàng [crm-with-multi-agent-system](https://github.com/NotJimmy97/crm-with-multi-agent-system/) được thiết kế nhằm tối ưu hóa toàn diện quy trình tương tác với khách hàng, tự động hóa các luồng công việc nội bộ và nâng cao năng lực ra quyết định dựa trên dữ liệu.  
+Hệ thống tận dụng nền tảng Django vững chắc, kết hợp cùng kiến trúc Multi-Agent AI tự hành, giúp việc triển khai, tùy biến và mở rộng quy mô trở nên dễ dàng và nhanh chóng.
 
-Free CRM management [software](https://github.com/NotJimmy97/crm-with-multi-agent-system/) is designed to optimize the management of customer interactions, streamline processes, and enhance data-driven decision-making.  
-The customer crm software leverages the Django framework, ensuring ease of development, customization, and deployment.
+Dưới đây là bức tranh tổng quan toàn diện về các tính năng và năng lực cốt lõi của hệ thống:
 
-Below is a comprehensive overview of its key features and functionalities:
+---
 
-## Key Features of all Applications in the CRM software package
+## Các Tính Năng Nền Tảng của Gói Phần Mềm CRM
 
-The **CRM app** in Django-CRM is the central hub for managing customer interactions, commercial requests, and sales processes.  
-Its features are designed to streamline operations and provide actionable insights for sales managers, operators, and administrators.
+Phân hệ **CRM lõi** là trung tâm điều phối toàn bộ các hoạt động tiếp nhận yêu cầu thương mại, tương tác khách hàng và quy trình bán hàng.  
+Các tính năng được thiết kế nhằm tinh gọn vận hành và cung cấp thông tin chi tiết hỗ trợ nhân viên kinh doanh, điều phối viên và ban quản trị.
 
-### User Access and Roles
+### Phân Quyền & Vai Trò Người Dùng (Roles & Permissions)
 
-- **Role-Based Access Control to Sections and Objects**: Users' access to various sections and objects within the CRM is determined by their assigned roles.  
-  These roles come with specific rights (permissions), which can be either permanent or dynamic.  
-  For example, the author of a memo can view it but may lose the right to edit or delete it after it has been reviewed by a superior.
-- **Custom Role Management**: Administrators can create new user roles with tailored permissions, allowing for highly customized access control based on the organization's hierarchy.
+- **Kiểm soát truy cập dựa trên vai trò (RBAC)**: Quyền truy cập vào từng phân hệ và từng đối tượng trong CRM được xác định dựa trên vai trò của người dùng. Các quyền hạn có thể là cố định hoặc động theo trạng thái nghiệp vụ.  
+  *Ví dụ:* Người tạo Tờ trình (Memo) có quyền xem, nhưng sẽ bị khóa quyền sửa/xóa sau khi tờ trình đã được cấp trên duyệt.
+- **Quản lý vai trò tùy chỉnh**: Quản trị viên có thể tạo mới các nhóm vai trò với bộ quyền chi tiết, đáp ứng chính xác cơ cấu tổ chức và phân cấp của doanh nghiệp.
 
-### Filters and Sorting
+### Bộ Lọc & Sắp Xếp Dữ Liệu Nâng Cao
 
-- **Filter Panel**: The filter panel, located on the right side of each object list page, allows users to narrow down the displayed data.  
-  Some filters come with default values (e.g., only showing active tasks). Filters can be customized and saved for future use.
-- **Advanced Sorting**: In addition to basic sorting by column headers, users can apply multi-level sorting for more complex data views.  
-  For instance, tasks can be sorted first by due date and then by priority level.
-  
-### Object Identification and Search
+- **Bảng điều khiển bộ lọc (Filter Panel)**: Nằm ở thanh bên phải của mọi trang danh sách đối tượng, cho phép lọc dữ liệu tức thì. Nhiều bộ lọc có giá trị mặc định thông minh (ví dụ: chỉ hiện các công việc đang hoạt động) và có thể lưu lại cho các phiên làm việc sau.
+- **Sắp xếp đa tầng**: Ngoài việc sắp xếp nhanh theo tiêu đề cột, người dùng có thể áp dụng sắp xếp nhiều cấp độ cho các góc nhìn dữ liệu phức tạp.  
+  *Ví dụ:* Sắp xếp công việc theo hạn hoàn thành (Due Date) trước, sau đó ưu tiên theo mức độ quan trọng (Priority).
 
-- **ID-Based Search**: Objects can be quickly located by entering "ID" followed by the object's number (e.g., ID1234).
-- **Ticket-Based Search**: Commercial requests and related objects as Emails, Deals, etc. can be found by their unique ticket identifier by typing "ticket:" followed by the value (e.g., ticket:tWRMaat3n8Y).
-- **Automatic Search Algorithms**: The CRM uses several identifiers (e.g., first name, email, phone number) to match and link objects, such as requests to companies and contact persons.  
-  The system automatically suggests related entities during searches.
+### Định Danh Đối Tượng & Công Cụ Tìm Kiếm
 
-### Internal Chat Integration
+- **Tìm kiếm theo mã ID**: Định vị đối tượng cực nhanh bằng cú pháp "ID" kèm số hiệu (ví dụ: `ID1234`).
+- **Tìm kiếm theo Ticket**: Mọi Yêu cầu thương mại, Email, Cơ hội (Deal) đều sở hữu mã định danh Ticket duy nhất; người dùng có thể tra cứu nhanh bằng cú pháp `ticket:<mã_ticket>` (ví dụ: `ticket:tWRMaat3n8Y`).
+- **Thuật toán liên kết tự động**: Hệ thống đối soát nhiều định danh (họ tên, email, số điện thoại) để tự động nhận diện và ghép nối yêu cầu mới với Công ty và Người liên hệ đã tồn tại trong cơ sở dữ liệu.
 
-Facilitate communication within the team through integrated chat.
+### Hệ Thống Tin Nhắn Nội Bộ (Internal Chat)
 
-## Navigation and Usability
+- Tích hợp khung trao đổi thông tin trực tiếp gắn liền với từng Deal hoặc Task, giúp đội ngũ cộng tác mượt mà mà không bị phân tán thông tin.
 
-- **Home Page**: The CRM's home page provides access to various sections and functionalities based on the user's role.  
-  CRM System notifications are displayed to provide a snapshot of recent activities and tasks.
-- **Tooltips and Help Pages**: Built-in help pages and tooltips guide users through unfamiliar features.  
-  Tooltips appear when hovering over elements like icons or buttons, offering immediate explanations. A detailed **user manual** is also accessible within the system.
-- **Reminders**: Users can set personal reminders for critical tasks, meetings, or upcoming deadlines.  
-  These reminders can be linked to specific objects within the CRM, ensuring no important task is missed.
+---
 
-## The CRM Application in Django-CRM software package
+## Điều Hướng & Trải Nghiệm Người Dùng (UX)
 
-The **CRM app** in the Django-CRM system is designed to manage customer relationships effectively.  
-It provides a comprehensive suite of features to handle various business objects such as requests, leads, companies, contact persons, deals, email messages, products, payments and  twelve others.
+- **Trang chủ Dashboard**: Hiển thị tổng quan các phân hệ chức năng tương ứng với quyền hạn của từng người dùng, đi kèm thông báo hệ thống và hoạt động gần nhất.
+- **Chú giải công cụ (Tooltips) & Hướng dẫn sử dụng**: Tích hợp sẵn tài liệu hướng dẫn và chú giải ngữ cảnh khi rê chuột qua các biểu tượng, giúp người dùng mới làm quen nhanh chóng.
+- **Hệ thống Nhắc việc (Reminders)**: Cho phép đặt lịch nhắc cá nhân cho các cuộc hẹn, thời hạn hợp đồng hoặc công việc quan trọng, liên kết trực tiếp với đối tượng trong CRM.
 
-### Commercial Request Management
+---
 
-- Automates the creation of requests from website forms or emails.
-- Allows manual entry of phone call requests.
-- Ensures all requests are linked to relevant Companies, Leads, or Contacts.
-- Provides tools for verifying and completing missing client details.
+## Phân Hệ CRM Lõi (Core CRM Application)
 
-### Lead and Company Management
+Phân hệ CRM quản lý toàn bộ chu trình sống của khách hàng B2B/B2C thông qua các đối tượng nghiệp vụ chính: Yêu cầu (Request), Tiềm năng (Lead), Công ty (Company), Người liên hệ (Contact), Cơ hội (Deal), Sản phẩm (Product), Báo giá, Thanh toán (Payment) và Giao hàng (Shipment).
 
-- Automatically identifies duplicate Leads or Companies to maintain database integrity.
-- Simplifies conversion of Leads to Companies and Contacts upon validation.
-- Links all associated data, including Requests, Deals, and Emails, to the correct entities.
+### Quản Lý Tiếp Nhận Yêu Cầu Thương Mại (Requests)
 
-### Deal Lifecycle Management
+- Tự động tiếp nhận yêu cầu từ biểu mẫu website (Web Forms), Email hoặc tin nhắn mạng xã hội đa kênh (Zalo OA, Messenger, Telegram).
+- Hỗ trợ nhập thủ công nhanh các yêu cầu phát sinh từ cuộc gọi tổng đài.
+- Tự động liên kết Yêu cầu với Công ty, Lead hoặc Contact sẵn có; hỗ trợ kiểm tra và hoàn thiện thông tin còn thiếu.
+- Bộ lọc tên miền email công cộng (Gmail, Yahoo, Outlook) giúp phân loại chuẩn xác giữa khách hàng doanh nghiệp và cá nhân.
 
-- Supports tracking Deals from creation to closure.
-- Offers customizable stages and closing reasons to suit business needs.
-- Integrates with email communication, tagging, and reminders for seamless deal handling.
-- Provides real-time status updates through intuitive icons.
+### Quản Lý Tiềm Năng (Leads), Công Ty & Người Liên Hệ
 
-### Integrated Communication Tools
+- Tự động quét và phát hiện các Lead hoặc Công ty trùng lặp nhằm bảo toàn tính toàn vẹn của dữ liệu.
+- Quy trình chuyển đổi linh hoạt từ Lead sang Công ty và Người liên hệ chính thức sau khi được thẩm định.
+- Lưu trữ toàn bộ lịch sử tương tác, giao dịch, email và ghi chú liên quan.
 
-- Centralizes email correspondence by linking emails to relevant Requests and Deals.
-  - Sync emails automatically with CRM objects.
-    - Generates unique tickets for tracking email threads.
-- Supports VoIP calls and messaging via platforms like WhatsApp, Viber and others.
-- Includes an internal chat feature for collaboration among team members.
+### Quản Trị Vòng Đời Cơ Hội Bán Hàng (Deal Pipeline)
 
-### Advanced Search and Filtering
+- Theo dõi tiến trình Cơ hội từ khâu mở deal đến khi chốt đơn thành công hoặc thất bại.
+- Các giai đoạn (Stages) và lý do đóng deal (Closing Reasons) có thể tùy biến linh hoạt theo từng ngành nghề kinh doanh.
+- Trực quan hóa tiến độ bằng biểu tượng trạng thái thời gian thực và tự động nhắc nhở hành động tiếp theo (Next Step).
 
-- Enables object search by IDs, tickets, or other identifiers.
-- Offers robust filtering options for Deals, Requests, and Companies.
+### Xử Lý Đa Tiền Tệ & Quản Lý Thanh Toán
 
-### Currency and Payment Handling
+- Hỗ trợ quản lý nhiều loại tiền tệ cho các hợp đồng trong nước và quốc tế.
+- Tự động đồng bộ tỷ giá hối đoái hoặc cho phép cập nhật thủ công.
+- Theo dõi lịch sử thanh toán từng đợt trực tiếp từ Deal và đồng bộ tức thì vào báo cáo tài chính.
 
-- Supports multiple currencies for payment tracking and reporting.
-- Allows manual or automated exchange rate updates for accurate financial data.
-- Tracks payments directly from Deals or Payments list.
-- Integrates payment data into CRM analytics for comprehensive reporting.
+---
 
-Read more detailed [CRM app features](https://github.com/NotJimmy97/crm-with-multi-agent-system/blob/main/docs/crm_app_features.md)
+## Phân Hệ Công Việc & Tờ Trình (Tasks & Memos)
 
-## The Tasks Application in Django-CRM software suite
+### Tờ Trình Nội Bộ (Office Memo)
 
-### Memo (*Office Memo*)
+- Bất kỳ nhân sự nào cũng có thể lập Tờ trình để xin ý kiến, đề xuất phương án hoặc xin phê duyệt ngân sách.
+- Trạng thái Tờ trình: **Bản nháp (Draft)**, **Chờ duyệt (Pending)**, **Đã xem xét (Reviewed)**, **Tạm hoãn (Postponed)**.
+- Người nhận tờ trình (Trưởng phòng/Ban Giám đốc) có thể trực tiếp phê duyệt hoặc giao việc (tạo Task) ngay từ nội dung tờ trình.
+- Tự động thông báo qua hệ thống và email tới tất cả các bên liên quan.
 
-**Memos**: Memos can be created by any user and are subject to role-based access.
+### Quản Trị Công Việc (Task Management)
 
-- **User Roles**: Roles related to memos include owner, recipient, subscribers, and task operators.
-- **States of a Memo**: draft, pending, reviewed, postponed
-- **Recipient of a Memo**: The recipient can be the user himself, the head of a department or company. Memo recipient can take action or create tasks from memos.
-- **Automatic CRM Notifications**: Participants are automatically notified of memo creation and review in CRM and via email, ensuring quick follow-up actions.
-- **Draft**: Memos saved as drafts are only visible to their owners and CRM administrators.
-- **Memo Chat**: Participants can exchange messages and files in the memo chat.
-- **Visual Control of Tasks Created from Memos**: A "view task" button appears next to memos that resulted in tasks, with color indicating task status to track the task's progress.
+- Phân loại công việc cá nhân và công việc tập thể, hỗ trợ chia nhỏ thành các nhiệm vụ con (Subtasks).
+- Cập nhật tiến độ qua các giai đoạn rõ ràng: "Chờ thực hiện", "Đang tiến hành", "Đã hoàn thành".
+- Ghi nhận lịch sử hành động tiếp theo qua trường "Hành động tiếp theo" (Next Step) và "Ngày thực hiện" (Step Date).
 
-Read more detailed [memo features](https://github.com/NotJimmy97/crm-with-multi-agent-system/blob/main/docs/django-crm_memo_features.md)
+---
 
-### Task Management
+## Tiếp Thị & Email Marketing Hàng Loạt (Massmail)
 
-- **Types of Tasks**: Tasks can be personal or team, with options for creating subtasks under main tasks.  
-  The CRM tracks the progress of tasks and sends notifications to all participants.
-  - **Working in a Team Task**: Collective tasks involve creating subtasks for oneself, with stages updated automatically as task's progress.
-- **User Roles**: Roles related to tasks include owners, responsible, subscribers, and task operators.
-- **Set Tasks for Subordinates**: Tasks can be created for oneself or subordinates, with department heads having oversight.
-  - **Why Set Tasks for Ourselves**: Self-created tasks provide a ToDo list and record of completed work, visible to managers.
-- **Task Workflow:** Each task moves through stages such as "pending," "in progress," and "completed," with next steps tracked in the "Next Step" and "Step Date" fields.  
-  Automatic notifications and chat functionalities support task management.
-  - **"Next Step" Field**: Enter the planned action and its date in the "Next Step" and "Step Date" fields. This is automatically saved in the "Workflow" field.
-  - **Task Chat**: Task participants can discuss the task’s progress, share documents, and communicate within the task chat.
-  - **Task Filters**: Tasks can be filtered by various criteria (e.g., due date, priority, assigned user), and users can assign tags to tasks for better organization.
-  - **Tags**: Users can tag tasks and filter them by tags.
-  - **Sorting Tasks**: New tasks are sorted at the top of the list by default but can be sorted by next step date.
+- Tích hợp email hai chiều qua giao thức chuẩn SMTP và IMAP4.
+- Tự động chèn mã Ticket vào luồng email để đồng bộ thư phản hồi vào đúng hồ sơ Deal trong CRM.
+- Hỗ trợ xác thực bảo mật hiện đại OAuth2 đối với Gmail và Microsoft 365.
+- Triển khai chiến dịch email marketing hàng loạt có kiểm soát hạn ngạch gửi theo giờ để bảo vệ uy tín tên miền.
 
-  Read more detailed [task features](https://github.com/NotJimmy97/crm-with-multi-agent-system/blob/main/docs/django-crm_task_features.md)
+---
 
-## Email and Mailings
+## Phân Hệ Báo Cáo Thống Kê & Phân Tích (Analytics)
 
-- **Email Integration:** The CRM software app stores emails linked to specific deals, requests, or contacts.  
-  - The system imports emails containing CRM tickets automatically and thus synchronizes with mailboxes on the service providers' servers.
-  - The CRM system can integrate with email service providers that require OAuth2 setup (two-factor authentication), such as Gmail.
-- **Mailing Campaigns**: Users can create targeted email campaigns, track their success, and manage subscriber lists.  
-  Mailings are sent from sales managers’ accounts with limitations to avoid spam filters.
+- **Báo cáo tổng hợp doanh thu (Income Summary)**: Đánh giá doanh thu thực tế và dự báo dòng tiền dựa trên trạng thái thanh toán của các Deal.
+- **Phễu bán hàng (Sales Funnel)**: Trực quan hóa tỷ lệ chuyển đổi qua từng giai đoạn của đường ống bán hàng, giúp phát hiện điểm nghẽn chuyển đổi.
+- **Báo cáo nguồn tiềm năng (Lead Source Summary)**: Đo lường hiệu quả của từng kênh thu hút khách hàng (Website, Giới thiệu, Triển lãm, Mạng xã hội).
+- **Báo cáo tỷ lệ chuyển đổi Lead**: Theo dõi hiệu suất xử lý của nhân viên kinh doanh.
 
-## The Analytics Application in Django-CRM customer software
+---
 
-The Django-CRM system includes analytical features that provide various reports to help you make informed business decisions:
+## Triển Khai & Khả Năng Mở Rộng
 
-- **Income Summary Report**: Overview of income and its forecast. 
-  - Provides a summary of income and forecast based on payment statuses.
-- **Sales Funnel Report**: Visual representation of the sales process.
-- **Lead Source Summary Report**: Analysis of lead sources and their effectiveness.
-- **Lead Conversion Report**: Overview of lead conversion rates.
-- **Deal Summary Report**: Summary of deals and their statuses.
+- Kiến trúc dạng module chuẩn của Django, dễ dàng đóng gói và triển khai qua Docker hoặc máy chủ vật lý.
+- Tương thích tốt với các hệ quản trị cơ sở dữ liệu phổ biến: PostgreSQL, MySQL, SQLite.
+- Hỗ trợ đa ngôn ngữ hoàn chỉnh (bao gồm tiếng Việt và tiếng Anh).
 
-### Sales Funnel
+---
 
-- **Sales Funnel Analysis**: The CRM provides a visual sales funnel that shows the percentage of deals remaining after each stage, helping identify where deals are most often lost and where improvements are needed.
-  A built-in sales funnel visually represents the conversion of commercial requests into closed deals.  
-  This helps sales teams understand where they are losing potential clients and take actions to improve.
-
-## Deployment and Use
-
-- Easy to deploy as a regular Django project.
-- Comprehensive documentation available for installation, configuration, and user guidance.
-- Active community support and contributions are encouraged.
-
-### Technical Aspects:
-
-- **Localization:**  Supports multiple languages  
-  (currently: ar, cs, de, el, en, es, fr, he, hi, id, it, ja, ko, nl, pl, pt-br, ro, ru, tr, uk, vi, zh-hans)
-- **Technology Stack:** Built on Django 5.1.x, Python 3.10+, MySQL 8.0.11+ or PostgreSQL 12+.
-- **License:** Released under the AGPL-3.0 open source license.
-
-## Conclusion
-
-The Django-CRM system is a powerful and flexible solution for managing customer relationships.  
-It offers a wide range of features to handle various business objects, automate email marketing, and gain insights through analytics.  
-By leveraging these features, businesses can enhance their customer relationship management processes and make informed decisions.
-
-(***The content is being supplemented.***)
-
-You can get more detailed information from [**the user manual**](https://github.com/NotJimmy97/crm-with-multi-agent-system/blob/main/docs/django-crm_user_guide.md).
+*Để tìm hiểu chi tiết các thao tác thực hành, xin vui lòng tham khảo [Cẩm Nang Người Dùng](django-crm_user_guide.md).*

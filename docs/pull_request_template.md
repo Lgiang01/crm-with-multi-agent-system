@@ -1,27 +1,27 @@
+👉 Vui lòng đọc kỹ [Hướng dẫn đóng góp (Contributing Guidelines)](https://github.com/NotJimmy97/crm-with-multi-agent-system/blob/main/CONTRIBUTING.md) trước khi gửi Pull Request.
 
+---
 
-👉 Please review the [guidelines](https://github.com/NotJimmy97/crm-with-multi-agent-system/blob/main/CONTRIBUTING.md) for contributing to this repository.
+## Danh Sách Kiểm Tra Trước Khi Gửi PR (PR Checklist)
 
-## Pull Request Checklist
+*Đánh dấu [x] vào các ô phù hợp:*
 
-*Put an x in the boxes that apply.*
-
-- [ ] Tests passed.
-    ```cmd
-      python manage.py test tests/ --noinput
+- [ ] Đã chạy toàn bộ unit tests và vượt qua 100%:
+    ```bash
+    python manage.py test tests/ --noinput
     ```
-- [ ] No testing required.
-- [ ] Make sure you are requesting to pull a topic/feature/bugfix branch. Don't request your master!
-- [ ] A descriptive title and description of the changes made are provided.
-- [ ] Submit one item per pull request. This eases reviewing and speeds up merging.
-- [ ] All changed files cannot be split into multiple pull requests (must be in one PR)
-- [ ] The documentation is up-to-date
+- [ ] Thay đổi nhỏ/tài liệu không yêu cầu chạy test code.
+- [ ] Đảm bảo gửi yêu cầu kéo từ một nhánh tính năng/sửa lỗi riêng biệt (`feature/...` hoặc `fix/...`). Không gửi trực tiếp từ nhánh `main` cá nhân!
+- [ ] Đã cung cấp tiêu đề rõ ràng và phần mô tả súc tích về các thay đổi được thực hiện.
+- [ ] Mỗi PR chỉ tập trung giải quyết một vấn đề duy nhất để thuận tiện cho việc review và merge mã nguồn.
+- [ ] Tài liệu hướng dẫn liên quan đã được cập nhật đồng bộ với thay đổi mới.
 
-## When applicable
+## Các Mục Bổ Sung (Khi Áp Dụng)
 
-- [ ] The issue number is provided in the description or title of the pull request.
-- [ ] Does this close the issue mentioned?
-- [ ] Screenshots of the results are provided.
-- [ ] Additional tests have been written.
+- [ ] Đã đính kèm mã số Issue liên quan trong phần mô tả hoặc tiêu đề PR (ví dụ: `Closes #12`).
+- [ ] Đã đính kèm ảnh chụp màn hình kiểm chứng kết quả giao diện hoặc luồng chạy.
+- [ ] Đã bổ sung các test cases mới tương ứng với tính năng vừa viết.
 
-❤️ Thank you so much for your contribution to the Django CRM project!
+---
+
+❤️ Cảm ơn sự đóng góp quý báu của bạn cho dự án **crm-with-multi-agent-system**!

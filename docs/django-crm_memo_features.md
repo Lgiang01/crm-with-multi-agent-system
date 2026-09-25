@@ -1,109 +1,64 @@
-<p align="right">
-<a href="https://github.com/NotJimmy97/crm-with-multi-agent-system/blob/main/docs/django-crm_memo_features.md">English</a> |
-<a href="https://github.com/NotJimmy97/crm-with-multi-agent-system/blob/main/docs/django-crm_memo_features-spanish.md">Español</a>
-</p>
+# Tính Năng Tờ Trình Nội Bộ (Office Memo) trong crm-with-multi-agent-system
 
-# Django-CRM Memo Features
-
-In [Django-CRM](https://github.com/NotJimmy97/crm-with-multi-agent-system), a memo is an office memo that can be directed to department heads (team leads) or company executives, 
-allowing users to inform them or make decisions. A user can also create memos for themselves (todo list).
+Trong hệ thống [crm-with-multi-agent-system](https://github.com/NotJimmy97/crm-with-multi-agent-system), **Tờ trình (Office Memo)** là phương tiện giao tiếp hành chính chính thức bằng văn bản nội bộ.  
+Tờ trình cho phép nhân viên gửi đề xuất, báo cáo tiến độ hoặc xin ý kiến chỉ đạo lên Trưởng phòng hoặc Ban Giám đốc công ty để xem xét và ra quyết định. Ngoài ra, người dùng cũng có thể tạo tờ trình cho chính mình như một danh sách công việc cần theo dõi (To-Do List).
 
 ---
 
-## Roles and Access Control
+## 1. Vai Trò & Phân Quyền Truy Cập (Roles & Access Control)
 
-Users can be in one of three roles related to a memo:
+Người dùng tham gia xử lý một tờ trình dưới 3 vai trò chính:
 
-### Owner (Author)
+### Người tạo (Owner / Author)
+Nhân sự khởi tạo tờ trình, có quyền soạn thảo nội dung ban đầu, đính kèm tài liệu và gửi đi phê duyệt.
 
-The person who created the memo has complete control over it.
+### Người nhận (Recipient)
+Cấp quản lý trực tiếp hoặc Ban Giám đốc nhận tờ trình để xem xét, cho ý kiến chỉ đạo, phê duyệt hoặc giao việc cụ thể (tạo Task).
 
-### Recipient
-
-The person receiving the memo, typically for review or action. It can view the memo and respond to it.
-
-### Subscriber
-
-Users notified and allowed access to the memo. They can view the memo but cannot edit it.
+### Người theo dõi (Subscriber)
+Những nhân sự liên quan được thêm vào để nắm bắt thông tin. Họ có quyền xem nội dung và tham gia thảo luận trong khung chat nhưng không được phép chỉnh sửa văn bản.
 
 ---
 
-## States of a Memo
+## 2. Các Trạng Thái Của Tờ Trình (Memo States)
 
-A memo can be in one of four states:
+Một tờ trình sẽ luân chuyển qua 4 trạng thái nghiệp vụ:
 
-### 1. Draft
-
-Not visible to anyone except the author (and CRM administrators), no notifications are sent.
-
-### 2. Pending
-
-The memo has been sent to recipients, but they have not reviewed it yet.
-
-### 3. Reviewed
-
-The recipient has reviewed the memo and may have taken action or assigned [tasks](https://github.com/NotJimmy97/crm-with-multi-agent-system/blob/main/docs/django-crm_task_features.md)/projects.
-
-### 4. Postponed
-
-The memo is still pending review, but its status indicates that it was postponed for further consideration.
+1. **Bản nháp (Draft)**:  
+   Đang trong quá trình soạn thảo, chỉ duy nhất người tạo (và Quản trị viên hệ thống) nhìn thấy. Ở trạng thái này chưa có bất kỳ thông báo nào được gửi đi.
+2. **Chờ xem xét (Pending)**:  
+   Đã được gửi đến người nhận nhưng cấp quản lý chưa mở ra xem xét hoặc chưa đưa ra ý kiến phản hồi.
+3. **Đã xem xét / Đã phê duyệt (Reviewed)**:  
+   Người nhận đã xem xét nội dung, đưa ra phản hồi hoặc đã chỉ đạo chuyển hóa tờ trình thành các công việc (Tasks) hoặc dự án (Projects) cụ thể.
+4. **Tạm hoãn (Postponed)**:  
+   Tờ trình đã được tiếp nhận nhưng được đánh dấu tạm hoãn để bổ sung thêm dữ liệu hoặc chờ thời điểm phù hợp để quyết định.
 
 ---
 
-## Visibility
+## 3. Tính Riêng Tư & Bảo Mật (Visibility)
 
-Only users with a relationship to the memo (owner, recipient, or subscriber) and administrators can view the memo. This ensures that sensitive information is only accessible to those who need it.
-
----
-
-## Creating a Memo
-
-To create a new memo, users can follow these steps:
-
-1. Navigate to the Tasks section.
-2. Click on the "Create" button or use the "+" icon to add a new memo.
-3. Select the "Memo" option from the dropdown list.
-
-Additionally, a new memo can be created directly from a deal, and they will be linked.
-
-Users can create memos for:
-
-* Themselves (todo list)
-* Department heads (team leads)
-* Company managers
-
-When creating a memo, users can attach files and set reminders.
+Chỉ những người có liên quan trực tiếp đến tờ trình (Người tạo, Người nhận, Người theo dõi) và Quản trị viên CRM mới có quyền truy cập xem nội dung. Điều này đảm bảo tính bảo mật nghiêm ngặt cho các đề xuất nhạy cảm về tài chính hoặc nhân sự.
 
 ---
 
-## Editing a Memo
+## 4. Khởi Tạo & Biên Tập Tờ Trình
 
-To edit an existing memo, users can follow these steps:
+### Các bước tạo mới:
+1. Vào phân hệ **Công việc (Tasks)** từ thanh menu chính.
+2. Nhấn nút **"Thêm mới" (+)** và chọn loại đối tượng **"Tờ trình" (Memo)**.
+3. Điền tiêu đề, tóm tắt nội dung, chọn Người nhận phê duyệt, thêm Người theo dõi (nếu cần) và đính kèm các văn bản/hợp đồng dự thảo.
+4. *Lưu ý:* Người dùng cũng có thể tạo nhanh một Tờ trình trực tiếp từ bên trong một Cơ hội (Deal), khi đó Tờ trình sẽ tự động liên kết với Deal đó.
 
-1. Navigate to the Tasks section.
-2. Search for the memo you want to edit and click on it.
-3. Make any necessary changes to the memo details or attach new files.
-
----
-
-## Memo Content and Collaboration
-
-A memo contains:
-
-* Files attached by the owner or recipients
-* Chat with participants to discuss the memo's content
-* Reminders for tasks or deadlines related to the memo
+### Biên tập tờ trình:
+- Khi tờ trình còn ở trạng thái Bản nháp hoặc Chờ xem xét, người tạo có thể bổ sung nội dung hoặc thay đổi tài liệu đính kèm.
+- **Quy tắc bất biến:** Một khi Tờ trình đã được Người nhận xem xét và chuyển sang trạng thái *Reviewed*, Người tạo sẽ **bị khóa quyền chỉnh sửa** để đảm bảo tính pháp lý của văn bản.
 
 ---
 
-## Task/Project Creation from Memos
+## 5. Thảo Luận & Chuyển Hóa Thành Công Việc (Collaboration & Task Creation)
 
-After a memo has been reviewed, management can create [tasks](https://github.com/NotJimmy97/crm-with-multi-agent-system/blob/main/docs/django-crm_task_features.md) or projects based on its content. The task/project is automatically linked to the memo, and users receive notifications.
-
-Once a memo has been reviewed by the recipient, it cannot be changed by the owner.
-
----
-
-## Task Status Display
-
-In the list of memos, the status of associated tasks is displayed, indicating their progress.
+- **Khung Chat Tờ Trình:** Các bên tham gia có thể trao đổi trực tiếp, nêu thắc mắc và gửi thêm tài liệu bổ sung ngay dưới tờ trình.
+- **Tự động tạo Task/Project từ Memo:**  
+  Sau khi duyệt, cấp quản lý có thể nhấn nút **"Tạo công việc"** ngay trên giao diện tờ trình. Công việc mới sẽ tự động liên kết với tờ trình gốc, giúp nhân viên cấp dưới nắm rõ bối cảnh và yêu cầu chỉ đạo từ ban giám đốc.
+- **Theo dõi tiến độ trực quan:**  
+  Trong danh sách tờ trình, hệ thống hiển thị biểu tượng trạng thái màu sắc của các công việc phát sinh từ tờ trình đó, giúp lãnh đạo theo dõi sát sao việc thực thi quyết định của mình.

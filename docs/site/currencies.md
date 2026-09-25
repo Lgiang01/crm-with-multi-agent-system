@@ -1,13 +1,14 @@
-## Currencies
+## Quản Lý Tiền Tệ & Tỷ Giá Hối Đoái
 
-<span style="font-size: 25px; color: #23949f">$, €, £, ₴ ...</span>
+<span style="font-size: 25px; color: #23949f">VND, USD, EUR, GBP, JPY...</span>
 
-[Django CRM](https://github.com/NotJimmy97/crm-with-multi-agent-system/){target="_blank"} supports multiple currencies used in payments and marketing reports.  
-It is necessary to specify the national currency and the currency for marketing (these can be different or the same). This will allow users to quickly change the currency of the [analytical reports](guide_for_company_executives.md#crm-analytics).  
+Hệ thống CRM hỗ trợ quản lý đa tiền tệ toàn diện cho các hoạt động thanh toán và báo cáo doanh thu tài chính.
 
-Since CRM uses currencies for marketing purposes, users can change the exchange rates themselves. But it is also possible to configure the CRM software to automatically receive accurate exchange rates from a bank or other service in your country <span style='font-size:25px;'>&#128177;</span>.  
-To do this, you need to create a backend file, put it in the directory  
-`crm/backends`  
-You can use already existing backends as a basis.  
-Then in the settings file, specify the name of the backend class in the setting  
-`LOAD_RATE_BACKEND`
+### Thiết Lập Tiền Tệ Quốc Gia & Tiền Tệ Báo Cáo
+- Doanh nghiệp có thể thiết lập đồng tiền cơ sở quốc gia (ví dụ: `VND`) và tiền tệ cho báo cáo phân tích tiếp thị (ví dụ: `USD`).
+- Điều này cho phép Ban Giám đốc dễ dàng chuyển đổi góc nhìn báo cáo phân tích theo loại ngoại tệ mong muốn.
+
+### Cập Nhật Tỷ Giá Tự Động
+Người dùng có thể cập nhật tỷ giá thủ công hoặc cấu hình dịch vụ backend để tự động lấy tỷ giá hàng ngày từ Ngân hàng Trung ương hoặc các cổng tài chính:
+- Tệp cấu hình backend đặt tại thư mục: `crm/backends/`
+- Khai báo tên lớp backend trong biến cài đặt: `LOAD_RATE_BACKEND`

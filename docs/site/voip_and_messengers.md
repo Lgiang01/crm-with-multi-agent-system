@@ -1,20 +1,11 @@
-## VoIP telephony
+## Tổng Đài Thoại VoIP & Nhắn Tin Đa Kênh
 
-A properly configured application allows you to make calls directly from [Django CRM](https://github.com/NotJimmy97/crm-with-multi-agent-system/){target="_blank"}.
-This application allows you to integrate CRM with the services of VoIP provider ZADARMA.  But it can also be used to create integration files with other providers.
+### Tích Hợp Tổng Đài Thoại VoIP (Zadarma PBX)
+Ứng dụng cho phép nhân viên thực hiện cuộc gọi trực tiếp từ trình duyệt trên giao diện CRM và tiếp nhận cuộc gọi vào:
+- Tích hợp sẵn với nhà cung cấp dịch vụ VoIP **ZADARMA** (và dễ dàng mở rộng sang các tổng đài SIP khác).
+- Cấu hình khóa xác thực `SECRET_ZADARMA_KEY` và `SECRET_ZADARMA` trong `voip/settings.py`.
+- Khởi tạo đối tượng kết nối máy nhánh (Connection) cho từng nhân viên tại:  
+  `(ADMIN) Trang chủ > Voip > Connections`
 
-It is necessary to receive from the provider (zadarma.com) and to specify in `voip/settings.py` file the following values: SECRET_ZADARMA_KEY, SECRET_ZADARMA.
-FORWARD settings are specified independently, but only if you have a second instance of working CRM (for example, for a subsidiary company).
-
-Then add Connections objects for users in the  
- `(ADMIN) Home > Voip > Connections`
-
-To connect to a different provider, you must create new files for it
-backend `voip/backends` and `voip/views`.  
-And also add provider data to the VOIP list in the file  
-`voip/settings.py`
-
-## CRM integration with messengers
-
-Django CRM has the ability to send messages via messengers.  Such as  
-Viber, WhatsApp. To do this, these applications must be installed on the user's device.
+### Tích Hợp Tin Nhắn Đa Kênh (Social Messengers)
+Hệ thống cho phép gửi tin nhắn nhanh tới số điện thoại của khách hàng thông qua các ứng dụng nhắn tin phổ biến như **Zalo**, **WhatsApp**, **Telegram**, **Viber** chỉ với 1 cú nhấp chuột.

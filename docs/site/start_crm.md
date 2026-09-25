@@ -1,78 +1,68 @@
-# Run CRM using the built-in server
+# Khởi Chạy CRM Bằng Máy Chủ Tích Hợp
 
-!!! Note
-    Don't use this server in anything resembling a production environment (with access to the CRM from the Internet).  
-    It is intended only for use on a personal computer or in intranet - a private local network (for example, during development).
+!!! Note "Lưu ý an toàn"
+    Không sử dụng máy chủ thử nghiệm tích hợp này cho môi trường vận hành thực tế (Production) có kết nối ra Internet công cộng.  
+    Máy chủ này chỉ phục vụ cho việc phát triển, kiểm thử trên máy tính cá nhân hoặc trong mạng nội bộ (Intranet).
 
-The built-in server can only be used when `DEBUG = True` (the default setting).  
+Máy chủ tích hợp chỉ hoạt động khi cờ cấu hình `DEBUG = True` (mặc định trong tệp settings).
 
-## Run CRM on localhost
+## Chạy CRM trên máy cục bộ (localhost)
 
-``` cmd
+```bash
 python manage.py runserver
 ```
 
-In this case, CRM will be available on your computer on the IP address `http://127.0.0.1:8000` (localhost with port 8000).  
-But if you open the web page at this address in your browser, you will see an error page.
-The login address for CRM is listed below, in the ["Access to CRM and admin sites"](#access-to-crm-and-admin-sites) section.
+Khi đó, CRM sẽ lắng nghe tại địa chỉ `http://127.0.0.1:8000` (localhost cổng 8000).  
+*Lưu ý:* Nếu bạn mở thẳng trang gốc `http://127.0.0.1:8000/`, hệ thống sẽ trả về lỗi hoặc chuyển hướng an toàn. Địa chỉ truy cập chính xác được mô tả chi tiết tại mục [Truy cập giao diện CRM và trang Quản trị](#truy-cap-giao-dien-crm-va-trang-quan-tri) dưới đây.
 
-You may encounter log messages such as:  
+Trong quá trình khởi động, bạn có thể thấy thông báo log:  
 `Another instance is already running, quitting.`  
-This behavior is expected and requires no intervention.  
-Django CRM operates as a self-hosted web application where the server may spawn multiple worker processes to handle concurrent tasks. However, certain internal services within the CRM are designed to run as a single instance to maintain data integrity or avoid conflicts. To enforce this, duplicate instances of these services are automatically detected and terminated during startup.
+Đây là hành vi hoàn toàn bình thường. Hệ thống CRM tự động phát hiện và ngăn chặn việc khởi chạy trùng lặp các tiến trình nền độc lập để bảo đảm toàn vẹn dữ liệu.
 
-## Run CRM on a specific IP address and port
+## Chạy CRM trên địa chỉ IP và Cổng mạng nội bộ cụ thể
 
-If you need to provide access to CRM from an intranet (local network), specify the IP address of your network card and port.
+Nếu cần cung cấp quyền truy cập CRM cho các máy tính khác trong mạng nội bộ (mạng LAN/Intranet), hãy chỉ định địa chỉ IP card mạng của máy chủ và cổng mong muốn:
 
-!!! Important
-    But first, [specify the CRM website domain](#specify-crm-site-domain).
-
-For example:
-
-```cmd
-python manage.py runserver 1.2.3.4:8000
+```bash
+python manage.py runserver 192.168.1.100:8000
 ```
 
-## Access to CRM and admin sites
+*(Trước khi chạy, hãy đảm bảo bạn đã [khai báo tên miền / IP](#khai-bao-ten-mien-hoac-dia-chi-ip-crm) trong cấu hình `ALLOWED_HOSTS`).*
 
-Now you have two websites.  
+## Truy Cập Giao Diện CRM và Trang Quản Trị
 
-CRM site for all users (*use the sales manager credentials to log in*):  
-`http://127.0.0.1:8000/en/123/`  
-The URL matches the pattern:  
-`<your CRM host>/<LANGUAGE_CODE>/<SECRET_CRM_PREFIX>`
+Hệ thống phân tách thành hai cổng truy cập riêng biệt:
 
-and Admin site for administrators (*use the superuser credentials to log in*):  
-`http://127.0.0.1:8000/en/456-admin`  
-The pattern of URL is as follows:  
-`<your CRM host>/<LANGUAGE_CODE>/<SECRET_ADMIN_PREFIX>`
+1. **Cổng CRM dành cho nhân viên kinh doanh & người dùng nghiệp vụ**:  
+   `http://127.0.0.1:8000/vi/123/`  
+   Định dạng URL:  
+   `<địa_chỉ_host>/<MÃ_NGÔN_NGỮ>/<SECRET_CRM_PREFIX>`  
+   *(Sử dụng tài khoản nhân viên kinh doanh / operator để đăng nhập)*.
 
-Users without the superuser role are automatically redirected to the CRM website when attempting to access the administrator site.
-The values ​​of the `LANGUAGE_CODE`, `SECRET_CRM_PREFIX` and `SECRET_ADMIN_PREFIX` parameters can be changed in the `webcrm/settings.py` file.
+2. **Cổng Quản trị dành cho Quản trị viên hệ thống (Superuser)**:  
+   `http://127.0.0.1:8000/vi/456-admin`  
+   Định dạng URL:  
+   `<địa_chỉ_host>/<MÃ_NGÔN_NGỮ>/<SECRET_ADMIN_PREFIX>`  
+   *(Sử dụng tài khoản superuser để đăng nhập)*.
 
-!!! Note 
-    Do not attempt to access the bare `<your CRM host>` address (`http://127.0.0.1:8000/`).  
-    This address is not supported.  
-    To protect CRM with a site server (e.g. [Apache](https://httpd.apache.org/){target="_blank"}), a redirect to a fake login page can be placed on this address.
+Người dùng không có quyền quản trị tối cao khi cố tình truy cập vào trang Quản trị sẽ tự động bị chuyển hướng về cổng CRM thông thường.  
+Các giá trị `SECRET_CRM_PREFIX` và `SECRET_ADMIN_PREFIX` có thể tùy biến bảo mật trong tệp `webcrm/settings.py`.
 
-## Specify CRM site domain
+## Khai Báo Tên Miền hoặc Địa Chỉ IP CRM
 
-By default, CRM software is configured to work on a domain "localhost" (ip: 127.0.0.1).  
-To work on another domain (or IP address), you need to do the following:  
+Mặc định hệ thống được cấu hình cho tên miền `localhost` (`127.0.0.1`).  
+Để hoạt động trên tên miền hoặc IP khác, cần thực hiện:
 
-- In the SITES section for administrators (superusers):  
-`(ADMIN site) Home > Sites > Sites`  
-Add a CRM site and specify its domain name.
-- In the file `webcrm/settings.py`:
-  - add it to the setting `ALLOWED_HOSTS`
-  - the site ID can be changed at will in the setting `SITE_ID`
+1. Trong trang Quản trị (Superuser):  
+   `(ADMIN) Trang chủ > Sites > Sites`: Thêm site CRM và khai báo tên miền chính xác.
+2. Trong tệp cấu hình `webcrm/settings.py`:
+   - Thêm tên miền/IP vào danh sách `ALLOWED_HOSTS`.
+   - Cập nhật số định danh trong tham số `SITE_ID` tương ứng.
 
-## Built-in assistance system
+## Hệ Thống Trợ Giúp Tích Hợp Sẵn
 
-Many buttons and icons on CRM pages have tooltips that appear when you hover over them with your mouse.
+Hầu hết các nút bấm và biểu tượng trong CRM đều có chú giải hiển thị khi rê chuột qua:
 
-![CRM tooltip screenshot](img/crm_tooltip_screenshot.png)
+![Ảnh minh họa tooltip](img/crm_tooltip_screenshot.png)
 
-Many pages have an icon <span style="vertical-align: baseline"><img src="../icons/question-mark.svg" alt="Question-mark icon" width="25" height="25"></span> in the upper right corner.  
-This is a link to a help page.
+Góc trên bên phải của các trang nghiệp vụ có biểu tượng <span style="vertical-align: baseline"><img src="../icons/question-mark.svg" alt="Dấu hỏi" width="25" height="25"></span> dẫn thẳng tới tài liệu hướng dẫn chi tiết của tính năng đó.

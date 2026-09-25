@@ -1,21 +1,16 @@
+## Đổi Tên Các Trường Hiển Thị Trong CRM
 
-## Renaming CRM fields
+Nếu doanh nghiệp có nhu cầu đổi tên các thuật ngữ hoặc trường dữ liệu (ví dụ: đổi "Khách hàng" thành "Đối tác", "Tỉnh/Thành" thành "Khu vực"), bạn có thể thực hiện theo 2 cách an toàn mà không làm ảnh hưởng đến logic hệ thống:
 
-If you have a desire or need to rename any fields, you can do it without changing the code.  
-Here are two alternatives:
-
-1. If you do not use English as the CRM interface language, then use [translation system](translate_django_crm.md) to change field names without modifying the code.  
-For example, when translating "Region/State" you can use the corresponding name of the administrative-territorial unit of your country.  
-
-2. Change the value of the verbose_name field attribute.  
-   For example, in the file `crm/models/base_contact.py`:
+1. **Sử dụng hệ thống bản dịch (Khuyến nghị)**:  
+   Chỉnh sửa chuỗi văn bản tương ứng trong tệp bản dịch `django.po` của ngôn ngữ đang dùng mà không cần can thiệp vào mã nguồn Python.
+2. **Thay đổi thuộc tính `verbose_name` trong Models**:  
+   Ví dụ trong tệp `crm/models/base_contact.py`:
    ```python
    class BaseContact(models.Model):
        first_name = models.CharField(
            max_length=100,
-           verbose_name="Given Name"  # Change "First Name" to "Given Name"
+           verbose_name="Tên gọi thân mật"  # Tùy biến nhãn hiển thị
        )
    ```
-!!! Note 
-    
-    In both of these cases, the functionality of the CRM will not be impaired and the CRM software will not need to be changed.
+Cả hai cách trên đều bảo đảm tính toàn vẹn 100% của cơ sở dữ liệu và hoạt động của CRM.

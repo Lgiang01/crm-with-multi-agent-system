@@ -1,66 +1,50 @@
-## installation of CRM Software 
+## Cài Đặt Phần Mềm CRM
 
-To deploy the customer CRM software, you will need
-[<img src="../icons/python-logo.svg" alt="python logo" width="30" height="30"> Python](https://www.python.org/){target="_blank"} 3.10+.  
-For initial familiarization with the CRM, you can use the built-in SQLite3 database (default settings),
-but it is not suitable for regular use.  
-This [Python CRM software](https://github.com/NotJimmy97/crm-with-multi-agent-system/){target="_blank"} is developed taking into account compatibility with databases:
+Để triển khai phần mềm CRM, bạn cần cài đặt:
+[<img src="../icons/python-logo.svg" alt="python logo" width="30" height="30"> Python](https://www.python.org/){target="_blank"} phiên bản 3.10 trở lên (khuyến nghị 3.12+).  
+Để làm quen và thử nghiệm ban đầu, bạn có thể sử dụng cơ sở dữ liệu SQLite3 tích hợp sẵn (cấu hình mặc định), nhưng SQLite không phù hợp cho môi trường vận hành thực tế.  
+Phần mềm CRM này được tối ưu hóa và tương thích hoàn toàn với các cơ sở dữ liệu cấp doanh nghiệp:
 
-- [<img src="../icons/mysql_logo.svg" alt="mysql logo" width="30" height="30"> MySQL](https://www.mysql.com/){target="_blank"} 8.0.11+
-- [<img src="../icons/postgresql_logo.svg" alt="postgresql logo" width="30" height="30"> PostgreSQL](https://www.postgresql.org){target="_blank"} 14+
+- [<img src="../icons/mysql_logo.svg" alt="mysql logo" width="30" height="30"> MySQL](https://www.mysql.com/){target="_blank"} phiên bản 8.0.11+
+- [<img src="../icons/postgresql_logo.svg" alt="postgresql logo" width="30" height="30"> PostgreSQL](https://www.postgresql.org){target="_blank"} phiên bản 14+
 
-You can __fork__, __clone__ or __download__ the project __software__.
+Bạn có thể tải hoặc nhân bản mã nguồn dự án qua Git.
 
-### Fork the Repository
+### Sao Chép Mã Nguồn (Clone Repository)
 
-Click the Fork button in the upper right corner of the [Django CRM GitHub](https://github.com/NotJimmy97/crm-with-multi-agent-system/){target="_blank"} repository's home page.  
-You now have a copy of the repository in your personal GitHub account.
+Để sao chép kho mã nguồn về máy tính hoặc máy chủ, hãy đảm bảo hệ thống đã cài đặt [Git](https://git-scm.com/downloads){target="_blank"}:
 
-### Clone the project
-
-To clone a repository on your computer or server, you must have [Git](https://git-scm.com/downloads){target="_blank"} installed on your system and use terminal or cmd.  
-Clone the GitHub repository:
-
-```cmd
+```bash
 git clone https://github.com/NotJimmy97/crm-with-multi-agent-system.git
 ```
 
-Or clone your forked GitHub repository:
+Thư mục dự án sẽ được tải về với tên `crm-with-multi-agent-system`.
 
-```cmd
-git clone https://github.com/<YOUR ACCOUNT NAME>/django-crm.git
-```
+### Tải Gói Mã Nguồn Nén (ZIP)
 
-The project will be cloned into the "django-crm" folder.
+Bạn cũng có thể tải toàn bộ mã nguồn dưới dạng tệp nén ZIP và giải nén vào thư mục mong muốn:
 
-### Free CRM software download
+<a class="btn button" href="https://github.com/NotJimmy97/crm-with-multi-agent-system/archive/refs/heads/main.zip" style="margin-left: 20%">Tải Gói Mã Nguồn CRM (.zip)</a>
 
-You can download the CRM software as a zip file and then unzip it to a directory of your choice.
+### Cài Đặt Các Gói Phụ Thuộc (Requirements)
 
-<a class="btn button" href="https://github.com/NotJimmy97/crm-with-multi-agent-system/archive/refs/heads/main.zip" style="margin-left: 20%">Download CRM Software</a>
+Khuyến nghị khởi tạo và kích hoạt môi trường ảo Python biệt lập:
 
-### Install the requirements
-
-To run CRM software on your computer/server, you need to install certain dependencies.  
-It is recommended to first create and activate a Python virtual environment:
-
-| Action   | Unix/macOS                     | Windows                   |
+| Thao tác | Linux / macOS                  | Windows (PowerShell/CMD)  |
 |----------|--------------------------------|---------------------------|
-| create   | `python3 -m venv myvenv`       | `py -m venv myvenv`       |
-| activate | `source ./myvenv/bin/activate` | `myvenv\Scripts\activate` |
+| Khởi tạo | `python3 -m venv .venv`        | `py -m venv .venv`        |
+| Kích hoạt| `source .venv/bin/activate`    | `.venv\Scripts\activate`  |
 
-#### Then install the project requirements
+#### Cài đặt các thư viện cần thiết:
 
-```cmd
+```bash
+pip install -U pip
 pip install -r requirements.txt
 ```
 
-__That's it!__
+Nếu triển khai trên môi trường sản xuất (Production), cần cấu hình thêm Web Server chuyên dụng như [Nginx](https://nginx.org/) hoặc [Apache](https://httpd.apache.org/) kết hợp cùng Gunicorn hoặc uWSGI.
 
-If the project is deployed on a production server, a website server will also be required
-(for example, [Apache](https://httpd.apache.org/){target="_blank"}). Full tutorial [here](https://docs.djangoproject.com/en/dev/topics/install/){target="_blank"}.
+!!! Important "Lưu ý quan trọng"
 
-!!! Important
-
-    __Please give this CRM project a star ⭐️ to support its developments!__  
-    Click the "Starred" button in the upper right corner of the [Django CRM GitHub](https://github.com/NotJimmy97/crm-with-multi-agent-system/){target="_blank"} repository.  
+    Hãy bấm **Star ⭐️** cho repository trên GitHub để ủng hộ sự phát triển của dự án:  
+    Nhấn nút "Star" tại góc trên cùng bên phải của [GitHub Repository crm-with-multi-agent-system](https://github.com/NotJimmy97/crm-with-multi-agent-system/){target="_blank"}.

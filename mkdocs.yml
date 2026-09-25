@@ -12,29 +12,29 @@ site_author: Jimmy
 docs_dir: 'docs/site'
 
 nav:
-  - Home: index.md
-  - Installation and configuration:
-    - CRM Software installation: installation.md
-    - Django CRM settings: django_crm_settings.md
-    - Run CRM: start_crm.md
-    - Updating Django CRM software: updating_crm_software.md
-    - Adding CRM users: adding_crm_users.md
-    - Setting up adding commercial requests: setting_up_adding_requests.md
-    - Setting up email accounts: setting_up_email_accounts.md
-    - IMAP4 protocol client: imap4_protocol_client.md
-    - Adding products, services and goods: adding_products_and_services.md
-    - Currencies: currencies.md
-    - CRM email marketing: newsletter_mailing.md
-    - VoIP telephony and messengers: voip_and_messengers.md
-    - Translate the Django CRM interface: translate_django_crm.md
-    - Renaming CRM fields: renaming_crm_fields.md
-  - User guide:
-    - Introduction: introduction.md
-    - TASKS section: tasks_section.md
-    - Key CRM Modules for Company Managers: guide_for_company_executives.md
-    - Operator and Sales Manager Roles: operator_and_sales_manager_roles.md
-    - Sales Manager's Guide: guide_for_sales_manager.md
-    - CRM Administrator's Guide: guide_for_crm_administrator.md
+  - Trang chủ: index.md
+  - Cài đặt và cấu hình:
+    - Cài đặt phần mềm CRM: installation.md
+    - Cấu hình thiết lập Django CRM: django_crm_settings.md
+    - Khởi chạy máy chủ CRM: start_crm.md
+    - Cập nhật phần mềm CRM: updating_crm_software.md
+    - Thêm và phân quyền người dùng: adding_crm_users.md
+    - Thiết lập tiếp nhận yêu cầu thương mại: setting_up_adding_requests.md
+    - Cấu hình tài khoản email nhân viên: setting_up_email_accounts.md
+    - Ứng dụng khách IMAP4: imap4_protocol_client.md
+    - Danh mục sản phẩm và dịch vụ: adding_products_and_services.md
+    - Quản lý tiền tệ và tỷ giá: currencies.md
+    - Tiếp thị email hàng loạt (Massmail): newsletter_mailing.md
+    - Tổng đài thoại VoIP và tin nhắn: voip_and_messengers.md
+    - Dịch giao diện đa ngôn ngữ: translate_django_crm.md
+    - Đổi tên các trường CRM: renaming_crm_fields.md
+  - Cẩm nang người dùng:
+    - Giới thiệu chung và trải nghiệm: introduction.md
+    - Hướng dẫn phân hệ CÔNG VIỆC: tasks_section.md
+    - Cẩm nang dành cho Ban Giám Đốc: guide_for_company_executives.md
+    - Vai trò Điều phối viên và Kinh doanh: operator_and_sales_manager_roles.md
+    - Cẩm nang dành cho Nhân viên Kinh doanh: guide_for_sales_manager.md
+    - Cẩm nang dành cho Quản trị viên CRM: guide_for_crm_administrator.md
 
 theme:
   name: readthedocs

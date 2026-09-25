@@ -1,12 +1,12 @@
+## Danh Mục Sản Phẩm & Hàng Hóa Dịch Vụ Công Ty
 
-## Company product categories
+Hệ thống quản lý chặt chẽ danh mục hàng hóa, dịch vụ và sản phẩm để phục vụ việc tạo báo giá, theo dõi tồn kho và tính toán doanh số bán hàng.
 
-Add categories of your company's products, goods or services.  
-`(ADMIN) Home > Crm > Product categories`
+### 1. Danh Mục Sản Phẩm (Product Categories)
+Quản trị viên thiết lập cây danh mục phân loại sản phẩm tại:  
+`(ADMIN) Trang chủ > Crm > Product categories`
 
-## Company products
-
-Add your company's products, services or goods
-(this can be done later by sales managers).  
-`(ADMIN) Home > Crm > Products`
-
+### 2. Sản Phẩm & Dịch Vụ (Products)
+Khai báo danh sách sản phẩm, giá bán tiêu chuẩn, thuế suất và phân loại hàng hóa/dịch vụ tại:  
+`(ADMIN) Trang chủ > Crm > Products`  
+*(Thao tác này cũng có thể được thực hiện hoặc bổ sung linh hoạt bởi nhân viên kinh doanh trong quá trình tạo Deal).*
