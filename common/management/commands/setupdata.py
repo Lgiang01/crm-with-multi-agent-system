@@ -31,6 +31,7 @@ class Command(BaseCommand):
             'lead_source.json',
             'publicemaildomain.json',
             'help_en.json',
+            'help_vi.json',
             'sites.json',
             'reminders.json',
             'massmailsettings.json',

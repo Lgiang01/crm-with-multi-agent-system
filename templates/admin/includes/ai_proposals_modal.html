@@ -1,0 +1,232 @@
+{% load i18n static %}
+{# --- AI PROPOSAL & APPROVAL COCKPIT MODAL (HITL) --- #}
+<div class="axiom-modal-overlay" id="ai-proposals-modal" style="display: none;">
+  <div class="axiom-modal-container">
+    <div class="axiom-modal-header">
+      <div class="modal-header-info">
+        <div class="axiom-badge-pill">
+          <i class="material-icons">smart_toy</i>
+          <span>Multi-Agent HITL Cockpit</span>
+        </div>
+        <h2 class="modal-title">{% translate "Hàng đợi Phê duyệt Đề xuất AI (Action Proposals)" %}</h2>
+        <p class="modal-subtitle">{% translate "Theo chính sách an toàn: Mọi thao tác ghi dữ liệu CRM quan trọng đều phải được nhân sự có thẩm quyền phê duyệt trước khi ghi vào Execution Ledger." %}</p>
+      </div>
+      <button type="button" class="axiom-modal-close-btn" id="axiom-close-proposals-modal">&times;</button>
+    </div>
+
+    <div class="axiom-modal-tabs">
+      <button type="button" class="axiom-tab-btn active" data-filter="all">{% translate "Tất cả đề xuất" %} <span class="tab-count" id="tab-all-count">3</span></button>
+      <button type="button" class="axiom-tab-btn" data-filter="sales">{% translate "Bán hàng (Agent 4)" %} <span class="tab-count">1</span></button>
+      <button type="button" class="axiom-tab-btn" data-filter="operations">{% translate "Vận hành & Dedup (Agent 3)" %} <span class="tab-count">1</span></button>
+      <button type="button" class="axiom-tab-btn" data-filter="tasks">{% translate "Công việc (Agent 5)" %} <span class="tab-count">1</span></button>
+    </div>
+
+    <div class="axiom-modal-body">
+      <div class="axiom-proposals-list" id="axiom-proposals-list">
+        
+        {# --- PROPOSAL 1: DEDUP (OPERATIONS AGENT 3) --- #}
+        <div class="axiom-proposal-card" data-category="operations" id="prop-card-1">
+          <div class="proposal-card-header">
+            <div class="agent-tag">
+              <i class="material-icons">merge_type</i>
+              <strong>Agent 3 (Operations & Dedup)</strong>
+            </div>
+            <div class="proposal-meta-tags">
+              <span class="confidence-badge high-confidence">{% translate "Độ tin cậy:" %} 96%</span>
+              <span class="risk-badge risk-low">Risk: Low (Reversible)</span>
+              <span class="time-badge">10 phút trước</span>
+            </div>
+          </div>
+          
+          <div class="proposal-card-body">
+            <h3 class="proposal-subject">{% translate "Phát hiện đối tượng khách hàng trùng lặp cần gộp (Request Dedup)" %}</h3>
+            <p class="proposal-summary">
+              Khách hàng <strong>Nguyễn Văn An</strong> (Email: <code>an.nguyen@techcorp.vn</code>) gửi yêu cầu mới qua Web Form, hệ thống nhận diện trùng khớp 96% với Lead hiện hữu <strong>#84 (TechCorp Vietnam)</strong>.
+            </p>
+
+            <div class="proposal-diff-box">
+              <div class="diff-column diff-before">
+                <div class="diff-col-header">
+                  <i class="material-icons">history</i>
+                  <span>{% translate "Dữ liệu hiện tại (Before)" %}</span>
+                </div>
+                <div class="diff-content">
+                  <div class="diff-field"><strong>Trạng thái Request:</strong> <span class="tag-unlinked">Chưa liên kết</span></div>
+                  <div class="diff-field"><strong>Lead liên quan:</strong> <em>(Trống - Chưa gán)</em></div>
+                  <div class="diff-field"><strong>Lịch sử tương tác:</strong> Bị phân mảnh thành 2 luồng riêng biệt</div>
+                </div>
+              </div>
+
+              <div class="diff-arrow"><i class="material-icons">arrow_forward</i></div>
+
+              <div class="diff-column diff-after">
+                <div class="diff-col-header highlight-verdant">
+                  <i class="material-icons">auto_awesome</i>
+                  <span>{% translate "Đề xuất sau khi duyệt (Proposed After)" %}</span>
+                </div>
+                <div class="diff-content">
+                  <div class="diff-field"><strong>Trạng thái Request:</strong> <span class="tag-linked">Đã gộp vào Lead #84</span></div>
+                  <div class="diff-field"><strong>Chủ sở hữu:</strong> Sales Rep đang phụ trách Lead #84</div>
+                  <div class="diff-field"><strong>Bằng chứng trích dẫn:</strong> Trùng khớp Domain <code>@techcorp.vn</code> & SĐT <code>0903***789</code></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="proposal-card-footer">
+            <div class="footer-evidence">
+              <i class="material-icons">verified</i>
+              <span>Căn cứ: Heuristic + Vector match v2.1 (Index Rev: #20260925-01)</span>
+            </div>
+            <div class="footer-actions">
+              <button type="button" class="axiom-btn-pill axiom-btn-coral btn-reject-proposal" data-id="1">
+                <i class="material-icons">close</i>
+                <span>{% translate "Từ chối" %}</span>
+              </button>
+              <button type="button" class="axiom-btn-pill axiom-btn-verdant btn-approve-proposal" data-id="1">
+                <i class="material-icons">check</i>
+                <span>{% translate "Chấp thuận & Ghi sổ (Approve)" %}</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        {# --- PROPOSAL 2: SALES STAGE ADVANCE (AGENT 4) --- #}
+        <div class="axiom-proposal-card" data-category="sales" id="prop-card-2">
+          <div class="proposal-card-header">
+            <div class="agent-tag">
+              <i class="material-icons">trending_up</i>
+              <strong>Agent 4 (Sales Intelligence)</strong>
+            </div>
+            <div class="proposal-meta-tags">
+              <span class="confidence-badge high-confidence">{% translate "Độ tin cậy:" %} 89%</span>
+              <span class="risk-badge risk-medium">Risk: Medium (Stage Gate)</span>
+              <span class="time-badge">25 phút trước</span>
+            </div>
+          </div>
+          
+          <div class="proposal-card-body">
+            <h3 class="proposal-subject">{% translate "Đề xuất nâng giai đoạn Deal #104 'Gói tích hợp CRM Cloud' lên [Đàm phán]" %}</h3>
+            <p class="proposal-summary">
+              Phân tích qua email trao đổi lúc 14:20: Đại diện khách hàng FPT Telecom đã chấp thuận phương án kỹ thuật và yêu cầu gửi dự thảo điều khoản hợp đồng thanh toán.
+            </p>
+
+            <div class="proposal-diff-box">
+              <div class="diff-column diff-before">
+                <div class="diff-col-header">
+                  <i class="material-icons">history</i>
+                  <span>{% translate "Giai đoạn hiện tại (Stage)" %}</span>
+                </div>
+                <div class="diff-content">
+                  <div class="diff-field"><strong>Stage:</strong> <span class="tag-stage">Báo giá (Proposal Sent)</span></div>
+                  <div class="diff-field"><strong>Xác suất chốt:</strong> 40%</div>
+                  <div class="diff-field"><strong>Hành động kế tiếp:</strong> Chờ khách hàng phản hồi báo giá</div>
+                </div>
+              </div>
+
+              <div class="diff-arrow"><i class="material-icons">arrow_forward</i></div>
+
+              <div class="diff-column diff-after">
+                <div class="diff-col-header highlight-verdant">
+                  <i class="material-icons">auto_awesome</i>
+                  <span>{% translate "Đề xuất cập nhật (Proposed)" %}</span>
+                </div>
+                <div class="diff-content">
+                  <div class="diff-field"><strong>Stage:</strong> <span class="tag-stage active">Đàm phán hợp đồng (Negotiation)</span></div>
+                  <div class="diff-field"><strong>Xác suất chốt:</strong> 75%</div>
+                  <div class="diff-field"><strong>Hành động kế tiếp:</strong> Soạn thảo điều khoản thanh toán & SLA</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="proposal-card-footer">
+            <div class="footer-evidence">
+              <i class="material-icons">verified</i>
+              <span>Căn cứ: Trích xuất ý định từ Email #2042 (Sentiment: Highly Positive)</span>
+            </div>
+            <div class="footer-actions">
+              <button type="button" class="axiom-btn-pill axiom-btn-coral btn-reject-proposal" data-id="2">
+                <i class="material-icons">close</i>
+                <span>{% translate "Từ chối" %}</span>
+              </button>
+              <button type="button" class="axiom-btn-pill axiom-btn-verdant btn-approve-proposal" data-id="2">
+                <i class="material-icons">check</i>
+                <span>{% translate "Chấp thuận & Nâng Stage" %}</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        {# --- PROPOSAL 3: MEMO DECOMPOSITION (AGENT 5) --- #}
+        <div class="axiom-proposal-card" data-category="tasks" id="prop-card-3">
+          <div class="proposal-card-header">
+            <div class="agent-tag">
+              <i class="material-icons">splitscreen</i>
+              <strong>Agent 5 (Task Management)</strong>
+            </div>
+            <div class="proposal-meta-tags">
+              <span class="confidence-badge high-confidence">{% translate "Độ tin cậy:" %} 93%</span>
+              <span class="risk-badge risk-low">Risk: Low (Draft Subtasks)</span>
+              <span class="time-badge">45 phút trước</span>
+            </div>
+          </div>
+          
+          <div class="proposal-card-body">
+            <h3 class="proposal-subject">{% translate "Phân rã Công văn #12 thành 3 đầu việc thực thi cho các bộ phận" %}</h3>
+            <p class="proposal-summary">
+              Công văn chỉ đạo <em>'Triển khai chiến dịch tiếp thị Q4'</em> có 3 nhóm nhiệm vụ độc lập, AI đã trích xuất và dự thảo 3 công việc với người phụ trách phù hợp.
+            </p>
+
+            <div class="proposal-subtasks-preview">
+              <div class="subtask-row">
+                <span class="subtask-num">1</span>
+                <span class="subtask-name">Lập danh sách 500 khách hàng tiềm năng ngành tài chính</span>
+                <span class="subtask-assignee">Người phụ trách: Marketing Lead</span>
+                <span class="subtask-due">Hạn: 01/10/2026</span>
+              </div>
+              <div class="subtask-row">
+                <span class="subtask-num">2</span>
+                <span class="subtask-name">Chuẩn bị mẫu Email Template & Banner chương trình</span>
+                <span class="subtask-assignee">Người phụ trách: Designer</span>
+                <span class="subtask-due">Hạn: 03/10/2026</span>
+              </div>
+              <div class="subtask-row">
+                <span class="subtask-num">3</span>
+                <span class="subtask-name">Cấu hình máy chủ gửi thư & kiểm tra danh sách loại trừ</span>
+                <span class="subtask-assignee">Người phụ trách: IT Operator</span>
+                <span class="subtask-due">Hạn: 05/10/2026</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="proposal-card-footer">
+            <div class="footer-evidence">
+              <i class="material-icons">verified</i>
+              <span>Căn cứ: Khớp nối thẩm quyền phòng ban theo common/utils/usermiddleware.py</span>
+            </div>
+            <div class="footer-actions">
+              <button type="button" class="axiom-btn-pill axiom-btn-coral btn-reject-proposal" data-id="3">
+                <i class="material-icons">close</i>
+                <span>{% translate "Từ chối" %}</span>
+              </button>
+              <button type="button" class="axiom-btn-pill axiom-btn-verdant btn-approve-proposal" data-id="3">
+                <i class="material-icons">check</i>
+                <span>{% translate "Chấp thuận & Tạo 3 Tasks" %}</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      {# Trạng thái khi không còn đề xuất #}
+      <div class="axiom-proposals-empty" id="axiom-proposals-empty" style="display: none;">
+        <i class="material-icons empty-icon">task_alt</i>
+        <h3>{% translate "Tất cả đề xuất AI đã được xử lý!" %}</h3>
+        <p>{% translate "Hiện tại không có đề xuất nào đang chờ phê duyệt. Hệ sinh thái AI Agent tiếp tục giám sát ngầm theo chính sách." %}</p>
+      </div>
+
+    </div>
+  </div>
+</div>

@@ -1,0 +1,110 @@
+[
+  {
+    "model": "help.page",
+    "pk": 151,
+    "fields": {
+      "app_label": "",
+      "model": "",
+      "page": "",
+      "title": "Trang chủ CRM",
+      "main": true,
+      "language_code": "vi"
+    }
+  },
+  {
+    "model": "help.page",
+    "pk": 152,
+    "fields": {
+      "app_label": "crm",
+      "model": "Request",
+      "page": "l",
+      "title": "Danh sách Yêu cầu",
+      "main": true,
+      "language_code": "vi"
+    }
+  },
+  {
+    "model": "help.page",
+    "pk": 153,
+    "fields": {
+      "app_label": "crm",
+      "model": "Deal",
+      "page": "l",
+      "title": "Danh sách Cơ hội bán hàng",
+      "main": true,
+      "language_code": "vi"
+    }
+  },
+  {
+    "model": "help.page",
+    "pk": 154,
+    "fields": {
+      "app_label": "analytics",
+      "model": "",
+      "page": "i",
+      "title": "Phễu bán hàng",
+      "main": true,
+      "language_code": "vi"
+    }
+  },
+  {
+    "model": "help.paragraph",
+    "pk": 301,
+    "fields": {
+      "document": 151,
+      "title": "Tổng quan Giao diện CRM",
+      "content": "<div>Chào mừng đến với hệ sinh thái CRM tích hợp Trí tuệ nhân tạo Multi-Agent.</div><div>Thanh điều hướng bên trái cung cấp truy cập nhanh vào các phân hệ nghiệp vụ chính: Công việc, Yêu cầu, Cơ hội bán hàng, Khách hàng tiềm năng, Công ty, Người liên hệ và Báo cáo phân tích.</div>",
+      "language_code": "vi",
+      "draft": false,
+      "verification_required": false,
+      "index_number": 1,
+      "link1": null,
+      "groups": [["managers"], ["operators"], ["chiefs"]]
+    }
+  },
+  {
+    "model": "help.paragraph",
+    "pk": 302,
+    "fields": {
+      "document": 152,
+      "title": "Cách xử lý Yêu cầu (Request)",
+      "content": "<div>Yêu cầu (Request) tiếp nhận thông tin từ các kênh như email, biểu mẫu website, hoặc tạo thủ công.</div><div>Khi xác thực đủ thông tin và xác định có nhu cầu thương mại, nhân viên bấm nút <b>Tạo giao dịch</b> để chuyển thành Cơ hội bán hàng (Deal).</div>",
+      "language_code": "vi",
+      "draft": false,
+      "verification_required": false,
+      "index_number": 1,
+      "link1": null,
+      "groups": [["managers"], ["operators"]]
+    }
+  },
+  {
+    "model": "help.paragraph",
+    "pk": 303,
+    "fields": {
+      "document": 153,
+      "title": "Quản lý tiến độ Cơ hội bán hàng (Deal)",
+      "content": "<div>Cơ hội bán hàng (Deal) được theo dõi qua các giai đoạn từ tiếp nhận, làm rõ yêu cầu, báo giá, đàm phán hợp đồng, nhận thanh toán đến giao hàng và thành công (Won).</div><div>Mỗi Deal cần có người phụ trách rõ ràng và ngày bước tiếp theo để không bỏ sót khách hàng.</div>",
+      "language_code": "vi",
+      "draft": false,
+      "verification_required": false,
+      "index_number": 1,
+      "link1": null,
+      "groups": [["managers"], ["operators"], ["chiefs"]]
+    }
+  },
+  {
+    "model": "help.paragraph",
+    "pk": 304,
+    "fields": {
+      "document": 154,
+      "title": "Phân tích Phễu bán hàng",
+      "content": "<div>Phễu bán hàng thể hiện tỷ lệ chuyển đổi qua từng giai đoạn và thống kê thời gian trung bình để chốt giao dịch thành công.</div><div>Giúp nhà quản trị đánh giá hiệu quả kinh doanh theo phòng ban và theo từng nhân viên bán hàng.</div>",
+      "language_code": "vi",
+      "draft": false,
+      "verification_required": false,
+      "index_number": 1,
+      "link1": null,
+      "groups": [["managers"], ["chiefs"]]
+    }
+  }
+]

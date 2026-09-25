@@ -136,3 +136,4 @@ pytest.ini
 
 # Internal planning & workspace notes
 plans/
+.playwright-mcp/

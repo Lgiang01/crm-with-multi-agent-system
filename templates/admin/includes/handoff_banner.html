@@ -1,0 +1,33 @@
+{% load i18n static %}
+{# --- HUMAN HANDOFF & AGENT SAFETY BANNER --- #}
+<div class="axiom-handoff-banner" id="axiom-handoff-banner" data-status="ai_active">
+  <div class="axiom-handoff-content">
+    <div class="axiom-handoff-status-indicator">
+      <span class="status-pulse-dot"></span>
+      <span class="status-title">{% translate "Hệ sinh thái Multi-AI Agent:" %}</span>
+      <span class="status-badge status-ai-active" id="handoff-status-text">{% translate "AI đang hỗ trợ tự động (HITL Gated)" %}</span>
+    </div>
+    <div class="axiom-handoff-metrics">
+      <span class="handoff-metric-item">
+        <i class="material-icons metric-icon">verified_user</i>
+        <span class="metric-label">{% translate "Chính sách kiểm soát:" %}</span>
+        <strong class="metric-val">L2 Approval Mode</strong>
+      </span>
+      <span class="handoff-metric-item">
+        <i class="material-icons metric-icon">pending_actions</i>
+        <span class="metric-label">{% translate "Đề xuất chờ duyệt:" %}</span>
+        <strong class="metric-val highlight-amber" id="pending-proposals-count">3</strong>
+      </span>
+    </div>
+    <div class="axiom-handoff-actions">
+      <button type="button" class="axiom-btn-pill axiom-btn-subtle" id="axiom-toggle-takeover-btn">
+        <i class="material-icons">pan_tool</i>
+        <span id="takeover-btn-text">{% translate "Nhân sự tiếp quản" %}</span>
+      </button>
+      <button type="button" class="axiom-btn-pill axiom-btn-verdant axiom-open-proposals-btn">
+        <i class="material-icons">rule</i>
+        <span>{% translate "Xem hàng đợi duyệt (3)" %}</span>
+      </button>
+    </div>
+  </div>
+</div>

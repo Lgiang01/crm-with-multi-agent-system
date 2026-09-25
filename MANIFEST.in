@@ -23,6 +23,7 @@ include crm/forms/iso_currency_codes.json
 include crm/models/to_translate.txt
 include massmail/models/to_translate.txt
 include tasks/models/to_translate.txt
+include quality/models/to_translate.txt
 prune docs
 include docs/core-crm/installation_and_configuration_guide.md
 include docs/core-crm/django-crm_user_guide.md

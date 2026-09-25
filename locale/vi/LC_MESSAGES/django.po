@@ -25,15 +25,15 @@ msgstr "Phân tích"
 
 #: analytics/models.py:15
 msgid "IncomeStat Snapshot"
-msgstr "Bản chụp nhanh IncomeStat"
+msgstr "Ảnh chụp doanh thu định kỳ"
 
 #: analytics/models.py:16
 msgid "IncomeStat Snapshots"
-msgstr "Bản chụp nhanh IncomeStat"
+msgstr "Các ảnh chụp doanh thu định kỳ"
 
 #: analytics/models.py:28 analytics/models.py:29
 msgid "Sales Report"
-msgstr "Báo cáo Bán hàng"
+msgstr "Báo cáo doanh số"
 
 #: analytics/models.py:36
 msgid "Request Summary"
@@ -45,11 +45,11 @@ msgstr "Tóm tắt Yêu cầu"
 
 #: analytics/models.py:44 analytics/models.py:45
 msgid "Lead source Summary"
-msgstr "Nguồn dẫn đầu Tóm tắt"
+msgstr "Tổng hợp nguồn khách hàng tiềm năng"
 
 #: analytics/models.py:52 analytics/models.py:53
 msgid "Closing reason Summary"
-msgstr "Tóm tắt lý do đóng cửa"
+msgstr "Tổng hợp lý do đóng giao dịch"
 
 #: analytics/models.py:60 analytics/models.py:61
 msgid "Deal Summary"
@@ -80,7 +80,7 @@ msgstr "Sản phẩm"
 
 #: analytics/site/closingreasonstatadmin.py:63
 msgid "Closing reason over month"
-msgstr "Lý do đóng cửa theo tháng"
+msgstr "Lý do đóng giao dịch theo tháng"
 
 #: analytics/site/conversionadmin.py:11
 msgid "Conversion of requests into successful deals (for the last 365 days)"
@@ -115,7 +115,7 @@ msgstr "Tổng số giao dịch"
 
 #: analytics/site/dealstatadmin.py:45 analytics/site/dealstatadmin.py:69
 msgid "Relevant deals"
-msgstr "Các giao dịch liên quan"
+msgstr "Cơ hội khả thi"
 
 #: analytics/site/dealstatadmin.py:46
 msgid "Closed successfully (primary)"
@@ -127,15 +127,15 @@ msgstr "Số ngày trung bình để hoàn tất giao dịch thành công (chín
 
 #: analytics/site/dealstatadmin.py:60
 msgid "Irrelevant deals"
-msgstr "Các giao dịch không liên quan"
+msgstr "Cơ hội không khả thi"
 
 #: analytics/site/dealstatadmin.py:78
 msgid "Won deals"
-msgstr "Các giao dịch thành công"
+msgstr "Cơ hội thành công"
 
 #: analytics/site/incomestatadmin.py:135
 msgid "The snapshot has been saved successfully."
-msgstr "Bản chụp màn hình đã được lưu thành công."
+msgstr "Ảnh chụp dữ liệu đã được lưu thành công."
 
 #: analytics/site/incomestatadmin.py:183
 msgid "Income monthly (total amount for the current period: {} {} ({}))"
@@ -177,7 +177,7 @@ msgstr "Thu nhập trung bình trong năm ({})"
 
 #: analytics/site/incomestatadmin.py:307
 msgid "Total won deals"
-msgstr "Tổng số thỏa thuận thành công"
+msgstr "Tổng cơ hội thành công (Won)"
 
 #: analytics/site/incomestatadmin.py:308
 msgid "Average won deals a month"
@@ -234,7 +234,7 @@ msgstr "Yêu cầu liên quan trong tháng"
 #: analytics/site/outputstatadmin.py:40 crm/models/output.py:52
 #: crm/site/shipmentadmin.py:36
 msgid "pcs"
-msgstr "cái"
+msgstr "chiếc"
 
 #: analytics/site/outputstatadmin.py:45 crm/models/base_contact.py:78
 #: crm/models/country.py:31 crm/models/country.py:49 crm/models/deal.py:110
@@ -1370,13 +1370,13 @@ msgstr "Giao dịch"
 #: crm/models/crmemail.py:49 crm/models/deal.py:117 crm/models/lead.py:12
 #: crm/models/request.py:64
 msgid "Lead"
-msgstr "Dẫn đầu"
+msgstr "Khách hàng tiềm năng"
 
 #: crm/models/crmemail.py:54 crm/models/deal.py:124 crm/models/lead.py:53
 #: crm/models/request.py:68
 #: crm/templates/admin/crm/company/change_form_object_tools.html:22
 msgid "Contact"
-msgstr "Thông tin liên hệ"
+msgstr "Người liên hệ"
 
 #: crm/models/crmemail.py:64 crm/models/deal.py:132 crm/models/request.py:19
 #: crm/site/requestadmin.py:500
@@ -1440,7 +1440,7 @@ msgstr "Tiền tệ"
 
 #: crm/models/deal.py:85 crm/models/others.py:101
 msgid "Closing reason"
-msgstr "Lý do đóng"
+msgstr "Lý do đóng giao dịch"
 
 #: crm/models/deal.py:90
 msgid "Probability (%)"
@@ -1555,7 +1555,7 @@ msgstr "lý do thành công"
 
 #: crm/models/others.py:102
 msgid "Closing reasons"
-msgstr "Lý do đóng cửa"
+msgstr "Lý do đóng giao dịch"
 
 #: crm/models/output.py:10
 msgid "Output"
@@ -1760,7 +1760,7 @@ msgstr "Yêu cầu cho"
 
 #: crm/models/request.py:50
 msgid "Lead source"
-msgstr "Nguồn dẫn đầu"
+msgstr "Nguồn khách hàng tiềm năng"
 
 #: crm/models/request.py:59
 msgid "Date of receipt"
@@ -1905,23 +1905,23 @@ msgstr "đào mỏ"
 
 #: crm/models/to_translate.txt:21
 msgid "request"
-msgstr "yêu cầu"
+msgstr "Yêu cầu"
 
 #: crm/models/to_translate.txt:22
 msgid "analysis of request"
-msgstr "phân tích yêu cầu"
+msgstr "Phân tích yêu cầu"
 
 #: crm/models/to_translate.txt:23
 msgid "clarification of the requirements"
-msgstr "xác nhận yêu cầu"
+msgstr "Làm rõ yêu cầu"
 
 #: crm/models/to_translate.txt:24
 msgid "price offer"
-msgstr "giá chào bán"
+msgstr "Đề xuất giá"
 
 #: crm/models/to_translate.txt:25
 msgid "commercial proposal"
-msgstr "đề xuất thương mại"
+msgstr "Đề xuất thương mại"
 
 #: crm/models/to_translate.txt:26
 msgid "technical and commercial offer"
@@ -1929,23 +1929,23 @@ msgstr "đề xuất kỹ thuật và thương mại"
 
 #: crm/models/to_translate.txt:27
 msgid "agreement"
-msgstr "thỏa thuận"
+msgstr "Hợp đồng / Thỏa thuận"
 
 #: crm/models/to_translate.txt:28
 msgid "invoice"
-msgstr "hóa đơn"
+msgstr "Hóa đơn thanh toán"
 
 #: crm/models/to_translate.txt:29
 msgid "receiving the first payment"
-msgstr "nhận thanh toán đầu tiên"
+msgstr "Nhận thanh toán đợt 1"
 
 #: crm/models/to_translate.txt:30 crm/site/shipmentadmin.py:39
 msgid "shipment"
-msgstr "vận chuyển"
+msgstr "Giao hàng"
 
 #: crm/models/to_translate.txt:31
 msgid "closed (successful)"
-msgstr "đóng (thành công)"
+msgstr "Đóng (Thành công)"
 
 #: crm/models/to_translate.txt:32
 msgid "The client is not responding"
@@ -2337,7 +2337,7 @@ msgstr "Thư từ"
 
 #: crm/templates/admin/crm/company/change_form_object_tools.html:27
 msgid "Contacts"
-msgstr "Danh bạ"
+msgstr "Danh sách người liên hệ"
 
 #: crm/templates/admin/crm/company/change_form_object_tools.html:32
 #: crm/templates/admin/crm/contact/change_form_object_tools.html:26
@@ -3238,11 +3238,11 @@ msgstr "Cài đặt Massmail"
 
 #: settings/models.py:81
 msgid "Public email domain"
-msgstr "Miền tên miền email công cộng"
+msgstr "Tên miền email công cộng"
 
 #: settings/models.py:82
 msgid "Public email domains"
-msgstr "Các miền email công cộng"
+msgstr "Các tên miền email công cộng"
 
 #: settings/models.py:87
 msgid "Domain"
@@ -3310,11 +3310,11 @@ msgstr "Ngày không được nằm trong quá khứ."
 
 #: tasks/models/memo.py:13
 msgid "Memo"
-msgstr "Ghi chú"
+msgstr "Tờ trình nội bộ"
 
 #: tasks/models/memo.py:14
 msgid "Memos"
-msgstr "Ghi chú"
+msgstr "Tờ trình nội bộ"
 
 #: tasks/models/memo.py:21 tasks/models/to_translate.txt:5
 #: tasks/site/memoadmin.py:46
@@ -3397,11 +3397,11 @@ msgstr "Dự án có đang hoạt động ở giai đoạn này không?"
 
 #: tasks/models/resolution.py:9
 msgid "Resolution"
-msgstr "Nghị quyết"
+msgstr "Kết quả xử lý"
 
 #: tasks/models/resolution.py:10
 msgid "Resolutions"
-msgstr "Nghị quyết"
+msgstr "Kết quả xử lý công việc"
 
 #: tasks/models/stagebase.py:20
 msgid "Mark if this stage is \"done\""
@@ -3866,6 +3866,244 @@ msgstr "Chưa có tiêu đề"
 #: webcrm/settings.py:288
 msgid "Main Menu"
 msgstr "Menu Chính"
+
+msgid "Lead sources"
+msgstr "Nguồn khách hàng tiềm năng"
+
+msgid "Clear all filters"
+msgstr "Xóa tất cả bộ lọc"
+
+msgid "Show counts"
+msgstr "Hiện số lượng"
+
+msgid "Hide counts"
+msgstr "Ẩn số lượng"
+
+msgid "Details"
+msgstr "Chi tiết"
+
+msgid "Notes"
+msgstr "Ghi chú"
+
+msgid "District/County"
+msgstr "Quận/Huyện"
+
+msgid "Region/State"
+msgstr "Tỉnh/Thành phố"
+
+msgid "Case/Incident"
+msgstr "Vụ việc / Sự cố"
+
+msgid "VIP"
+msgstr "Khách hàng VIP"
+
+msgid "VIP Status"
+msgstr "Trạng thái VIP"
+
+msgid "Non-VIP"
+msgstr "Khách hàng thông thường"
+
+msgid "Remove the recipient's VIP status"
+msgstr "Hủy trạng thái VIP của người nhận"
+
+msgid "Irrelevant"
+msgstr "Không phù hợp"
+
+msgid "Irrelevant deal"
+msgstr "Giao dịch không phù hợp"
+
+msgid "Successful deals"
+msgstr "Giao dịch thành công"
+
+msgid "View correspondence"
+msgstr "Xem lịch sử trao đổi"
+
+msgid "Avatar"
+msgstr "Ảnh đại diện"
+
+msgid "Logo"
+msgstr "Logo / Biểu trưng"
+
+msgid "Main image"
+msgstr "Hình ảnh chính"
+
+msgid "Image file size exceeds 5MB limit"
+msgstr "Dung lượng tệp ảnh vượt quá giới hạn 5MB"
+
+msgid "At least one product must be specified."
+msgstr "Phải chỉ định ít nhất một sản phẩm."
+
+msgid "Allowed file extensions:"
+msgstr "Các định dạng tệp được phép:"
+
+msgid "CRM email notifications"
+msgstr "Thông báo email từ CRM"
+
+msgid "Disabling will stop receiving emails from the CRM system."
+msgstr "Tắt tùy chọn này sẽ dừng nhận email thông báo từ hệ thống CRM."
+
+msgid "Default email account for all customer correspondence"
+msgstr "Tài khoản email mặc định cho toàn bộ thư từ khách hàng"
+
+msgid "Email account availability for mass mailing"
+msgstr "Khả dụng của tài khoản email cho chiến dịch gửi hàng loạt"
+
+msgid "Emails Sent That Day"
+msgstr "Số email đã gửi trong ngày"
+
+msgid "Number of emails sent on that mailing date"
+msgstr "Số lượng email đã gửi vào ngày gửi thư đó"
+
+msgid "The date when an email was last imported from this account"
+msgstr "Ngày gần nhất email được nhập từ tài khoản này"
+
+msgid "The most recent date when the mass-email campaign was sent"
+msgstr "Ngày gần nhất chiến dịch gửi email hàng loạt được thực hiện"
+
+msgid "Shows whether automatic import of emails from the account is enabled"
+msgstr "Hiển thị trạng thái tự động nhập email từ tài khoản"
+
+msgid "The recipient has not received any mailings."
+msgstr "Người nhận chưa nhận được bất kỳ thư nào."
+
+msgid "Composite Transaction‑Quality Score"
+msgstr "Điểm tổng hợp chất lượng giao dịch"
+
+msgid "Transaction quality"
+msgstr "Chất lượng giao dịch"
+
+msgid "Transaction-Quality Event"
+msgstr "Sự kiện chất lượng giao dịch"
+
+msgid "Transaction-Quality Events"
+msgstr "Các sự kiện chất lượng giao dịch"
+
+msgid "Transaction-Quality Signal"
+msgstr "Tín hiệu chất lượng giao dịch"
+
+msgid "Transaction-Quality Signals"
+msgstr "Các tín hiệu chất lượng giao dịch"
+
+msgid "Signal"
+msgstr "Tín hiệu"
+
+msgid "Weight (%)"
+msgstr "Trọng số (%)"
+
+msgid "Missed delivery deadline"
+msgstr "Trễ hạn giao hàng"
+
+msgid "Early delivery"
+msgstr "Giao hàng sớm"
+
+msgid "Incorrect product quality"
+msgstr "Chất lượng sản phẩm không đúng"
+
+msgid "Incompleteness"
+msgstr "Giao thiếu / Không trọn vẹn"
+
+msgid "Non‑functional product"
+msgstr "Sản phẩm không hoạt động"
+
+msgid "Reputational losses in front of a partner"
+msgstr "Tổn hại uy tín trước đối tác"
+
+msgid "Late response"
+msgstr "Phản hồi chậm"
+
+msgid ""
+"A positive or negative integer reflecting the change in transaction quality."
+msgstr "Số nguyên dương hoặc âm thể hiện mức thay đổi chất lượng giao dịch."
+
+msgid "A request that does not involve payment"
+msgstr "Yêu cầu không phát sinh thanh toán"
+
+msgid "commercial offer"
+msgstr "Báo giá thương mại"
+
+msgid "CC"
+msgstr "Đồng kính gửi (CC)"
+
+msgid "Error:"
+msgstr "Lỗi:"
+
+msgid "Activate"
+msgstr "Kích hoạt"
+
+msgid "Category"
+msgstr "Danh mục"
+
+msgid "Pagination %(name)s"
+msgstr "Phân trang %(name)s"
+
+msgid "That something is wrong. Notify the administrator."
+msgstr "Đã xảy ra lỗi. Vui lòng thông báo cho quản trị viên."
+
+msgid "import"
+msgstr "nhập dữ liệu"
+
+msgid "last import date"
+msgstr "ngày nhập gần nhất"
+
+msgid "last mailing date"
+msgstr "ngày gửi thư gần nhất"
+
+msgid "main"
+msgstr "chính"
+
+msgid "mass mailing"
+msgstr "gửi email hàng loạt"
+
+msgid "notifications"
+msgstr "thông báo"
+
+msgid "Sales funnels"
+msgstr "Các phễu bán hàng"
+
+msgid "Client type"
+msgstr "Loại khách hàng"
+
+msgid "Client types"
+msgstr "Các loại khách hàng"
+
+msgid "Industry"
+msgstr "Ngành nghề / Lĩnh vực"
+
+msgid "Stop phrase"
+msgstr "Cụm từ dừng"
+
+msgid "Stop phrases"
+msgstr "Các cụm từ dừng"
+
+msgid "Mailing out"
+msgstr "Chiến dịch gửi thư"
+
+msgid "Mailing outs"
+msgstr "Các chiến dịch gửi thư"
+
+msgid "Eml message"
+msgstr "Mẫu thư email"
+
+msgid "Eml messages"
+msgstr "Các mẫu thư email"
+
+msgid "Email account"
+msgstr "Tài khoản email"
+
+msgid "Email accounts"
+msgstr "Các tài khoản email"
+
+msgid "Select language"
+msgstr "Chọn ngôn ngữ"
+
+msgid "VoIP"
+msgstr "Tổng đài VoIP"
+
+msgid "CRM Admin"
+msgstr "Quản trị CRM"
+
+msgid "ADMIN"
+msgstr "QUẢN TRỊ"
 
 #~ msgid "Chart"
 #~ msgstr "Biểu đồ"

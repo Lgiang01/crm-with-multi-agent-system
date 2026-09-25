@@ -27,6 +27,35 @@
 {% block content %}<div id="content-main">
 {% block object-tools %}
 {% if change and not is_popup %}
+  <div class="axiom-record-header">
+    <div class="record-meta-main">
+      <span class="record-type-badge">{{ opts.verbose_name }}</span>
+      <h2 class="record-title">{{ original|default:title }}</h2>
+    </div>
+    <div class="record-quick-actions">
+      <button type="button" class="axiom-btn-pill axiom-btn-verdant axiom-open-copilot-trigger-btn">
+        <span>✨ AI Copilot Insights</span>
+      </button>
+    </div>
+  </div>
+
+  {% if opts.model_name == 'deal' %}
+    <div class="axiom-stage-stepper">
+      <div class="stage-step completed"><span class="step-num"><i class="material-icons">check</i></span><span class="step-label">Tiếp nhận</span></div>
+      <div class="stage-step completed"><span class="step-num"><i class="material-icons">check</i></span><span class="step-label">Đánh giá</span></div>
+      <div class="stage-step active"><span class="step-num">3</span><span class="step-label">Báo giá</span></div>
+      <div class="stage-step"><span class="step-num">4</span><span class="step-label">Đàm phán</span></div>
+      <div class="stage-step"><span class="step-num">5</span><span class="step-label">Thành công</span></div>
+    </div>
+  {% elif opts.model_name == 'lead' %}
+    <div class="axiom-stage-stepper">
+      <div class="stage-step completed"><span class="step-num"><i class="material-icons">check</i></span><span class="step-label">Mới</span></div>
+      <div class="stage-step active"><span class="step-num">2</span><span class="step-label">Đã liên hệ</span></div>
+      <div class="stage-step"><span class="step-num">3</span><span class="step-label">Đạt chuẩn (Qualified)</span></div>
+      <div class="stage-step"><span class="step-num">4</span><span class="step-label">Chuyển đổi (Deal)</span></div>
+    </div>
+  {% endif %}
+
   <ul class="object-tools">
     {% block object-tools-items %}
       {% change_form_object_tools %}
@@ -80,5 +109,7 @@
 </div>
 </form>
   {% include "admin/crm/inline_emails.html" %}
+  {% include "admin/includes/ai_copilot_drawer.html" %}
+  {% include "admin/includes/ai_proposals_modal.html" %}
 </div>
 {% endblock %}

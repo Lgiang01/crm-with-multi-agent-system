@@ -1,19 +1,89 @@
 {{ block.super }}
-{# CRM colors for 'auto' mode #}
+{# Axiom CRM — Customer.io Style Reference Tokens #}
 <style>
     :root {
-        --primary: #23949f;
-        --secondary: #233d4d;
-        --breadcrumbs-bg: var(--primary);
-        --button-bg: var(--primary);
-        --green-fg: #379634;
-        --orange-fg: #e4572e;
-        --deal-bg: #79aec82e;
-        --memo-bg: #d0ffb730;
-        --task-bg: #fcd4c030;
-        --button-hover-bg: #205067;
+        /* Customer.io Color Tokens */
+        --color-spruce-abyss: #00191c;
+        --color-spruce-900: #032125;
+        --color-spruce-700: #0b363b;
+        --color-spruce-500: #437278;
+        --color-spruce-200: #a1c2c6;
+        --color-spruce-mist: #354d51;
+        --color-charcoal-100: #ebebeb;
+        --color-charcoal-mist: #fafafa;
+        --color-cream-warm: #fffcf6;
+        --color-pure-white: #ffffff;
+        --color-verdant-300: #abffae;
+        --color-verdant-whisper: #eafde8;
+        --color-wave-700: #123a88;
+        --color-wave-500: #0a6de6;
+        --color-wave-frost: #e2f4ff;
+        --color-zest-700: #863d1c;
+        --color-zest-blush: #fdf0e9;
+        --color-mustard-700: #83611c;
+
+        /* Radius Tokens */
+        --radius-cards: 2px;
+        --radius-inputs: 2px;
+        --radius-buttons: 9999px;
+        --radius-default: 2px;
+
+        /* Shadows / Glow Rings */
+        --shadow-verdant-glow: 0px 0px 0px 4px rgba(171, 255, 174, 0.45);
+        --shadow-spruce-glow: 0px 0px 0px 4px rgba(11, 54, 59, 0.3);
+
+        /* Django Admin Mapped Variables */
+        --primary: var(--color-spruce-900);
+        --secondary: var(--color-spruce-700);
+        --accent: var(--color-verdant-300);
+        --primary-fg: #ffffff;
+        --body-bg: var(--color-cream-warm);
+        --body-fg: var(--color-spruce-900);
+        --body-quiet-color: var(--color-spruce-mist);
+        --body-loud-color: var(--color-spruce-900);
+        --header-bg: var(--color-spruce-900);
+        --header-color: #ffffff;
+        --header-branding-color: #ffffff;
+        --breadcrumbs-bg: var(--color-verdant-whisper);
+        --breadcrumbs-fg: var(--color-spruce-mist);
+        --breadcrumbs-link-fg: var(--color-spruce-900);
+        --button-bg: var(--color-verdant-300);
+        --button-fg: var(--color-spruce-900);
+        --button-hover-bg: #97f59a;
+        --default-button-bg: var(--color-verdant-300);
+        --default-button-hover-bg: #97f59a;
+        --border-color: var(--color-charcoal-100);
+        --hairline-color: var(--color-charcoal-100);
+
+        /* Completely Eliminate Zebra Dark Stripes - Unified Row Background */
+        --darkened-bg: #ffffff;
+        --selected-bg: var(--color-verdant-whisper);
+        --selected-row: var(--color-verdant-whisper);
+
+        --green-fg: #237844;
+        --orange-fg: var(--color-zest-700);
+        --red-fg: #c53030;
+        --error-fg: #c53030;
+        --message-success-bg: #eafde8;
+        --message-warning-bg: #fdf0e9;
+        --message-error-bg: #ffebe8;
+        --deal-bg: rgba(18, 58, 136, 0.04);
+        --memo-bg: rgba(67, 114, 120, 0.04);
+        --task-bg: rgba(134, 61, 28, 0.04);
     }
-    .module h2, .module caption, .inline-group h2 {
-        background: var(--primary);
+
+    [data-theme="dark"] {
+        --body-bg: var(--color-spruce-abyss);
+        --body-fg: #e2f4ff;
+        --body-quiet-color: var(--color-spruce-200);
+        --body-loud-color: #ffffff;
+        --header-bg: #011417;
+        --header-color: #ffffff;
+        --header-branding-color: #ffffff;
+        --darkened-bg: #072b30;
+        --border-color: #0e3a40;
+        --hairline-color: #0e3a40;
+        --breadcrumbs-bg: #06282d;
+        --breadcrumbs-fg: var(--color-spruce-200);
     }
 </style>

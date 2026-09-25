@@ -62,33 +62,33 @@ DEBUG = True
 FORMS_URLFIELD_ASSUME_HTTPS = True
 
 # Internationalization
-LANGUAGE_CODE = 'en'
+LANGUAGE_CODE = 'vi'
 LANGUAGES = [
-    ('ar', 'Arabic'),
-    ('cs', 'Czech'),
-    ('de', 'German'),
-    ('el', 'Greek'),
-    ('en', 'English'),
-    ('es', 'Spanish'),
-    ('fr', 'French'),
-    ('he', 'Hebrew'),
-    ('hi', 'Hindi'),
-    ('id', 'Indonesian'),
-    ('it', 'Italian'),
-    ('ja', 'Japanese'),
-    ('ko', 'Korean'),
-    ('nl', 'Nederlands'),
-    ('pl', 'Polish'),
-    ('pt-br', 'Portuguese'),    # pt_BR
-    ('ro', 'Romanian'),
-    ('ru', 'Russian'),
-    ('tr', 'Turkish'),
-    ('uk', 'Ukrainian'),
-    ('vi', 'Vietnamese'),
-    ('zh-hans', 'Chinese'),
+    ('vi', _('Vietnamese')),
+    ('en', _('English')),
+    ('ar', _('Arabic')),
+    ('cs', _('Czech')),
+    ('de', _('German')),
+    ('el', _('Greek')),
+    ('es', _('Spanish')),
+    ('fr', _('French')),
+    ('he', _('Hebrew')),
+    ('hi', _('Hindi')),
+    ('id', _('Indonesian')),
+    ('it', _('Italian')),
+    ('ja', _('Japanese')),
+    ('ko', _('Korean')),
+    ('nl', _('Nederlands')),
+    ('pl', _('Polish')),
+    ('pt-br', _('Portuguese')),    # pt_BR
+    ('ro', _('Romanian')),
+    ('ru', _('Russian')),
+    ('tr', _('Turkish')),
+    ('uk', _('Ukrainian')),
+    ('zh-hans', _('Chinese')),
 ]
 
-TIME_ZONE = 'UTC'   # specify your time zone
+TIME_ZONE = 'Asia/Ho_Chi_Minh'   # specify your time zone
 
 USE_I18N = True
 
@@ -286,9 +286,9 @@ LOAD_RATE_BACKEND = ""  # "crm.backends.<specify_backend>.<specify_class>"
 MARK_PAYMENTS_THROUGH_REP = False
 
 # Site headers
-SITE_TITLE = 'CRM'
-ADMIN_HEADER = "ADMIN"
-ADMIN_TITLE = "CRM Admin"
+SITE_TITLE = _('CRM')
+ADMIN_HEADER = _('ADMIN')
+ADMIN_TITLE = _('CRM Admin')
 INDEX_TITLE = _('Main Menu')
 
 # Allow mailing
@@ -307,7 +307,7 @@ WEB_HELP = True
 # This is copyright information. Please don't change it!
 COPYRIGHT_STRING = f"Django-CRM. Copyright (c) {dt.now().year}"
 PROJECT_NAME = "Django-CRM"
-PROJECT_SITE = "https://djangocrm.github.io/info/"
+PROJECT_SITE = "https://github.com/NotJimmy97/crm-with-multi-agent-system"
 
 
 TESTING = sys.argv[1:2] == ['test']

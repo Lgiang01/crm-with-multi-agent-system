@@ -1,4 +1,5 @@
 import re
+from django.conf import settings
 from django.core.mail import mail_admins
 from django.contrib.sites.models import Site
 from django.db import models
@@ -73,14 +74,17 @@ def priority(obj) -> int:
 
 @register.filter
 def replace_lang(value: str, language_code: str) -> str:
-    language_code_str = f"/{language_code}"
-    if value.startswith(language_code_str):
-        return value
-    url_str_lst = value.replace("/", '', 1).split("/")
-    url_str_lst.pop(0)
-    url_str_lst.insert(0, language_code_str)
-    url = "/".join(url_str_lst)
-    return url
+    """Safely replaces or prepends the language code in the given URL path."""
+    if not value:
+        return f"/{language_code}/"
+    if not value.startswith('/'):
+        value = '/' + value
+    known_langs = {code.lower() for code, _ in getattr(settings, 'LANGUAGES', [])}
+    parts = value.split('/')  # e.g. ['', 'vi', '123', 'crm', '']
+    if len(parts) > 1 and parts[1].lower() in known_langs:
+        parts[1] = language_code
+        return '/'.join(parts)
+    return f"/{language_code}{value}"
 
 
 @register.filter

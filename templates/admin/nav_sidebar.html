@@ -1,0 +1,300 @@
+{% load i18n static %}
+<button class="sticky toggle-nav-sidebar" id="toggle-nav-sidebar" aria-label="{% translate 'Toggle navigation' %}"></button>
+<nav class="sticky" id="nav-sidebar" aria-label="{% translate 'Sidebar' %}">
+  <div class="axiom-sidebar-header">
+    <div class="axiom-sidebar-quick-search">
+      <i class="material-icons search-icon">search</i>
+      <input type="search" id="nav-filter"
+             placeholder="{% translate 'Tìm kiếm chức năng…' %}"
+             aria-label="{% translate 'Filter navigation items' %}">
+    </div>
+  </div>
+
+  <div class="axiom-workspaces-container">
+    {# --- WORKSPACE 1: TỔNG QUAN & BÀN LÀM VIỆC --- #}
+    <div class="axiom-workspace-group">
+      <div class="axiom-workspace-title">
+        <i class="material-icons workspace-icon">space_dashboard</i>
+        <span>{% translate "Tổng quan" %}</span>
+      </div>
+      <div class="axiom-workspace-models">
+        <table>
+          <tbody>
+            <tr class="model-dashboard{% if request.path == '/' or request.path|slice:'-5:' == '/123/' %} current-model{% endif %}">
+              <th scope="row">
+                <a href="{% url 'admin:index' %}">
+                  <i class="material-icons model-icon">home</i>
+                  <span>{% translate "Bàn làm việc" %}</span>
+                </a>
+              </th>
+              <td></td>
+            </tr>
+            {% for app in available_apps %}
+              {% for model in app.models %}
+                {% if model.object_name == 'Reminder' or model.object_name == 'IncomeStat' or model.object_name == 'RequestStat' %}
+                  <tr class="model-{{ model.object_name|lower }}{% if model.admin_url in request.path|urlencode %} current-model{% endif %}">
+                    <th scope="row" id="{{ app.app_label }}-{{ model.object_name|lower }}">
+                      <a href="{{ model.admin_url }}"{% if model.admin_url in request.path|urlencode %} aria-current="page"{% endif %}>
+                        {% if model.object_name == 'Reminder' %}
+                          <i class="material-icons model-icon">alarm</i>
+                        {% elif model.object_name == 'IncomeStat' %}
+                          <i class="material-icons model-icon">insights</i>
+                        {% elif model.object_name == 'RequestStat' %}
+                          <i class="material-icons model-icon">bar_chart</i>
+                        {% else %}
+                          <i class="material-icons model-icon">circle</i>
+                        {% endif %}
+                        <span>{{ model.name }}</span>
+                      </a>
+                    </th>
+                    {% if model.add_url %}
+                      <td><a href="{{ model.add_url }}" class="addlink" title="{% translate 'Add' %}">+</a></td>
+                    {% else %}
+                      <td></td>
+                    {% endif %}
+                  </tr>
+                {% endif %}
+              {% endfor %}
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    {# --- WORKSPACE 2: KHÁCH HÀNG & BÁN HÀNG (CRM) --- #}
+    <div class="axiom-workspace-group">
+      <div class="axiom-workspace-title">
+        <i class="material-icons workspace-icon">supervised_user_circle</i>
+        <span>{% translate "CRM & Bán hàng" %}</span>
+      </div>
+      <div class="axiom-workspace-models">
+        <table>
+          <tbody>
+            {% for app in available_apps %}
+              {% for model in app.models %}
+                {% if model.object_name == 'Request' or model.object_name == 'Lead' or model.object_name == 'Deal' or model.object_name == 'Company' or model.object_name == 'Contact' or model.object_name == 'CrmEmail' or model.object_name == 'Payment' or model.object_name == 'Shipment' or model.object_name == 'MailingOut' or model.object_name == 'EmlMessage' %}
+                  <tr class="model-{{ model.object_name|lower }}{% if model.admin_url in request.path|urlencode %} current-model{% endif %}">
+                    <th scope="row" id="{{ app.app_label }}-{{ model.object_name|lower }}">
+                      <a href="{{ model.admin_url }}"{% if model.admin_url in request.path|urlencode %} aria-current="page"{% endif %}>
+                        {% if model.object_name == 'Request' %}
+                          <i class="material-icons model-icon">inbox</i>
+                        {% elif model.object_name == 'Lead' %}
+                          <i class="material-icons model-icon">flag</i>
+                        {% elif model.object_name == 'Deal' %}
+                          <i class="material-icons model-icon">monetization_on</i>
+                        {% elif model.object_name == 'Company' %}
+                          <i class="material-icons model-icon">business</i>
+                        {% elif model.object_name == 'Contact' %}
+                          <i class="material-icons model-icon">person</i>
+                        {% elif model.object_name == 'CrmEmail' %}
+                          <i class="material-icons model-icon">alternate_email</i>
+                        {% elif model.object_name == 'Payment' %}
+                          <i class="material-icons model-icon">payments</i>
+                        {% elif model.object_name == 'Shipment' %}
+                          <i class="material-icons model-icon">local_shipping</i>
+                        {% elif model.object_name == 'MailingOut' %}
+                          <i class="material-icons model-icon">campaign</i>
+                        {% elif model.object_name == 'EmlMessage' %}
+                          <i class="material-icons model-icon">drafts</i>
+                        {% else %}
+                          <i class="material-icons model-icon">circle</i>
+                        {% endif %}
+                        <span>{{ model.name }}</span>
+                      </a>
+                    </th>
+                    {% if model.add_url %}
+                      <td><a href="{{ model.add_url }}" class="addlink" title="{% translate 'Add' %}">+</a></td>
+                    {% else %}
+                      <td></td>
+                    {% endif %}
+                  </tr>
+                {% endif %}
+              {% endfor %}
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    {# --- WORKSPACE 3: CÔNG VIỆC & PHỐI HỢP (COLLABORATION) --- #}
+    <div class="axiom-workspace-group">
+      <div class="axiom-workspace-title">
+        <i class="material-icons workspace-icon">assignment_turned_in</i>
+        <span>{% translate "Công việc & Phối hợp" %}</span>
+      </div>
+      <div class="axiom-workspace-models">
+        <table>
+          <tbody>
+            {% for app in available_apps %}
+              {% for model in app.models %}
+                {% if model.object_name == 'Task' or model.object_name == 'Memo' or model.object_name == 'Project' %}
+                  <tr class="model-{{ model.object_name|lower }}{% if model.admin_url in request.path|urlencode %} current-model{% endif %}">
+                    <th scope="row" id="{{ app.app_label }}-{{ model.object_name|lower }}">
+                      <a href="{{ model.admin_url }}"{% if model.admin_url in request.path|urlencode %} aria-current="page"{% endif %}>
+                        {% if model.object_name == 'Task' %}
+                          <i class="material-icons model-icon">check_circle_outline</i>
+                        {% elif model.object_name == 'Memo' %}
+                          <i class="material-icons model-icon">description</i>
+                        {% elif model.object_name == 'Project' %}
+                          <i class="material-icons model-icon">folder</i>
+                        {% else %}
+                          <i class="material-icons model-icon">circle</i>
+                        {% endif %}
+                        <span>{{ model.name }}</span>
+                      </a>
+                    </th>
+                    {% if model.add_url %}
+                      <td><a href="{{ model.add_url }}" class="addlink" title="{% translate 'Add' %}">+</a></td>
+                    {% else %}
+                      <td></td>
+                    {% endif %}
+                  </tr>
+                {% endif %}
+              {% endfor %}
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    {# --- WORKSPACE 4: AI AGENT & GIÁM SÁT (HITL & COPILOT) --- #}
+    <div class="axiom-workspace-group axiom-ai-workspace">
+      <div class="axiom-workspace-title">
+        <i class="material-icons workspace-icon" style="color: var(--color-verdant-300);">smart_toy</i>
+        <span>{% translate "AI Agent & Giám sát" %}</span>
+        <span class="axiom-ai-live-badge">HITL</span>
+      </div>
+      <div class="axiom-workspace-models">
+        <table>
+          <tbody>
+            <tr class="model-ai-proposals{% if 'ai-proposals' in request.path %} current-model{% endif %}">
+              <th scope="row">
+                <a href="#ai-proposals-cockpit" class="axiom-open-proposals-btn">
+                  <i class="material-icons model-icon" style="color: var(--color-verdant-300);">rule</i>
+                  <span>{% translate "Duyệt đề xuất AI" %}</span>
+                  <span class="axiom-badge-counter">3</span>
+                </a>
+              </th>
+              <td></td>
+            </tr>
+            <tr class="model-ai-handoff">
+              <th scope="row">
+                <a href="#ai-handoff-status" class="axiom-open-handoff-btn">
+                  <i class="material-icons model-icon">sync_alt</i>
+                  <span>{% translate "Bàn giao & Handoff" %}</span>
+                </a>
+              </th>
+              <td></td>
+            </tr>
+            {% for app in available_apps %}
+              {% for model in app.models %}
+                {% if model.object_name == 'Page' or model.object_name == 'TransactionQualityEvent' or model.object_name == 'TransactionQualitySignal' %}
+                  <tr class="model-{{ model.object_name|lower }}{% if model.admin_url in request.path|urlencode %} current-model{% endif %}">
+                    <th scope="row" id="{{ app.app_label }}-{{ model.object_name|lower }}">
+                      <a href="{{ model.admin_url }}"{% if model.admin_url in request.path|urlencode %} aria-current="page"{% endif %}>
+                        {% if model.object_name == 'Page' %}
+                          <i class="material-icons model-icon">menu_book</i>
+                          <span>{% translate "Cơ sở tri thức (KB)" %}</span>
+                        {% elif model.object_name == 'TransactionQualityEvent' %}
+                          <i class="material-icons model-icon">verified_user</i>
+                          <span>{{ model.name }}</span>
+                        {% else %}
+                          <i class="material-icons model-icon">sensors</i>
+                          <span>{{ model.name }}</span>
+                        {% endif %}
+                      </a>
+                    </th>
+                    {% if model.add_url %}
+                      <td><a href="{{ model.add_url }}" class="addlink" title="{% translate 'Add' %}">+</a></td>
+                    {% else %}
+                      <td></td>
+                    {% endif %}
+                  </tr>
+                {% endif %}
+              {% endfor %}
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    {# --- WORKSPACE 5: HỆ THỐNG & CẤU HÌNH --- #}
+    <div class="axiom-workspace-group">
+      <div class="axiom-workspace-title">
+        <i class="material-icons workspace-icon">settings</i>
+        <span>{% translate "Hệ thống & Cấu hình" %}</span>
+      </div>
+      <div class="axiom-workspace-models">
+        <table>
+          <tbody>
+            {% for app in available_apps %}
+              {% for model in app.models %}
+                {% if model.object_name == 'UserProfile' or model.object_name == 'User' or model.object_name == 'Group' or model.object_name == 'Department' or model.object_name == 'PublicEmailDomain' or model.object_name == 'StopPhrase' or model.object_name == 'BannedCompanyName' or model.object_name == 'MassmailSettings' or model.object_name == 'Reminders' %}
+                  <tr class="model-{{ model.object_name|lower }}{% if model.admin_url in request.path|urlencode %} current-model{% endif %}">
+                    <th scope="row" id="{{ app.app_label }}-{{ model.object_name|lower }}">
+                      <a href="{{ model.admin_url }}"{% if model.admin_url in request.path|urlencode %} aria-current="page"{% endif %}>
+                        {% if model.object_name == 'UserProfile' or model.object_name == 'User' %}
+                          <i class="material-icons model-icon">account_circle</i>
+                        {% elif model.object_name == 'Group' %}
+                          <i class="material-icons model-icon">admin_panel_settings</i>
+                        {% elif model.object_name == 'Department' %}
+                          <i class="material-icons model-icon">corporate_fare</i>
+                        {% elif model.object_name == 'PublicEmailDomain' %}
+                          <i class="material-icons model-icon">domain</i>
+                        {% elif model.object_name == 'StopPhrase' or model.object_name == 'BannedCompanyName' %}
+                          <i class="material-icons model-icon">block</i>
+                        {% else %}
+                          <i class="material-icons model-icon">tune</i>
+                        {% endif %}
+                        <span>{{ model.name }}</span>
+                      </a>
+                    </th>
+                    {% if model.add_url %}
+                      <td><a href="{{ model.add_url }}" class="addlink" title="{% translate 'Add' %}">+</a></td>
+                    {% else %}
+                      <td></td>
+                    {% endif %}
+                  </tr>
+                {% endif %}
+              {% endfor %}
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    {# --- CÁC PHÂN HỆ KHÁC (NẾU CÓ) --- #}
+    {% for app in available_apps %}
+      {% if app.app_label == 'voip' or app.app_label == 'chat' or app.app_label == 'sites' or app.app_label == 'admin' %}
+        <div class="axiom-workspace-group">
+          <div class="axiom-workspace-title">
+            <i class="material-icons workspace-icon">apps</i>
+            <span>{{ app.name }}</span>
+          </div>
+          <div class="axiom-workspace-models">
+            <table>
+              <tbody>
+                {% for model in app.models %}
+                  <tr class="model-{{ model.object_name|lower }}{% if model.admin_url in request.path|urlencode %} current-model{% endif %}">
+                    <th scope="row" id="{{ app.app_label }}-{{ model.object_name|lower }}">
+                      <a href="{{ model.admin_url }}"{% if model.admin_url in request.path|urlencode %} aria-current="page"{% endif %}>
+                        <i class="material-icons model-icon">circle</i>
+                        <span>{{ model.name }}</span>
+                      </a>
+                    </th>
+                    {% if model.add_url %}
+                      <td><a href="{{ model.add_url }}" class="addlink" title="{% translate 'Add' %}">+</a></td>
+                    {% else %}
+                      <td></td>
+                    {% endif %}
+                  </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      {% endif %}
+    {% endfor %}
+
+  </div>
+</nav>

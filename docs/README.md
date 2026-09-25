@@ -60,6 +60,7 @@ Google Gemini API
 | [agents/agent_6_omnichannel_copilot.md](agents/agent_6_omnichannel_copilot.md) | TARGET conversation/handoff/copilot capability |
 | [agents/agent_7_voip_telephony.md](agents/agent_7_voip_telephony.md) | TARGET Phase 3B telephony capability |
 | [agents/agent_8_marketing.md](agents/agent_8_marketing.md) | TARGET approval-gated marketing capability |
+| [feature-execution-roadmap.md](feature-execution-roadmap.md) | Unified execution plan entrypoint, persona outcomes and release gates |
 
 ### 2. Phân Hệ CRM Nền Tảng Hiện Hữu (AS-IS Core CRM)
 
@@ -78,12 +79,12 @@ Toàn bộ tài liệu kỹ thuật, hướng dẫn vận hành và cẩm nang t
 
 ## Delivery order
 
-1. PostgreSQL migration rehearsal, backup/restore proof, then pgvector migration.
-2. Service extraction preserving current Admin behavior.
-3. Django control plane + sidecar contracts; read-only shadow mode.
-4. Draft/approval workflow and human handoff.
-5. Bounded low-risk automation after release gates pass.
-6. Omnichannel, predictive intelligence, VoIP and marketing only in later phases.
+1. PostgreSQL rehearsal, writer fence, backup/restore proof and controlled cutover.
+2. Service extraction with full Admin/non-Admin command parity.
+3. Django control plane, sidecar security and Admin governance approval.
+4. Read-only SPA/BFF, local knowledge foundation, then Operator/Sales/Chief/Executive feature slices.
+5. Human handoff, then one bounded internal action after release gates pass.
+6. Marketing, VoIP and global knowledge only under separately approved deferred plans.
 
 ## Published delivery status
 
