@@ -432,16 +432,22 @@ ZADARMA_API_SECRET=your_zadarma_api_secret
 
 Toàn bộ hệ thống tài liệu và đặc tả kỹ thuật được quản lý tập trung và liên kết trực tiếp:
 
-### 1. Đặc Tả Kiến Trúc & Luồng Dữ Liệu
+### 1. Đặc Tả Kiến Trúc & Luồng Dữ Liệu Multi-Agent (TARGET)
 | Hạng Mục Tài Liệu | Nội Dung Bao Phủ | Liên Kết |
 |:---|:---|:---:|
 | **Master Upgrade Specification** | Kiến trúc nâng cấp tổng thể, bài học từ RecSys-MLops, quyết định phân tầng Control Plane và LLM Sidecar | [Xem tài liệu ➔](docs/multi_agent_crm_upgrade_specification.md) |
 | **Modules, Dataflows & Contracts** | Khảo sát mô hình hiện tại (AS-IS), thiết kế mục tiêu (TARGET), cấu trúc hợp đồng DTO và sự kiện | [Xem tài liệu ➔](docs/modules_and_dataflows.md) |
 | **Personas & Use Cases** | Ma trận 18 ca sử dụng, ánh xạ vai trò thực tế vào quyền Django, cổng kiểm thử Acceptance Gates | [Xem tài liệu ➔](docs/personas_and_use_cases.md) |
-| **CRM System Overview** | Tổng quan các tính năng nền tảng của hệ thống CRM, bộ lọc nâng cao, phân quyền và điều hướng | [Xem tài liệu ➔](docs/crm_system_overview.md) |
-| **Installation & Configuration** | Hướng dẫn triển khai chi tiết cho môi trường Linux, cấu hình NGINX, Gunicorn, PostgreSQL và Redis | [Xem tài liệu ➔](docs/installation_and_configuration_guide.md) |
 
-### 2. Đặc Tả Chi Tiết 9 AI Agent
+### 2. Tài Liệu Phân Hệ CRM Nền Tảng (AS-IS Core CRM)
+| Hạng Mục Tài Liệu | Nội Dung Bao Phủ | Liên Kết |
+|:---|:---|:---:|
+| **Core CRM Index** | Bản đồ điều hướng toàn bộ tài liệu các phân hệ CRM nền tảng hiện hữu | [Khám phá phân hệ ➔](docs/core-crm/README.md) |
+| **CRM System Overview** | Tổng quan các tính năng nền tảng của hệ thống CRM, bộ lọc nâng cao, phân quyền và điều hướng | [Xem tài liệu ➔](docs/core-crm/crm_system_overview.md) |
+| **Installation & Configuration** | Hướng dẫn triển khai chi tiết cho môi trường Linux, cấu hình NGINX, Gunicorn, PostgreSQL và Redis | [Xem tài liệu ➔](docs/core-crm/installation_and_configuration_guide.md) |
+| **User Guide** | Cẩm nang hướng dẫn người dùng cuối toàn diện cho các vai trò vận hành | [Xem tài liệu ➔](docs/core-crm/django-crm_user_guide.md) |
+
+### 3. Đặc Tả Chi Tiết 9 AI Agent
 | Agent | Tên Gọi & Trách Nhiệm | Hồ Sơ Đặc Tả |
 |:---|:---|:---:|
 | **Agent 0** | Giám sát An toàn, Kiểm duyệt PII & Chấm điểm Giao dịch (CTQS) | [docs/agents/agent_0_supervisor.md](docs/agents/agent_0_supervisor.md) |

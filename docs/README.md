@@ -41,14 +41,16 @@ Google Gemini API
 - Gemini chỉ reasoning, structured output và tool proposal; không tự thực thi mutation.
 - Mọi external send, payment, close/won/lost deal, delete/merge record luôn yêu cầu approval.
 
-## Cấu trúc tài liệu
+## Cấu trúc tài liệu hệ thống
+
+### 1. Kiến Trúc & Đặc Tả Multi-Agent AI (TARGET)
 
 | Tài liệu | Mục đích |
 |---|---|
 | [multi_agent_crm_upgrade_specification.md](multi_agent_crm_upgrade_specification.md) | Master TO-BE architecture, migration, rollout và release gates |
 | [modules_and_dataflows.md](modules_and_dataflows.md) | AS-IS seams, TARGET contracts, dataflows và API boundary |
 | [personas_and_use_cases.md](personas_and_use_cases.md) | Personas, policy matrix, UAT và acceptance gates |
-| [agents/README.md](agents/README.md) | Capability topology, phase và shared invariants |
+| [agents/README.md](agents/README.md) | Capability topology, phase và shared invariants của 9 Agent |
 | [agents/agent_0_supervisor.md](agents/agent_0_supervisor.md) | TARGET policy/audit control plane |
 | [agents/agent_1_orchestrator.md](agents/agent_1_orchestrator.md) | TARGET ingress, sidecar orchestration, approval/resume |
 | [agents/agent_2_graphrag_knowledge.md](agents/agent_2_graphrag_knowledge.md) | TARGET GraphRAG-lite/index lifecycle |
@@ -58,6 +60,21 @@ Google Gemini API
 | [agents/agent_6_omnichannel_copilot.md](agents/agent_6_omnichannel_copilot.md) | TARGET conversation/handoff/copilot capability |
 | [agents/agent_7_voip_telephony.md](agents/agent_7_voip_telephony.md) | TARGET Phase 3B telephony capability |
 | [agents/agent_8_marketing.md](agents/agent_8_marketing.md) | TARGET approval-gated marketing capability |
+
+### 2. Phân Hệ CRM Nền Tảng Hiện Hữu (AS-IS Core CRM)
+
+Toàn bộ tài liệu kỹ thuật, hướng dẫn vận hành và cẩm nang triển khai của nền tảng Django-CRM nguyên khối được quy hoạch tại [docs/core-crm/](core-crm/README.md):
+
+| Tài liệu | Mục đích |
+|---|---|
+| [core-crm/README.md](core-crm/README.md) | Bản đồ điều hướng và tổng mục lục tài liệu CRM nền tảng |
+| [core-crm/crm_system_overview.md](core-crm/crm_system_overview.md) | Tổng quan hệ thống CRM, bộ lọc, phân quyền RBAC & tìm kiếm |
+| [core-crm/installation_and_configuration_guide.md](core-crm/installation_and_configuration_guide.md) | Hướng dẫn cài đặt & cấu hình môi trường Production (Linux, NGINX, Gunicorn, PostgreSQL, Redis) |
+| [core-crm/django-crm_user_guide.md](core-crm/django-crm_user_guide.md) | Cẩm nang người dùng cuối toàn diện cho các vai trò vận hành |
+| [core-crm/crm_app_features.md](core-crm/crm_app_features.md) | Chi tiết phân hệ CRM lõi: Request, Lead, Contact, Company, Deal, Payment, Shipment |
+| [core-crm/django-crm_task_features.md](core-crm/django-crm_task_features.md) | Chi tiết phân hệ Quản lý công việc phân cấp (Tasks, Subtasks, Projects) |
+| [core-crm/django-crm_memo_features.md](core-crm/django-crm_memo_features.md) | Chi tiết phân hệ Tờ trình nội bộ (Office Memos) & Nghị quyết (Resolutions) |
+| [core-crm/django-crm_analytics_app_overview.md](core-crm/django-crm_analytics_app_overview.md) | Chi tiết phân hệ Báo cáo thống kê, Phễu chuyển đổi & Ảnh chụp doanh thu định kỳ |
 
 ## Delivery order
 

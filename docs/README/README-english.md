@@ -398,14 +398,21 @@ python manage.py runserver 0.0.0.0:8000
 
 ## 🗂️ Technical Documentation Library
 
+### 1. Multi-Agent AI Architecture Specifications (TARGET)
 | Document | Scope & Coverage | Link |
 |:---|:---|:---:|
 | **Master Upgrade Specification** | Decoupled Control Plane & LLM Sidecar architecture, design patterns, and lessons learned from RecSys-MLops | [Read Specification ➔](../multi_agent_crm_upgrade_specification.md) |
 | **Modules, Dataflows & Contracts** | AS-IS codebase audit, TARGET design models, DTO schemas, and event lifecycle | [Read Specification ➔](../modules_and_dataflows.md) |
 | **Personas & Use Cases** | 18 operational use cases, permission mappings, and acceptance gates | [Read Specification ➔](../personas_and_use_cases.md) |
-| **CRM System Overview** | Core CRM application features, advanced filter panel, and role management | [Read Overview ➔](../crm_system_overview.md) |
-| **Installation & Configuration** | Production deployment guide with NGINX, Gunicorn, PostgreSQL, and Redis | [Read Guide ➔](../installation_and_configuration_guide.md) |
 | **9 AI Agents Specifications** | Detailed capability, safety boundaries, and prompt designs for Agent 0 through Agent 8 | [Browse Directory ➔](../agents/README.md) |
+
+### 2. Core CRM Platform Documentation (AS-IS Monolith CRM)
+| Document | Scope & Coverage | Link |
+|:---|:---|:---:|
+| **Core CRM Index** | Complete navigation and index of core monolithic Django-CRM apps | [Explore Index ➔](../core-crm/README.md) |
+| **CRM System Overview** | Core CRM application features, advanced filter panel, and role management | [Read Overview ➔](../core-crm/crm_system_overview.md) |
+| **Installation & Configuration** | Production deployment guide with NGINX, Gunicorn, PostgreSQL, and Redis | [Read Guide ➔](../core-crm/installation_and_configuration_guide.md) |
+| **User Guide** | Comprehensive end-user guide covering Requests, Deals, Tasks, and Settings | [Read Guide ➔](../core-crm/django-crm_user_guide.md) |
 
 ---
 

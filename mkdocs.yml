@@ -82,6 +82,7 @@ extra_javascript:
   - js/readthedocs.js
 
 exclude_docs: |
+  core-crm/
   installation_and_configuration_guide.md
   crm_system_overview.md
   django-crm_user_guide.md
