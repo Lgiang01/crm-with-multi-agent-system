@@ -1,64 +1,82 @@
-# Thư Mục Tài Liệu crm-with-multi-agent-system
+# Tài liệu kỹ thuật Multi-Agent CRM
 
-Thư mục này chứa toàn bộ tài nguyên tài liệu hướng dẫn kỹ thuật và vận hành cho dự án **[crm-with-multi-agent-system](https://github.com/NotJimmy97/crm-with-multi-agent-system)**.  
-Dù bạn là người dùng mới cần hướng dẫn cài đặt hay nhà phát triển muốn đóng góp tính năng, thư mục này cung cấp đầy đủ thông tin chi tiết và tài liệu cần thiết.
+## Trạng thái
 
----
+**TO-BE architecture — chưa triển khai.** Bộ tài liệu này là chuẩn thiết kế cho hiện đại hóa CRM; không phải bằng chứng rằng LangGraph, Gemini, PostgreSQL, pgvector, Celery, Django Ninja, `agent_runtime`, hay các service layer đã có trong repository.
 
-## 📁 Cấu Trúc Thư Mục
+## Quy ước sự thật
 
-- **/README/**:  
-  Chứa bản dịch tiếng Anh của tài liệu tổng quan chính (`README-english.md`).
-- **/pics/**:  
-  Các tệp hình ảnh, sơ đồ và ảnh chụp màn hình minh họa tính năng hệ thống.
-- **/site/**:  
-  Mã nguồn tài liệu chính thức được xây dựng bằng **MkDocs** với chủ đề Material / ReadTheDocs.
-- **`multi_agent_crm_upgrade_specification.md`**:  
-  Tài liệu thiết kế kiến trúc kỹ thuật nâng cấp hệ thống Multi-Agent AI 9 Agent chuyên biệt (phiên bản 8.0).
+| Nhãn | Ý nghĩa | Bằng chứng bắt buộc |
+|---|---|---|
+| **AS-IS** | Hành vi đang có | Source, migration, test hoặc cấu hình hiện hữu |
+| **TARGET** | Thiết kế đã chốt, chưa có code | Phase, prerequisite và release gate |
+| **GATE** | Điều kiện mở phase hoặc auto-action | Test/eval/ops evidence có thể kiểm chứng |
 
----
+Không dùng `TARGET` làm căn cứ vận hành production. Chỉ code, migration, test và deploy config mới xác nhận tính năng đã ship.
 
-## 📚 Danh Mục Tài Liệu Hướng Dẫn Kỹ Thuật
+## AS-IS đã xác minh
 
-Các tài liệu chi tiết bằng tiếng Việt:
+- Django MVT/Django Admin; database mặc định là SQLite: `webcrm/settings.py:27-45`.
+- Installed apps gồm `crm`, `tasks`, `massmail`, `analytics`, `help`, `chat`, `voip`, `common`, `settings`, `quality`; chưa có `agent_runtime`: `webcrm/settings.py:104-122`.
+- Request/contact/lead/deal side effects hiện tập trung trong Admin flows, đặc biệt `crm/site/requestadmin.py:256` và `crm/site/dealadmin.py:419`.
+- Task, IMAP và massmail có background/thread logic hiện hữu; chưa dùng Celery. Massmail sender có daily limit và pause ngẫu nhiên 15–35 giây: `massmail/utils/sendmassmail.py:82`.
+- VoIP Zadarma có webhook call-end; webhook hiện bỏ qua `NOTIFY_RECORD`: `voip/views/voipwebhook.py:22`.
 
-1. **`multi_agent_crm_upgrade_specification.md`**:  
-   Đặc tả kiến trúc toàn diện 9 AI Agents, cơ chế Human Handoff, Staff Copilot, VoIP Telephony và Webhook Gateway đa kênh.
-2. **`installation_and_configuration_guide.md`**:  
-   Hướng dẫn chi tiết từng bước cài đặt và cấu hình hệ thống trên môi trường phát triển cục bộ và máy chủ sản xuất (Production).
-3. **`django-crm_user_guide.md`**:  
-   Cẩm nang người dùng toàn diện dành cho Quản trị viên (Admin), Ban Giám đốc, Nhân viên tiếp nhận (Operator) và Nhân viên Kinh doanh (Sales Rep).
-4. **`crm_system_overview.md`**:  
-   Tổng quan kiến trúc nền tảng CRM, các phân hệ cốt lõi và luồng dữ liệu nghiệp vụ.
-5. **`crm_app_features.md`**:  
-   Chi tiết các tính năng quản lý khách hàng, yêu cầu (Request), cơ hội bán hàng (Deal), thanh toán và vận chuyển.
-6. **`django-crm_task_features.md`**:  
-   Tính năng quản lý công việc phân cấp, dự án và phân quyền phòng ban.
-7. **`django-crm_memo_features.md`**:  
-   Quy trình xử lý Tờ trình nội bộ (Office Memo), phê duyệt và chuyển tiếp ý kiến.
-8. **`django-crm_analytics_app_overview.md`**:  
-   Hệ thống báo cáo quản trị, phễu bán hàng (Sales Funnel) và phân tích chuyển đổi doanh thu.
-9. **`pull_request_template.md`**:  
-   Mẫu chuẩn khi tạo yêu cầu kéo mã nguồn (Pull Request).
+## TARGET đã chốt
 
----
-
-## 🛠️ Dành Cho Nhà Phát Triển Đóng Góp
-
-Mọi đóng góp nhằm hoàn thiện tài liệu và hệ thống đều được chào đón!
-
-### Xem Trước Tài Liệu Trực Tiếp (MkDocs Local Preview)
-
-```bash
-# Cài đặt thư viện mkdocs nếu chưa có
-pip install -r docs/site/requirements.txt
-
-# Khởi chạy máy chủ tài liệu cục bộ
-mkdocs serve
+```text
+Django CRM control plane
+  authenticated identity · permission · AgentRun · proposal/policy/audit
+  domain-service execution · outbox · CRM source of truth
+        ↕ versioned authenticated contracts
+LLM sidecar
+  LangGraph execution · Gemini reasoning · read/proposal only
+        ↕
+Google Gemini API
 ```
 
-Truy cập trình duyệt tại: `http://127.0.0.1:8000/`.
+- PostgreSQL + pgvector là **target migration**, không phải database hiện tại.
+- LLM sidecar không kết nối trực tiếp CRM database, ORM hay ModelAdmin.
+- Django control plane giữ permission, policy, durable business state, audit và execution.
+- Gemini chỉ reasoning, structured output và tool proposal; không tự thực thi mutation.
+- Mọi external send, payment, close/won/lost deal, delete/merge record luôn yêu cầu approval.
 
----
+## Cấu trúc tài liệu
 
-**Tác giả & Duy trì dự án:** [Jimmy](https://github.com/NotJimmy97) — Email: nhattunguyen97@gmail.com
+| Tài liệu | Mục đích |
+|---|---|
+| [multi_agent_crm_upgrade_specification.md](multi_agent_crm_upgrade_specification.md) | Master TO-BE architecture, migration, rollout và release gates |
+| [modules_and_dataflows.md](modules_and_dataflows.md) | AS-IS seams, TARGET contracts, dataflows và API boundary |
+| [personas_and_use_cases.md](personas_and_use_cases.md) | Personas, policy matrix, UAT và acceptance gates |
+| [agents/README.md](agents/README.md) | Capability topology, phase và shared invariants |
+| [agents/agent_0_supervisor.md](agents/agent_0_supervisor.md) | TARGET policy/audit control plane |
+| [agents/agent_1_orchestrator.md](agents/agent_1_orchestrator.md) | TARGET ingress, sidecar orchestration, approval/resume |
+| [agents/agent_2_graphrag_knowledge.md](agents/agent_2_graphrag_knowledge.md) | TARGET GraphRAG-lite/index lifecycle |
+| [agents/agent_3_operations.md](agents/agent_3_operations.md) | TARGET Request/Deal/NLQ capability |
+| [agents/agent_4_sales_intelligence.md](agents/agent_4_sales_intelligence.md) | TARGET scoring/NBA capability |
+| [agents/agent_5_task_management.md](agents/agent_5_task_management.md) | TARGET memo/task/workload capability |
+| [agents/agent_6_omnichannel_copilot.md](agents/agent_6_omnichannel_copilot.md) | TARGET conversation/handoff/copilot capability |
+| [agents/agent_7_voip_telephony.md](agents/agent_7_voip_telephony.md) | TARGET Phase 3B telephony capability |
+| [agents/agent_8_marketing.md](agents/agent_8_marketing.md) | TARGET approval-gated marketing capability |
+
+## Delivery order
+
+1. PostgreSQL migration rehearsal, backup/restore proof, then pgvector migration.
+2. Service extraction preserving current Admin behavior.
+3. Django control plane + sidecar contracts; read-only shadow mode.
+4. Draft/approval workflow and human handoff.
+5. Bounded low-risk automation after release gates pass.
+6. Omnichannel, predictive intelligence, VoIP and marketing only in later phases.
+
+## Published delivery status
+
+Trang public status tách khỏi design docs: [docs/site/ai-delivery-status.md](site/ai-delivery-status.md). Nó phải được cập nhật chỉ sau khi code/migration/test evidence tồn tại.
+
+## Non-negotiable gates
+
+- Cross-department authorization denied.
+- Duplicate webhook/tool invocation does not repeat write.
+- Approval reject/resume is atomic and auditable.
+- External message stays draft until authorized send.
+- No PII in logs, metrics, prompts beyond approved minimal context.
+- Database restore rehearsal succeeds before customer data automation.

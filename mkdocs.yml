@@ -4,7 +4,7 @@ site_name: CRM with Multi-Agent AI System
 # https://docs.readthedocs.io/en/stable/reference/environment-variables.html
 site_url: !ENV READTHEDOCS_CANONICAL_URL
 
-site_description: 'CRM with Multi-Agent AI System is a modern, extensible enterprise platform integrating autonomous AI agents with CRM workflows, task management, omnichannel messaging, and analytics.'
+site_description: 'Django CRM with planned multi-agent AI modernization documentation and delivery status.'
 repo_url: https://github.com/NotJimmy97/crm-with-multi-agent-system
 repo_name: crm-with-multi-agent-system
 site_author: Jimmy
@@ -13,6 +13,7 @@ docs_dir: 'docs/site'
 
 nav:
   - Trang chủ: index.md
+  - Trạng thái hiện đại hóa AI: ai-delivery-status.md
   - Cài đặt và cấu hình:
     - Cài đặt phần mềm CRM: installation.md
     - Cấu hình thiết lập Django CRM: django_crm_settings.md
