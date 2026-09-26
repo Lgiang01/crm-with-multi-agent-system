@@ -65,7 +65,7 @@ else:
 
 # Migration fence settings
 MIGRATION_FENCE_ENABLED = os.environ.get('MIGRATION_FENCE_ENABLED', 'false').lower() in ('true', '1', 'yes')
-FENCE_INGRESS_LOG = BASE_DIR / 'fence_ingress.log'
+FENCE_INGRESS_LOG = BASE_DIR / 'media' / 'migration_evidence' / 'fence_ingress.log'
 INGRESS_SPOOL_DIR = BASE_DIR / 'media' / 'ingress_spool'
 
 EMAIL_HOST = '<specify host>'   # 'smtp.example.com'

@@ -18,6 +18,22 @@ from crm.models import Deal
 from crm.models import Lead
 
 
+def extract_voip_data_string(post_dict) -> str:
+    """Extract HMAC data string based on VoIP event."""
+    event = post_dict.get('event')
+    if event == 'NOTIFY_OUT_END':
+        phone = post_dict.get('destination', '')
+        internal = post_dict.get('internal', '')
+        call_start = post_dict.get('call_start', '')
+        return internal + phone + call_start
+    elif event == 'NOTIFY_END':
+        phone = post_dict.get('caller_id', '')
+        called_did = post_dict.get('called_did', '')
+        call_start = post_dict.get('call_start', '')
+        return phone + called_did + call_start
+    return ''
+
+
 @method_decorator(csrf_exempt, name='dispatch')
 class VoIPWebHook(View):
     """WebHook for Zadarma VoIP provider"""
@@ -28,40 +44,41 @@ class VoIPWebHook(View):
 
     @staticmethod
     def post(request):
+        event = request.POST.get('event')
+        if event == 'NOTIFY_RECORD':
+            return HttpResponse('')
+
+        data = extract_voip_data_string(request.POST)
+
         if getattr(settings, 'MIGRATION_FENCE_ENABLED', False):
+            if not is_authenticated(request, data):
+                from common.utils.fence import audit_fence_rejection
+                audit_fence_rejection('voip_unauthenticated_blocked', request=request, details={'event': event})
+                return HttpResponse('Forbidden', status=403)
             from common.utils.fence import spool_ingress_payload, audit_fence_rejection
-            spool_ingress_payload('voip', request.POST.dict(), headers=dict(request.headers))
-            audit_fence_rejection('voip_webhook', request=request, details={'event': request.POST.get('event')})
+            spool_ingress_payload(
+                'voip',
+                request.POST.dict(),
+                headers=dict(request.headers),
+                client_ip=request.META.get('REMOTE_ADDR'),
+                signature=request.headers.get('Signature')
+            )
+            audit_fence_rejection('voip_webhook_spooled', request=request, details={'event': event})
             return HttpResponse('OK', status=200)
 
         phone: str = ''
         entry: str = ''
-        data: str = ''
         e: str = ''
         init_str = full_name = deal = ''
-        event = request.POST.get('event')
-        if event == 'NOTIFY_RECORD':
-            return HttpResponse('')
         # call status
         answered = request.POST.get('disposition') == 'answered'
-        # the end of an outgoing call from the PBX
         if event == 'NOTIFY_OUT_END':
-            # the phone number that was called
             init_str = _('An outgoing call to')
-            phone = request.POST.get('destination')
-            internal = request.POST.get('internal')
-            call_start = request.POST.get('call_start')
-            data = internal + phone + call_start
-            
-        # the end of an incoming call to the PBX extension number    
+            phone = request.POST.get('destination', '')
         elif event == 'NOTIFY_END':
-            # the caller's phone number
             init_str = _('An incoming call from')
-            phone = request.POST.get('caller_id')
-            called_did = request.POST.get('called_did')
-            call_start = request.POST.get('call_start')
-            data = phone + called_did + call_start            
-            
+            phone = request.POST.get('caller_id', '')
+
         if is_authenticated(request, data):
             duration = round(int(request.POST.get('duration'))/60, 1)
             # if phone:

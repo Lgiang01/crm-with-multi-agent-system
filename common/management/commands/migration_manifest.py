@@ -26,8 +26,17 @@ class Command(BaseCommand):
                             help="Operator identity for audit manifest")
         parser.add_argument('--output', type=str, default=None,
                             help="Output path for migration_manifest.json")
+        parser.add_argument('--skip-fence-check', action='store_true',
+                            help="Bypass migration fence requirement (rehearsal only, dangerous)")
 
     def handle(self, *args, **options):
+        # Enforce Source Quiescence (Fence must be active)
+        from common.utils.fence import is_migration_fence_active
+        if not options['skip_fence_check'] and not is_migration_fence_active():
+            raise CommandError(
+                "Source is NOT quiesced! MIGRATION_FENCE_ENABLED must be active before taking an authoritative snapshot."
+            )
+
         source_db_path = Path(options['source_db']).resolve()
         if not source_db_path.exists():
             raise CommandError(f"Source database file does not exist: {source_db_path}")
@@ -35,6 +44,17 @@ class Command(BaseCommand):
         operator_identity = options['operator']
         evidence_dir = settings.BASE_DIR / 'media' / 'migration_evidence'
         evidence_dir.mkdir(parents=True, exist_ok=True)
+
+        # Enforce Writer Drain Proof (shutdown_proof.json & durable_cursors.json)
+        shutdown_proof = evidence_dir / 'shutdown_proof.json'
+        durable_cursors_file = evidence_dir / 'durable_cursors.json'
+        if not options['skip_fence_check']:
+            if not shutdown_proof.exists() or not durable_cursors_file.exists():
+                raise CommandError(
+                    f"Writers are not proven drained! Missing evidence in {evidence_dir} "
+                    f"(shutdown_proof: {shutdown_proof.exists()}, durable_cursors: {durable_cursors_file.exists()}). "
+                    f"Stop workers, record cursors, and verify with writer_health before snapshotting."
+                )
 
         timestamp_str = datetime.now(timezone.utc).strftime('%Y%m%d_%H%M%S')
         snapshot_filename = f"crm_db.snapshot.{timestamp_str}"

@@ -56,7 +56,7 @@ class Command(BaseCommand):
             json.dump(record, f, indent=2, ensure_ascii=False)
 
         self.stdout.write(self.style.SUCCESS(f"Cutback decision [{decision}] recorded at {decision_file}"))
-        self.stdout.write(f"Operator: {operator} | Manifest SHA: {manifest_sha256}")
+        self.stdout.write(f"Operator-recorded decision linked by SHA-256 | Operator: {operator} | Manifest SHA: {manifest_sha256}")
         if decision == 'PROCEED':
             self.stdout.write("Next Runbook Step: Enable pgvector extension, replay ingress spool, and switch network traffic to PostgreSQL target.")
         else:

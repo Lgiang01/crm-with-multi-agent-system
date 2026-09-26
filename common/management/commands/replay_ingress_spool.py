@@ -1,9 +1,9 @@
-import os
 import json
-from pathlib import Path
+import os
 from datetime import datetime, timezone
-from django.core.management.base import BaseCommand
+from pathlib import Path
 from django.conf import settings
+from django.core.management.base import BaseCommand, CommandError
 from django.test import RequestFactory
 
 
@@ -45,27 +45,46 @@ class Command(BaseCommand):
                 source = data.get("source", "unknown")
                 payload = data.get("payload", {})
                 headers = data.get("headers", {})
+                client_ip = data.get("client_ip")
 
                 self.stdout.write(f"Replaying {file_path.name} (Source: {source})...")
 
                 if source == "voip":
-                    from voip.views.voipwebhook import VoIPWebHook
+                    from voip.views.voipwebhook import VoIPWebHook, extract_voip_data_string, is_authenticated
+                    backend = next((b for b in settings.VOIP if b['PROVIDER'] == 'Zadarma'), None)
+                    zadarma_ip = backend['IP'] if backend else '185.45.152.42'
+                    effective_ip = client_ip or zadarma_ip
+
                     factory = RequestFactory()
-                    req = factory.post("/voip/webhook/", data=payload, headers=headers)
-                    # When replaying post-cutover, fence must not intercept
+                    req = factory.post("/voip/webhook/", data=payload, headers=headers, REMOTE_ADDR=effective_ip)
+
+                    data_str = extract_voip_data_string(payload)
+                    # Verify authentication in reconstructed request
+                    if not is_authenticated(req, data_str):
+                        raise CommandError(
+                            f"Authentication failed during replay of {file_path.name} "
+                            f"(IP: {effective_ip}, Event: {payload.get('event')})"
+                        )
+
                     response = VoIPWebHook.post(req)
-                    self.stdout.write(f"  - Replayed voip event: status={response.status_code}")
+                    if response.status_code not in (200, 204):
+                        raise CommandError(f"VoIP webhook handler returned error status: {response.status_code}")
+
+                    self.stdout.write(f"  - Successfully processed voip event: status={response.status_code}")
 
                 if not dry_run:
                     data["replayed"] = True
                     data["replayed_at"] = datetime.now(timezone.utc).isoformat()
                     with open(file_path, "w", encoding="utf-8") as f:
                         json.dump(data, f, ensure_ascii=False, indent=2)
+                        f.flush()
+                        os.fsync(f.fileno())
 
                 replayed_count += 1
 
             except Exception as e:
                 self.stderr.write(self.style.ERROR(f"Failed to replay {file_path.name}: {e}"))
+                raise
 
         self.stdout.write(
             self.style.SUCCESS(

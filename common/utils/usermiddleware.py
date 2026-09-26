@@ -25,7 +25,7 @@ class UserMiddleware:
                 iem = apps.get_app_config('crm')
                 iem.import_emails(request.user)
                 activate_stored_messages_to_user(request, profile)
-            check_user_language(profile)
+                check_user_language(profile)
         return self.get_response(request)
 
 
@@ -49,6 +49,7 @@ def check_user_language(profile: UserProfile) -> None:
 
 def set_user_department(request: WSGIRequest, groups) -> None:
     if request.headers.get('x-requested-with') != 'XMLHttpRequest':
+        fence_active = getattr(settings, 'MIGRATION_FENCE_ENABLED', False)
         if any((
             request.user.is_superuser,
             request.user.is_chief,
@@ -58,14 +59,16 @@ def set_user_department(request: WSGIRequest, groups) -> None:
             if request.GET.get('department'):
                 department_id = request.GET.get('department')
             else:
-                department_id = request.session.get('department_id')
+                department_id = request.session.get('department_id') if hasattr(request, 'session') else None
             if department_id and department_id != 'all':
                 department_id = int(department_id)
                 request.user.department_id = department_id
-                request.session['department_id'] = department_id
+                if not fence_active and hasattr(request, 'session'):
+                    request.session['department_id'] = department_id
             else:
                 request.user.department_id = None
-                request.session['department_id'] = None
+                if not fence_active and hasattr(request, 'session'):
+                    request.session['department_id'] = None
         else:
             department = groups.filter(
                 department__isnull=False
