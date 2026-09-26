@@ -22,6 +22,7 @@ from help.models import Page
 from common.site.help_url_data import HELP_URLS
 from tasks.models import Memo
 from tasks.models import Task
+from common.site.dashboard import get_dashboard_context
 
 icon_str = '<i class="material-icons" style="font-size: 17px;vertical-align: middle;">%s</i>'
 alarm_icon = icon_str % 'alarm'
@@ -99,10 +100,12 @@ class BaseSite(admin.AdminSite):
                 app_list.append(app)
                 get_counters(request, app_label, app['models'])
 
+        dashboard_ctx = get_dashboard_context(request, extra_context)
         context = {
             **self.each_context(request),
             'title': self.index_title,
             'app_list': app_list,
+            'dashboard': dashboard_ctx,
             **(extra_context or {}),
         }
         request.current_app = self.name

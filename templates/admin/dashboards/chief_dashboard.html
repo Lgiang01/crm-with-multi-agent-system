@@ -1,0 +1,54 @@
+{% load i18n static %}
+
+<div class="dashboard-workspace workspace-chief">
+  <div class="workspace-header">
+    <div class="workspace-title-group">
+      <h2 class="workspace-title">{% translate "Bàn làm việc Điều hành (Executive Desk)" %}</h2>
+      <span class="workspace-scope-badge">{{ dashboard.scope }}</span>
+    </div>
+  </div>
+
+  <div class="workspace-content">
+    {% if app_list %}
+      <div class="app-modules-grid">
+        {% for app in app_list %}
+          <div class="app-module-card">
+            <div class="module-header">
+              <h3 class="module-title">{{ app.name }}</h3>
+              {% if app.app_url %}
+                <a href="{{ app.app_url }}" class="module-link" title="{% translate 'Xem ứng dụng' %}">{% translate "Chi tiết" %} &rarr;</a>
+              {% endif %}
+            </div>
+            <table class="module-models-table">
+              <tbody>
+                {% for model in app.models %}
+                  <tr class="model-row">
+                    <td class="model-name-cell">
+                      {% if model.admin_url %}
+                        <a href="{{ model.admin_url }}" class="model-name-link">{{ model.name }}</a>
+                      {% else %}
+                        <span class="model-name-text">{{ model.name }}</span>
+                      {% endif %}
+                      {% if model.counter is not None and model.counter > 0 %}
+                        <span class="model-counter-badge">{{ model.counter }}</span>
+                      {% endif %}
+                    </td>
+                    <td class="model-actions-cell">
+                      {% if model.add_url %}
+                        <a href="{{ model.add_url }}" class="model-add-link" title="{% translate 'Thêm' %}">+ {% translate "Thêm" %}</a>
+                      {% endif %}
+                    </td>
+                  </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        {% endfor %}
+      </div>
+    {% else %}
+      <div class="workspace-empty-state">
+        <p class="empty-text">{% translate "Không có dữ liệu ứng dụng." %}</p>
+      </div>
+    {% endif %}
+  </div>
+</div>

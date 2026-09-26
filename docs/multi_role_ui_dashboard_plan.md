@@ -295,3 +295,4 @@ Dùng Playwright trên Chrome thật, không chỉ unit test:
 5. Measurement contract trước khi đặt SLO cho telemetry, forecast, RAG, inbox hoặc VoIP.
 
 **Kết luận:** Bắt đầu bằng Dashboard Django Admin read-only, scope-safe và screenshot-verified. AI/HITL/GraphRAG/telemetry là capability tương lai có gate riêng, không phải placeholder hành động trong dashboard hiện tại.
+
