@@ -11,6 +11,9 @@ class CrmConfig(AppConfig):
     default_auto_field = 'django.db.models.AutoField'
     
     def ready(self):
+        if getattr(settings, 'MIGRATION_FENCE_ENABLED', False):
+            return
+
         from crm.utils.create_email_request import CreateEmailInquiry
         from crm.utils.import_emails import ImportEmails
         from crm.utils.manage_imaps import CrmImapManager
@@ -36,4 +39,6 @@ class CrmConfig(AppConfig):
                 pass
 
     def import_emails(self, user):
+        if getattr(settings, 'MIGRATION_FENCE_ENABLED', False):
+            return
         self.im.send(user)

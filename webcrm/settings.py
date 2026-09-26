@@ -1,6 +1,8 @@
+import os
 import sys
 from pathlib import Path
 from datetime import datetime as dt
+from django.core.exceptions import ImproperlyConfigured
 from django.utils.translation import gettext_lazy as _
 
 from crm.settings import *          # NOQA
@@ -24,25 +26,47 @@ SECRET_KEY = 'j1c=6$s-dh#$ywt@(q4cm=j&0c*!0x!e-qm6k1%yoliec(15tn'
 ALLOWED_HOSTS = ['localhost', '127.0.0.1']
 
 # Database
-DATABASES = {
-    'default': {
-        # for SQLite3
-        'ENGINE': 'django.db.backends.sqlite3',
-
-        # for MySQl
-        #'ENGINE': 'django.db.backends.mysql',
-        #'PORT': '3306',
-
-        # for PostgreSQL
-        # "ENGINE": "django.db.backends.postgresql",
-        # 'PORT': '5432',
-
-        'NAME': 'crm_db',
-        'USER': 'crm_user',
-        'PASSWORD': 'crmpass',
-        'HOST': 'localhost',
-    }
+# Fail-closed PostgreSQL configuration with explicit fallback to SQLite only when NO PostgreSQL environment variables exist.
+postgres_vars = {
+    'NAME': os.environ.get('POSTGRES_DB'),
+    'USER': os.environ.get('POSTGRES_USER'),
+    'PASSWORD': os.environ.get('POSTGRES_PASSWORD'),
+    'HOST': os.environ.get('POSTGRES_HOST'),
+    'PORT': os.environ.get('POSTGRES_PORT'),
 }
+migration_target = os.environ.get('MIGRATION_TARGET', '').lower()
+
+has_any_pg_var = any(postgres_vars.values()) or migration_target == 'postgresql'
+
+if has_any_pg_var:
+    missing_vars = [k for k, v in postgres_vars.items() if not v]
+    if missing_vars:
+        raise ImproperlyConfigured(
+            f"Fail-closed database configuration: PostgreSQL configuration is incomplete. "
+            f"Missing required environment variables: {', '.join(f'POSTGRES_{k}' for k in missing_vars)}"
+        )
+    DATABASES = {
+        'default': {
+            'ENGINE': 'django.db.backends.postgresql',
+            'NAME': postgres_vars['NAME'],
+            'USER': postgres_vars['USER'],
+            'PASSWORD': postgres_vars['PASSWORD'],
+            'HOST': postgres_vars['HOST'],
+            'PORT': postgres_vars['PORT'],
+        }
+    }
+else:
+    DATABASES = {
+        'default': {
+            'ENGINE': 'django.db.backends.sqlite3',
+            'NAME': BASE_DIR / 'crm_db',
+        }
+    }
+
+# Migration fence settings
+MIGRATION_FENCE_ENABLED = os.environ.get('MIGRATION_FENCE_ENABLED', 'false').lower() in ('true', '1', 'yes')
+FENCE_INGRESS_LOG = BASE_DIR / 'fence_ingress.log'
+INGRESS_SPOOL_DIR = BASE_DIR / 'media' / 'ingress_spool'
 
 EMAIL_HOST = '<specify host>'   # 'smtp.example.com'
 EMAIL_HOST_PASSWORD = '<specify password>'
@@ -123,6 +147,7 @@ INSTALLED_APPS = [
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
+    'common.utils.fence.MigrationFenceMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.locale.LocaleMiddleware',
     'django.middleware.common.CommonMiddleware',

@@ -28,6 +28,12 @@ class VoIPWebHook(View):
 
     @staticmethod
     def post(request):
+        if getattr(settings, 'MIGRATION_FENCE_ENABLED', False):
+            from common.utils.fence import spool_ingress_payload, audit_fence_rejection
+            spool_ingress_payload('voip', request.POST.dict(), headers=dict(request.headers))
+            audit_fence_rejection('voip_webhook', request=request, details={'event': request.POST.get('event')})
+            return HttpResponse('OK', status=200)
+
         phone: str = ''
         entry: str = ''
         data: str = ''

@@ -26,6 +26,10 @@ from crm.utils.helpers import is_company_banned
 @xframe_options_exempt
 @csrf_exempt
 def contact_form(request, uuid):
+    if getattr(settings, 'MIGRATION_FENCE_ENABLED', False):
+        from common.utils.fence import fence_maintenance_response
+        return fence_maintenance_response(request, source="contact_form_view")
+
     lead_source = get_object_or_404(LeadSource, uuid=uuid)
     if request.method == 'POST':
         form = ContactForm(request.POST)

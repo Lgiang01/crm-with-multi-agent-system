@@ -27,6 +27,10 @@ from massmail.models import EmailAccount
 
 @csrf_protect
 def select_emails_import(request: WSGIRequest):
+    if getattr(settings, 'MIGRATION_FENCE_ENABLED', False):
+        from common.utils.fence import fence_maintenance_response
+        return fence_maintenance_response(request, source="manual_imap_action")
+
     if request.method == 'POST':
         data = request.POST.copy()
         ea_id = int(data.pop('ea_id')[0])

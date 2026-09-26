@@ -12,6 +12,10 @@ from crm.utils.helpers import is_company_banned
 
 @csrf_exempt
 def add_request(request):
+    if getattr(settings, 'MIGRATION_FENCE_ENABLED', False):
+        from common.utils.fence import fence_maintenance_response
+        return fence_maintenance_response(request, source="add_request_form")
+
     if not request.method == "POST":
         return HttpResponse(status=405)   # 405 Method Not Allowed
     form = ContactForm(request.POST)
