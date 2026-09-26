@@ -2,7 +2,7 @@ import json
 from datetime import datetime, timezone
 from pathlib import Path
 from django.conf import settings
-from django.core.management.base import BaseCommand
+from django.core.management.base import BaseCommand, CommandError
 from common.utils.fence import is_migration_fence_active
 
 
@@ -79,4 +79,4 @@ class Command(BaseCommand):
                 self.stdout.write(f"  - {w}: {data['state']} (Drained: {data['drained']})")
 
         if overall != "DRAINED":
-            raise SystemExit(1)
+            raise CommandError(f"Writers are not fully drained (Status: {overall}).")

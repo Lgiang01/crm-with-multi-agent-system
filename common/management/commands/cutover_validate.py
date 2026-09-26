@@ -38,93 +38,95 @@ class Command(BaseCommand):
         except Exception as e:
             raise CommandError(f"Could not connect to target PostgreSQL: {e}")
 
-        cur = conn.cursor()
-        
-        # 1. Row counts comparison
-        self.stdout.write("Validating table row counts...")
-        row_mismatches = []
-        for table, exp_count in expected_rows.items():
-            # Check if table exists in PostgreSQL public schema
-            cur.execute("SELECT to_regclass(%s)", (table,))
-            reg = cur.fetchone()[0]
-            if not reg:
-                row_mismatches.append(f"Table missing in PostgreSQL: {table} (expected {exp_count} rows)")
-                continue
+        try:
+            cur = conn.cursor()
+            
+            # 1. Row counts comparison
+            self.stdout.write("Validating table row counts...")
+            row_mismatches = []
+            for table, exp_count in expected_rows.items():
+                # Check if table exists in PostgreSQL public schema
+                cur.execute("SELECT to_regclass(%s)", (table,))
+                reg = cur.fetchone()[0]
+                if not reg:
+                    row_mismatches.append(f"Table missing in PostgreSQL: {table} (expected {exp_count} rows)")
+                    continue
 
-            cur.execute(f'SELECT count(*) FROM "{table}"')
-            act_count = cur.fetchone()[0]
-            if act_count != exp_count:
-                row_mismatches.append(f"Row count mismatch for {table}: expected {exp_count}, got {act_count}")
+                cur.execute(f'SELECT count(*) FROM "{table}"')
+                act_count = cur.fetchone()[0]
+                if act_count != exp_count:
+                    row_mismatches.append(f"Row count mismatch for {table}: expected {exp_count}, got {act_count}")
 
-        # 2. Max PK comparison
-        self.stdout.write("Validating max Primary Keys...")
-        pk_mismatches = []
-        for table, exp_max_pk in expected_pks.items():
-            if exp_max_pk is None:
-                continue
-            cur.execute("SELECT to_regclass(%s)", (table,))
-            if not cur.fetchone()[0]:
-                continue
-            cur.execute(f'SELECT max("id") FROM "{table}"')
-            act_max_pk = cur.fetchone()[0]
-            if act_max_pk != exp_max_pk:
-                pk_mismatches.append(f"Max PK mismatch for {table}: expected {exp_max_pk}, got {act_max_pk}")
+            # 2. Max PK comparison
+            self.stdout.write("Validating max Primary Keys...")
+            pk_mismatches = []
+            for table, exp_max_pk in expected_pks.items():
+                if exp_max_pk is None:
+                    continue
+                cur.execute("SELECT to_regclass(%s)", (table,))
+                if not cur.fetchone()[0]:
+                    continue
+                cur.execute(f'SELECT max("id") FROM "{table}"')
+                act_max_pk = cur.fetchone()[0]
+                if act_max_pk != exp_max_pk:
+                    pk_mismatches.append(f"Max PK mismatch for {table}: expected {exp_max_pk}, got {act_max_pk}")
 
-        # 3. Foreign key integrity check
-        self.stdout.write("Checking Foreign Key integrity on target PostgreSQL...")
-        fk_violations = []
-        cur.execute("""
-            SELECT
-                tc.table_name, kcu.column_name,
-                ccu.table_name AS foreign_table_name,
-                ccu.column_name AS foreign_column_name
-            FROM information_schema.table_constraints AS tc
-            JOIN information_schema.key_column_usage AS kcu
-              ON tc.constraint_name = kcu.constraint_name
-              AND tc.table_schema = kcu.table_schema
-            JOIN information_schema.constraint_column_usage AS ccu
-              ON ccu.constraint_name = tc.constraint_name
-              AND ccu.table_schema = tc.table_schema
-            WHERE tc.constraint_type = 'FOREIGN KEY' AND tc.table_schema = 'public';
-        """)
-        fks = cur.fetchall()
-        for tbl, col, f_tbl, f_col in fks:
-            cur.execute(f"""
-                SELECT count(*) FROM "{tbl}" t
-                WHERE t."{col}" IS NOT NULL
-                  AND NOT EXISTS (SELECT 1 FROM "{f_tbl}" f WHERE f."{f_col}" = t."{col}")
+            # 3. Foreign key integrity check
+            self.stdout.write("Checking Foreign Key integrity on target PostgreSQL...")
+            fk_violations = []
+            cur.execute("""
+                SELECT
+                    tc.table_name, kcu.column_name,
+                    ccu.table_name AS foreign_table_name,
+                    ccu.column_name AS foreign_column_name
+                FROM information_schema.table_constraints AS tc
+                JOIN information_schema.key_column_usage AS kcu
+                  ON tc.constraint_name = kcu.constraint_name
+                  AND tc.table_schema = kcu.table_schema
+                JOIN information_schema.constraint_column_usage AS ccu
+                  ON ccu.constraint_name = tc.constraint_name
+                  AND ccu.table_schema = tc.table_schema
+                WHERE tc.constraint_type = 'FOREIGN KEY' AND tc.table_schema = 'public';
             """)
-            orphan_count = cur.fetchone()[0]
-            if orphan_count > 0:
-                fk_violations.append(f"FK violation: {tbl}.{col} -> {f_tbl}.{f_col} has {orphan_count} orphaned rows!")
+            fks = cur.fetchall()
+            for tbl, col, f_tbl, f_col in fks:
+                cur.execute(f"""
+                    SELECT count(*) FROM "{tbl}" t
+                    WHERE t."{col}" IS NOT NULL
+                      AND NOT EXISTS (SELECT 1 FROM "{f_tbl}" f WHERE f."{f_col}" = t."{col}")
+                """)
+                orphan_count = cur.fetchone()[0]
+                if orphan_count > 0:
+                    fk_violations.append(f"FK violation: {tbl}.{col} -> {f_tbl}.{f_col} has {orphan_count} orphaned rows!")
 
-        # 4. Sequence assertion
-        self.stdout.write("Asserting sequences next-value > MAX(id)...")
-        sequence_errors = []
-        cur.execute("""
-            SELECT 
-                t.relname AS table_name,
-                a.attname AS column_name,
-                s.relname AS sequence_name
-            FROM pg_class s
-            JOIN pg_depend d ON d.objid = s.oid AND d.classid = 'pg_class'::regclass
-            JOIN pg_class t ON t.oid = d.refobjid AND d.refclassid = 'pg_class'::regclass
-            JOIN pg_attribute a ON a.attrelid = t.oid AND a.attnum = d.refobjsubid
-            WHERE s.relkind = 'S';
-        """)
-        seq_mappings = cur.fetchall()
-        for tbl, col, seq in sorted(seq_mappings, key=lambda x: x[2]):
-            cur.execute(f'SELECT coalesce(max("{col}"), 0) FROM "{tbl}"')
-            max_val = cur.fetchone()[0]
-            
-            cur.execute(f"SELECT last_value, is_called FROM {seq}")
-            last_val, is_called = cur.fetchone()
-            effective_next = (last_val + 1) if is_called else last_val
-            
-            if max_val > 0 and effective_next <= max_val:
-                sequence_errors.append(f"Sequence {seq} for {tbl}.{col} has effective next value {effective_next} <= max {max_val}")
+            # 4. Sequence assertion
+            self.stdout.write("Asserting sequences next-value > MAX(id)...")
+            sequence_errors = []
+            cur.execute("""
+                SELECT 
+                    t.relname AS table_name,
+                    a.attname AS column_name,
+                    s.relname AS sequence_name
+                FROM pg_class s
+                JOIN pg_depend d ON d.objid = s.oid AND d.classid = 'pg_class'::regclass
+                JOIN pg_class t ON t.oid = d.refobjid AND d.refclassid = 'pg_class'::regclass
+                JOIN pg_attribute a ON a.attrelid = t.oid AND a.attnum = d.refobjsubid
+                WHERE s.relkind = 'S';
+            """)
+            seq_mappings = cur.fetchall()
+            for tbl, col, seq in sorted(seq_mappings, key=lambda x: x[2]):
+                cur.execute(f'SELECT coalesce(max("{col}"), 0) FROM "{tbl}"')
+                max_val = cur.fetchone()[0]
+                
+                cur.execute(f'SELECT last_value, is_called FROM "{seq}"')
+                last_val, is_called = cur.fetchone()
+                effective_next = (last_val + 1) if is_called else last_val
+                
+                if max_val > 0 and effective_next <= max_val:
+                    sequence_errors.append(f"Sequence {seq} for {tbl}.{col} has effective next value {effective_next} <= max {max_val}")
 
-        conn.close()
+        finally:
+            conn.close()
 
         # Summary
         self.stdout.write("================ CUTOVER VALIDATION REPORT ================")
@@ -149,7 +151,6 @@ class Command(BaseCommand):
             has_error = True
 
         if has_error:
-            self.stderr.write(self.style.ERROR("CUTOVER VALIDATION FAILED! Target database is NOT authoritative."))
-            raise SystemExit(1)
+            raise CommandError("CUTOVER VALIDATION FAILED! Target database is NOT authoritative.")
         else:
             self.stdout.write(self.style.SUCCESS("ALL VALIDATION CHECKS PASSED: Target PostgreSQL is 100% authoritative and ready."))

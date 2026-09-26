@@ -17,7 +17,7 @@ def audit_fence_rejection(source: str, request=None, details=None) -> None:
     Log fence rejection to a dedicated external log file on disk.
     NEVER write to the CRM database while the fence is active.
     """
-    log_file = getattr(settings, 'FENCE_INGRESS_LOG', settings.BASE_DIR / 'fence_ingress.log')
+    log_file = Path(getattr(settings, 'FENCE_INGRESS_LOG', settings.BASE_DIR / 'fence_ingress.log'))
     entry = {
         "timestamp": datetime.now(timezone.utc).isoformat(),
         "source": source,
@@ -29,6 +29,7 @@ def audit_fence_rejection(source: str, request=None, details=None) -> None:
         entry["client_ip"] = request.META.get('REMOTE_ADDR')
 
     try:
+        log_file.parent.mkdir(parents=True, exist_ok=True)
         with open(log_file, 'a', encoding='utf-8') as f:
             f.write(json.dumps(entry, ensure_ascii=False) + '\n')
     except Exception as e:
@@ -112,7 +113,7 @@ class MigrationFenceMiddleware:
         # Mutating requests: handle VoIP by spooling
         if '/voip' in request.path:
             spool_ingress_payload('voip', request.POST.dict(), headers=dict(request.headers))
-            audit_fence_rejection('voip_webhook_middleware', request=request)
+            audit_fence_rejection('voip_webhook_middleware', request=request, details={'event': request.POST.get('event')})
             return HttpResponse('OK', status=200)
 
         # All other mutating requests (Admin POST, form POST, etc.) are rejected with 503

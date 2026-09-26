@@ -1,7 +1,7 @@
 import json
 from datetime import datetime, timezone
 from django.conf import settings
-from django.core.management.base import BaseCommand
+from django.core.management.base import BaseCommand, CommandError
 from common.utils.fence import is_migration_fence_active
 
 
@@ -47,4 +47,4 @@ class Command(BaseCommand):
                 self.stdout.write(f"  - {writer}: {status}")
 
         if not all_fenced and fence_active:
-            raise SystemExit(1)
+            raise CommandError("Not all writers are properly fenced while migration fence is active.")

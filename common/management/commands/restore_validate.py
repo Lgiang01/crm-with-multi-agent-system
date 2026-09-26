@@ -1,4 +1,3 @@
-import hashlib
 import sqlite3
 from pathlib import Path
 from django.conf import settings
@@ -30,16 +29,18 @@ class Command(BaseCommand):
         
         # Check SQLite integrity
         conn = sqlite3.connect(str(snap_path))
-        cur = conn.cursor()
-        cur.execute("PRAGMA integrity_check;")
-        res = cur.fetchall()
-        
-        cur.execute("SELECT count(*) FROM sqlite_master WHERE type='table';")
-        tbl_count = cur.fetchone()[0]
-        conn.close()
+        try:
+            cur = conn.cursor()
+            cur.execute("PRAGMA integrity_check;")
+            res = cur.fetchall()
+            
+            cur.execute("SELECT count(*) FROM sqlite_master WHERE type='table';")
+            tbl_count = cur.fetchone()[0]
+        finally:
+            conn.close()
 
         if len(res) == 1 and res[0][0] == 'ok':
             self.stdout.write(self.style.SUCCESS(f"Integrity Check: PASSED (ok) | Tables verified: {tbl_count}"))
         else:
             self.stderr.write(self.style.ERROR(f"Integrity Check FAILED: {res}"))
-            raise SystemExit(1)
+            raise CommandError(f"Snapshot integrity check failed: {res}")
