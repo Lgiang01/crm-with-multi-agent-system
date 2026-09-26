@@ -1,6 +1,7 @@
 {% load i18n static %}
 
 <div class="dashboard-workspace workspace-operator">
+  {# Header #}
   <div class="workspace-header">
     <div class="workspace-title-group">
       <h2 class="workspace-title">{% translate "Bàn làm việc Tiếp nhận & CSKH (Operator Desk)" %}</h2>
@@ -8,7 +9,55 @@
     </div>
   </div>
 
-  <div class="workspace-content">
+  {% with intake=dashboard.modules.operator_intake %}
+    {% if intake and intake.state != 'error' %}
+      {# 1. Stat Tile #}
+      <div class="workspace-stats-row">
+        <div class="stat-tile">
+          <span class="stat-tile-label">{% translate "Hàng đợi Tiếp nhận (Intake Queue)" %}</span>
+          <div class="stat-tile-val-row">
+            <strong class="stat-tile-value">{{ intake.total_requests }}</strong>
+            <span class="stat-tile-unit">{% translate "yêu cầu" %}</span>
+          </div>
+          <span class="stat-tile-hint">{% translate "Yêu cầu trong phòng ban" %}</span>
+        </div>
+      </div>
+
+      {# 2. Recent Requests Table #}
+      {% if intake.requests %}
+        <div class="workspace-card-panel">
+          <div class="panel-header">
+            <h3 class="panel-title">{% translate "Yêu cầu Tiếp nhận Gần đây" %}</h3>
+            <span class="panel-meta">{% translate "Sắp xếp theo thời gian đến" %}</span>
+          </div>
+          <table class="workspace-table">
+            <thead>
+              <tr>
+                <th>{% translate "Tên yêu cầu" %}</th>
+                <th>{% translate "Thời điểm tạo" %}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for req in intake.requests %}
+                <tr>
+                  <td class="col-deal-name">
+                    <a href="{% url 'admin:crm_request_change' req.pk %}" class="table-record-link">{{ req.name }}</a>
+                  </td>
+                  <td class="col-deadline">{{ req.creation_date|date:"d-m-Y H:i" }}</td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      {% endif %}
+    {% endif %}
+  {% endwith %}
+
+  {# 3. App Modules Grid #}
+  <div class="workspace-modules-section">
+    <div class="section-title-wrap">
+      <h3 class="section-title">{% translate "Danh mục Chức năng Được cấp quyền" %}</h3>
+    </div>
     {% if app_list %}
       <div class="app-modules-grid">
         {% for app in app_list %}

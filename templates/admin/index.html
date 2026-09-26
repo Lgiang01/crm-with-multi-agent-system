@@ -6,7 +6,7 @@
   <link rel="stylesheet" href="{% static "admin/css/dashboard.css" %}">
 {% endblock %}
 
-{% block coltype %}colMS{% endblock %}
+{% block coltype %}colM{% endblock %}
 
 {% block bodyclass %}{{ block.super }} dashboard axiom-dashboard-page{% endblock %}
 
@@ -28,4 +28,6 @@
     {% include "admin/dashboards/general_dashboard.html" %}
   {% endif %}
 </div>
+<div class="clear" style="clear: both;"></div>
 {% endblock %}
+

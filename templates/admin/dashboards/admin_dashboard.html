@@ -1,6 +1,7 @@
 {% load i18n static %}
 
 <div class="dashboard-workspace workspace-admin">
+  {# Header #}
   <div class="workspace-header">
     <div class="workspace-title-group">
       <h2 class="workspace-title">{% translate "Bàn làm việc Quản trị (Admin Operations)" %}</h2>
@@ -9,7 +10,54 @@
     <span class="system-status-indicator"><span class="status-dot dot-live"></span> {% translate "Hệ thống Trực tuyến" %}</span>
   </div>
 
-  <div class="workspace-content">
+  {% with admin=dashboard.modules.admin_overview %}
+    {% if admin and admin.state != 'error' %}
+      {# 1. Stat Tiles #}
+      <div class="workspace-stats-row">
+        <div class="stat-tile">
+          <span class="stat-tile-label">{% translate "Tổng Giao dịch Hệ thống" %}</span>
+          <div class="stat-tile-val-row">
+            <strong class="stat-tile-value">{{ admin.total_deals }}</strong>
+            <span class="stat-tile-unit">{% translate "deals" %}</span>
+          </div>
+          <span class="stat-tile-hint">{% translate "Toàn bộ giao dịch CRM" %}</span>
+        </div>
+
+        <div class="stat-tile">
+          <span class="stat-tile-label">{% translate "Tổng Nhiệm vụ" %}</span>
+          <div class="stat-tile-val-row">
+            <strong class="stat-tile-value">{{ admin.total_tasks }}</strong>
+            <span class="stat-tile-unit">{% translate "tasks" %}</span>
+          </div>
+          <span class="stat-tile-hint">{% translate "Nhiệm vụ trên hệ thống" %}</span>
+        </div>
+
+        <div class="stat-tile">
+          <span class="stat-tile-label">{% translate "Khách hàng tiềm năng" %}</span>
+          <div class="stat-tile-val-row">
+            <strong class="stat-tile-value">{{ admin.total_leads }}</strong>
+            <span class="stat-tile-unit">{% translate "leads" %}</span>
+          </div>
+          <span class="stat-tile-hint">{% translate "Tổng Leads toàn hệ thống" %}</span>
+        </div>
+
+        <div class="stat-tile {% if admin.overdue_tasks > 0 %}stat-tile-alert{% endif %}">
+          <span class="stat-tile-label">{% translate "Nhiệm vụ Quá hạn" %}</span>
+          <div class="stat-tile-val-row">
+            <strong class="stat-tile-value">{{ admin.overdue_tasks }}</strong>
+            <span class="stat-tile-unit">{% translate "quá hạn" %}</span>
+          </div>
+          <span class="stat-tile-hint">{% translate "Cần rà soát" %}</span>
+        </div>
+      </div>
+    {% endif %}
+  {% endwith %}
+
+  {# 2. App Modules Grid (Permission-aware) #}
+  <div class="workspace-modules-section">
+    <div class="section-title-wrap">
+      <h3 class="section-title">{% translate "Danh mục Quản trị & Cấu hình Ứng dụng" %}</h3>
+    </div>
     {% if app_list %}
       <div class="app-modules-grid">
         {% for app in app_list %}

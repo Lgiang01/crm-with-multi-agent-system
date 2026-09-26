@@ -1,6 +1,7 @@
 {% load i18n static %}
 
 <div class="dashboard-workspace workspace-chief">
+  {# Header #}
   <div class="workspace-header">
     <div class="workspace-title-group">
       <h2 class="workspace-title">{% translate "Bàn làm việc Điều hành (Executive Desk)" %}</h2>
@@ -8,7 +9,107 @@
     </div>
   </div>
 
-  <div class="workspace-content">
+  {% with chief=dashboard.modules.chief_aggregate %}
+    {% if chief and chief.state != 'error' %}
+      {# 1. Stat Tiles #}
+      <div class="workspace-stats-row">
+        <div class="stat-tile">
+          <span class="stat-tile-label">{% translate "Tổng Giao dịch Phòng ban" %}</span>
+          <div class="stat-tile-val-row">
+            <strong class="stat-tile-value">{{ chief.total_deals }}</strong>
+            <span class="stat-tile-unit">{% translate "deals" %}</span>
+          </div>
+          <span class="stat-tile-hint">{% translate "Toàn bộ giao dịch trong phạm vi" %}</span>
+        </div>
+
+        <div class="stat-tile">
+          <span class="stat-tile-label">{% translate "Khách hàng tiềm năng" %}</span>
+          <div class="stat-tile-val-row">
+            <strong class="stat-tile-value">{{ chief.total_leads }}</strong>
+            <span class="stat-tile-unit">{% translate "leads" %}</span>
+          </div>
+          <span class="stat-tile-hint">{% translate "Trong phạm vi phòng ban" %}</span>
+        </div>
+
+        <div class="stat-tile">
+          <span class="stat-tile-label">{% translate "Yêu cầu Tiếp nhận" %}</span>
+          <div class="stat-tile-val-row">
+            <strong class="stat-tile-value">{{ chief.total_requests }}</strong>
+            <span class="stat-tile-unit">{% translate "yêu cầu" %}</span>
+          </div>
+          <span class="stat-tile-hint">{% translate "Hàng đợi CSKH phòng ban" %}</span>
+        </div>
+      </div>
+
+      {# 2. Dynamic Pipeline Funnel #}
+      {% if chief.funnel %}
+        <div class="workspace-card-panel">
+          <div class="panel-header">
+            <h3 class="panel-title">{% translate "Tổng quan Pipeline Phòng ban" %}</h3>
+            <span class="panel-meta">{% translate "Giai đoạn cấu hình động" %}</span>
+          </div>
+          <div class="funnel-stages-grid">
+            {% for stg in chief.funnel %}
+              <div class="funnel-stage-col">
+                <div class="stage-col-header">
+                  <span class="stage-col-name">{{ stg.name }}</span>
+                  <span class="stage-col-count">{{ stg.count }}</span>
+                </div>
+                <div class="stage-col-bar">
+                  <div class="stage-col-fill" style="width: {% if stg.count > 0 %}100%{% else %}0%{% endif %};"></div>
+                </div>
+                <div class="stage-col-amounts">
+                  {% for sym, amt in stg.currencies.items %}
+                    <span class="stage-col-amt">{{ amt|floatformat:0 }} {{ sym }}</span>
+                  {% empty %}
+                    <span class="stage-col-amt-empty">—</span>
+                  {% endfor %}
+                </div>
+              </div>
+            {% endfor %}
+          </div>
+        </div>
+      {% endif %}
+
+      {# 3. Recent Deals Table #}
+      {% if chief.recent_deals %}
+        <div class="workspace-card-panel">
+          <div class="panel-header">
+            <h3 class="panel-title">{% translate "Giao dịch Phòng ban Gần đây" %}</h3>
+            <span class="panel-meta">{% translate "Mới nhất theo thời điểm tạo" %}</span>
+          </div>
+          <table class="workspace-table">
+            <thead>
+              <tr>
+                <th>{% translate "Giao dịch" %}</th>
+                <th>{% translate "Người phụ trách" %}</th>
+                <th>{% translate "Giai đoạn" %}</th>
+                <th>{% translate "Giá trị" %}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for deal in chief.recent_deals %}
+                <tr>
+                  <td class="col-deal-name">
+                    <a href="{% url 'admin:crm_deal_change' deal.pk %}" class="table-record-link">{{ deal.name }}</a>
+                  </td>
+                  <td>{{ deal.owner.get_full_name|default:deal.owner.username }}</td>
+                  <td><span class="badge-stage">{{ deal.stage.name|default:"—" }}</span></td>
+                  <td>{{ deal.amount|floatformat:0 }} {{ deal.currency.symbol|default:"" }}</td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      {% endif %}
+    {% endif %}
+  {% endwith %}
+
+  {# 4. App Modules Grid (Permission-aware) #}
+  <div class="workspace-modules-section">
+    <div class="section-title-wrap">
+      <h3 class="section-title">{% translate "Danh mục Chức năng Được cấp quyền" %}</h3>
+    </div>
     {% if app_list %}
       <div class="app-modules-grid">
         {% for app in app_list %}

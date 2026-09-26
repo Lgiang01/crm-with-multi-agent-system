@@ -2840,12 +2840,22 @@ ul.messagelist li.error {
 /* ==========================================================================
    ROLE-BASED DASHBOARD WORKSPACE (Phase 1 Clean Shell)
    ========================================================================== */
+.axiom-dashboard-wrapper,
+#content-main.axiom-dashboard-wrapper {
+    float: none !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    clear: both !important;
+    display: block !important;
+}
+
 .dashboard-workspace {
     display: flex;
     flex-direction: column;
     gap: 20px;
     width: 100%;
 }
+
 
 .workspace-header {
     display: flex;
@@ -2918,6 +2928,258 @@ ul.messagelist li.error {
 .action-btn-secondary:hover {
     border-color: var(--color-spruce-700) !important;
     background: var(--color-verdant-whisper) !important;
+}
+
+/* Dashboard Stat Tiles Row */
+.workspace-stats-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.stat-tile {
+    background: #ffffff;
+    border: 1px solid var(--color-charcoal-100);
+    border-radius: 2px;
+    padding: 16px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.stat-tile:hover {
+    border-color: var(--color-spruce-500);
+    box-shadow: 0 2px 8px rgba(0, 25, 28, 0.04);
+}
+
+.stat-tile-label {
+    font-size: 11.5px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--color-spruce-mist);
+}
+
+.stat-tile-val-row {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+}
+
+.stat-tile-value {
+    font-size: 28px;
+    font-weight: 600;
+    color: var(--color-spruce-900);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+}
+
+.stat-tile-unit {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--color-spruce-mist);
+}
+
+.stat-tile-hint {
+    font-size: 12px;
+    color: var(--color-spruce-500);
+}
+
+.stat-tile-alert {
+    border-left: 3px solid #e05252;
+}
+
+.stat-tile-alert .stat-tile-value {
+    color: #c93b3b;
+}
+
+/* Workspace Card Panel */
+.workspace-card-panel {
+    background: #ffffff;
+    border: 1px solid var(--color-charcoal-100);
+    border-radius: 2px;
+    margin-bottom: 24px;
+    overflow: hidden;
+}
+
+.panel-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 18px;
+    background: var(--color-charcoal-mist);
+    border-bottom: 1px solid var(--color-charcoal-100);
+}
+
+.panel-title {
+    font-size: 14px !important;
+    font-weight: 600 !important;
+    color: var(--color-spruce-900) !important;
+    margin: 0 !important;
+}
+
+.panel-meta {
+    font-size: 12px;
+    color: var(--color-spruce-mist);
+}
+
+/* Funnel Stages Grid */
+.funnel-stages-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 12px;
+    padding: 16px 18px;
+}
+
+.funnel-stage-col {
+    background: #fafafa;
+    border: 1px solid var(--color-charcoal-100);
+    border-radius: 2px;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.stage-col-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.stage-col-name {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--color-spruce-900);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.stage-col-count {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--color-spruce-700);
+    background: var(--color-cream-warm);
+    border: 1px solid var(--color-charcoal-100);
+    padding: 1px 7px;
+    border-radius: 9999px;
+}
+
+.stage-col-bar {
+    height: 4px;
+    background: #e5e5e5;
+    border-radius: 2px;
+    overflow: hidden;
+}
+
+.stage-col-fill {
+    height: 100%;
+    background: var(--color-spruce-700);
+    border-radius: 2px;
+}
+
+.stage-col-amounts {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.stage-col-amt {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--color-spruce-900);
+}
+
+.stage-col-amt-empty {
+    font-size: 12px;
+    color: var(--color-spruce-mist);
+}
+
+/* Workspace Table */
+.workspace-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.workspace-table th {
+    text-align: left;
+    padding: 10px 18px;
+    font-size: 11.5px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--color-spruce-mist);
+    background: var(--color-charcoal-mist);
+    border-bottom: 1px solid var(--color-charcoal-100);
+}
+
+.workspace-table td {
+    padding: 11px 18px;
+    border-bottom: 1px solid var(--color-charcoal-100);
+    color: var(--color-spruce-900);
+    font-size: 13px;
+}
+
+.workspace-table tbody tr:hover {
+    background: var(--color-verdant-whisper);
+}
+
+.workspace-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.col-deal-name {
+    font-weight: 500;
+}
+
+.col-deadline {
+    font-size: 12.5px;
+    color: var(--color-spruce-mist);
+}
+
+.table-record-link {
+    color: var(--color-spruce-900);
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.table-record-link:hover {
+    color: var(--color-wave-500);
+    text-decoration: underline;
+}
+
+.badge-stage {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 500;
+    padding: 2px 8px;
+    border-radius: 9999px;
+    background: var(--color-cream-warm);
+    border: 1px solid var(--color-charcoal-100);
+    color: var(--color-spruce-700);
+}
+
+/* Modules Section */
+.workspace-modules-section {
+    margin-top: 28px;
+}
+
+.section-title-wrap {
+    margin-bottom: 14px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--color-charcoal-100);
+}
+
+.section-title {
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.04em !important;
+    color: var(--color-spruce-900) !important;
+    margin: 0 !important;
 }
 
 /* App Modules Grid */
@@ -3061,11 +3323,31 @@ ul.messagelist li.error {
     color: #ffffff !important;
 }
 
-[data-theme="dark"] .model-row {
-    border-color: #0e3a40 !important;
+[data-theme="dark"] .module-models-table {
+    background: var(--color-spruce-900) !important;
 }
 
+[data-theme="dark"] #content .module tr,
+[data-theme="dark"] #content .module tbody tr,
+[data-theme="dark"] #content tr:nth-child(n),
+[data-theme="dark"] #content tr:nth-child(2n),
+[data-theme="dark"] #content tr:nth-child(2n+1),
+[data-theme="dark"] .module tr,
+[data-theme="dark"] .module tbody tr,
+[data-theme="dark"] .dashboard .module tr,
+[data-theme="dark"] .dashboard .module tbody tr,
+[data-theme="dark"] #content .model-row,
+[data-theme="dark"] .model-row {
+    background-color: var(--color-spruce-900) !important;
+    background: var(--color-spruce-900) !important;
+    border-bottom: 1px solid #0e3a40 !important;
+}
+
+[data-theme="dark"] #content .module tr:hover,
+[data-theme="dark"] #content tr:hover,
+[data-theme="dark"] #content .model-row:hover,
 [data-theme="dark"] .model-row:hover {
+    background-color: #092e33 !important;
     background: #092e33 !important;
 }
 
@@ -3073,6 +3355,122 @@ ul.messagelist li.error {
     color: #ffffff !important;
 }
 
+[data-theme="dark"] .model-name-text {
+    color: var(--color-spruce-200) !important;
+}
+
+[data-theme="dark"] .model-add-link {
+    color: var(--color-spruce-200) !important;
+}
+
+[data-theme="dark"] .model-add-link:hover {
+    color: var(--color-verdant-300) !important;
+    background: var(--color-spruce-700) !important;
+    border-color: #0e3a40 !important;
+}
+
+
 [data-theme="dark"] .workspace-header {
     border-color: #0e3a40 !important;
 }
+
+[data-theme="dark"] .stat-tile {
+    background: var(--color-spruce-900) !important;
+    border-color: #0e3a40 !important;
+}
+
+[data-theme="dark"] .stat-tile-value {
+    color: #ffffff !important;
+}
+
+[data-theme="dark"] .stat-tile-label,
+[data-theme="dark"] .stat-tile-unit {
+    color: var(--color-spruce-200) !important;
+}
+
+[data-theme="dark"] .stat-tile-hint {
+    color: #7ba8ad !important;
+}
+
+[data-theme="dark"] .workspace-card-panel {
+    background: var(--color-spruce-900) !important;
+    border-color: #0e3a40 !important;
+}
+
+[data-theme="dark"] .panel-header {
+    background: var(--color-spruce-700) !important;
+    border-color: #0e3a40 !important;
+}
+
+[data-theme="dark"] .panel-title {
+    color: #ffffff !important;
+}
+
+[data-theme="dark"] .panel-meta {
+    color: var(--color-spruce-200) !important;
+}
+
+[data-theme="dark"] .funnel-stage-col {
+    background: #06282d !important;
+    border-color: #0e3a40 !important;
+}
+
+[data-theme="dark"] .stage-col-name {
+    color: #ffffff !important;
+}
+
+[data-theme="dark"] .stage-col-count {
+    background: var(--color-spruce-700) !important;
+    border-color: #0e3a40 !important;
+    color: var(--color-verdant-300) !important;
+}
+
+[data-theme="dark"] .stage-col-bar {
+    background: #0e3a40 !important;
+}
+
+[data-theme="dark"] .stage-col-fill {
+    background: var(--color-verdant-300) !important;
+}
+
+[data-theme="dark"] .stage-col-amt {
+    color: #ffffff !important;
+}
+
+[data-theme="dark"] .stage-col-amt-empty {
+    color: var(--color-spruce-200) !important;
+}
+
+[data-theme="dark"] .workspace-table th {
+    background: var(--color-spruce-700) !important;
+    border-color: #0e3a40 !important;
+    color: var(--color-spruce-200) !important;
+}
+
+[data-theme="dark"] .workspace-table td {
+    border-color: #0e3a40 !important;
+    color: #ffffff !important;
+}
+
+[data-theme="dark"] .workspace-table tbody tr:hover {
+    background: #092e33 !important;
+}
+
+[data-theme="dark"] .table-record-link {
+    color: #ffffff !important;
+}
+
+[data-theme="dark"] .badge-stage {
+    background: #06282d !important;
+    border-color: #0e3a40 !important;
+    color: var(--color-verdant-300) !important;
+}
+
+[data-theme="dark"] .section-title-wrap {
+    border-color: #0e3a40 !important;
+}
+
+[data-theme="dark"] .section-title {
+    color: #ffffff !important;
+}
+

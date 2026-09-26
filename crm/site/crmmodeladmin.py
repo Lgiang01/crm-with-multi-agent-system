@@ -22,6 +22,7 @@ from django.urls import reverse
 from common.models import Department
 from common.models import TheFile
 from common.site.basemodeladmin import BaseModelAdmin
+from crm.utils.scoping import get_crm_scoped_queryset
 from common.utils.helpers import FRIDAY_SATURDAY_SUNDAY_MSG
 from common.utils.helpers import get_active_users
 from common.utils.helpers import get_department_id
@@ -237,15 +238,7 @@ class CrmModelAdmin(BaseModelAdmin):
 
     def get_queryset(self, request):
         qs = super().get_queryset(request)
-        if request.user.department_id:
-            return qs.filter(department_id=request.user.department_id)
-        elif request.user.is_superoperator:
-            return qs.filter(
-                department__in=request.user.groups.filter(
-                    department__isnull=False
-                )
-            )
-        return qs
+        return get_crm_scoped_queryset(qs, request.user)
 
     def get_readonly_fields(self, request, obj=None):
         readonly_fields = super().get_readonly_fields(request, obj)

@@ -38,6 +38,7 @@ from tasks.models import Memo
 from tasks.models import Project
 from tasks.models import Task
 from tasks.utils.admfilters import ByResponsibleFilter
+from tasks.utils.scoping import get_task_scoped_queryset
 from tasks.utils.admfilters import IsActiveTaskFilter
 from tasks.utils.admfilters import ByOwnerFilter
 from tasks.utils.admfilters import TaskTagFilter
@@ -250,36 +251,7 @@ class TasksBaseModelAdmin(BaseModelAdmin):
 
     def get_queryset(self, request):
         qs = super().get_queryset(request)
-
-        if any((
-                request.user.is_superuser,
-                request.user.is_chief,
-                request.user.is_task_operator
-        )):
-            return qs
-
-        q_params = Q(co_owner=request.user)
-        q_params |= Q(owner=request.user)
-        q_params |= Q(responsible=request.user)
-        q_params |= Q(subscribers=request.user)
-        if self.model == Task:
-            q_params |= Q(task__subscribers=request.user)
-        if any((
-                request.GET.get("task__id__exact"),
-                request.GET.get("_changelist_filters")
-        )):
-            if self.model.__class__ == Task:
-                q_params |= Q(task__responsible=request.user)
-                if request.user.is_department_head:
-                    department_id = get_department_id(request.user)
-                    department_users = USER_MODEL.objects.filter(
-                        groups=department_id)
-                    q_params |= Q(responsible__in=department_users)
-                    q_params |= Q(task__responsible__in=department_users)
-        else:
-            q_params |= Q(owner=request.user)
-
-        return qs.filter(q_params).distinct()
+        return get_task_scoped_queryset(qs, request.user, self.model, request)
 
     def get_readonly_fields(self, request, obj=None):
         readonly_fields = [
