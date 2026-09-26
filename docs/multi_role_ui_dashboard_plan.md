@@ -21,6 +21,7 @@
 - Không tạo `agent_runtime`, sidecar, GraphRAG, WebSocket, telemetry AI, omnichannel inbox, VoIP screen pop, vector deduplication hoặc SPA/BFF.
 - Không biến draft/proposal AI thành thao tác tự động.
 - Không đổi permission model, group membership, schema Deal/Task hay luồng Admin hiện hữu.
+- Chưa làm phân quyền chi tiết cho từng đối tượng sử dụng (actor) là end-user (object-level policies, portal khách hàng, granular actor controls); release hiện tại tập trung chuẩn hóa dashboard theo vai trò nội bộ CRM.
 - Không công bố KPI, latency, uplift hay số lượng test chưa có evidence chạy thật.
 
 ### Sự cố cần chặn
