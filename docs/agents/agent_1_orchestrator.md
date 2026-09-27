@@ -1,71 +1,71 @@
-# Agent 1 — ingress and sidecar coordination
+# Agent 1 — Tiếp nhận và điều phối sidecar (Ingress and sidecar coordination)
 
-## Status
+## Trạng thái (Status)
 
-**TARGET — not implemented.** Current routes are Django URL/Admin routes; no Ninja router or LangGraph runtime exists: `webcrm/urls.py:14`.
+**MỤC TIÊU (TARGET) — chưa triển khai.** Các route hiện tại là các URL Django/Admin thông thường; chưa có router Ninja hoặc runtime LangGraph: `webcrm/urls.py:14`.
 
-## Purpose
+## Mục đích (Purpose)
 
-Django accepts authenticated webhook/UI events, creates durable control-plane state, then invokes a separate LLM sidecar through an authenticated versioned contract. This is coordination, not an LLM authority service.
+Django tiếp nhận các sự kiện webhook/UI đã được xác thực, tạo trạng thái bền vững trên control-plane, sau đó gọi LLM sidecar độc lập thông qua một hợp đồng có phiên bản và được xác thực (authenticated versioned contract). Đây là tầng điều phối, không phải là dịch vụ ủy quyền cho LLM.
 
-## AS-IS integration seams
+## Điểm nối tích hợp HIỆN TRẠNG (AS-IS integration seams)
 
-- Website/contact and app routes: `webcrm/urls.py:14`.
-- Request creation/conversion Admin flow: `crm/site/requestadmin.py:256`.
-- Existing permissions: `crm/utils/clarify_permission.py:6`.
-- Existing user-role derivation: `common/utils/usermiddleware.py:74`.
+- Các route website/contact và app: `webcrm/urls.py:14`.
+- Luồng tạo/chuyển đổi Request trên Admin: `crm/site/requestadmin.py:256`.
+- Quyền hạn hiện có: `crm/utils/clarify_permission.py:6`.
+- Trích xuất vai trò người dùng hiện có: `common/utils/usermiddleware.py:74`.
 
-## TARGET lifecycle
+## Vòng đời MỤC TIÊU (TARGET lifecycle)
 
 ```text
-accept event → idempotency claim → AgentRun → sidecar read/proposal
-→ PolicyDecision → proposal persisted
-→ reject | atomic approval claim → domain service
-→ completed | needs_attention
+tiếp nhận sự kiện → xác nhận tính lũy nghiệm (idempotency claim) → AgentRun → sidecar đọc / tạo đề xuất
+→ Quyết định chính sách (PolicyDecision) → đề xuất được lưu bền vững
+→ từ chối | xác nhận phê duyệt nguyên tử (atomic approval claim) → domain service
+→ hoàn tất (completed) | cần chú ý (needs_attention)
 ```
 
-Inbound event uniqueness must be provider-aware, for example `(channel, provider_event_id)`; an event hash alone is insufficient when provider replay semantics are known. Sidecar receives only an opaque run/thread ID, authorized capability scope, release/tool version, sanitized context and deadline.
+Tính duy nhất của sự kiện gửi đến (inbound event) phải nhận biết được nhà cung cấp (provider-aware), ví dụ `(channel, provider_event_id)`; chỉ dùng hash của sự kiện là không đủ khi đã biết ngữ nghĩa phát lại (replay semantics) của nhà cung cấp. Sidecar chỉ nhận một run/thread ID ẩn danh (opaque), phạm vi năng lực được cấp phép, phiên bản release/tool, context đã được làm sạch và deadline thời gian xử lý.
 
-## Approval and resume
+## Phê duyệt và tiếp tục (Approval and resume)
 
-Approval request path owns run ID. Django derives approver from session/token and loads proposal server-side. Required behavior:
+Đường dẫn request phê duyệt nắm giữ run ID. Django trích xuất người phê duyệt từ session/token và nạp đề xuất ở phía server. Hành vi bắt buộc:
 
-1. verify run is pending and proposal belongs to path run;
-2. authorize approver against proposal action and record;
-3. `select_for_update`/conditional update claims exactly one proposal;
-4. create or reuse unique execution ledger `(run_id, tool_call_id)`;
-5. execute through domain service/outbox;
-6. return stored terminal result on retry/double-click.
+1. Xác minh run đang ở trạng thái chờ (pending) và đề xuất thuộc về run trong path;
+2. Xác thực quyền của người phê duyệt đối với hành động trong đề xuất và bản ghi tương ứng;
+3. Dùng `select_for_update` / cập nhật có điều kiện để xác nhận quyền sở hữu duy nhất cho đúng một đề xuất;
+4. Tạo mới hoặc tái sử dụng sổ cái thực thi duy nhất `(run_id, tool_call_id)`;
+5. Thực thi qua domain service / outbox;
+6. Trả về kết quả cuối cùng đã lưu khi có retry hoặc double-click.
 
-A timeout cannot prove whether a write committed. Mark ambiguous effect `NEEDS_ATTENTION`, preserve correlation/evidence and do not re-run it automatically.
+Lỗi timeout không thể chứng minh thao tác ghi có được commit hay không. Đánh dấu hiệu ứng mơ hồ là `NEEDS_ATTENTION`, bảo toàn correlation/evidence và không tự động chạy lại.
 
-## LangGraph boundary
+## Ranh giới LangGraph (LangGraph boundary)
 
-LangGraph is optional execution machinery in the sidecar. If `interrupt()` is used, compile graph with documented durable checkpointer, map `thread_id = AgentRun UUID`, initialize backend before use, set retention, and choose durable writes before approval. Checkpoint is not business truth; Django state/proposal/execution ledger is.
+LangGraph là cơ chế thực thi tùy chọn bên trong sidecar. Nếu sử dụng `interrupt()`, hãy biên dịch graph với checkpointer bền vững đã được ghi nhận trong tài liệu, ánh xạ `thread_id = AgentRun UUID`, khởi tạo backend trước khi dùng, thiết lập thời gian lưu trữ (retention), và chọn ghi dữ liệu bền vững trước khi phê duyệt. Checkpoint không phải là nguồn chân lý nghiệp vụ; trạng thái, đề xuất và sổ cái thực thi trên Django mới là nguồn chân lý.
 
-## Initial routes
+## Các route ban đầu (Initial routes)
 
-| Contract | Initial capability |
+| Hợp đồng (Contract) | Năng lực ban đầu (Initial capability) |
 |---|---|
-| inbound acceptance | durable idempotent run creation |
-| context request | read-only, scoped and sanitized |
-| proposal submission | schema validation, no execution |
-| approve/reject | authorized atomic claim |
-| status | actor-scoped run/audit view |
+| Inbound acceptance (Tiếp nhận đầu vào) | Tạo run bền vững và lũy nghiệm (idempotent) |
+| Context request (Yêu cầu context) | Chỉ đọc, phân phạm vi và đã làm sạch |
+| Proposal submission (Gửi đề xuất) | Xác thực schema, không tự thực thi |
+| Approve/reject (Duyệt / từ chối) | Xác nhận quyền xử lý nguyên tử được cấp phép |
+| Status (Trạng thái) | Xem run / audit theo phạm vi tác nhân |
 
-External inbound connectors and customer-facing automation are deferred. Start internal/read-only shadow requests.
+Các kết nối tiếp nhận từ bên ngoài và tự động hóa hướng tới khách hàng được tạm hoãn. Bắt đầu với các request chạy bóng (shadow) chỉ đọc / nội bộ.
 
-## Required tests
+## Các bài test bắt buộc (Required tests)
 
-- duplicate inbound event;
-- actor/run mismatch;
-- concurrent double approval;
-- sidecar crash/checkpoint recovery;
-- stale proposal/release rejection;
-- timeout after domain operation;
-- sidecar cannot request forbidden tool or unsanitized context.
+- Trùng lặp sự kiện đầu vào (duplicate inbound event);
+- Lệch tác nhân / run (actor/run mismatch);
+- Phê duyệt đồng thời hai lần (concurrent double approval);
+- Khôi phục sau sự cố sập sidecar / khôi phục checkpoint;
+- Từ chối đề xuất / release đã lỗi thời;
+- Timeout sau thao tác domain;
+- Sidecar không thể yêu cầu tool bị cấm hoặc context chưa làm sạch.
 
-## References
+## Tài liệu tham khảo (References)
 
-- [Master lifecycle](../multi_agent_crm_upgrade_specification.md#41-lifecycle)
-- [Policy engine](agent_0_supervisor.md)
+- [Vòng đời tổng thể (Master lifecycle)](../multi_agent_crm_upgrade_specification.md#41-lifecycle)
+- [Engine chính sách (Policy engine)](agent_0_supervisor.md)

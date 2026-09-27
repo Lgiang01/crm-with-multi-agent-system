@@ -1,66 +1,66 @@
-# Agent 2 — GraphRAG-lite knowledge
+# Agent 2 — Tri thức GraphRAG-lite (GraphRAG-lite knowledge)
 
-## Status
+## Trạng thái (Status)
 
-**TARGET — not implemented.** Current default database is SQLite. PostgreSQL + pgvector, graph tables, index lifecycle and embedding pipeline require separate migration/delivery evidence.
+**MỤC TIÊU (TARGET) — chưa triển khai.** Cơ sở dữ liệu mặc định hiện tại là SQLite. PostgreSQL + pgvector, các bảng đồ thị (graph tables), vòng đời chỉ mục (index lifecycle) và đường ống tạo embedding (embedding pipeline) yêu cầu bằng chứng di chuyển/bàn giao riêng biệt.
 
-## Scope
+## Phạm vi (Scope)
 
-MVP is **local retrieval plus 1–2 hop relational traversal**. It does not include Leiden communities, community reports, Global Search or DRIFT Search. Add those only after their data model, quality benchmark and operating cost are accepted.
+MVP tập trung vào **truy xuất cục bộ kết hợp duyệt quan hệ 1–2 bước (1–2 hop relational traversal)**. Giai đoạn này không bao gồm các thuật toán cộng đồng Leiden, báo cáo cộng đồng (community reports), Global Search hay DRIFT Search. Chỉ bổ sung những tính năng đó sau khi mô hình dữ liệu, chuẩn đánh giá chất lượng (benchmark) và chi phí vận hành được phê duyệt.
 
-## Existing source models
+## Các model nguồn hiện có (Existing source models)
 
-| Source | Existing access facts |
+| Nguồn (Source) | Thông tin truy cập hiện có (Existing access facts) |
 |---|---|
-| `help.Paragraph` | group visibility, language, `draft`, `verification_required`: `help/models.py:89` |
-| `crm.Product` | CRM product model and department/base scope: `crm/models/product.py:29` |
+| `help.Paragraph` | Quyền xem theo nhóm (group visibility), ngôn ngữ, `draft`, `verification_required`: `help/models.py:89` |
+| `crm.Product` | Model sản phẩm CRM và phạm vi phòng ban/cơ sở: `crm/models/product.py:29` |
 
-Target ingestion includes only explicitly publishable revisions compatible with the requesting actor. Do not globally index Deal, Payment, Contact, private email, chat, call transcript or raw audit content.
+Dữ liệu nạp mục tiêu (target ingestion) chỉ bao gồm các phiên bản có thể phát hành rõ ràng và tương thích với tác nhân đưa ra yêu cầu. Tuyệt đối không đánh chỉ mục toàn cục đối với Deal, Payment, Contact, email riêng tư, chat, bản ghi cuộc gọi (call transcript) hoặc nội dung kiểm toán thô.
 
-## TARGET index contract
+## Hợp đồng chỉ mục MỤC TIÊU (TARGET index contract)
 
-Each source snapshot/chunk/entity/relation stores:
+Mỗi snapshot/chunk/entity/relation nguồn lưu trữ:
 
-- source model, primary key, canonical revision/content hash;
-- source access labels and extraction time;
-- `index_run_id`, scope and active-pointer version;
-- embedding provider/model/dimension/normalization/distance metric;
-- extraction schema and relation validation result.
+- Model nguồn, khóa chính (primary key), phiên bản chuẩn hóa / mã băm nội dung (content hash);
+- Nhãn truy cập nguồn và thời gian trích xuất;
+- `index_run_id`, phạm vi và phiên bản con trỏ hoạt động (active-pointer version);
+- Nhà cung cấp embedding / model / số chiều (dimension) / chuẩn hóa / độ đo khoảng cách (distance metric);
+- Schema trích xuất và kết quả xác thực quan hệ.
 
-Citations return source model/ID/revision, chunk ID, index run ID, graph path when applicable and safe snippet. Django re-checks source access before returning citation text.
+Trích dẫn (citations) trả về model/ID/phiên bản nguồn, ID đoạn (chunk ID), ID lượt đánh chỉ mục (index run ID), đường dẫn đồ thị (khi áp dụng) và đoạn trích an toàn (safe snippet). Django kiểm tra lại quyền truy cập nguồn trước khi trả về văn bản trích dẫn.
 
-## Embeddings
+## Vector nhúng (Embeddings)
 
-Use a configurable provider adapter. Default target for sensitive corpus is local/replaceable embeddings. Gemini embeddings are allowed only for an approved low-risk corpus after provider plan, retention, region and DPA review. Model/dimension changes force a new run/full reindex; never hard-code undocumented dimensions into schema.
+Sử dụng adapter nhà cung cấp có thể cấu hình. Mục tiêu mặc định cho tập dữ liệu nhạy cảm là các embedding cục bộ / có thể thay thế. Gemini embedding chỉ được phép sử dụng cho tập dữ liệu rủi ro thấp đã duyệt sau khi xem xét gói dịch vụ, chính sách lưu giữ dữ liệu, khu vực địa lý và DPA. Thay đổi model/số chiều bắt buộc phải chạy một lượt đánh chỉ mục lại toàn bộ (full reindex); không bao giờ hard-code các số chiều chưa được tài liệu hóa vào schema.
 
-## TARGET staged lifecycle
+## Vòng đời phân tầng MỤC TIÊU (TARGET staged lifecycle)
 
 ```text
-source manifest → staging build → schema/count/vector/ACL/golden-query validation
-→ conditional active-pointer promotion → immutable history
+manifest nguồn → dựng bản staging → xác thực schema/số lượng/vector/ACL/truy vấn mẫu (golden-query)
+→ thăng cấp con trỏ hoạt động có điều kiện → lưu lịch sử bất biến
 ```
 
-One active index pointer per scope. Promotion and rollback use one transaction with row lock/conditional version update; rollback changes pointer, never deletes run evidence. A failed stage remains non-serving.
+Chỉ có một con trỏ chỉ mục hoạt động cho mỗi phạm vi. Việc thăng cấp và rollback sử dụng một transaction duy nhất với khóa dòng / cập nhật phiên bản có điều kiện; rollback thay đổi con trỏ, không bao giờ xóa bằng chứng của lượt chạy. Một stage bị lỗi sẽ không bao giờ được phục vụ.
 
-## Query behavior
+## Hành vi truy vấn (Query behavior)
 
-- actor scope filters source labels **before** vector ranking;
-- retrieval caps candidates and traversal depth;
-- missing citation, stale run or revoked access returns fail-closed no-answer/handoff;
-- generated summaries are derived output, never source-of-truth facts.
+- Phạm vi tác nhân lọc các nhãn nguồn **trước khi** xếp hạng vector;
+- Truy xuất giới hạn số lượng ứng viên và độ sâu duyệt đồ thị;
+- Thiếu trích dẫn, lượt chạy lỗi thời hoặc quyền bị thu hồi sẽ áp dụng cơ chế đóng an toàn (fail-closed): không trả lời hoặc yêu cầu bàn giao (handoff);
+- Các tóm tắt được tạo ra là dữ liệu phái sinh, không bao giờ là sự thật nguồn (source-of-truth facts).
 
-## Required tests
+## Các bài test bắt buộc (Required tests)
 
-- Paragraph group/language/draft/verification exclusion;
-- Product scope exclusion;
-- source revision/revocation invalidation;
-- citation/index-run integrity;
-- cross-scope denial before ranking;
-- vector model/dimension migration;
-- concurrent promotion/rollback and one active pointer;
-- golden retrieval quality and latency measured in declared environment.
+- Loại trừ `Paragraph` theo nhóm/ngôn ngữ/bản nháp/chờ xác minh;
+- Loại trừ phạm vi `Product`;
+- Vô hiệu hóa khi phiên bản nguồn thay đổi hoặc bị thu hồi quyền;
+- Tính toàn vẹn của trích dẫn và lượt chạy chỉ mục;
+- Từ chối truy cập chéo phạm vi trước khi xếp hạng vector;
+- Di chuyển model/số chiều vector;
+- Thăng cấp / rollback đồng thời và đảm bảo duy nhất một con trỏ hoạt động;
+- Chất lượng truy xuất chuẩn (golden retrieval) và độ trễ được đo lường trong môi trường công bố.
 
-## References
+## Tài liệu tham khảo (References)
 
-- [Master GraphRAG target](../multi_agent_crm_upgrade_specification.md#6-graphrag-lite-target)
-- [Knowledge delivery status](../site/ai-delivery-status.md)
+- [Mục tiêu GraphRAG tổng thể (Master GraphRAG target)](../multi_agent_crm_upgrade_specification.md#6-graphrag-lite-target)
+- [Trạng thái bàn giao tri thức (Knowledge delivery status)](../site/ai-delivery-status.md)

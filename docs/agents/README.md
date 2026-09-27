@@ -1,69 +1,69 @@
-# Capability topology
+# Tô-pô năng lực Agent (Capability topology)
 
-## Status
+## Trạng thái (Status)
 
-**TARGET specification — not implemented.** CRM currently has no `agent_runtime`, LangGraph, Gemini SDK, Celery, Django Ninja, PostgreSQL/pgvector or target domain services. See [AI delivery status](../site/ai-delivery-status.md).
+**Đặc tả MỤC TIÊU (TARGET) — chưa triển khai.** CRM hiện tại chưa có `agent_runtime`, LangGraph, Gemini SDK, Celery, Django Ninja, PostgreSQL/pgvector hoặc các domain service mục tiêu. Xem [Trạng thái bàn giao AI (AI delivery status)](../site/ai-delivery-status.md).
 
-## Topology
+## Kiến trúc tô-pô (Topology)
 
 ```text
 Django control plane
-  Agent 0: deterministic policy/audit
-  Agent 1: ingress/run/proposal coordination
+  Agent 0: chính sách / kiểm toán tiền định (deterministic policy/audit)
+  Agent 1: điều phối ingress / run / proposal
             ↕ authenticated versioned contract
 LLM sidecar
-  Agent 2: knowledge retrieval
-  Agent 6: staff copilot/conversation capability
-  Agent 3: bounded operations capability
-  Agent 4/5/7/8: deferred capabilities within nodes
+  Agent 2: truy xuất tri thức (knowledge retrieval)
+  Agent 6: copilot hỗ trợ nhân viên / năng lực hội thoại (staff copilot/conversation)
+  Agent 3: năng lực vận hành có giới hạn (bounded operations capability)
+  Agent 4/5/7/8: các năng lực trì hoãn bên trong các node (deferred capabilities)
 ```
 
-Django is business truth. Sidecar owns no CRM database credential, ORM or ModelAdmin access. Capabilities do not call each other directly; sidecar returns a structured read result, draft, proposal, handoff request or failure.
+Django là nguồn chân lý nghiệp vụ (business truth). Sidecar không nắm giữ thông tin xác thực database CRM, quyền ORM hay truy cập ModelAdmin. Các năng lực không gọi trực tiếp lẫn nhau; sidecar trả về kết quả đọc có cấu trúc, bản nháp (draft), đề xuất (proposal), yêu cầu bàn giao (handoff request) hoặc báo lỗi.
 
-## Status matrix
+## Ma trận trạng thái (Status matrix)
 
-| Component | Status | Initial delivery mode |
+| Thành phần (Component) | Trạng thái (Status) | Chế độ bàn giao ban đầu (Initial delivery mode) |
 |---|---|---|
-| Agent 0 policy/audit | TARGET | blocks/records proposals; no business mutation |
-| Agent 1 run/sidecar coordinator | TARGET | read-only shadow |
-| Agent 2 knowledge | TARGET | local retrieval, citations, approved corpus |
-| Agent 3 operations | TARGET | dedup and workflow proposals only |
-| Agent 4 sales intelligence | TARGET | read-only explanations and recommendations |
-| Agent 5 task capability | TARGET | memo/task drafts only |
-| Agent 6 copilot/handoff | TARGET | internal drafts; no external send |
-| Agent 7 VoIP | TARGET, Phase 3B | deferred |
-| Agent 8 marketing | TARGET, later | draft/approval only |
+| Agent 0 policy/audit | TARGET | Chặn/ghi nhận đề xuất; không biến đổi dữ liệu nghiệp vụ |
+| Agent 1 run/sidecar coordinator | TARGET | Chế độ chạy bóng chỉ đọc (read-only shadow) |
+| Agent 2 knowledge | TARGET | Truy xuất cục bộ, trích dẫn nguồn, tập dữ liệu được phê duyệt |
+| Agent 3 operations | TARGET | Chỉ tạo đề xuất khử trùng lặp và workflow |
+| Agent 4 sales intelligence | TARGET | Chỉ đọc giải thích và khuyến nghị |
+| Agent 5 task capability | TARGET | Chỉ tạo bản nháp ghi chú/công việc (memo/task drafts) |
+| Agent 6 copilot/handoff | TARGET | Bản nháp nội bộ; không gửi ra bên ngoài |
+| Agent 7 VoIP | TARGET, Phase 3B | Tạm hoãn (deferred) |
+| Agent 8 marketing | TARGET, sau này | Chỉ nháp / phê duyệt (draft/approval only) |
 
-## Shared gates
+## Các chốt chặn chung (Shared gates)
 
-1. Authenticated actor and record authorization are derived server-side.
-2. Tool schemas/version and action risk come from a static registry.
-3. One durable proposal/execution ledger entry uses unique `(run_id, tool_call_id)`.
-4. Required evidence has immutable source IDs/revisions.
-5. Approval claims one proposal atomically; replay returns stored outcome.
-6. Timeout after uncertain mutation enters `NEEDS_ATTENTION`; no blind retry.
-7. PII is allowlisted/redacted before logs, checkpoints and provider context.
-8. High-risk/external/destructive actions are never bounded-auto.
+1. Tác nhân đã xác thực (authenticated actor) và phân quyền bản ghi được trích xuất hoàn toàn ở phía server.
+2. Phiên bản/schema của tool và mức rủi ro hành động được lấy từ registry tĩnh (static registry).
+3. Mỗi mục trong sổ cái đề xuất/thực thi bền vững (execution ledger) sử dụng khóa duy nhất `(run_id, tool_call_id)`.
+4. Bằng chứng bắt buộc (evidence) phải có ID nguồn/phiên bản bất biến (immutable source IDs/revisions).
+5. Phê duyệt (approval) xác nhận quyền sở hữu một đề xuất nguyên tử (atomically); phát lại (replay) trả về kết quả đã lưu.
+6. Hết thời gian chờ (timeout) sau thao tác biến đổi dữ liệu chưa chắc chắn sẽ chuyển sang trạng thái `NEEDS_ATTENTION`; tuyệt đối không thử lại mù quáng (no blind retry).
+7. Thông tin định danh cá nhân (PII) được đưa vào danh sách trắng/loại bỏ (redacted) trước khi ghi log, checkpoint và đưa vào context của provider.
+8. Các hành động rủi ro cao/bên ngoài/phá hủy dữ liệu không bao giờ được tự động hóa có giới hạn (never bounded-auto).
 
-## Existing CRM seams
+## Điểm nối CRM hiện tại (Existing CRM seams)
 
-- Request flow: `crm/models/request.py:172`, `crm/site/requestadmin.py:256`.
-- Deal flow: `crm/site/dealadmin.py:419`.
-- Task rules: `tasks/models/task.py:53`, `tasks/models/task.py:78`.
-- Knowledge sources: `help/models.py:89`, `crm/models/product.py:29`.
+- Luồng Request: `crm/models/request.py:172`, `crm/site/requestadmin.py:256`.
+- Luồng Deal: `crm/site/dealadmin.py:419`.
+- Quy tắc Task: `tasks/models/task.py:53`, `tasks/models/task.py:78`.
+- Nguồn tri thức: `help/models.py:89`, `crm/models/product.py:29`.
 - Chat: `chat/models.py:12`.
-- Quality event: `quality/models/transaction_quality.py:30`.
+- Bản ghi chất lượng: `quality/models/transaction_quality.py:30`.
 - VoIP webhook: `voip/views/voipwebhook.py:22`.
 - Massmail: `massmail/utils/sendmassmail.py:82`.
 
-## Spokes
+## Các Agent thành phần (Spokes)
 
-- [Agent 0 policy](agent_0_supervisor.md)
-- [Agent 1 coordinator](agent_1_orchestrator.md)
-- [Agent 2 knowledge](agent_2_graphrag_knowledge.md)
-- [Agent 3 operations](agent_3_operations.md)
-- [Agent 4 sales intelligence](agent_4_sales_intelligence.md)
-- [Agent 5 task capability](agent_5_task_management.md)
-- [Agent 6 copilot](agent_6_omnichannel_copilot.md)
-- [Agent 7 VoIP](agent_7_voip_telephony.md)
-- [Agent 8 marketing](agent_8_marketing.md)
+- [Agent 0 — Chính sách (Policy)](agent_0_supervisor.md)
+- [Agent 1 — Điều phối (Coordinator)](agent_1_orchestrator.md)
+- [Agent 2 — Tri thức (Knowledge)](agent_2_graphrag_knowledge.md)
+- [Agent 3 — Vận hành (Operations)](agent_3_operations.md)
+- [Agent 4 — Trí tuệ bán hàng (Sales Intelligence)](agent_4_sales_intelligence.md)
+- [Agent 5 — Quản lý công việc (Task)](agent_5_task_management.md)
+- [Agent 6 — Trợ lý Copilot (Copilot)](agent_6_omnichannel_copilot.md)
+- [Agent 7 — Thoại VoIP (VoIP)](agent_7_voip_telephony.md)
+- [Agent 8 — Tiếp thị (Marketing)](agent_8_marketing.md)

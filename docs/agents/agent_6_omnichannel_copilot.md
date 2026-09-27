@@ -1,53 +1,53 @@
-# Agent 6 — omnichannel and staff copilot
+# Agent 6 — Trợ lý Copilot nhân viên và đa kênh (Omnichannel and staff copilot)
 
-## Status
+## Trạng thái (Status)
 
-**TARGET — not implemented.** `ChatMessage` is an internal GenericForeignKey message model. It has no external channel, provider message ID, conversation session, handoff mode, assignment or dedupe state: `chat/models.py:12`.
+**MỤC TIÊU (TARGET) — chưa triển khai.** `ChatMessage` là một model tin nhắn GenericForeignKey nội bộ. Model này không có trường kênh bên ngoài (external channel), ID tin nhắn từ nhà cung cấp (provider message ID), phiên hội thoại (conversation session), chế độ bàn giao (handoff mode), phân công hay trạng thái khử trùng lặp: `chat/models.py:12`.
 
-## Initial scope
+## Phạm vi ban đầu (Initial scope)
 
-Start internal, read-only staff assistance: summarize authorized existing material and produce draft replies. No customer-facing automatic reply, social connector, WebSocket handoff, external send or generic note mutation is enabled in initial delivery.
+Bắt đầu với việc hỗ trợ nhân viên nội bộ ở chế độ chỉ đọc: tóm tắt các tài liệu hiện có đã được phân quyền và tạo bản nháp câu trả lời. Không kích hoạt tính năng tự động trả lời khách hàng, cổng kết nối mạng xã hội, bàn giao qua WebSocket, gửi tin ra ngoài hay biến đổi ghi chú chung trong giai đoạn bàn giao ban đầu.
 
-## TARGET conversation model
+## Model hội thoại MỤC TIÊU (TARGET conversation model)
 
-Before omnichannel release, persist:
+Trước khi phát hành tính năng đa kênh, cần lưu trữ bền vững:
 
-- `channel`, provider event/message ID and unique replay key;
-- conversation identity, customer link confidence and authorization scope;
-- control mode, assignee/team, transition reason and audit;
-- immutable message/reference revision and outbound outbox correlation;
-- handoff/proposal/run IDs.
+- `channel`, ID sự kiện/tin nhắn từ nhà cung cấp và khóa phát lại duy nhất (unique replay key);
+- Định danh hội thoại, độ tin cậy liên kết khách hàng và phạm vi cấp quyền;
+- Chế độ kiểm soát (control mode), người/đội ngũ được phân công, lý do chuyển đổi và nhật ký kiểm toán;
+- Phiên bản tin nhắn/tham chiếu bất biến và tương quan với outbox gửi đi (outbound outbox correlation);
+- Các ID bàn giao (handoff), đề xuất (proposal), và lượt chạy (run).
 
-Provider signature validation occurs before durable enqueue. Sidecar cannot directly send or write CRM.
+Việc xác thực chữ ký của nhà cung cấp diễn ra trước khi đưa vào hàng đợi bền vững. Sidecar không thể gửi tin trực tiếp hoặc ghi dữ liệu vào CRM.
 
-## Handoff invariant
+## Bất biến bàn giao (Handoff invariant)
 
 ```text
-AI_ASSISTED → handoff proposal → authorized assignment → HUMAN_CONTROL
+AI_ASSISTED → đề xuất bàn giao (handoff proposal) → phân công có thẩm quyền → HUMAN_CONTROL
 ```
 
-During `HUMAN_CONTROL`, all AI output is draft only. No automatic reassurance is sent after lock. A product-approved acknowledgement, if any, is separately approved/audited before transition. Human release back to AI is explicit and recorded.
+Trong trạng thái `HUMAN_CONTROL`, mọi đầu ra của AI chỉ là bản nháp. Tuyệt đối không gửi tin trấn an tự động sau khi đã khóa chuyển giao. Tin phản hồi được phê duyệt (nếu có) phải được duyệt/kiểm toán riêng biệt trước khi chuyển trạng thái. Việc con người bàn giao quyền kiểm soát lại cho AI phải được thực hiện tường minh và ghi nhận lại.
 
-## Internal-note boundary
+## Ranh giới ghi chú nội bộ (Internal-note boundary)
 
-A target note API allowlists only Deal/Request targets initially, loads object under authenticated permission, assigns attributable actor/system source, records conversation/evidence reference and writes structured advisory fields. It never accepts arbitrary `ContentType`, arbitrary object ID, anonymous ownership or unverified note content.
+API ghi chú mục tiêu ban đầu chỉ cho phép (allowlist) các đối tượng Deal/Request, nạp đối tượng theo đúng quyền hạn đã xác thực, gán nguồn tác nhân/hệ thống có thể quy trách nhiệm, ghi nhận tham chiếu hội thoại/bằng chứng và ghi các trường tư vấn có cấu trúc. Tuyệt đối không chấp nhận `ContentType` tùy ý, object ID tùy ý, quyền sở hữu ẩn danh hoặc nội dung ghi chú chưa được kiểm chứng.
 
-## Draft reply boundary
+## Ranh giới bản nháp câu trả lời (Draft reply boundary)
 
-Draft may use source-approved knowledge citations. It must not quote unsupported pricing/delivery/contract terms. Staff sees evidence, data scope and draft version, then manually edits/sends through existing or future authorized channel flow.
+Bản nháp có thể sử dụng các trích dẫn tri thức đã được phê duyệt từ nguồn. Tuyệt đối không được trích dẫn giá cả, điều khoản giao hàng hoặc hợp đồng không có căn cứ hỗ trợ. Nhân viên sẽ nhìn thấy bằng chứng, phạm vi dữ liệu và phiên bản nháp, sau đó tự chỉnh sửa/gửi thủ công qua luồng kênh được cấp phép hiện tại hoặc trong tương lai.
 
-## Required tests
+## Các bài test bắt buộc (Required tests)
 
-- duplicate channel event processed once;
-- invalid provider signature rejected;
-- cross-record/cross-department access denied;
-- HUMAN_CONTROL never auto-sends;
-- handoff assignment/release authorization;
-- internal note allowlist and audit;
-- provider/outbox failure has no duplicate external message;
-- prompt injection cannot select write/external tool.
+- Sự kiện kênh trùng lặp chỉ được xử lý đúng một lần;
+- Chữ ký nhà cung cấp không hợp lệ bị từ chối;
+- Từ chối truy cập chéo bản ghi / chéo phòng ban;
+- Trạng thái `HUMAN_CONTROL` không bao giờ tự động gửi tin;
+- Cấp quyền phân công / nhượng quyền kiểm soát khi bàn giao;
+- Danh sách cho phép và kiểm toán ghi chú nội bộ;
+- Sự cố nhà cung cấp / outbox không tạo ra tin nhắn bên ngoài bị gửi trùng lặp;
+- Tấn công Prompt Injection không thể kích hoạt các tool ghi dữ liệu hoặc tool gửi ra bên ngoài.
 
-## References
+## Tài liệu tham khảo (References)
 
-- [Handoff policy](../personas_and_use_cases.md#4-human-handoff-policy)
-- [Master sidecar boundary](../multi_agent_crm_upgrade_specification.md#32-ownership-rules)
+- [Chính sách bàn giao người thật (Handoff policy)](../personas_and_use_cases.md#4-human-handoff-policy)
+- [Ranh giới sidecar tổng thể (Master sidecar boundary)](../multi_agent_crm_upgrade_specification.md#32-ownership-rules)
