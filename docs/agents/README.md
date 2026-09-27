@@ -26,7 +26,7 @@ Django là nguồn chân lý nghiệp vụ (business truth). Sidecar không nắ
 |---|---|---|
 | Agent 0 policy/audit | TARGET | Chặn/ghi nhận đề xuất; không biến đổi dữ liệu nghiệp vụ |
 | Agent 1 run/sidecar coordinator | TARGET | Chế độ chạy bóng chỉ đọc (read-only shadow) |
-| Agent 2 knowledge | TARGET | Truy xuất cục bộ, trích dẫn nguồn, tập dữ liệu được phê duyệt |
+| Agent 2 knowledge | TARGET | Hệ thống GraphRAG-lite: truy xuất cục bộ, duyệt đồ thị 1–2 hop, trích dẫn nguồn |
 | Agent 3 operations | TARGET | Chỉ tạo đề xuất khử trùng lặp và workflow |
 | Agent 4 sales intelligence | TARGET | Chỉ đọc giải thích và khuyến nghị |
 | Agent 5 task capability | TARGET | Chỉ tạo bản nháp ghi chú/công việc (memo/task drafts) |
@@ -60,7 +60,7 @@ Django là nguồn chân lý nghiệp vụ (business truth). Sidecar không nắ
 
 - [Agent 0 — Chính sách (Policy)](agent_0_supervisor.md)
 - [Agent 1 — Điều phối (Coordinator)](agent_1_orchestrator.md)
-- [Agent 2 — Tri thức (Knowledge)](agent_2_graphrag_knowledge.md)
+- [Agent 2 — Tri thức GraphRAG-lite (Knowledge)](agent_2_graphrag_knowledge.md)
 - [Agent 3 — Vận hành (Operations)](agent_3_operations.md)
 - [Agent 4 — Trí tuệ bán hàng (Sales Intelligence)](agent_4_sales_intelligence.md)
 - [Agent 5 — Quản lý công việc (Task)](agent_5_task_management.md)
