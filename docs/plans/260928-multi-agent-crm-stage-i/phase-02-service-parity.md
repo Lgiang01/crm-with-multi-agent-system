@@ -1,11 +1,11 @@
-# Phase 02 — Tương đương Dịch vụ Nghiệp vụ (Domain Service Parity)
+# Phase 02 — Tính tương đương Dịch vụ Nghiệp vụ (Domain Service Parity)
 
-**Kết quả (Outcome):** Các luồng Admin và ngoài Admin dùng chung một tầng thao tác nghiệp vụ (domain operation) đã qua kiểm thử hành vi; chưa kích hoạt công cụ cho agent.
+**Kết quả đầu ra (Outcome):** Giao diện Django Admin và các luồng non-Admin dùng chung một tầng thao tác nghiệp vụ (domain operations) đã được đo kiểm đặc tính hoàn chỉnh; chưa kích hoạt các công cụ cho AI agent.
 
-- **Điều kiện tiên quyết (Prerequisite):** Hoàn thành Phase 01 trước mọi thao tác chuyển hướng phụ thuộc vào cơ chế khóa (locking) của PostgreSQL.
-- **Ranh giới (Boundary):** Tách bạch các thao tác Request/Deal/Task ra khỏi `ModelAdmin`; tầng service nhận thông tin chủ thể/ngữ cảnh được suy luận từ phía máy chủ (server-derived), tuyệt đối không nhận quyền hạn ngầm định.
-- **Nội dung công việc (Work):** Xây dựng ma trận lệnh/hiệu ứng tác động cho `save_model`, `save_related`, ý định từ form/nút bấm, quan hệ M2M/tệp đính kèm, thông báo, liên kết email và luồng dữ liệu ngoài Admin; viết bộ kiểm thử hành vi (characterisation tests) rồi lần lượt chuyển đổi từng lệnh.
-- **Chốt kiểm soát (Gate):** Vượt qua kiểm thử hồi quy Admin và ảnh chụp tương đương hành vi (parity snapshot); chuyển đổi trạng thái Deal tuyệt đối không tự suy diễn thanh toán; Task phải duy trì bất biến công việc cha/con (parent/subtask invariant).
-- **Cơ chế khôi phục (Rollback):** Chuyển các luồng gọi trở lại Admin cũ nếu phát hiện ma trận bị lệch; đảm bảo service không bị agent gọi trước khi vượt qua gate.
+- **Điều kiện tiên quyết (Prerequisite):** Hoàn thành Phase 01 trước bất kỳ thao tác chuyển đổi nào phụ thuộc vào cơ chế khóa bản ghi (locking) của PostgreSQL.
+- **Ranh giới kiến trúc (Boundary):** Bóc tách toàn bộ thao tác nghiệp vụ của Request (Yêu cầu), Deal (Thỏa thuận) và Task (Công việc) ra khỏi các lớp `ModelAdmin`; service nhận danh tính tác nhân (actor) và ngữ cảnh được suy ra từ phía máy chủ (server-derived), tuyệt đối không nhận quyền hạn ngầm định từ client.
+- **Khối lượng công việc (Work):** Xây dựng ma trận câu lệnh/tác động (command/effect matrix) chi tiết cho các phương thức `save_model`, `save_related`, các nút bấm/ý định trên biểu mẫu, quan hệ nhiều-nhiều (M2M)/tệp đính kèm, thông báo hệ thống, liên kết email và các cổng nạp dữ liệu non-Admin; viết bộ kiểm thử đo kiểm đặc tính (characterisation tests) rồi chuyển đổi từng câu lệnh một cách tuần tự.
+- **Cổng nghiệm thu (Gate):** Vượt qua toàn bộ bộ kiểm thử hồi quy của Django Admin và ảnh chụp đối chiếu tính tương đương (parity snapshot); thao tác chuyển đổi Deal tuyệt đối không tự động suy diễn việc thu tiền; thao tác Task phải bảo toàn nguyên vẹn tính bất biến của quan hệ công việc cha/con (parent/subtask).
+- **Cơ chế Rollback (Rollback):** Chuyển các điểm gọi (callers) quay lại các lớp Admin cũ nếu ma trận tác động bị sai lệch; bảo lưu tầng service mới và tuyệt đối không để AI agent gọi tới trước khi vượt qua cổng nghiệm thu.
 
-Tài liệu tham khảo: [Ranh giới Agent 3](../../agents/agent_3_operations.md).
+Tài liệu tham khảo: [Ranh giới kiến trúc Agent 3](../../agents/agent_3_operations.md).

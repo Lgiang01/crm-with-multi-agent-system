@@ -1,11 +1,11 @@
-# Phase 07 — Nền Tảng GraphRAG-lite (GraphRAG-lite Foundation)
+# Phase 07 — Nền tảng Tri thức GraphRAG-lite (GraphRAG-lite Foundation)
 
-**Kết quả (Outcome):** Truy xuất cục bộ có lọc ACL trên các nguồn được phê duyệt `help.Paragraph` và `crm.Product` kèm bằng chứng trích dẫn và cơ chế đóng an toàn khi lỗi (fail-closed).
+**Kết quả đầu ra (Outcome):** Thực hiện truy xuất cục bộ (local retrieval) có bộ lọc phân quyền (ACL) trên các nguồn dữ liệu hợp lệ gồm `help.Paragraph` và `crm.Product`, đảm bảo cung cấp bằng chứng có trích dẫn nguồn và tuân thủ cơ chế đóng an toàn (fail-closed).
 
-- **Điều kiện tiên quyết (Prerequisite):** Hoàn thành Phase 01, 03, 04.
-- **Ranh giới (Boundary):** Danh sách đen toàn cục (global denylist) của chỉ mục loại trừ tuyệt đối Deal, Payment, Contact, email/chat riêng tư, bản ghi cuộc gọi (transcript) và nhật ký kiểm toán thô. Django áp dụng ACL trước khi xếp hạng vector; sidecar chỉ nhận DTO bằng chứng.
-- **Nội dung công việc (Work):** Xây dựng manifest → phân đoạn/băm (chunk/hash) → thực thể/quan hệ staging → tạo vector embeddings → xác thực tính hợp lệ → nâng cấp con trỏ hoạt động bằng CAS (CAS active-pointer promotion); duyệt đồ thị 1–2 bước nhảy (hops); xác thực lại quyền truy cập và phiên bản nguồn tại thời điểm trả lời; phát sự kiện hủy hợp lệ khi thay đổi quyền xem hoặc nội dung.
-- **Chốt kiểm soát (Gate):** Vượt qua các bài kiểm thử: từ chối do thiếu ACL, loại trừ bản nháp/chưa xác thực, tính toàn vẹn của trích dẫn, thu hồi quyền nguồn dữ liệu, tranh chấp con trỏ hoạt động, khôi phục chỉ mục và bộ kiểm thử truy xuất chuẩn (golden retrieval tests).
-- **Cơ chế khôi phục (Rollback):** Trỏ phạm vi hoạt động về chỉ mục hợp lệ đã xác thực trước đó; tuyệt đối không xóa bằng chứng lượt chạy.
+- **Điều kiện tiên quyết (Prerequisite):** Hoàn thành Phase 01, Phase 03 và Phase 04.
+- **Ranh giới kiến trúc (Boundary):** Danh sách cấm toàn cục (global denylist) tuyệt đối loại trừ các bảng `Deal`, `Payment`, `Contact`, email/chat riêng tư, bản gỡ băng thoại và nhật ký kiểm toán thô. Django áp dụng bộ lọc ACL trước khi xếp hạng vector; sidecar chỉ nhận được DTO bằng chứng an toàn.
+- **Khối lượng công việc (Work):** Lập manifest nguồn → Phân đoạn và băm nội dung (chunk/hash) → Đưa thực thể và quan hệ vào vùng staging → Tạo vector embeddings → Kiểm định staging gate → Thăng cấp con trỏ active-pointer nguyên tử bằng cơ chế CAS; hỗ trợ duyệt đồ thị quan hệ 1–2 bước (1–2 hop traversal); tái thẩm định phiên bản nguồn và quyền truy cập tại thời điểm sinh câu trả lời; phát sự kiện vô hiệu hóa (invalidation event) ngay khi quyền hiển thị hoặc bản sửa đổi nguồn thay đổi.
+- **Cổng nghiệm thu (Gate):** Vượt qua toàn bộ các bài kiểm thử: chặn truy cập theo ACL, loại trừ 100% bản nháp (`draft=True`) và tài liệu chưa xác minh (`verification_required=True`), bảo toàn tính toàn vẹn của trích dẫn, thu hồi nguồn tức thì, ngăn chặn xung đột tranh chấp con trỏ active (pointer race), kiểm thử rollback chỉ mục và đạt chuẩn độ chính xác truy xuất mẫu (golden retrieval).
+- **Cơ chế Rollback (Rollback):** Trỏ phạm vi tri thức (`scope`) quay lại phiên bản chỉ mục hợp lệ trước đó; tuyệt đối không xóa bằng chứng của các lần chạy trước.
 
-Tài liệu tham khảo: [Agent 2 Tri thức GraphRAG-lite](../../agents/agent_2_graphrag_knowledge.md).
+Tài liệu tham khảo: [Đặc tả Hệ thống Tri thức Agent 2 GraphRAG-lite](../../agents/agent_2_graphrag_knowledge.md).

@@ -1,12 +1,12 @@
-# Phase 04 — Hợp đồng Sidecar LangGraph (LangGraph Sidecar Contract)
+# Phase 04 — Hợp đồng LangGraph Sidecar (LangGraph Sidecar Contract)
 
-**Kết quả (Outcome):** Sidecar thực thi graph để đọc và đề xuất (read/proposal), tuyệt đối không kết nối trực tiếp đến CRM DB/ORM/ModelAdmin.
+**Kết quả đầu ra (Outcome):** Sidecar thực thi các đồ thị đọc dữ liệu và lập đề xuất (graph read/proposal) một cách an toàn, hoàn toàn không kết nối tới cơ sở dữ liệu CRM, không sử dụng Django ORM hay `ModelAdmin`.
 
 - **Điều kiện tiên quyết (Prerequisite):** Hoàn thành Phase 03.
-- **Ranh giới (Boundary):** Django gửi DTO có phiên bản và đã được khử PII với `thread_id = AgentRun UUID`; sidecar chỉ trả về kết quả/đề xuất tuân thủ nghiêm ngặt schema. Định tuyến năng lực (capability route) dựa trên danh sách cho phép (allowlist) do Django cung cấp.
-- **Nội dung công việc (Work):** Xác thực dịch vụ có gắn đối tượng sử dụng (audience-bound), có thời hạn và chống tấn công phát lại (replay-resistant); bộ điều hợp nhà cung cấp LLM; từ chối các trường lạ trong DTO; kho lưu trữ checkpoint riêng biệt với quyền hạn tối thiểu; chính sách lưu trữ dữ liệu (retention); danh sách cho phép luồng mạng ra của nhà cung cấp; phân loại sự cố (crash classification).
-- **Cấu trúc đồ thị (Graph):** Đồ thị `StateGraph` phẳng: route → knowledge/operations/sales → submit proposal → wait human → render. Tuyệt đối không dùng node supervisor, swarm hay node tự thực thi công cụ.
-- **Chốt kiểm soát (Gate):** Vượt qua các bài kiểm thử: thu hồi chứng thực, chặn luồng ra ngoài không hợp lệ, khử thông tin PII, từ chối schema cũ, xác nhận không có kết nối CRM DB, phục hồi sau sự cố; hàm `interrupt()` chỉ được gọi sau khi Django đã lưu trữ đề xuất hành động bền vững.
-- **Cơ chế khôi phục (Rollback):** Vô hiệu hóa phiên bản phát hành/đường dẫn client; checkpoint không thể tự ý phát lại các thao tác thay đổi dữ liệu (mutation).
+- **Ranh giới kiến trúc (Boundary):** Django gửi sang sidecar các đối tượng truyền dữ liệu (DTO) đã khử dữ liệu cá nhân (PII redacted), có quản lý phiên bản và mang mã định danh luồng `thread_id = AgentRun UUID`; sidecar chỉ trả về các kết quả hoặc đề xuất tuân thủ schema nghiêm ngặt. Tuyến điều hướng năng lực (capability route) bắt buộc phải nằm trong danh sách trắng (allowlist) do Django cấp quyền.
+- **Khối lượng công việc (Work):** Xác thực dịch vụ có giới hạn phạm vi người nhận (audience-bound), có thời hạn hết hạn và chống phát lại (replay-resistant); xây dựng bộ chuyển đổi kết nối nhà cung cấp LLM (provider adapter); từ chối ngay lập tức các DTO chứa trường lạ không xác định; tách biệt kho lưu trữ checkpoint đặc quyền tối thiểu; quy định thời gian lưu trữ dữ liệu; thiết lập danh sách trắng các kết nối ra ngoài (egress allowlist); phân loại các trường hợp sự cố sập hệ thống (crash classification).
+- **Cấu trúc Đồ thị (Graph Architecture):** Đồ thị `StateGraph` phẳng: định tuyến (route) → tri thức (knowledge) / vận hành (operations) / bán hàng (sales) → gửi đề xuất (submit proposal) → chờ con người duyệt (wait human) → hiển thị kết quả (render). Tuyệt đối không sử dụng mô hình supervisor lồng nhau, bầy đàn (swarm) hoặc node thực thi công cụ trực tiếp.
+- **Cổng nghiệm thu (Gate):** Vượt qua toàn bộ kiểm thử: thu hồi chứng thư bảo mật, chặn kết nối ra ngoài trái phép, khử PII, từ chối schema cũ, kiểm chứng không thể truy cập CRM DB, và tự khôi phục sau sự cố; chỉ gọi lệnh ngắt `interrupt()` sau khi Django đã lưu bền vững đề xuất vào cơ sở dữ liệu.
+- **Cơ chế Rollback (Rollback):** Vô hiệu hóa phiên bản phát hành hoặc chặn tuyến client; checkpoint tuyệt đối không được phép phát lại các thao tác thay đổi dữ liệu (mutation).
 
-Tài liệu tham khảo: [Hướng dẫn thực thi LangGraph](../../langgraph_sidecar_execution.md).
+Tài liệu tham khảo: [Hướng dẫn thực thi LangGraph Sidecar](../../langgraph_sidecar_execution.md).

@@ -1,11 +1,11 @@
-# Phase 06 — Không Gian Làm Việc Nhân Sự Chỉ Đọc (Read-Only Staff Workspace)
+# Phase 06 — Không gian làm việc Chỉ đọc cho Nhân viên (Read-Only Staff Workspace)
 
-**Kết quả (Outcome):** Nhân sự nhìn thấy kết quả đọc/bản nháp/đề xuất trong giao diện xem xét nội bộ; tuyệt đối chưa có tính năng gửi ra bên ngoài.
+**Kết quả đầu ra (Outcome):** Nhân viên nội bộ có thể xem kết quả đọc dữ liệu, bản thảo và các đề xuất hành động trên giao diện đánh giá nội bộ; chưa kích hoạt tính năng gửi dữ liệu ra bên ngoài hệ thống (external send).
 
-- **Điều kiện tiên quyết (Prerequisite):** Hoàn thành Phase 03–05.
-- **Ranh giới (Boundary):** Django kiểm tra lại phạm vi chủ thể/đối tượng; dữ liệu đầu ra của sidecar chỉ hiển thị thuần túy cho đến khi luồng phê duyệt chấp thuận.
-- **Nội dung công việc (Work):** Xây dựng giao diện Admin/BFF tối thiểu để hiển thị trạng thái lượt chạy, bằng chứng, trích dẫn, phiên bản phát hành, phán quyết chính sách và nhật ký kiểm toán cuối; đánh giá chạy ngầm (shadow evaluation) dựa trên bộ dữ liệu mẫu (fixtures) đã phê duyệt; chỉ ghi nhận bản ghi bàn giao cho con người (human handoff record).
-- **Chốt kiểm soát (Gate):** Vượt qua kiểm thử UI về ACL/khử PII, từ chối đề xuất không ghi dữ liệu, bàn giao nhân sự khóa tự động xuất kết quả, xác thực trình duyệt và kiểm thử tắt chế độ chạy ngầm.
-- **Cơ chế khôi phục (Rollback):** Vô hiệu hóa giao diện xem/phiên bản phát hành mà không cần khôi phục dữ liệu nghiệp vụ.
+- **Điều kiện tiên quyết (Prerequisite):** Hoàn thành Phase 03, Phase 04 và Phase 05.
+- **Ranh giới kiến trúc (Boundary):** Django kiểm tra lại quyền hạn của tác nhân và phạm vi đối tượng trước khi hiển thị; dữ liệu đầu ra từ sidecar hoàn toàn chỉ dùng để hiển thị cho đến khi được chấp thuận thông qua đường dẫn phê duyệt chính thức.
+- **Khối lượng công việc (Work):** Xây dựng giao diện tối giản trên Django Admin hoặc BFF để theo dõi trạng thái lượt chạy (`run status`), bằng chứng kiểm chứng, trích dẫn tri thức, phiên bản phát hành, phán quyết chính sách và nhật ký kiểm toán cuối cùng; thực hiện đánh giá chạy bóng (shadow evaluation) dựa trên các bộ dữ liệu mẫu (fixtures) đã được phê duyệt; chỉ ghi nhận các trường hợp chuyển tiếp cho con người xử lý (human handoff).
+- **Cổng nghiệm thu (Gate):** Vượt qua các bài kiểm thử giao diện về ACL và khử dữ liệu cá nhân (PII redaction); thao tác từ chối đảm bảo không ghi DB; khi chuyển giao cho con người thì phải khóa chức năng tự động xuất kết quả; hoàn tất xác minh trên trình duyệt và kiểm thử việc tắt tính năng chạy bóng thành công.
+- **Cơ chế Rollback (Rollback):** Vô hiệu hóa giao diện hiển thị hoặc tính năng phát hành mà không làm ảnh hưởng hay phải khôi phục dữ liệu nghiệp vụ CRM.
 
-Tài liệu tham khảo: [Bất biến bàn giao Agent 6](../../agents/agent_6_omnichannel_copilot.md).
+Tài liệu tham khảo: [Tính bất biến khi bàn giao của Agent 6](../../agents/agent_6_omnichannel_copilot.md).

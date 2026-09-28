@@ -1,11 +1,11 @@
-# Phase 09 — Chỉ Dẫn Bán Hàng Có Trích Dẫn (Cited Sales Guidance)
+# Phase 09 — Hướng dẫn Bán hàng có Trích dẫn (Cited Sales Guidance)
 
-**Kết quả (Outcome):** Agent 2 và Agent 4 tạo ra các chỉ dẫn sản phẩm/chính sách và bản nháp bán hàng chỉ đọc, có đầy đủ nguồn gốc trích dẫn, phiên bản tài liệu và yếu tố cấu thành (citation/revision/factor provenance).
+**Kết quả đầu ra (Outcome):** Agent 2 (Knowledge) và Agent 4 (Sales Intelligence) phối hợp tạo hướng dẫn chính sách / sản phẩm và bản thảo bán hàng chỉ đọc, có nguồn gốc trích dẫn, mã sửa đổi và bằng chứng rõ ràng (provenance).
 
-- **Điều kiện tiên quyết (Prerequisite):** Hoàn thành Phase 06–07.
-- **Ranh giới (Boundary):** Sidecar bán hàng tuyệt đối không nhìn thấy Lead/Deal ngoài thẩm quyền, không tự ý ghi đè giai đoạn (stage), giá trị (amount), xác suất (probability) hoặc bước tiếp theo (`next_step`). Câu trả lời tri thức nếu thiếu bằng chứng bắt buộc phải trả về `NO_RELEVANT_KNOWLEDGE` hoặc kích hoạt bàn giao nhân sự (handoff).
-- **Nội dung công việc (Work):** Tiếp nhận DTO bằng chứng từ Agent 2; hiển thị các trích dẫn an toàn, phiên bản chỉ mục/nguồn tài liệu, dấu thời gian đặc trưng, mức độ tin cậy/trạng thái chưa rõ, tỷ trọng đóng góp của từng yếu tố và lưu ý bắt buộc con người xem xét lại.
-- **Chốt kiểm soát (Gate):** Vượt qua các bài kiểm thử: tính hợp lệ và độ mới của quyền truy cập trích dẫn, xử lý khi thiếu bằng chứng, tính đầy đủ của nguồn gốc dữ liệu, xử lý lỗ hổng dữ liệu/cấm ngụy tạo độ tin cậy ảo, khử thông tin PII và kiểm thử hồi quy chế độ chỉ đọc.
-- **Cơ chế khôi phục (Rollback):** Vô hiệu hóa phiên bản phát hành chỉ dẫn bán hàng; lưu giữ nhật ký kiểm toán lượt đọc, tuyệt đối không tạo biến động dữ liệu CRM.
+- **Điều kiện tiên quyết (Prerequisite):** Hoàn thành Phase 06 và Phase 07.
+- **Ranh giới kiến trúc (Boundary):** Sidecar của Sales tuyệt đối không bao giờ được nhìn thấy Lead hoặc Deal ngoài phạm vi phân quyền, và không được tự ý ghi giai đoạn (stage), số tiền (amount), xác suất (probability) hay bước tiếp theo (`next_step`). Khi câu trả lời tri thức thiếu bằng chứng bảo chứng, hệ thống bắt buộc phải trả về `NO_RELEVANT_KNOWLEDGE` hoặc yêu cầu chuyển tiếp chuyên viên (human handoff).
+- **Khối lượng công việc (Work):** Xử lý DTO bằng chứng từ Agent 2; hiển thị các trích dẫn an toàn, mã sửa đổi chỉ mục/nguồn, dấu thời gian đặc trưng, trạng thái độ tin cậy/chưa xác định, tỷ trọng đóng góp của các yếu tố (factor contribution) và thông báo yêu cầu con người kiểm tra.
+- **Cổng nghiệm thu (Gate):** Vượt qua toàn bộ kiểm thử: kiểm tra quyền truy cập và tính cập nhật của trích dẫn, xử lý đúng khi thiếu bằng chứng, tính đầy đủ của nguồn gốc dữ liệu, không bịa đặt độ tin cậy khi có khoảng trống dữ liệu (data-gap / no fabricated confidence), khử PII và kiểm tra hồi quy chế độ chỉ đọc.
+- **Cơ chế Rollback (Rollback):** Vô hiệu hóa tính năng phát hành hướng dẫn bán hàng; bảo lưu nhật ký kiểm toán lượt đọc và tuyệt đối không tạo ra bất kỳ đột biến thay đổi dữ liệu nào trên CRM.
 
-Tài liệu tham khảo: [Agent 4 Trí tuệ Bán hàng](../../agents/agent_4_sales_intelligence.md).
+Tài liệu tham khảo: [Đặc tả Trí tuệ Bán hàng Agent 4](../../agents/agent_4_sales_intelligence.md).
