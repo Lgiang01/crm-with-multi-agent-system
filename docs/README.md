@@ -53,7 +53,9 @@ Google Gemini API
 | [agents/README.md](agents/README.md) | Capability topology, phase và shared invariants của 9 Agent |
 | [agents/agent_0_supervisor.md](agents/agent_0_supervisor.md) | TARGET policy/audit control plane |
 | [agents/agent_1_orchestrator.md](agents/agent_1_orchestrator.md) | TARGET ingress, sidecar orchestration, approval/resume |
+| [langgraph_sidecar_execution.md](langgraph_sidecar_execution.md) | TARGET StateGraph, checkpoint, approval/resume và Agent 0–8 capability boundary |
 | [agents/agent_2_graphrag_knowledge.md](agents/agent_2_graphrag_knowledge.md) | TARGET GraphRAG-lite/index lifecycle |
+| [plans/README.md](plans/README.md) | Canonical versioned phase packets và release evidence |
 | [agents/agent_3_operations.md](agents/agent_3_operations.md) | TARGET Request/Deal/NLQ capability |
 | [agents/agent_4_sales_intelligence.md](agents/agent_4_sales_intelligence.md) | TARGET scoring/NBA capability |
 | [agents/agent_5_task_management.md](agents/agent_5_task_management.md) | TARGET memo/task/workload capability |
@@ -77,24 +79,24 @@ Toàn bộ tài liệu kỹ thuật, hướng dẫn vận hành và cẩm nang t
 | [core-crm/django-crm_memo_features.md](core-crm/django-crm_memo_features.md) | Chi tiết phân hệ Tờ trình nội bộ (Office Memos) & Nghị quyết (Resolutions) |
 | [core-crm/django-crm_analytics_app_overview.md](core-crm/django-crm_analytics_app_overview.md) | Chi tiết phân hệ Báo cáo thống kê, Phễu chuyển đổi & Ảnh chụp doanh thu định kỳ |
 
-## Delivery order
+## Thứ tự bàn giao (Delivery order)
 
-1. PostgreSQL rehearsal, writer fence, backup/restore proof and controlled cutover.
-2. Service extraction with full Admin/non-Admin command parity.
-3. Django control plane, sidecar security and Admin governance approval.
-4. Read-only SPA/BFF, local knowledge foundation, then Operator/Sales/Chief/Executive feature slices.
-5. Human handoff, then one bounded internal action after release gates pass.
-6. Marketing, VoIP and global knowledge only under separately approved deferred plans.
+1. Diễn tập PostgreSQL, rào chắn dừng ghi (writer fence), bằng chứng sao lưu/phục hồi và chuyển đổi có kiểm soát.
+2. Bóc tách service với sự tương đương đầy đủ giữa lệnh Admin và ngoài Admin.
+3. Tầng điều khiển Django control plane, bảo mật sidecar và giao diện phê duyệt quản trị Admin.
+4. Giao diện SPA/BFF chỉ đọc, nền tảng tri thức cục bộ, sau đó là các lát cắt tính năng cho Vận hành/Kinh doanh/Trưởng bộ phận/Lãnh đạo.
+5. Bàn giao cho nhân sự (Human handoff), sau đó là một hành động nội bộ có giới hạn sau khi vượt qua các release gates.
+6. Marketing, VoIP và tri thức toàn cục chỉ được triển khai theo các kế hoạch riêng biệt đã được phê duyệt hoãn lại.
 
-## Published delivery status
+## Trạng thái bàn giao đã xuất bản
 
-Trang public status tách khỏi design docs: [docs/site/ai-delivery-status.md](site/ai-delivery-status.md). Nó phải được cập nhật chỉ sau khi code/migration/test evidence tồn tại.
+Trang trạng thái công khai tách biệt khỏi tài liệu thiết kế: [docs/site/ai-delivery-status.md](site/ai-delivery-status.md). Trang này chỉ được cập nhật khi đã có bằng chứng thực tế về mã nguồn/migration/kiểm thử.
 
-## Non-negotiable gates
+## Các chốt chặn bất khả xâm phạm (Non-negotiable gates)
 
-- Cross-department authorization denied.
-- Duplicate webhook/tool invocation does not repeat write.
-- Approval reject/resume is atomic and auditable.
-- External message stays draft until authorized send.
-- No PII in logs, metrics, prompts beyond approved minimal context.
-- Database restore rehearsal succeeds before customer data automation.
+- Từ chối phân quyền chéo giữa các phòng ban.
+- Sự kiện webhook/lời gọi công cụ trùng lặp không được phép thực hiện ghi dữ liệu lần hai.
+- Thao tác từ chối/tiếp tục phê duyệt phải có tính nguyên tử và có khả năng kiểm toán đầy đủ.
+- Tin nhắn gửi ra bên ngoài luôn ở trạng thái bản nháp cho đến khi được con người phê duyệt gửi đi.
+- Tuyệt đối không để lộ PII trong logs, metrics, prompts vượt quá ngữ cảnh tối thiểu được cấp phép.
+- Diễn tập phục hồi cơ sở dữ liệu phải thành công trước khi áp dụng bất kỳ tự động hóa nào lên dữ liệu khách hàng.

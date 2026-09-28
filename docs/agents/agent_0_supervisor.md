@@ -8,6 +8,10 @@
 
 Một service trên control-plane của Django quyết định xem đề xuất do server tạo ra bị chặn (`BLOCKED`), yêu cầu phê duyệt (`REQUIRE_APPROVAL`), hay được phép thực thi trong một danh sách cho phép (allowlist) hẹp. Đây là mã nguồn tiền định (deterministic code) thuần túy; đầu ra của LLM không thể tự cấp quyền thực thi.
 
+## Vai trò với LangGraph và GraphRAG
+
+Agent 0 nằm ngoài LangGraph, chạy như service chính sách Python tiền định trong Django. Nó không route graph hay sinh câu trả lời. Khi proposal dùng bằng chứng GraphRAG, Agent 0 chỉ xét citation ID, source revision, index run, quyền truy cập và release/tool version đã được Django xác thực; không tin `risk`, actor hay evidence scope do sidecar/client tự khai.
+
 ## Đầu vào và các nguồn đáng tin cậy (Inputs and trusted sources)
 
 | Đầu vào (Input) | Nguồn đáng tin cậy (Trusted source) |

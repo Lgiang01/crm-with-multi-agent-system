@@ -12,6 +12,10 @@
 - Cơ chế hủy đăng ký (Unsubscribe) đặt `MassContact.massmail=False` và người nhận `massmail=False`: `massmail/views/unsubscribes.py:7`.
 - Mailing Admin kiểm soát việc tạo/cấu hình: `massmail/site/mailingoutadmin.py:63`.
 
+## Vai trò LangGraph
+
+Agent 8 là node deferred chỉ tạo audience criteria/copy draft. Django tải segment trong scope và suppression state hiện hữu; sidecar không nhận recipient list/raw PII, không chọn SMTP account, không dispatch campaign hay thay pacing. Bất kỳ campaign proposal nào phải tạo immutable approval snapshot ngoài graph và vô hiệu khi content/segment thay đổi.
+
 ## Phạm vi mục tiêu ban đầu (Initial target scope)
 
 AI chỉ có thể đề xuất tiêu chí tệp đối tượng (audience criteria) và bản nháp nội dung (copy drafts). AI không thể tạo/gửi chiến dịch, chọn tài khoản SMTP, thay đổi nhịp độ gửi (pacing), sửa đổi nội dung đã duyệt hoặc ghi đè trạng thái hủy đăng ký/chặn gửi (suppression).
@@ -51,5 +55,6 @@ Chấm điểm spam, theo dõi mở/nhấp link, giới hạn theo giờ, tỷ l
 
 ## Tài liệu tham khảo (References)
 
+- [Hướng dẫn LangGraph sidecar](../langgraph_sidecar_execution.md)
 - [Luồng Massmail HIỆN TRẠNG (Massmail AS-IS flow)](../modules_and_dataflows.md#54-massmail)
 - [Ma trận chính sách (Policy matrix)](../personas_and_use_cases.md#3-use-case-matrix)

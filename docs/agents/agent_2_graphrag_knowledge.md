@@ -157,7 +157,17 @@ Chỉ mục mới chuyển sang phục vụ (ACTIVE) — Slot cũ chuyển sang 
 
 ---
 
-## 6. Quy trình Truy xuất Lai 4 Bước (4-Step Hybrid Retrieval Flow)
+## 6. Hợp đồng với LangGraph sidecar (Sidecar contract)
+
+Agent 2 là node `knowledge` của graph; nó không tự tải CRM ORM từ sidecar. Django xác thực actor và tạo query DTO gồm `run_id`, scope/access labels server-derived, query đã làm sạch, active index run và deadline. Retrieval trả một trong ba kết quả schema-versioned:
+
+- `GROUNDED_ANSWER_CONTEXT`: citations/safe snippets/graph paths đã revalidate;
+- `NO_RELEVANT_KNOWLEDGE`: không đủ evidence, không có câu trả lời suy đoán;
+- `HANDOFF_REQUIRED`: scope hoặc freshness cần chuyên viên xử lý.
+
+Mỗi citation mang `source_id`, `source_revision`, `index_run_id`, `graph_path`, `verified_at` và safe snippet. Sidecar chỉ tổng hợp từ DTO này. Khi visibility/revision/source bị thu hồi, Django tạo invalidation event; retrieval kiểm active pointer và source revision lại trước response, không đợi graph checkpoint hết hạn.
+
+## 7. Quy trình Truy xuất Lai 4 Bước (4-Step Hybrid Retrieval Flow)
 
 Khi một tác nhân (Sales, Operator, hoặc Copilot) đưa ra câu hỏi, Agent 2 xử lý truy xuất theo đúng 4 bước cô lập:
 
@@ -203,7 +213,7 @@ Yêu cầu truy vấn từ Tác nhân (Query + Actor Context)
 
 ---
 
-## 7. Hợp đồng Trích dẫn & Cơ chế Đóng An toàn (Citation & Fail-Closed)
+## 8. Hợp đồng Trích dẫn & Cơ chế Đóng An toàn (Citation & Fail-Closed)
 
 ### 7.1 Cấu trúc DTO của Trích dẫn (Citation Schema)
 Mỗi trích dẫn trả về cho LLM Sidecar và giao diện người dùng phải tuân thủ schema bất biến:
@@ -227,7 +237,7 @@ Mỗi trích dẫn trả về cho LLM Sidecar và giao diện người dùng ph�
 
 ---
 
-## 8. Các Kịch bản Kiểm thử Bắt buộc (Required Tests & Quality Gates)
+## 9. Các Kịch bản Kiểm thử Bắt buộc (Required Tests & Quality Gates)
 
 Một giai đoạn triển khai GraphRAG chỉ được coi là hoàn tất khi vượt qua toàn bộ các bài test độc lập:
 
@@ -249,9 +259,10 @@ Một giai đoạn triển khai GraphRAG chỉ được coi là hoàn tất khi 
 
 ---
 
-## 9. Tài liệu Tham khảo (References)
+## 10. Tài liệu Tham khảo (References)
 
 - [Mục tiêu GraphRAG tổng thể (Master GraphRAG target)](../multi_agent_crm_upgrade_specification.md#6-graphrag-lite-target)
-- [Đặc tả chi tiết Phase 07 (Phase 07 Knowledge Foundation)](../../plans/260926-multi-agent-crm-unified-execution/phase-07-knowledge-foundation.md)
+- [Hướng dẫn LangGraph sidecar](../langgraph_sidecar_execution.md)
+- [Đặc tả chi tiết Phase 07 (GraphRAG Foundation)](../plans/260928-multi-agent-crm-stage-i/phase-07-graphrag-foundation.md)
 - [Trạng thái bàn giao tri thức (Knowledge delivery status)](../site/ai-delivery-status.md)
 - [Tô-pô năng lực Agent (Capability topology)](README.md)

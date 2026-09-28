@@ -10,6 +10,10 @@
 - Webhook tra cứu Contact/Lead liên kết với số điện thoại và Deal đang hoạt động, sau đó có thể nối văn bản kết thúc cuộc gọi vào workflow của Deal: `voip/views/voipwebhook.py:30`.
 - Cơ chế bảo vệ chống phát lại / lũy nghiệm (idempotency) cho sự kiện webhook hiện chưa được thiết lập.
 
+## Vai trò LangGraph
+
+Agent 7 là node deferred Phase 3B. Nếu được bật, Django xác thực event/provider replay key và actor/record scope trước khi sidecar nhận transcript reference hoặc safe excerpt. Node chỉ trả screen-data/insight/note proposal có provenance; không gọi điện, lấy recording URL, đổi Deal/Request hay tạo ticket. Transcript/call insight không được lưu raw trong checkpoint.
+
 ## Thiết kế Phase 3B MỤC TIÊU (TARGET Phase 3B design)
 
 ```text
@@ -51,5 +55,6 @@ Model/nhà cung cấp, chất lượng nhận dạng tiếng Việt, tách ngư�
 
 ## Tài liệu tham khảo (References)
 
-- [Webhook hiện tại (Existing webhook)](../../voip/views/voipwebhook.py)
+- [Hướng dẫn LangGraph sidecar](../langgraph_sidecar_execution.md)
+- Webhook hiện tại (Existing webhook): `voip/views/voipwebhook.py`.
 - [Trạng thái bàn giao (Delivery status)](../site/ai-delivery-status.md)

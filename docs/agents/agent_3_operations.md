@@ -11,6 +11,10 @@
 - Các tác dụng phụ khi chuyển giai đoạn/đóng Deal: `crm/site/dealadmin.py:419`.
 - Các model Analytics đóng vai trò proxy: `analytics/models.py:32`.
 
+## Vai trò LangGraph
+
+Agent 3 là node `operations` của sidecar. Nó chỉ nhận context/evidence đã được Django giới hạn và trả proposal schema-valid; không tự route tool, gọi ORM/SQL/ModelAdmin hay mutation. Mọi proposal dùng `tool_call_id`, release/tool version, target reference và evidence reference do server xác thực. `interrupt()` chỉ có thể chờ sau khi Django đã lưu proposal và policy yêu cầu approval.
+
 ## Ranh giới bàn giao (Delivery boundary)
 
 Trước khi thực hiện bất kỳ thao tác thay đổi dữ liệu nào từ agent, cần bóc tách các domain service ra khỏi code Admin trong khi vẫn bảo toàn hành vi hiện tại thông qua các bài test hồi quy (regression tests). Cả Admin và agent trong tương lai phải cùng gọi chung một thao tác nghiệp vụ đã được kiểm thử. Tuyệt đối không để agent/sidecar gọi trực tiếp ModelAdmin, ORM hay câu lệnh SQL thô.
@@ -50,4 +54,6 @@ LLM chỉ trả về một kế hoạch truy vấn (query plan) bị giới hạ
 ## Tài liệu tham khảo (References)
 
 - [Các luồng AS-IS và TARGET (AS-IS/TARGET flows)](../modules_and_dataflows.md)
+- [Hướng dẫn LangGraph sidecar](../langgraph_sidecar_execution.md)
+- [Phase 08 Operations proposals](../plans/260928-multi-agent-crm-stage-i/phase-08-operations-proposals.md)
 - [Chính sách (Policy)](agent_0_supervisor.md)

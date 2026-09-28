@@ -41,7 +41,13 @@ Lỗi timeout không thể chứng minh thao tác ghi có được commit hay kh
 
 ## Ranh giới LangGraph (LangGraph boundary)
 
-LangGraph là cơ chế thực thi tùy chọn bên trong sidecar. Nếu sử dụng `interrupt()`, hãy biên dịch graph với checkpointer bền vững đã được ghi nhận trong tài liệu, ánh xạ `thread_id = AgentRun UUID`, khởi tạo backend trước khi dùng, thiết lập thời gian lưu trữ (retention), và chọn ghi dữ liệu bền vững trước khi phê duyệt. Checkpoint không phải là nguồn chân lý nghiệp vụ; trạng thái, đề xuất và sổ cái thực thi trên Django mới là nguồn chân lý.
+LangGraph là runtime sidecar, không phải supervisor của Django. Stage I dùng một `StateGraph` phẳng với capability do Agent 1 allowlist: `knowledge` (Agent 2), `operations` (Agent 3) hoặc `sales` (Agent 4). Agent 0 policy và Agent 1 ingress/run ownership nằm ngoài graph; graph không tự chọn agent/tool và không có node CRM execution.
+
+Sidecar nhận `run_id`, `thread_id = AgentRun UUID`, capability, release/tool version, context đã làm sạch, evidence DTO và deadline. Nó chỉ trả read result, draft, proposal, handoff request hoặc lỗi schema-valid. Django kiểm schema/version/tool, lưu proposal, rồi mới gọi policy. Mọi field lạ, release cũ, tool cấm hoặc context chưa làm sạch đều bị từ chối.
+
+Nếu dùng `interrupt()`, graph phải compile với checkpointer bền vững, backend được setup trước, least-privilege state store tách CRM DB và retention được ghi nhận. Pause chỉ xảy ra sau khi proposal đã được Django lưu bền vững. Resume endpoint phải lock/claim proposal và chạy domain service trước; sau đó mới gọi `Command(resume=terminal_result)`. `interrupt()` chạy lại node khi resume nên node pause không được tạo proposal, gửi request hay tạo tác dụng phụ trước interrupt.
+
+Checkpoint không phải nguồn chân lý nghiệp vụ; `AgentRun`, `ActionProposal`, `PolicyDecision` và ledger Django mới là nguồn chân lý. Crash sau proposal chỉ truy vấn Django theo run/proposal ID; timeout sau write thành `NEEDS_ATTENTION`, không retry mù.
 
 ## Các route ban đầu (Initial routes)
 
@@ -68,4 +74,6 @@ Các kết nối tiếp nhận từ bên ngoài và tự động hóa hướng t
 ## Tài liệu tham khảo (References)
 
 - [Vòng đời tổng thể (Master lifecycle)](../multi_agent_crm_upgrade_specification.md#41-lifecycle)
+- [Hướng dẫn LangGraph sidecar](../langgraph_sidecar_execution.md)
+- [Agent 2 GraphRAG-lite](agent_2_graphrag_knowledge.md)
 - [Engine chính sách (Policy engine)](agent_0_supervisor.md)

@@ -1,66 +1,77 @@
 site_name: CRM with Multi-Agent AI System
-
-# Set the site URL by using a Read the Docs environment variable:
-# https://docs.readthedocs.io/en/stable/reference/environment-variables.html
 site_url: !ENV READTHEDOCS_CANONICAL_URL
-
-site_description: 'Django CRM with planned multi-agent AI modernization documentation and delivery status.'
+site_description: 'Đặc tả hành vi Django CRM và kiến trúc multi-agent, chốt kiểm soát bàn giao LangGraph và GraphRAG.'
 repo_url: https://github.com/NotJimmy97/crm-with-multi-agent-system
 repo_name: crm-with-multi-agent-system
 site_author: Jimmy
 
-docs_dir: 'docs/site'
+docs_dir: docs
 
 nav:
-  - Trang chủ: index.md
-  - Trạng thái hiện đại hóa AI: ai-delivery-status.md
+  - Trang chủ: README.md
+  - Trạng thái hiện đại hóa AI: site/ai-delivery-status.md
+  - Kiến trúc Multi-Agent:
+      - Tổng quan kỹ thuật: README.md
+      - Đặc tả tổng thể (Master specification): multi_agent_crm_upgrade_specification.md
+      - Phân hệ modules và luồng dữ liệu: modules_and_dataflows.md
+      - Personas và kịch bản sử dụng: personas_and_use_cases.md
+      - Thực thi sidecar LangGraph: langgraph_sidecar_execution.md
+      - Lộ trình thực thi (Roadmap): feature-execution-roadmap.md
+  - Năng lực 9 Agent:
+      - Tô-pô Agent 0–8: agents/README.md
+      - Agent 0 — Giám sát & Chính sách: agents/agent_0_supervisor.md
+      - Agent 1 — Điều phối hệ thống: agents/agent_1_orchestrator.md
+      - Agent 2 — Tri thức GraphRAG-lite: agents/agent_2_graphrag_knowledge.md
+      - Agent 3 — Vận hành nghiệp vụ: agents/agent_3_operations.md
+      - Agent 4 — Trí tuệ bán hàng: agents/agent_4_sales_intelligence.md
+      - Agent 5 — Quản lý công việc: agents/agent_5_task_management.md
+      - Agent 6 — Trợ lý đa kênh & Bàn giao: agents/agent_6_omnichannel_copilot.md
+      - Agent 7 — Tổng đài thoại VoIP: agents/agent_7_voip_telephony.md
+      - Agent 8 — Tiếp thị & Marketing: agents/agent_8_marketing.md
+  - Kế hoạch chuẩn tắc Giai đoạn I (Stage I):
+      - Tổng quan Phase 01–10: plans/260928-multi-agent-crm-stage-i/plan.md
+      - Phase 01 — Phục hồi PostgreSQL: plans/260928-multi-agent-crm-stage-i/phase-01-postgresql-recovery.md
+      - Phase 02 — Tương đương dịch vụ: plans/260928-multi-agent-crm-stage-i/phase-02-service-parity.md
+      - Phase 03 — Tầng điều khiển Django: plans/260928-multi-agent-crm-stage-i/phase-03-control-plane.md
+      - Phase 04 — Sidecar LangGraph: plans/260928-multi-agent-crm-stage-i/phase-04-langgraph-sidecar.md
+      - Phase 05 — Phê duyệt và đối soát: plans/260928-multi-agent-crm-stage-i/phase-05-approval-reconciliation.md
+      - Phase 06 — Không gian làm việc chỉ đọc: plans/260928-multi-agent-crm-stage-i/phase-06-readonly-workspace.md
+      - Phase 07 — Nền tảng GraphRAG-lite: plans/260928-multi-agent-crm-stage-i/phase-07-graphrag-foundation.md
+      - Phase 08 — Đề xuất vận hành: plans/260928-multi-agent-crm-stage-i/phase-08-operations-proposals.md
+      - Phase 09 — Chỉ dẫn bán hàng có trích dẫn: plans/260928-multi-agent-crm-stage-i/phase-09-cited-sales-guidance.md
+      - Phase 10 — Đề xuất Deal có giải trình: plans/260928-multi-agent-crm-stage-i/phase-10-deal-proposals.md
   - Cài đặt và cấu hình:
-    - Cài đặt phần mềm CRM: installation.md
-    - Cấu hình thiết lập Django CRM: django_crm_settings.md
-    - Khởi chạy máy chủ CRM: start_crm.md
-    - Cập nhật phần mềm CRM: updating_crm_software.md
-    - Thêm và phân quyền người dùng: adding_crm_users.md
-    - Thiết lập tiếp nhận yêu cầu thương mại: setting_up_adding_requests.md
-    - Cấu hình tài khoản email nhân viên: setting_up_email_accounts.md
-    - Ứng dụng khách IMAP4: imap4_protocol_client.md
-    - Danh mục sản phẩm và dịch vụ: adding_products_and_services.md
-    - Quản lý tiền tệ và tỷ giá: currencies.md
-    - Tiếp thị email hàng loạt (Massmail): newsletter_mailing.md
-    - Tổng đài thoại VoIP và tin nhắn: voip_and_messengers.md
-    - Dịch giao diện đa ngôn ngữ: translate_django_crm.md
-    - Đổi tên các trường CRM: renaming_crm_fields.md
+      - Cài đặt phần mềm CRM: site/installation.md
+      - Cấu hình thiết lập Django CRM: site/django_crm_settings.md
+      - Khởi chạy máy chủ CRM: site/start_crm.md
+      - Cập nhật phần mềm CRM: site/updating_crm_software.md
+      - Thêm và phân quyền người dùng: site/adding_crm_users.md
+      - Thiết lập tiếp nhận yêu cầu thương mại: site/setting_up_adding_requests.md
+      - Cấu hình tài khoản email nhân viên: site/setting_up_email_accounts.md
+      - Ứng dụng khách IMAP4: site/imap4_protocol_client.md
+      - Danh mục sản phẩm và dịch vụ: site/adding_products_and_services.md
+      - Quản lý tiền tệ và tỷ giá: site/currencies.md
+      - Tiếp thị email hàng loạt: site/newsletter_mailing.md
+      - Tổng đài thoại VoIP và tin nhắn: site/voip_and_messengers.md
+      - Dịch giao diện đa ngôn ngữ: site/translate_django_crm.md
+      - Đổi tên các trường CRM: site/renaming_crm_fields.md
   - Cẩm nang người dùng:
-    - Giới thiệu chung và trải nghiệm: introduction.md
-    - Hướng dẫn phân hệ CÔNG VIỆC: tasks_section.md
-    - Cẩm nang dành cho Ban Giám Đốc: guide_for_company_executives.md
-    - Vai trò Điều phối viên và Kinh doanh: operator_and_sales_manager_roles.md
-    - Cẩm nang dành cho Nhân viên Kinh doanh: guide_for_sales_manager.md
-    - Cẩm nang dành cho Quản trị viên CRM: guide_for_crm_administrator.md
+      - Giới thiệu chung và trải nghiệm: site/introduction.md
+      - Hướng dẫn phân hệ công việc: site/tasks_section.md
+      - Cẩm nang dành cho Ban Giám Đốc: site/guide_for_company_executives.md
+      - Vai trò Điều phối viên và Kinh doanh: site/operator_and_sales_manager_roles.md
+      - Cẩm nang dành cho Nhân viên Kinh doanh: site/guide_for_sales_manager.md
+      - Cẩm nang dành cho Quản trị viên CRM: site/guide_for_crm_administrator.md
 
 theme:
   name: readthedocs
-  # name: material
-  favicon: img/favicon.ico
-  # logo: img/django-crm_logo.png
-  # https://squidfunk.github.io/mkdocs-material/customization/
+  favicon: site/img/favicon.ico
   custom_dir: docs/site/overrides/
   features:
     - navigation.indexes
     - content.code.copy
   analytics:
     gtag: G-7Y2K5X94CR
-
-#plugins:
-#  - i18n:
-#      docs_structure: folder
-#      languages:
-#        - locale: en
-#          default: true
-#          name: English
-#          build: true
-#        - locale: es
-#          name: Spanish
-#          build: true
 
 markdown_extensions:
   - attr_list
@@ -73,25 +84,14 @@ markdown_extensions:
   - pymdownx.snippets
   - pymdownx.superfences
 
-# Include extra CSS to make some style adjustments
 extra_css:
-  - css/readthedocs.css
-
-# Include extra JS to set up Read the Docs addons integrations
+  - site/css/readthedocs.css
 extra_javascript:
-  - js/readthedocs.js
+  - site/js/readthedocs.js
 
 exclude_docs: |
   core-crm/
-  installation_and_configuration_guide.md
-  crm_system_overview.md
-  django-crm_user_guide.md
-  /requirements.txt  # Top-level "docs/requirements.txt".
-
-#extra:
-#  analytics:
-#    provider: google
-#    property: G-7Y2K5X94CR
+  site/requirements.txt
 
 validation:
   links:

@@ -30,7 +30,7 @@
 
 ## 🛍️ Business Domain & Triết Lý Thiết Kế
 
-**crm-with-multi-agent-system** là nền tảng Quản trị Quan hệ Khách hàng (CRM) cấp doanh nghiệp được xây dựng trên nền tảng **Python / Django**, kế thừa tính ổn định của kiến trúc nguyên khối (Monolith) và được hiện đại hóa toàn diện với **Hệ sinh thái Multi-Agent AI gồm 9 Agent chuyên biệt**, Tương tác Đa kênh Số (Omnichannel Social Messaging), Trợ lý Nhân viên Nội bộ (Staff Copilot) và Tổng đài Thoại VoIP.
+**crm-with-multi-agent-system** là nền tảng Quản trị Quan hệ Khách hàng (CRM) cấp doanh nghiệp xây dựng trên **Python / Django**. Các mô tả Multi-Agent AI, Omnichannel, Staff Copilot, LangGraph, GraphRAG và VoIP trong repository là kiến trúc **TARGET**, chưa phải capability đã ship; xem [trạng thái bàn giao AI](docs/site/ai-delivery-status.md). 
 
 Khác với các giải pháp AI tích hợp lỏng lẻo (blind wrappers), dự án được xây dựng dựa trên các **nguyên tắc bất biến (Invariants) khắt khe**:
 
@@ -48,7 +48,7 @@ Khác với các giải pháp AI tích hợp lỏng lẻo (blind wrappers), dự
 Hệ thống được tổ chức thành 5 trụ cột kiến trúc vững chắc:
 
 - **Core CRM Engine (Django Control Plane):** Quản lý chu trình khách hàng B2B/B2C trọn vẹn: Yêu cầu (Request), Tiềm năng (Lead), Cơ hội (Deal), Công ty (Company), Người liên hệ (Contact), Sản phẩm & Báo giá, Quản lý Thanh toán & Giao hàng. Hệ thống hỗ trợ đa tiền tệ với tỷ giá quy đổi tự động và phân quyền phòng ban nghiêm ngặt (RBAC).
-- **Multi-Agent AI Ecosystem (LLM Sidecar):** Cụm 9 AI Agent chuyên biệt hoạt động trên môi trường cô lập (LangGraph / Gemini), phụ trách bóc tách ý định, truy vấn tri thức RAG, chấm điểm khách hàng tiềm năng, phát hiện khách hàng trùng lặp bằng vector ngữ nghĩa và soạn thảo phản hồi thông minh.
+- **Multi-Agent AI Ecosystem (TARGET):** Lộ trình LLM sidecar cô lập (LangGraph / Gemini) cho 9 Agent; chỉ được mở từng capability sau migration, policy, ACL, citation, approval và release evidence.
 - **Omnichannel & Social Communications:** Tiếp nhận và đồng bộ luồng hội thoại thời gian thực qua Webhook từ Zalo Official Account, Facebook Messenger, Telegram và Web LiveChat; cơ chế chuyển giao người thật (Human Handoff) không gián đoạn khi phát hiện ý định phức tạp hoặc yêu cầu tư vấn viên.
 - **VoIP Telephony & Whisper STT:** Tích hợp tổng đài ảo Zadarma PBX, tự động nhận diện danh tính người gọi khi đổ chuông (Screen Pop), bóc băng cuộc gọi âm thanh sang văn bản bằng Whisper STT và tự động tóm tắt tạo Ticket/Lead vào CRM.
 - **Enterprise Operations & Collaboration:** Hệ thống quản lý công việc phân cấp (Hierarchical Tasks), quy trình phê duyệt Tờ trình nội bộ (Office Memo Workflow), khung chat nội bộ gắn liền theo ngữ cảnh từng Deal/Task, và phân hệ báo cáo phân tích phễu chuyển đổi kèm ảnh chụp doanh thu định kỳ.

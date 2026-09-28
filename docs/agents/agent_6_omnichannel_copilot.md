@@ -32,6 +32,10 @@ Trong trạng thái `HUMAN_CONTROL`, mọi đầu ra của AI chỉ là bản nh
 
 API ghi chú mục tiêu ban đầu chỉ cho phép (allowlist) các đối tượng Deal/Request, nạp đối tượng theo đúng quyền hạn đã xác thực, gán nguồn tác nhân/hệ thống có thể quy trách nhiệm, ghi nhận tham chiếu hội thoại/bằng chứng và ghi các trường tư vấn có cấu trúc. Tuyệt đối không chấp nhận `ContentType` tùy ý, object ID tùy ý, quyền sở hữu ẩn danh hoặc nội dung ghi chú chưa được kiểm chứng.
 
+## Vai trò LangGraph và GraphRAG
+
+Agent 6 là node deferred cho staff copilot/handoff. Nó chỉ nhận conversation reference, actor scope và citation DTO đã được Agent 2/Django revalidate; không checkpoint raw conversation, không gọi kênh ngoài và không chuyển `HUMAN_CONTROL`. `NO_RELEVANT_KNOWLEDGE` hoặc citation hết hạn phải hiển thị thiếu evidence/handoff, không sinh factual reply.
+
 ## Ranh giới bản nháp câu trả lời (Draft reply boundary)
 
 Bản nháp có thể sử dụng các trích dẫn tri thức đã được phê duyệt từ nguồn. Tuyệt đối không được trích dẫn giá cả, điều khoản giao hàng hoặc hợp đồng không có căn cứ hỗ trợ. Nhân viên sẽ nhìn thấy bằng chứng, phạm vi dữ liệu và phiên bản nháp, sau đó tự chỉnh sửa/gửi thủ công qua luồng kênh được cấp phép hiện tại hoặc trong tương lai.
@@ -49,5 +53,7 @@ Bản nháp có thể sử dụng các trích dẫn tri thức đã được ph�
 
 ## Tài liệu tham khảo (References)
 
+- [Agent 2 GraphRAG-lite](agent_2_graphrag_knowledge.md)
+- [Hướng dẫn LangGraph sidecar](../langgraph_sidecar_execution.md)
 - [Chính sách bàn giao người thật (Handoff policy)](../personas_and_use_cases.md#4-human-handoff-policy)
 - [Ranh giới sidecar tổng thể (Master sidecar boundary)](../multi_agent_crm_upgrade_specification.md#32-ownership-rules)

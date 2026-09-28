@@ -1,7 +1,7 @@
 # [<img src="img/django-crm_logo.png" alt="Ảnh chụp màn hình Django CRM" width="50px" align="center" style="float: center"/>](https://github.com/NotJimmy97/crm-with-multi-agent-system/){target="_blank"} Chào Mừng Đến Với Tài Liệu crm-with-multi-agent-system
 
 **[crm-with-multi-agent-system](https://github.com/NotJimmy97/crm-with-multi-agent-system/){target="_blank"}** là ứng dụng Quản trị Quan hệ Khách hàng (CRM) mã nguồn mở với giao diện web hiện đại.  
-Hệ thống CRM này được xây dựng trên nền tảng [Django Admin](https://docs.djangoproject.com/en/dev/ref/contrib/admin/){target="_blank"} vững chắc bằng ngôn ngữ lập trình [Python](https://www.python.org/){target="_blank"}, được nâng cấp toàn diện với kiến trúc Multi-Agent AI tự hành.
+Hệ thống CRM này được xây dựng trên nền tảng [Django Admin](https://docs.djangoproject.com/en/dev/ref/contrib/admin/){target="_blank"} vững chắc bằng ngôn ngữ lập trình [Python](https://www.python.org/){target="_blank"}. Kiến trúc Multi-Agent AI là lộ trình **TARGET**; xem [trạng thái bàn giao](ai-delivery-status.md) trước khi coi capability AI là đã triển khai.
 
 [<img src="img/django-crm_deals_screenshot_2x1v2.png" alt="Ảnh chụp màn hình CRM Deals" align="center" style="float: center"/>](img/django-crm_deals_screenshot_2x1v2.png){target="_blank"}
 <hr/>

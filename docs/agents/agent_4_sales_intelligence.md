@@ -15,6 +15,10 @@ Cung cấp các khuyến nghị có khả năng giải thích (explainable) và 
 3. Nhân viên xem bản nháp và chấp nhận đối với `next_step`;
 4. Chỉ sau khi có quản trị dữ liệu / đánh giá chất lượng: triển khai model chấm điểm đã huấn luyện, được quản lý phiên bản và giám sát.
 
+## Vai trò LangGraph và GraphRAG
+
+Agent 4 là node `sales` chỉ đọc/draft. Khi guidance cần kiến thức sản phẩm/chính sách, nó chỉ nhận citation DTO đã được Agent 2/Django revalidate, gồm source revision, index run, graph path và safe snippet. Thiếu citation hợp lệ trả unknown/no-answer hoặc handoff; không suy đoán giá, SLA, điều khoản hay confidence. Score/NBA không phải tool mutation.
+
 ## Ranh giới đầu vào (Input boundary)
 
 Django chỉ tải dữ liệu Lead/Deal mà tác nhân được phép truy cập. Sidecar nhận các đặc trưng (features) và context đã được làm sạch. Mọi đầu ra điểm số / xác suất bắt buộc phải bao gồm:
@@ -51,5 +55,8 @@ Chỉ sử dụng tập phân chia dữ liệu lịch sử có phiên bản (ver
 
 ## Tài liệu tham khảo (References)
 
+- [Agent 2 GraphRAG-lite](agent_2_graphrag_knowledge.md)
+- [Hướng dẫn LangGraph sidecar](../langgraph_sidecar_execution.md)
+- [Phase 09 Cited sales guidance](../plans/260928-multi-agent-crm-stage-i/phase-09-cited-sales-guidance.md)
 - [Ma trận chính sách (Policy matrix)](../personas_and_use_cases.md)
 - [Các cổng bàn giao (Delivery gates)](../multi_agent_crm_upgrade_specification.md#9-delivery-phases-and-gates)

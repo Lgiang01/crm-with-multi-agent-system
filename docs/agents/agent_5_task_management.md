@@ -11,6 +11,10 @@
 - Các subtask được giao đã hoàn thành có thể tự động đóng task cha: `tasks/models/task.py:78`.
 - Các tác dụng phụ / thông báo trên Task Admin: `tasks/site/taskadmin.py:228`, `tasks/site/tasksbasemodeladmin.py:394`.
 
+## Vai trò LangGraph
+
+Agent 5 là node deferred chỉ trích xuất memo/task draft. Sidecar nhận source span và actor scope đã làm sạch, trả normalized task draft cùng provenance; không tạo Task, tự chọn assignee, đổi trạng thái parent hay gửi notification. Khi bật trong phase riêng, Django phải lưu proposal/policy trước approval interrupt và dùng idempotency key từ source được server xác thực.
+
 ## Năng lực ban đầu (Initial capability)
 
 Việc bóc tách ghi chú (memo) hoặc văn bản **chỉ tạo bản nháp (draft only)**. Đầu ra mục tiêu bao gồm nội dung công việc đề xuất, giả định hạn chót (due date), ràng buộc khớp nối, phạm vi nguồn / phiên bản nguồn gốc (provenance span/source revision), độ ưu tiên được ánh xạ vào các giá trị hiện có `LOW`, `MIDDLE`, `HIGH`, và không tự ý gán quyền cho người thực hiện.
@@ -43,5 +47,6 @@ Việc tạo Task bắt buộc phải có sự xác nhận từ quản lý có t
 
 ## Tài liệu tham khảo (References)
 
+- [Hướng dẫn LangGraph sidecar](../langgraph_sidecar_execution.md)
 - [Ranh giới luồng Task (Task flow boundary)](../modules_and_dataflows.md#53-tasks)
 - [Các chốt chặn theo Use-case (Use-case gates)](../personas_and_use_cases.md)

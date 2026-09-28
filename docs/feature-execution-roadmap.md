@@ -1,26 +1,26 @@
-# Persona-based AI feature execution roadmap
+# Lộ trình thực thi tính năng AI theo Persona (Feature execution roadmap)
 
-## Status
+## Trạng thái
 
-**TARGET execution roadmap — no phase is implemented by this document.** It coordinates the architecture specification and one [unified execution plan](../plans/260926-multi-agent-crm-unified-execution/plan.md).
+**Lộ trình thực thi MỤC TIÊU (TARGET) — chưa có phase nào được triển khai bởi tài liệu này.** Tài liệu này phối hợp đặc tả kiến trúc tổng thể và [kế hoạch chuẩn Stage I](plans/260928-multi-agent-crm-stage-i/plan.md) đã được versioned.
 
-## Delivery model
+## Mô hình bàn giao (Delivery model)
 
-AI features ship per persona and function, not as a single “multi-agent release”. Every packet includes outcome, API, Django domain/data boundary, sidecar behavior, Admin/SPA UX, event contract, isolated tests, release gate and rollback.
+Các tính năng AI được bàn giao theo từng persona và từng chức năng độc lập, không phải là một đợt phát hành "multi-agent" nguyên khối. Mỗi gói tính năng (packet) bao gồm: kết quả đạt được, API, ranh giới domain/dữ liệu của Django, hành vi của sidecar, trải nghiệm Admin/SPA, hợp đồng sự kiện, các bài test độc lập, chốt chặn release và quy trình rollback.
 
 ```text
-Foundation plan
-  → Admin governance pilot
-  → SPA/BFF read-only workspaces
-  → draft/approval workflows
-  → one bounded internal action at a time
+Kế hoạch nền tảng (Foundation plan)
+  → Thí điểm quản trị trên Admin
+  → Workspace chỉ đọc trên SPA/BFF
+  → Quy trình nháp / phê duyệt
+  → Từng hành động tự động hóa nội bộ có giới hạn
 ```
 
-## Program plan
+## Kế hoạch chương trình (Program plan)
 
-[Unified Multi-Agent CRM Execution](../plans/260926-multi-agent-crm-unified-execution/plan.md)
+[Thực thi Multi-Agent CRM Stage I](plans/260928-multi-agent-crm-stage-i/plan.md)
 
-> **Kế hoạch thực thi duy nhất:** [plans/README.md](../plans/README.md). Chỉ triển khai theo canonical plan được liên kết tại đó.
+> **Kế hoạch thực thi versioned:** [docs/plans/README.md](plans/README.md). Thư mục `plans/` ở repository root là workspace nội bộ bị Git ignore, không phải nguồn liên kết canonical.
 
 ### Giai đoạn I — phạm vi triển khai (Agent 0–4)
 
@@ -49,47 +49,47 @@ Giai đoạn I chỉ triển khai năm agent từ **Agent 0** đến **Agent 4**
 
 **Hoãn sang giai đoạn sau:** Phase 11 (Agent 5, Chief task/memo), Phase 13–14 (Agent 6, human handoff và bounded internal action), Phase 15 (Agent 7–8, VoIP/STT và Marketing/Massmail).
 
-### Unified delivery sequence
+### Trình tự bàn giao hợp nhất (Unified delivery sequence)
 
-| Phase | Canonical plan | Primary outcome | Scope Giai đoạn I |
-|---:|---|---|---|
-| 01 | [Unified plan](../plans/260926-multi-agent-crm-unified-execution/plan.md) | PostgreSQL cutover and writer fence | Bắt buộc |
-| 02 | [Unified plan](../plans/260926-multi-agent-crm-unified-execution/plan.md) | Complete Admin/non-Admin command parity | Bắt buộc |
-| 03 | [Unified plan](../plans/260926-multi-agent-crm-unified-execution/plan.md) | Policy, proposal, ledger and recovery | Bắt buộc |
-| 04 | [Unified plan](../plans/260926-multi-agent-crm-unified-execution/plan.md) | No-CRM-DB Gemini sidecar | Bắt buộc |
-| 05 | [Unified plan](../plans/260926-multi-agent-crm-unified-execution/plan.md) | Approval/audit/reconciliation UI | Bắt buộc |
-| 06 | [Unified plan](../plans/260926-multi-agent-crm-unified-execution/plan.md) | Read-only Sales/Operator workspaces | Bắt buộc |
-| 07 | [Unified plan](../plans/260926-multi-agent-crm-unified-execution/plan.md) | ACL-filtered local retrieval | Bắt buộc |
-| 08 | [Unified plan](../plans/260926-multi-agent-crm-unified-execution/plan.md) | Dedup/conversion proposal workflow | Bắt buộc |
-| 09 | [Unified plan](../plans/260926-multi-agent-crm-unified-execution/plan.md) | Cited product/policy guidance | Bắt buộc |
-| 10 | [Unified plan](../plans/260926-multi-agent-crm-unified-execution/plan.md) | Explainable Deal proposals | Bắt buộc |
-| 11 | [Unified plan](../plans/260926-multi-agent-crm-unified-execution/plan.md) | Memo/task drafts and workload view | Hoãn |
-| 12 | [Unified plan](../plans/260926-multi-agent-crm-unified-execution/plan.md) | Scoped aggregate NLQ | Tùy chọn |
-| 13 | [Unified plan](../plans/260926-multi-agent-crm-unified-execution/plan.md) | Human-control and staff drafts | Hoãn |
-| 14 | [Unified plan](../plans/260926-multi-agent-crm-unified-execution/plan.md) | One reversible internal automation | Hoãn |
-| 15 | [Unified plan](../plans/260926-multi-agent-crm-unified-execution/plan.md) | Marketing, VoIP, global knowledge require new plans | Hoãn |
+| Phase | Kế hoạch chuẩn | Kết quả chính | Phạm vi Giai đoạn I |
+|---|---|---|---|
+| 01 | [PostgreSQL/recovery](plans/260928-multi-agent-crm-stage-i/phase-01-postgresql-recovery.md) | Chuyển đổi PostgreSQL và writer fence | Bắt buộc |
+| 02 | [Service parity](plans/260928-multi-agent-crm-stage-i/phase-02-service-parity.md) | Tương đương hoàn toàn giữa lệnh Admin và non-Admin | Bắt buộc |
+| 03 | [Control plane](plans/260928-multi-agent-crm-stage-i/phase-03-control-plane.md) | Chính sách, đề xuất, sổ cái và phục hồi | Bắt buộc |
+| 04 | [LangGraph sidecar](plans/260928-multi-agent-crm-stage-i/phase-04-langgraph-sidecar.md) | Gemini sidecar không truy cập CRM DB | Bắt buộc |
+| 05 | [Approval/reconciliation](plans/260928-multi-agent-crm-stage-i/phase-05-approval-reconciliation.md) | Giao diện phê duyệt, kiểm toán và đối soát | Bắt buộc |
+| 06 | [Read-only workspace](plans/260928-multi-agent-crm-stage-i/phase-06-readonly-workspace.md) | Workspace chỉ đọc cho Sales và Operator | Bắt buộc |
+| 07 | [GraphRAG foundation](plans/260928-multi-agent-crm-stage-i/phase-07-graphrag-foundation.md) | Truy xuất cục bộ có bộ lọc ACL | Bắt buộc |
+| 08 | [Operations proposals](plans/260928-multi-agent-crm-stage-i/phase-08-operations-proposals.md) | Quy trình đề xuất khử trùng lặp và chuyển đổi | Bắt buộc |
+| 09 | [Cited sales guidance](plans/260928-multi-agent-crm-stage-i/phase-09-cited-sales-guidance.md) | Hướng dẫn sản phẩm/chính sách có trích dẫn | Bắt buộc |
+| 10 | [Deal proposals](plans/260928-multi-agent-crm-stage-i/phase-10-deal-proposals.md) | Đề xuất Deal có giải thích rõ ràng | Bắt buộc |
+| 11 | Chưa có canonical packet | Bản nháp memo/task và xem tải công việc | Hoãn |
+| 12 | Chưa có canonical packet | Truy vấn tự nhiên NLQ tổng hợp theo phạm vi | Tùy chọn |
+| 13 | Chưa có canonical packet | Kiểm soát con người và bản nháp hỗ trợ nhân viên | Hoãn |
+| 14 | Chưa có canonical packet | Một nhóm tự động hóa nội bộ có thể hoàn tác | Hoãn |
+| 15 | Chưa có canonical packet | Marketing, VoIP, tri thức toàn cục (cần kế hoạch mới) | Hoãn |
 
-Every phase remains TARGET until code, migration, tests and deploy evidence exist.
+Mọi phase đều duy trì trạng thái MỤC TIÊU (TARGET) cho đến khi có code, migration, test và bằng chứng triển khai thực tế.
 
-| Persona | First value | Primary UI |
+| Persona | Giá trị đầu tiên | Giao diện chính (UI) |
 |---|---|---|
-| Administrator/Ops | governance, recovery, release/index control | Django Admin |
-| Operator | intake context, dedup candidates, conversion proposal | Admin then SPA Inbox |
-| Sales | cited knowledge, Deal brief, draft next action | Admin pilot then SPA My Work |
-| Chief | proposal approvals, memo/task drafts, scoped oversight | Admin then SPA workspace |
-| Executive | scoped natural-language aggregates | SPA read-only |
-| Employee | task draft and workload suggestion | SPA later |
-| Customer | no direct autonomous message in MVP | staff-mediated only |
+| Quản trị viên / Ops | Quản trị, phục hồi, kiểm soát release / chỉ mục | Django Admin |
+| Điều phối viên (Operator) | Ngữ cảnh tiếp nhận, ứng viên trùng lặp, đề xuất chuyển đổi | Admin, sau đó là SPA Inbox |
+| Nhân viên kinh doanh (Sales) | Tri thức có trích dẫn, tóm tắt Deal, đề xuất hành động tiếp | Thí điểm Admin, sau đó là SPA My Work |
+| Lãnh đạo (Chief) | Phê duyệt đề xuất, nháp memo/task, giám sát theo phạm vi | Admin, sau đó là SPA Workspace |
+| Ban giám đốc (Executive) | Báo cáo tổng hợp bằng ngôn ngữ tự nhiên có phân phạm vi | SPA chỉ đọc |
+| Nhân viên (Employee) | Bản nháp công việc và gợi ý khối lượng công việc | SPA ở giai đoạn sau |
+| Khách hàng (Customer) | Không tự động gửi tin trực tiếp trong MVP | Chỉ thông qua nhân viên hỗ trợ |
 
-## Non-negotiable rules
+## Các quy tắc bất biến (Non-negotiable rules)
 
-- Django owns authorization, policy, business state, audit and execution.
-- Sidecar has no CRM database, ORM or ModelAdmin access.
-- SPA BFF token never enters browser; Django rechecks actor/object permission.
-- External messages, payment, Deal close, massmail, delete and merge never use bounded auto.
-- `NEEDS_ATTENTION` is a reconciled operator state, not a retry button.
-- AS-IS code/test/config is implementation truth; all packet routes/models/UI are TARGET until shipped.
+- Django nắm quyền phân quyền, chính sách, trạng thái nghiệp vụ, kiểm toán và thực thi.
+- Sidecar tuyệt đối không có quyền truy cập database CRM, ORM hay ModelAdmin.
+- Token của SPA BFF không bao giờ đi vào trình duyệt; Django luôn kiểm tra lại quyền tác nhân/đối tượng ở phía server.
+- Tin nhắn gửi ra ngoài, thanh toán, đóng Deal, gửi massmail, xóa và gộp dữ liệu tuyệt đối không dùng tự động hóa có giới hạn.
+- `NEEDS_ATTENTION` là trạng thái đối soát của người vận hành, không phải là một nút bấm thử lại (retry).
+- Mã nguồn, test và cấu hình HIỆN TRẠNG (AS-IS) là chân lý triển khai; mọi route, model, giao diện trong packet đều là MỤC TIÊU (TARGET) cho đến khi được ship chính thức.
 
-## Validation
+## Thẩm định (Validation)
 
-Before code changes, use each packet’s release gate. After implementation, update [AI delivery status](site/ai-delivery-status.md) only with source, migration, test and deploy evidence.
+Trước khi thay đổi code, hãy sử dụng cổng release của từng packet. Sau khi triển khai xong, chỉ cập nhật [Trạng thái bàn giao AI](site/ai-delivery-status.md) khi đã đính kèm đầy đủ bằng chứng mã nguồn, migration, test và triển khai thực tế.
