@@ -8,4 +8,4 @@
 - **Cổng nghiệm thu (Gate):** Vượt qua toàn bộ kiểm thử: kiểm tra quyền truy cập và tính cập nhật của trích dẫn, xử lý đúng khi thiếu bằng chứng, tính đầy đủ của nguồn gốc dữ liệu, không bịa đặt độ tin cậy khi có khoảng trống dữ liệu (data-gap / no fabricated confidence), khử PII và kiểm tra hồi quy chế độ chỉ đọc.
 - **Cơ chế Rollback (Rollback):** Vô hiệu hóa tính năng phát hành hướng dẫn bán hàng; bảo lưu nhật ký kiểm toán lượt đọc và tuyệt đối không tạo ra bất kỳ đột biến thay đổi dữ liệu nào trên CRM.
 
-Tài liệu tham khảo: [Đặc tả Trí tuệ Bán hàng Agent 4](../../agents/agent_4_sales_intelligence.md).
+Tài liệu tham khảo: [Đặc tả Trí tuệ Bán hàng Agent 4](../../docs/agents/agent_4_sales_intelligence.md).

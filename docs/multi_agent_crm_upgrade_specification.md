@@ -186,7 +186,7 @@ Các chốt chặn vận hành tối thiểu: log có cấu trúc đã lọc PII
 - [Thực thi LangGraph sidecar](langgraph_sidecar_execution.md)
 - [Điều phối Agent 1](agents/agent_1_orchestrator.md)
 - [Tri thức GraphRAG-lite Agent 2](agents/agent_2_graphrag_knowledge.md)
-- [Kế hoạch chuẩn Stage I](plans/260928-multi-agent-crm-stage-i/plan.md)
+- [Kế hoạch chuẩn Stage I](../plans/260928-multi-agent-crm-stage-i/plan.md)
 - [Modules và luồng dữ liệu](modules_and_dataflows.md)
 - [Personas và kịch bản sử dụng](personas_and_use_cases.md)
 - Tham chiếu cục bộ RecSys-MLops: `/home/nhattu/WorkSpace/MyProjects/RecSys-MLops`

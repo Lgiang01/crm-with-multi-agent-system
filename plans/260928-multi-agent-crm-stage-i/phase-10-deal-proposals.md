@@ -8,4 +8,4 @@
 - **Cổng nghiệm thu (Gate):** Vượt qua các bài kiểm thử: chính sách chuyển giai đoạn so với đóng Deal, ngăn chặn hành động xuyên phòng ban, xử lý trùng lặp yêu cầu phê duyệt, phát hiện thiếu bằng chứng, xử lý tính không rõ ràng sau ghi, đảm bảo tính tương đương với Django Admin và tuyệt đối không tự ý suy diễn việc đã thanh toán.
 - **Cơ chế Rollback (Rollback):** Vô hiệu hóa phiên bản phát hành hoặc cấu hình; đối soát bất kỳ trạng thái nào rơi vào `NEEDS_ATTENTION`; tuyệt đối không thử lại các tác động nghiệp vụ một cách mù quáng.
 
-Tài liệu tham khảo: [Hợp đồng Deal của Agent 3](../../agents/agent_3_operations.md), [Chính sách Agent 4](../../agents/agent_4_sales_intelligence.md).
+Tài liệu tham khảo: [Hợp đồng Deal của Agent 3](../../docs/agents/agent_3_operations.md), [Chính sách Agent 4](../../docs/agents/agent_4_sales_intelligence.md).

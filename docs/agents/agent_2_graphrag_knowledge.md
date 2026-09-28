@@ -263,6 +263,6 @@ Một giai đoạn triển khai GraphRAG chỉ được coi là hoàn tất khi 
 
 - [Mục tiêu GraphRAG tổng thể (Master GraphRAG target)](../multi_agent_crm_upgrade_specification.md#6-graphrag-lite-target)
 - [Hướng dẫn LangGraph sidecar](../langgraph_sidecar_execution.md)
-- [Đặc tả chi tiết Phase 07 (GraphRAG Foundation)](../plans/260928-multi-agent-crm-stage-i/phase-07-graphrag-foundation.md)
+- [Đặc tả chi tiết Phase 07 (GraphRAG Foundation)](../../plans/260928-multi-agent-crm-stage-i/phase-07-graphrag-foundation.md)
 - [Trạng thái bàn giao tri thức (Knowledge delivery status)](../site/ai-delivery-status.md)
 - [Tô-pô năng lực Agent (Capability topology)](README.md)

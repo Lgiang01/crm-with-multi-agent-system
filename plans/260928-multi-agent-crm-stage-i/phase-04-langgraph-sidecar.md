@@ -9,4 +9,4 @@
 - **Cổng nghiệm thu (Gate):** Vượt qua toàn bộ kiểm thử: thu hồi chứng thư bảo mật, chặn kết nối ra ngoài trái phép, khử PII, từ chối schema cũ, kiểm chứng không thể truy cập CRM DB, và tự khôi phục sau sự cố; chỉ gọi lệnh ngắt `interrupt()` sau khi Django đã lưu bền vững đề xuất vào cơ sở dữ liệu.
 - **Cơ chế Rollback (Rollback):** Vô hiệu hóa phiên bản phát hành hoặc chặn tuyến client; checkpoint tuyệt đối không được phép phát lại các thao tác thay đổi dữ liệu (mutation).
 
-Tài liệu tham khảo: [Hướng dẫn thực thi LangGraph Sidecar](../../langgraph_sidecar_execution.md).
+Tài liệu tham khảo: [Hướng dẫn thực thi LangGraph Sidecar](../../docs/langgraph_sidecar_execution.md).

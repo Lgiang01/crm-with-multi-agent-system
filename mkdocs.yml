@@ -1,6 +1,6 @@
 site_name: CRM with Multi-Agent AI System
 site_url: !ENV READTHEDOCS_CANONICAL_URL
-site_description: 'Đặc tả hành vi Django CRM và kiến trúc multi-agent, chốt kiểm soát bàn giao LangGraph và GraphRAG.'
+site_description: 'Django CRM behavior and planned multi-agent architecture, LangGraph and GraphRAG delivery gates.'
 repo_url: https://github.com/NotJimmy97/crm-with-multi-agent-system
 repo_name: crm-with-multi-agent-system
 site_author: Jimmy
@@ -12,34 +12,22 @@ nav:
   - Trạng thái hiện đại hóa AI: site/ai-delivery-status.md
   - Kiến trúc Multi-Agent:
       - Tổng quan kỹ thuật: README.md
-      - Đặc tả tổng thể (Master specification): multi_agent_crm_upgrade_specification.md
-      - Phân hệ modules và luồng dữ liệu: modules_and_dataflows.md
-      - Personas và kịch bản sử dụng: personas_and_use_cases.md
-      - Thực thi sidecar LangGraph: langgraph_sidecar_execution.md
-      - Lộ trình thực thi (Roadmap): feature-execution-roadmap.md
-  - Năng lực 9 Agent:
+      - Master specification: multi_agent_crm_upgrade_specification.md
+      - Luồng modules và dataflows: modules_and_dataflows.md
+      - Personas và use cases: personas_and_use_cases.md
+      - LangGraph sidecar: langgraph_sidecar_execution.md
+      - Roadmap thực thi: feature-execution-roadmap.md
+  - Agent capabilities:
       - Tô-pô Agent 0–8: agents/README.md
-      - Agent 0 — Giám sát & Chính sách: agents/agent_0_supervisor.md
-      - Agent 1 — Điều phối hệ thống: agents/agent_1_orchestrator.md
-      - Agent 2 — Tri thức GraphRAG-lite: agents/agent_2_graphrag_knowledge.md
-      - Agent 3 — Vận hành nghiệp vụ: agents/agent_3_operations.md
-      - Agent 4 — Trí tuệ bán hàng: agents/agent_4_sales_intelligence.md
-      - Agent 5 — Quản lý công việc: agents/agent_5_task_management.md
-      - Agent 6 — Trợ lý đa kênh & Bàn giao: agents/agent_6_omnichannel_copilot.md
-      - Agent 7 — Tổng đài thoại VoIP: agents/agent_7_voip_telephony.md
-      - Agent 8 — Tiếp thị & Marketing: agents/agent_8_marketing.md
-  - Kế hoạch chuẩn tắc Giai đoạn I (Stage I):
-      - Tổng quan Phase 01–10: plans/260928-multi-agent-crm-stage-i/plan.md
-      - Phase 01 — Phục hồi PostgreSQL: plans/260928-multi-agent-crm-stage-i/phase-01-postgresql-recovery.md
-      - Phase 02 — Tương đương dịch vụ: plans/260928-multi-agent-crm-stage-i/phase-02-service-parity.md
-      - Phase 03 — Tầng điều khiển Django: plans/260928-multi-agent-crm-stage-i/phase-03-control-plane.md
-      - Phase 04 — Sidecar LangGraph: plans/260928-multi-agent-crm-stage-i/phase-04-langgraph-sidecar.md
-      - Phase 05 — Phê duyệt và đối soát: plans/260928-multi-agent-crm-stage-i/phase-05-approval-reconciliation.md
-      - Phase 06 — Không gian làm việc chỉ đọc: plans/260928-multi-agent-crm-stage-i/phase-06-readonly-workspace.md
-      - Phase 07 — Nền tảng GraphRAG-lite: plans/260928-multi-agent-crm-stage-i/phase-07-graphrag-foundation.md
-      - Phase 08 — Đề xuất vận hành: plans/260928-multi-agent-crm-stage-i/phase-08-operations-proposals.md
-      - Phase 09 — Chỉ dẫn bán hàng có trích dẫn: plans/260928-multi-agent-crm-stage-i/phase-09-cited-sales-guidance.md
-      - Phase 10 — Đề xuất Deal có giải trình: plans/260928-multi-agent-crm-stage-i/phase-10-deal-proposals.md
+      - Agent 0 — Policy: agents/agent_0_supervisor.md
+      - Agent 1 — Orchestrator: agents/agent_1_orchestrator.md
+      - Agent 2 — GraphRAG-lite: agents/agent_2_graphrag_knowledge.md
+      - Agent 3 — Operations: agents/agent_3_operations.md
+      - Agent 4 — Sales intelligence: agents/agent_4_sales_intelligence.md
+      - Agent 5 — Task/memo: agents/agent_5_task_management.md
+      - Agent 6 — Copilot/handoff: agents/agent_6_omnichannel_copilot.md
+      - Agent 7 — VoIP: agents/agent_7_voip_telephony.md
+      - Agent 8 — Marketing: agents/agent_8_marketing.md
   - Cài đặt và cấu hình:
       - Cài đặt phần mềm CRM: site/installation.md
       - Cấu hình thiết lập Django CRM: site/django_crm_settings.md

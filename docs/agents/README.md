@@ -24,7 +24,7 @@ Django là nguồn chân lý nghiệp vụ (business truth). Sidecar không nắ
 
 Một `StateGraph` phẳng nhận capability allowlist từ Django, không dùng supervisor/swarm hay self-routing. Agent 0 (policy) và Agent 1 (ingress/run) thuộc Django control plane; Agent 2–4 là Stage I nodes `knowledge`, `operations`, `sales`; Agent 5–8 là routes deferred chỉ trả draft/proposal khi phase riêng mở gate. Checkpoint dùng `thread_id = AgentRun UUID`, chỉ khôi phục execution và không thay thế proposal, policy, approval hay ledger Django.
 
-Xem [hướng dẫn LangGraph sidecar](../langgraph_sidecar_execution.md) và [canonical Stage I plan](../plans/260928-multi-agent-crm-stage-i/plan.md).
+Xem [hướng dẫn LangGraph sidecar](../langgraph_sidecar_execution.md) và [kế hoạch chuẩn tắc Giai đoạn I](../../plans/260928-multi-agent-crm-stage-i/plan.md).
 
 ## Ma trận trạng thái (Status matrix)
 

@@ -8,4 +8,4 @@
 - **Cổng nghiệm thu (Gate):** Vượt qua toàn bộ các ca kiểm thử: chống trùng lặp sự kiện, từ chối phiên bản phát hành cũ, ngăn chặn hành động xuyên phòng ban (cross-department denial), xử lý đúng khi đề xuất bị từ chối, giải quyết tranh chấp khi nhận quyền đồng thời (concurrent claim), và phát hiện tính không rõ ràng sau khi ghi. Tuyệt đối không để lộ bất kỳ endpoint công cụ hay model tổng quát (generic) nào ra ngoài.
 - **Cơ chế Rollback (Rollback):** Vô hiệu hóa cổng tiếp nhận (ingress) hoặc thu hồi phiên bản phát hành của agent; bảo lưu toàn bộ nhật ký kiểm toán chỉ thêm (append-only audit) và kiểm tra kỹ lưỡng các tác động nghiệp vụ chưa được giải quyết.
 
-Tài liệu tham khảo: [Chính sách Agent 0](../../agents/agent_0_supervisor.md), [Vòng đời Agent 1](../../agents/agent_1_orchestrator.md).
+Tài liệu tham khảo: [Chính sách Agent 0](../../docs/agents/agent_0_supervisor.md), [Vòng đời Agent 1](../../docs/agents/agent_1_orchestrator.md).

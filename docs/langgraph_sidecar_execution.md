@@ -95,7 +95,7 @@ Checkpoint chỉ khôi phục execution. Nó không chứng minh domain write, k
 
 ## Liên kết
 
-- [Master architecture](multi_agent_crm_upgrade_specification.md)
-- [Agent 1 orchestration](agents/agent_1_orchestrator.md)
-- [Agent 2 GraphRAG-lite](agents/agent_2_graphrag_knowledge.md)
-- [Stage I plans](plans/260928-multi-agent-crm-stage-i/plan.md)
+- [Đặc tả kiến trúc tổng thể (Master architecture)](multi_agent_crm_upgrade_specification.md)
+- [Điều phối Agent 1 (Agent 1 orchestration)](agents/agent_1_orchestrator.md)
+- [Tri thức GraphRAG-lite Agent 2](agents/agent_2_graphrag_knowledge.md)
+- [Kế hoạch Giai đoạn I (Stage I plans)](../plans/260928-multi-agent-crm-stage-i/plan.md)

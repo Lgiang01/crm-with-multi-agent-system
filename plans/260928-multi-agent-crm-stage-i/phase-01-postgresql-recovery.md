@@ -8,4 +8,4 @@
 - **Cổng nghiệm thu (Gate):** Vượt qua toàn bộ bộ kiểm thử tích hợp trên PostgreSQL, có bằng chứng khôi phục dữ liệu thành công (restore proof), migration `pgvector` có khả năng đảo ngược (reversible), bằng chứng các luồng ghi đã ngừng hoạt động hoàn toàn (writer-quiescence evidence); các luồng gửi ra bên ngoài chỉ được kích hoạt lại sau khi đã xác thực cơ sở dữ liệu đích và ký biên bản chấp thuận thời gian rollback.
 - **Cơ chế Rollback (Rollback):** Quay lui về hệ thống cũ hoặc khôi phục dữ liệu theo quyết định của người phụ trách; lưu trữ đầy đủ bằng chứng đối soát, tuyệt đối không kết hợp việc chuyển đổi DB chung với đợt phát hành AI agent.
 
-Tài liệu tham khảo: [Cổng di chuyển cơ sở dữ liệu chuẩn](../../multi_agent_crm_upgrade_specification.md#7-migration-and-deployment).
+Tài liệu tham khảo: [Cổng di chuyển cơ sở dữ liệu chuẩn](../../docs/multi_agent_crm_upgrade_specification.md#7-migration-and-deployment).

@@ -8,4 +8,4 @@
 - **Cổng nghiệm thu (Gate):** Xử lý bấm đúp (double-click) hoặc nhiều yêu cầu phê duyệt đồng thời chỉ trả về đúng một kết quả duy nhất; thao tác từ chối (reject) tuyệt đối không ghi dữ liệu vào CRM; nếu xảy ra timeout sau khi đã ghi dữ liệu, trạng thái phải chuyển thành `NEEDS_ATTENTION`; người chịu trách nhiệm đối soát sẽ xác minh tác động thực tế dựa trên mã tương quan (correlation) và bằng chứng lưu lại.
 - **Cơ chế Rollback (Rollback):** Vô hiệu hóa tính năng phát hành phê duyệt; bảo lưu toàn bộ đề xuất, sổ cái và nhật ký kiểm toán; bất kỳ mục nào chưa giải quyết trong danh sách cần chú ý (`NEEDS_ATTENTION`) sẽ tự động chặn mọi hoạt động tự động hóa tiếp theo.
 
-Tài liệu tham khảo: [Quy trình phê duyệt và tiếp tục của Agent 1](../../agents/agent_1_orchestrator.md).
+Tài liệu tham khảo: [Quy trình phê duyệt và tiếp tục của Agent 1](../../docs/agents/agent_1_orchestrator.md).

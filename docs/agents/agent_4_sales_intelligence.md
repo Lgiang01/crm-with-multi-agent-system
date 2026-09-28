@@ -57,6 +57,6 @@ Chỉ sử dụng tập phân chia dữ liệu lịch sử có phiên bản (ver
 
 - [Agent 2 GraphRAG-lite](agent_2_graphrag_knowledge.md)
 - [Hướng dẫn LangGraph sidecar](../langgraph_sidecar_execution.md)
-- [Phase 09 Cited sales guidance](../plans/260928-multi-agent-crm-stage-i/phase-09-cited-sales-guidance.md)
+- [Phase 09 Chỉ dẫn Bán hàng có Trích dẫn (Cited sales guidance)](../../plans/260928-multi-agent-crm-stage-i/phase-09-cited-sales-guidance.md)
 - [Ma trận chính sách (Policy matrix)](../personas_and_use_cases.md)
 - [Các cổng bàn giao (Delivery gates)](../multi_agent_crm_upgrade_specification.md#9-delivery-phases-and-gates)

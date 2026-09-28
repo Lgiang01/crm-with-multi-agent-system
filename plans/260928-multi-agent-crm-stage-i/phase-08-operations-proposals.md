@@ -8,4 +8,4 @@
 - **Cổng nghiệm thu (Gate):** Vượt qua toàn bộ kiểm thử: chứng minh không có thay đổi dữ liệu nguồn, chặn thao tác xuyên phạm vi quyền hạn, ngăn chặn việc nhận trùng đề xuất chuyển đổi, từ chối các mô tả tổng hợp lạ, và xác nhận chỉ thực hiện ghi dữ liệu sau khi có phê duyệt chính thức.
 - **Cơ chế Rollback (Rollback):** Vô hiệu hóa phiên bản phát hành của công cụ; bảo lưu toàn bộ đề xuất và bằng chứng kiểm chứng, tuyệt đối không tự ý chạy các thao tác bù đắp (compensation mutations).
 
-Tài liệu tham khảo: [Đặc tả Nghiệp vụ Vận hành Agent 3](../../agents/agent_3_operations.md).
+Tài liệu tham khảo: [Đặc tả Nghiệp vụ Vận hành Agent 3](../../docs/agents/agent_3_operations.md).

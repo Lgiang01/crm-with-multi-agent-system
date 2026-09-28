@@ -8,4 +8,4 @@
 - **Cổng nghiệm thu (Gate):** Vượt qua toàn bộ các bài kiểm thử: chặn truy cập theo ACL, loại trừ 100% bản nháp (`draft=True`) và tài liệu chưa xác minh (`verification_required=True`), bảo toàn tính toàn vẹn của trích dẫn, thu hồi nguồn tức thì, ngăn chặn xung đột tranh chấp con trỏ active (pointer race), kiểm thử rollback chỉ mục và đạt chuẩn độ chính xác truy xuất mẫu (golden retrieval).
 - **Cơ chế Rollback (Rollback):** Trỏ phạm vi tri thức (`scope`) quay lại phiên bản chỉ mục hợp lệ trước đó; tuyệt đối không xóa bằng chứng của các lần chạy trước.
 
-Tài liệu tham khảo: [Đặc tả Hệ thống Tri thức Agent 2 GraphRAG-lite](../../agents/agent_2_graphrag_knowledge.md).
+Tài liệu tham khảo: [Đặc tả Hệ thống Tri thức Agent 2 GraphRAG-lite](../../docs/agents/agent_2_graphrag_knowledge.md).

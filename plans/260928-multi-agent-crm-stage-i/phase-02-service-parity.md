@@ -8,4 +8,4 @@
 - **Cổng nghiệm thu (Gate):** Vượt qua toàn bộ bộ kiểm thử hồi quy của Django Admin và ảnh chụp đối chiếu tính tương đương (parity snapshot); thao tác chuyển đổi Deal tuyệt đối không tự động suy diễn việc thu tiền; thao tác Task phải bảo toàn nguyên vẹn tính bất biến của quan hệ công việc cha/con (parent/subtask).
 - **Cơ chế Rollback (Rollback):** Chuyển các điểm gọi (callers) quay lại các lớp Admin cũ nếu ma trận tác động bị sai lệch; bảo lưu tầng service mới và tuyệt đối không để AI agent gọi tới trước khi vượt qua cổng nghiệm thu.
 
-Tài liệu tham khảo: [Ranh giới kiến trúc Agent 3](../../agents/agent_3_operations.md).
+Tài liệu tham khảo: [Ranh giới kiến trúc Agent 3](../../docs/agents/agent_3_operations.md).

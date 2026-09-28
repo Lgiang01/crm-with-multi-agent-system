@@ -8,4 +8,4 @@
 - **Cổng nghiệm thu (Gate):** Vượt qua các bài kiểm thử giao diện về ACL và khử dữ liệu cá nhân (PII redaction); thao tác từ chối đảm bảo không ghi DB; khi chuyển giao cho con người thì phải khóa chức năng tự động xuất kết quả; hoàn tất xác minh trên trình duyệt và kiểm thử việc tắt tính năng chạy bóng thành công.
 - **Cơ chế Rollback (Rollback):** Vô hiệu hóa giao diện hiển thị hoặc tính năng phát hành mà không làm ảnh hưởng hay phải khôi phục dữ liệu nghiệp vụ CRM.
 
-Tài liệu tham khảo: [Tính bất biến khi bàn giao của Agent 6](../../agents/agent_6_omnichannel_copilot.md).
+Tài liệu tham khảo: [Tính bất biến khi bàn giao của Agent 6](../../docs/agents/agent_6_omnichannel_copilot.md).

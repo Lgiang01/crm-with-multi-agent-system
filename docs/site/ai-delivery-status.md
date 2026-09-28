@@ -1,33 +1,33 @@
-# Trạng thái bàn giao hiện đại hóa AI
+# AI modernization delivery status
 
-## Mục đích
+## Purpose
 
-Trang này phân định rõ ràng giữa hành vi CRM đã phát hành (shipped) và kiến trúc multi-agent được lập kế hoạch. Chỉ cập nhật một hàng thành **Đã triển khai (Implemented)** khi có đầy đủ bằng chứng về mã nguồn, migration, kiểm thử và cấu hình triển khai.
+This page separates shipped CRM behavior from planned multi-agent architecture. Update a row to **Implemented** only with code, migration, test and deploy evidence.
 
-| Năng lực | Trạng thái | Bằng chứng / Điều kiện nghiệm thu |
+| Capability | Status | Evidence / condition |
 |---|---|---|
-| Django Admin CRM | Đã triển khai | Các ứng dụng hiện hữu trong `webcrm/settings.py` |
-| Cơ sở dữ liệu mặc định SQLite | Đã triển khai | `webcrm/settings.py:27-45` |
-| Quy trình Request/Deal trong Admin | Đã triển khai | `crm/site/requestadmin.py`, `crm/site/dealadmin.py` |
-| Module gửi email hàng loạt hiện hữu | Đã triển khai | `massmail/utils/sendmassmail.py` |
-| Webhook kết thúc cuộc gọi Zadarma | Đã triển khai | `voip/views/voipwebhook.py` |
-| PostgreSQL + pgvector | Lập kế hoạch | Yêu cầu diễn tập migration riêng biệt, bằng chứng phục hồi dữ liệu, kiểm thử tích hợp |
-| Django agent control plane | Lập kế hoạch | Yêu cầu hoàn thiện models, migrations, kiểm thử chính sách (policy tests), kiểm thử kiểm toán (audit tests) |
-| Sidecar LangGraph/Gemini | Lập kế hoạch | Yêu cầu hợp đồng xác thực, đánh giá nhà cung cấp LLM, kiểm thử ẩn danh hóa PII và phục hồi sau sự cố |
-| Truy xuất tri thức nội bộ GraphRAG-lite | Lập kế hoạch | Yêu cầu tập dữ liệu được phê duyệt, ACL nguồn tài liệu, đánh chỉ mục phân tầng và kiểm thử trích dẫn |
-| Bàn giao cho nhân sự (Human handoff) / Đa kênh | Lập kế hoạch | Yêu cầu mô hình hội thoại, sự kiện outbox và đảm bảo tính bất biến (idempotency) |
-| Tự động hóa nội bộ có giới hạn (Bounded internal automation) | Lập kế hoạch | Yêu cầu chốt chặn phê duyệt từng công cụ, tính bất biến và cơ chế khôi phục (rollback) |
-| Chuyển đổi giọng nói STT / Hiển thị popup VoIP | Hoãn lại (Phase 3B) | Yêu cầu hợp đồng sự kiện nhà cung cấp, bảo mật quyền riêng tư, kiểm thử tải và kiểm thử đầu-cuối (E2E) |
-| Phân phối chiến dịch Marketing bằng AI | Hoãn lại | Yêu cầu snapshot phê duyệt, danh sách loại trừ (suppression), kiểm thử gửi thư và kiểm toán hệ thống |
+| Django Admin CRM | Implemented | Existing apps in `webcrm/settings.py` |
+| SQLite default database | Implemented | `webcrm/settings.py:27-45` |
+| Request/Deal Admin workflows | Implemented | `crm/site/requestadmin.py`, `crm/site/dealadmin.py` |
+| Existing massmail sender | Implemented | `massmail/utils/sendmassmail.py` |
+| Zadarma call-end webhook | Implemented | `voip/views/voipwebhook.py` |
+| PostgreSQL + pgvector | Planned | Separate migration rehearsal, restore proof, integration tests required |
+| Django agent control plane | Planned | Models, migrations, policy tests, audit tests required |
+| LangGraph/Gemini sidecar | Planned | Authenticated contract, provider review, redaction and recovery tests required |
+| GraphRAG-lite local retrieval | Planned | Approved corpus, source ACL, staged index and citation tests required |
+| Human handoff / omnichannel | Planned | Conversation/event/outbox/idempotency model required |
+| Bounded internal automation | Planned | Per-tool approval/idempotency/rollback gate required |
+| VoIP STT/screen pop | Deferred Phase 3B | Provider event contract, privacy, load and end-to-end tests required |
+| AI marketing dispatch | Deferred | Approval snapshot, suppression, delivery/audit tests required |
 
 ## Tài liệu kiến trúc
 
-Các tệp thiết kế MỤC TIÊU (TARGET) chuẩn tắc được xuất bản tại trang này. Chúng đóng vai trò là hướng dẫn triển khai, không phải tuyên bố về năng lực đã có sẵn trong mã nguồn:
+Các tệp thiết kế MỤC TIÊU (TARGET) chuẩn tắc được xuất bản tại đây. Chúng đóng vai trò là hướng dẫn triển khai, không phải tuyên bố về năng lực đã có sẵn trong mã nguồn:
 
 - [Đặc tả tổng thể hệ thống multi-agent](../multi_agent_crm_upgrade_specification.md)
 - [Thực thi sidecar LangGraph](../langgraph_sidecar_execution.md)
 - [Agent 2 Tri thức GraphRAG-lite](../agents/agent_2_graphrag_knowledge.md)
-- [Kế hoạch chuẩn tắc Giai đoạn I (Stage I)](../plans/260928-multi-agent-crm-stage-i/plan.md)
+- [Kế hoạch chuẩn tắc Giai đoạn I (Stage I)](../../plans/260928-multi-agent-crm-stage-i/plan.md)
 
 ## Quy tắc phát hành
 
