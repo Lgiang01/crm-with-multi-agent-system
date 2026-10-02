@@ -21,6 +21,7 @@ from crm.services.dto import (
     PermissionDeniedError,
     StaleRevisionError,
 )
+from agent_runtime.kill_switch import KillSwitchActiveError, is_control_plane_enabled
 from .exceptions import (
     AlreadyClaimed,
     AmbiguousExecutionError,
@@ -57,6 +58,9 @@ def claim_and_execute(
     Returns:
         Dict[str, Any] containing execution status, result_payload, result_hash, outbox_event_id, and metadata.
     """
+    if not is_control_plane_enabled():
+        raise KillSwitchActiveError("Control Plane is disabled via kill switch (CONTROL_PLANE_ENABLED=False).")
+
     # Bước 1: Check idempotency trước khóa dòng (nếu đã COMPLETED -> trả cached result với meta.replayed=true)
     is_replayed, invocation = check_idempotency_replay(proposal_id, idempotency_key=idempotency_key)
     if is_replayed and invocation is not None:

@@ -7,6 +7,7 @@ from django.utils.decorators import method_decorator
 from django.views import View
 
 from agent_runtime.api.envelope import api_error, api_success
+from agent_runtime.kill_switch import require_control_plane
 from agent_runtime.ledger.idempotency import canonical_json_hash
 from agent_runtime.models import (
     ActionProposal,
@@ -27,6 +28,7 @@ FORBIDDEN_CLIENT_KEYS = {
 }
 
 
+@method_decorator(require_control_plane, name='dispatch')
 class AgentRunIngressView(View):
     """
     POST /api/v1/agent-runs: Ingress boundary for creating agent runs.
@@ -132,6 +134,7 @@ class AgentRunIngressView(View):
         )
 
 
+@method_decorator(require_control_plane, name='dispatch')
 class AgentRunDetailView(View):
     """
     GET /api/v1/agent-runs/<uuid:run_id>: Retrieve agent run status.
@@ -190,6 +193,7 @@ class AgentRunDetailView(View):
         )
 
 
+@method_decorator(require_control_plane, name='dispatch')
 class ActionProposalListView(View):
     """
     GET /api/v1/proposals: Query governance proposals queue.

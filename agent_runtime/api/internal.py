@@ -1,8 +1,10 @@
 import json
 from django.db import transaction
+from django.utils.decorators import method_decorator
 from django.views import View
 
 from agent_runtime.api.envelope import api_error, api_success
+from agent_runtime.kill_switch import require_control_plane
 from agent_runtime.models import (
     ActionProposal,
     AgentRun,
@@ -18,6 +20,7 @@ from agent_runtime.policy.engine import PolicyEvaluator
 from agent_runtime.policy.registry import static_action_registry
 
 
+@method_decorator(require_control_plane, name='dispatch')
 class SidecarProposalIngressView(View):
     """
     POST /internal/v1/agent-runs/<uuid:run_id>/proposal

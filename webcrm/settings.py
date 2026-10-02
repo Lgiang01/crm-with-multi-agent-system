@@ -345,3 +345,6 @@ if TESTING:
 # Phase 02: Service Parity Feature Flag (1-second rollback)
 CRM_DOMAIN_SERVICES_ENABLED = False
 
+# Phase 03: Django Control Plane Feature Flag & Kill Switch (< 1-second rollback)
+CONTROL_PLANE_ENABLED = True
+

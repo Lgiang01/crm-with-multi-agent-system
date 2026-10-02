@@ -7,6 +7,7 @@ from typing import Callable, Dict, List, Optional
 from django.db import transaction
 from django.utils import timezone
 
+from agent_runtime.kill_switch import is_control_plane_enabled
 from agent_runtime.models.enums import OutboxStatus
 from agent_runtime.models.outbox_event import OutboxEvent
 from .backoff import compute_backoff_delay
@@ -265,6 +266,10 @@ class DispatcherWorker:
         1. Zombie lease recovery (reclaim crashed worker events)
         2. Batch fetch and dispatch
         """
+        if not is_control_plane_enabled():
+            logger.info("Outbox dispatcher skipped: Control Plane is disabled via kill switch.")
+            return DispatchCycleResult()
+
         recovery_result = self.recovery.recover_zombies()
         batch_result = self.process_batch()
 
