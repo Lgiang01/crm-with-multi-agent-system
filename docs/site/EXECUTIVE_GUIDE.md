@@ -92,14 +92,14 @@ This page separates shipped CRM behavior from planned multi-agent architecture. 
 Canonical TARGET design files are published in this site. They are implementation guidance, not shipped capability claims:
 Các tệp thiết kế MỤC TIÊU (TARGET) chuẩn tắc được xuất bản tại đây. Chúng đóng vai trò là hướng dẫn triển khai, không phải tuyên bố về năng lực đã có sẵn trong mã nguồn:
 
-- [Master multi-agent specification](../multi_agent_crm_upgrade_specification.md)
-- [LangGraph sidecar execution](../langgraph_sidecar_execution.md)
-- [Agent 2 GraphRAG-lite](../agents/agent_2_graphrag_knowledge.md)
-- [Canonical Stage I plans](../plans/260928-multi-agent-crm-stage-i/plan.md)
-- [Đặc tả tổng thể hệ thống multi-agent](../multi_agent_crm_upgrade_specification.md)
-- [Thực thi sidecar LangGraph](../langgraph_sidecar_execution.md)
-- [Agent 2 Tri thức GraphRAG-lite](../agents/agent_2_graphrag_knowledge.md)
-- [Kế hoạch chuẩn tắc Giai đoạn I (Stage I)](../../plans/260928-multi-agent-crm-stage-i/plan.md)
+- [Master multi-agent specification](../ARCHITECTURE.md)
+- [LangGraph sidecar execution](../ARCHITECTURE.md)
+- [Agent 2 GraphRAG-lite](../agents/AGENTS_0_4.md)
+- [Canonical Stage I plans](../plans/MASTER_PLAN.md)
+- [Đặc tả tổng thể hệ thống multi-agent](../ARCHITECTURE.md)
+- [Thực thi sidecar LangGraph](../ARCHITECTURE.md)
+- [Agent 2 Tri thức GraphRAG-lite](../agents/AGENTS_0_4.md)
+- [Kế hoạch chuẩn tắc Giai đoạn I (Stage I)](../plans/MASTER_PLAN.md)
 
 ## Release rule
 ## Quy tắc phát hành

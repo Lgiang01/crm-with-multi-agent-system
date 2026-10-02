@@ -48,9 +48,9 @@ docs/core-crm/
 
 | Tài Liệu | Nội Dung Chính | Đối Tượng Phù Hợp |
 |:---|:---|:---:|
-| **[Tổng Quan Hệ Thống CRM](crm_system_overview.md)** | Bức tranh tổng thể về CRM: cơ chế phân quyền vai trò (RBAC), thanh lọc đa tầng bên phải, tìm kiếm định danh theo mã ID/Ticket, khung chat trao đổi nội bộ gắn liền Deal/Task. | Toàn bộ nhân sự & Quản trị viên |
-| **[Hướng Dẫn Cài Đặt & Cấu Hình](installation_and_configuration_guide.md)** | Hướng dẫn triển khai môi trường máy chủ chuẩn Production: cài đặt dependencies, cấu hình PostgreSQL, NGINX Reverse Proxy, Gunicorn Daemon, và bảo mật hệ thống. | Quản trị viên Hệ thống / DevOps |
-| **[Cẩm Nang Người Dùng Toàn Diện](django-crm_user_guide.md)** | Hướng dẫn thao tác thực hành từng bước trên giao diện Web: tạo yêu cầu, chuyển đổi cơ hội, phân công công việc, xuất dữ liệu và đổi mật khẩu. | Nhân viên Kinh doanh & Điều phối viên |
+| **[Tổng Quan Hệ Thống CRM](TECHNICAL_REFERENCE.md)** | Bức tranh tổng thể về CRM: cơ chế phân quyền vai trò (RBAC), thanh lọc đa tầng bên phải, tìm kiếm định danh theo mã ID/Ticket, khung chat trao đổi nội bộ gắn liền Deal/Task. | Toàn bộ nhân sự & Quản trị viên |
+| **[Hướng Dẫn Cài Đặt & Cấu Hình](TECHNICAL_REFERENCE.md)** | Hướng dẫn triển khai môi trường máy chủ chuẩn Production: cài đặt dependencies, cấu hình PostgreSQL, NGINX Reverse Proxy, Gunicorn Daemon, và bảo mật hệ thống. | Quản trị viên Hệ thống / DevOps |
+| **[Cẩm Nang Người Dùng Toàn Diện](USER_MANUAL.md)** | Hướng dẫn thao tác thực hành từng bước trên giao diện Web: tạo yêu cầu, chuyển đổi cơ hội, phân công công việc, xuất dữ liệu và đổi mật khẩu. | Nhân viên Kinh doanh & Điều phối viên |
 
 ---
 
@@ -58,7 +58,7 @@ docs/core-crm/
 
 Dưới đây là các tài liệu mô tả chi tiết từng Django App nền tảng trong mã nguồn:
 
-### 1. [Phân Hệ CRM Lõi (crm_app_features.md)](crm_app_features.md)
+### 1. [Phân Hệ CRM Lõi (crm_app_features.md)](TECHNICAL_REFERENCE.md)
 * **Ứng dụng Django**: `crm/`
 * **Đối tượng nghiệp vụ**: `Request`, `Lead`, `Contact`, `Company`, `Deal`, `Product`, `Payment`, `Shipment`.
 * **Năng lực cốt lõi**:
@@ -67,7 +67,7 @@ Dưới đây là các tài liệu mô tả chi tiết từng Django App nền t
   - Quản lý Báo giá, Đa tiền tệ với tỷ giá tự động và kiểm soát các đợt thanh toán (Payments).
   - Lệnh đóng gói và giao hàng (Shipments).
 
-### 2. [Phân Hệ Quản Lý Công Việc (django-crm_task_features.md)](django-crm_task_features.md)
+### 2. [Phân Hệ Quản Lý Công Việc (django-crm_task_features.md)](TECHNICAL_REFERENCE.md)
 * **Ứng dụng Django**: `tasks/`
 * **Đối tượng nghiệp vụ**: `Task`, `Project`, `TaskStage`.
 * **Năng lực cốt lõi**:
@@ -75,7 +75,7 @@ Dưới đây là các tài liệu mô tả chi tiết từng Django App nền t
   - Ràng buộc đóng việc: Công việc con đang hoạt động sẽ chặn đóng công việc cha; hoàn thành toàn bộ công việc con có thể tự động đóng công việc cha.
   - Phân quyền theo người chịu trách nhiệm, người phối hợp và dự án liên kết.
 
-### 3. [Phân Hệ Tờ Trình & Nghị Quyết Nội Bộ (django-crm_memo_features.md)](django-crm_memo_features.md)
+### 3. [Phân Hệ Tờ Trình & Nghị Quyết Nội Bộ (django-crm_memo_features.md)](TECHNICAL_REFERENCE.md)
 * **Ứng dụng Django**: `tasks/`
 * **Đối tượng nghiệp vụ**: `Memo`, `Resolution`.
 * **Năng lực cốt lõi**:
@@ -83,7 +83,7 @@ Dưới đây là các tài liệu mô tả chi tiết từng Django App nền t
   - Quy trình phê duyệt phân cấp: Cấp quản lý xem xét, ban hành Nghị quyết phê duyệt hoặc từ chối.
   - Lưu trữ lịch sử quyết định bất biến phục vụ công tác thanh tra và kiểm toán nội bộ.
 
-### 4. [Phân Hệ Báo Cáo & Phân Tích Dữ Liệu (django-crm_analytics_app_overview.md)](django-crm_analytics_app_overview.md)
+### 4. [Phân Hệ Báo Cáo & Phân Tích Dữ Liệu (django-crm_analytics_app_overview.md)](TECHNICAL_REFERENCE.md)
 * **Ứng dụng Django**: `analytics/`
 * **Đối tượng nghiệp vụ**: `RequestStat`, `DealStat`, `IncomeStat`, `SalesFunnel`, `ConversionStat`, `IncomeStatSnapshot`.
 * **Năng lực cốt lõi**:
@@ -97,10 +97,10 @@ Dưới đây là các tài liệu mô tả chi tiết từng Django App nền t
 
 Khi nghiên cứu kiến trúc hiện đại hóa AI của hệ thống, vui lòng tham khảo các tài liệu mục tiêu:
 
-- 📋 **[Đặc Tả Nâng Cấp Tổng Thể Multi-Agent](../multi_agent_crm_upgrade_specification.md)**: Kiến trúc phân tầng Control Plane và LLM Sidecar.
-- 🔄 **[Modules, Dataflows & Contracts](../modules_and_dataflows.md)**: Luồng chuyển dịch dữ liệu từ AS-IS sang TARGET.
-- 👥 **[Personas & Acceptance Gates](../personas_and_use_cases.md)**: Ma trận 18 ca sử dụng và các cổng an toàn.
-- 🤖 **[Bản Đồ 9 AI Agent Chuyên Biệt](../agents/README.md)**: Đặc tả chi tiết từng Agent từ Agent 0 đến Agent 8.
+- 📋 **[Đặc Tả Nâng Cấp Tổng Thể Multi-Agent](../ARCHITECTURE.md)**: Kiến trúc phân tầng Control Plane và LLM Sidecar.
+- 🔄 **[Modules, Dataflows & Contracts](../ARCHITECTURE.md)**: Luồng chuyển dịch dữ liệu từ AS-IS sang TARGET.
+- 👥 **[Personas & Acceptance Gates](../ARCHITECTURE.md)**: Ma trận 18 ca sử dụng và các cổng an toàn.
+- 🤖 **[Bản Đồ 9 AI Agent Chuyên Biệt](../agents/INDEX.md)**: Đặc tả chi tiết từng Agent từ Agent 0 đến Agent 8.
 
 
 
@@ -230,7 +230,7 @@ Phân hệ CRM quản lý toàn bộ chu trình sống của khách hàng B2B/B2
 
 ---
 
-*Để tìm hiểu chi tiết các thao tác thực hành, xin vui lòng tham khảo [Cẩm Nang Người Dùng](django-crm_user_guide.md).*
+*Để tìm hiểu chi tiết các thao tác thực hành, xin vui lòng tham khảo [Cẩm Nang Người Dùng](USER_MANUAL.md).*
 
 
 

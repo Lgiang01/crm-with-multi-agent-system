@@ -30,7 +30,7 @@
 
 ## 🛍️ Business Domain & Triết Lý Thiết Kế
 
-**crm-with-multi-agent-system** là nền tảng Quản trị Quan hệ Khách hàng (CRM) cấp doanh nghiệp xây dựng trên **Python / Django**. Các mô tả Multi-Agent AI, Omnichannel, Staff Copilot, LangGraph, GraphRAG và VoIP trong repository là kiến trúc **TARGET**, chưa phải capability đã ship; xem [trạng thái bàn giao AI](docs/site/ai-delivery-status.md). 
+**crm-with-multi-agent-system** là nền tảng Quản trị Quan hệ Khách hàng (CRM) cấp doanh nghiệp xây dựng trên **Python / Django**. Các mô tả Multi-Agent AI, Omnichannel, Staff Copilot, LangGraph, GraphRAG và VoIP trong repository là kiến trúc **TARGET**, chưa phải capability đã ship; xem [trạng thái bàn giao AI](site/EXECUTIVE_GUIDE.md). 
 
 Khác với các giải pháp AI tích hợp lỏng lẻo (blind wrappers), dự án được xây dựng dựa trên các **nguyên tắc bất biến (Invariants) khắt khe**:
 
@@ -273,15 +273,15 @@ Bảng ma trận năng lực và ranh giới an toàn của 9 AI Agent trong h�
 
 | ID | Tên Agent & Trách Nhiệm | Trạng Thái Ban Đầu | Ranh Giới An Toàn Bất Biến (Permanent Boundary) | Đặc Tả Kỹ Thuật |
 |:---|:---|:---:|:---|:---:|
-| **Agent 0** | **Supervisor & Sentinel Agent**<br>Giám sát an toàn, kiểm duyệt PII, chấm điểm CTQS, quản trị chuyển giao người thật | `DETERMINISTIC` | Chỉ ghi nhận audit và chặn rủi ro; tuyệt đối không trực tiếp can thiệp dữ liệu kinh doanh. | [Chi tiết ➔](docs/agents/agent_0_supervisor.md) |
-| **Agent 1** | **Orchestrator & Omnichannel Router**<br>Phân loại ý định 2 giai đoạn, bóc tách thực thể và điều phối tác vụ | `SHADOW` | Chỉ đề xuất phân tuyến; không tự ý tạo hành động ngoài danh mục tool đã đăng ký. | [Chi tiết ➔](docs/agents/agent_1_orchestrator.md) |
-| **Agent 2** | **Customer Service & Knowledge Agent**<br>Truy vấn tri thức RAG 4 bước, đối soát chính sách và gợi ý sản phẩm | `READ_ONLY` | Chỉ trả về thông tin có trích dẫn nguồn (citations) từ kho tài liệu đã được kiểm duyệt. | [Chi tiết ➔](docs/agents/agent_2_graphrag_knowledge.md) |
-| **Agent 3** | **Operations & Workflow Agent**<br>Khử trùng lặp thực thể bằng vector, chuyển giai đoạn Deal và phân tích NLQ | `APPROVAL` | Đính kèm / gộp khách hàng hoặc đổi trạng thái Deal bắt buộc phải có nhân viên phê duyệt. | [Chi tiết ➔](docs/agents/agent_3_operations.md) |
-| **Agent 4** | **Lead & Sales Intelligence Agent**<br>Chấm điểm khách hàng tiềm năng, dự báo tỷ lệ thắng và đề xuất Next-Best-Action | `READ_ONLY` | Chỉ giải thích yếu tố thúc đẩy điểm số; không tự động sửa đổi nhãn hay ghi đè dữ liệu CRM. | [Chi tiết ➔](docs/agents/agent_4_sales_intelligence.md) |
-| **Agent 5** | **Task & Workflow Execution Agent**<br>Bóc tách công việc từ Tờ trình (Memo), cân đối tải và cảnh báo trễ hạn | `DRAFT` | Chỉ tạo công việc ở trạng thái nháp; quản lý phụ trách xác nhận trước khi giao việc. | [Chi tiết ➔](docs/agents/agent_5_task_management.md) |
-| **Agent 6** | **Omnichannel Messaging & Copilot**<br>Tương tác đa kênh 24/7, gợi ý câu trả lời thông minh (Smart Reply) cho nhân viên | `DRAFT` | Nhân viên phải trực tiếp bấm gửi tin nhắn cho khách hàng; không tự động gửi ngoài. | [Chi tiết ➔](docs/agents/agent_6_omnichannel_copilot.md) |
-| **Agent 7** | **VoIP Telephony & Whisper STT**<br>Screen pop danh tính người gọi, bóc băng cuộc gọi và tạo Ticket tự động | `PHASE 3B` | Bóc băng và tóm tắt cuộc gọi chỉ tạo bản ghi nháp để điện thoại viên xác nhận. | [Chi tiết ➔](docs/agents/agent_7_voip_telephony.md) |
-| **Agent 8** | **Marketing & Massmail Agent**<br>Phân khúc tệp gửi mail động, hỗ trợ viết nội dung và kiểm soát hạn ngạch tránh spam | `DRAFT` | Đóng băng snapshot danh sách người nhận và nội dung thư; gửi đi cần duyệt thủ công. | [Chi tiết ➔](docs/agents/agent_8_marketing.md) |
+| **Agent 0** | **Supervisor & Sentinel Agent**<br>Giám sát an toàn, kiểm duyệt PII, chấm điểm CTQS, quản trị chuyển giao người thật | `DETERMINISTIC` | Chỉ ghi nhận audit và chặn rủi ro; tuyệt đối không trực tiếp can thiệp dữ liệu kinh doanh. | [Chi tiết ➔](agents/AGENTS_0_4.md) |
+| **Agent 1** | **Orchestrator & Omnichannel Router**<br>Phân loại ý định 2 giai đoạn, bóc tách thực thể và điều phối tác vụ | `SHADOW` | Chỉ đề xuất phân tuyến; không tự ý tạo hành động ngoài danh mục tool đã đăng ký. | [Chi tiết ➔](agents/AGENTS_0_4.md) |
+| **Agent 2** | **Customer Service & Knowledge Agent**<br>Truy vấn tri thức RAG 4 bước, đối soát chính sách và gợi ý sản phẩm | `READ_ONLY` | Chỉ trả về thông tin có trích dẫn nguồn (citations) từ kho tài liệu đã được kiểm duyệt. | [Chi tiết ➔](agents/AGENTS_0_4.md) |
+| **Agent 3** | **Operations & Workflow Agent**<br>Khử trùng lặp thực thể bằng vector, chuyển giai đoạn Deal và phân tích NLQ | `APPROVAL` | Đính kèm / gộp khách hàng hoặc đổi trạng thái Deal bắt buộc phải có nhân viên phê duyệt. | [Chi tiết ➔](agents/AGENTS_0_4.md) |
+| **Agent 4** | **Lead & Sales Intelligence Agent**<br>Chấm điểm khách hàng tiềm năng, dự báo tỷ lệ thắng và đề xuất Next-Best-Action | `READ_ONLY` | Chỉ giải thích yếu tố thúc đẩy điểm số; không tự động sửa đổi nhãn hay ghi đè dữ liệu CRM. | [Chi tiết ➔](agents/AGENTS_0_4.md) |
+| **Agent 5** | **Task & Workflow Execution Agent**<br>Bóc tách công việc từ Tờ trình (Memo), cân đối tải và cảnh báo trễ hạn | `DRAFT` | Chỉ tạo công việc ở trạng thái nháp; quản lý phụ trách xác nhận trước khi giao việc. | [Chi tiết ➔](agents/AGENTS_5_8.md) |
+| **Agent 6** | **Omnichannel Messaging & Copilot**<br>Tương tác đa kênh 24/7, gợi ý câu trả lời thông minh (Smart Reply) cho nhân viên | `DRAFT` | Nhân viên phải trực tiếp bấm gửi tin nhắn cho khách hàng; không tự động gửi ngoài. | [Chi tiết ➔](agents/AGENTS_5_8.md) |
+| **Agent 7** | **VoIP Telephony & Whisper STT**<br>Screen pop danh tính người gọi, bóc băng cuộc gọi và tạo Ticket tự động | `PHASE 3B` | Bóc băng và tóm tắt cuộc gọi chỉ tạo bản ghi nháp để điện thoại viên xác nhận. | [Chi tiết ➔](agents/AGENTS_5_8.md) |
+| **Agent 8** | **Marketing & Massmail Agent**<br>Phân khúc tệp gửi mail động, hỗ trợ viết nội dung và kiểm soát hạn ngạch tránh spam | `DRAFT` | Đóng băng snapshot danh sách người nhận và nội dung thư; gửi đi cần duyệt thủ công. | [Chi tiết ➔](agents/AGENTS_5_8.md) |
 
 ---
 
@@ -435,30 +435,30 @@ Toàn bộ hệ thống tài liệu và đặc tả kỹ thuật được quản
 ### 1. Đặc Tả Kiến Trúc & Luồng Dữ Liệu Multi-Agent (TARGET)
 | Hạng Mục Tài Liệu | Nội Dung Bao Phủ | Liên Kết |
 |:---|:---|:---:|
-| **Master Upgrade Specification** | Kiến trúc nâng cấp tổng thể, bài học từ RecSys-MLops, quyết định phân tầng Control Plane và LLM Sidecar | [Xem tài liệu ➔](docs/multi_agent_crm_upgrade_specification.md) |
-| **Modules, Dataflows & Contracts** | Khảo sát mô hình hiện tại (AS-IS), thiết kế mục tiêu (TARGET), cấu trúc hợp đồng DTO và sự kiện | [Xem tài liệu ➔](docs/modules_and_dataflows.md) |
-| **Personas & Use Cases** | Ma trận 18 ca sử dụng, ánh xạ vai trò thực tế vào quyền Django, cổng kiểm thử Acceptance Gates | [Xem tài liệu ➔](docs/personas_and_use_cases.md) |
+| **Master Upgrade Specification** | Kiến trúc nâng cấp tổng thể, bài học từ RecSys-MLops, quyết định phân tầng Control Plane và LLM Sidecar | [Xem tài liệu ➔](ARCHITECTURE.md) |
+| **Modules, Dataflows & Contracts** | Khảo sát mô hình hiện tại (AS-IS), thiết kế mục tiêu (TARGET), cấu trúc hợp đồng DTO và sự kiện | [Xem tài liệu ➔](ARCHITECTURE.md) |
+| **Personas & Use Cases** | Ma trận 18 ca sử dụng, ánh xạ vai trò thực tế vào quyền Django, cổng kiểm thử Acceptance Gates | [Xem tài liệu ➔](ARCHITECTURE.md) |
 
 ### 2. Tài Liệu Phân Hệ CRM Nền Tảng (AS-IS Core CRM)
 | Hạng Mục Tài Liệu | Nội Dung Bao Phủ | Liên Kết |
 |:---|:---|:---:|
-| **Core CRM Index** | Bản đồ điều hướng toàn bộ tài liệu các phân hệ CRM nền tảng hiện hữu | [Khám phá phân hệ ➔](docs/core-crm/README.md) |
-| **CRM System Overview** | Tổng quan các tính năng nền tảng của hệ thống CRM, bộ lọc nâng cao, phân quyền và điều hướng | [Xem tài liệu ➔](docs/core-crm/crm_system_overview.md) |
-| **Installation & Configuration** | Hướng dẫn triển khai chi tiết cho môi trường Linux, cấu hình NGINX, Gunicorn, PostgreSQL và Redis | [Xem tài liệu ➔](docs/core-crm/installation_and_configuration_guide.md) |
-| **User Guide** | Cẩm nang hướng dẫn người dùng cuối toàn diện cho các vai trò vận hành | [Xem tài liệu ➔](docs/core-crm/django-crm_user_guide.md) |
+| **Core CRM Index** | Bản đồ điều hướng toàn bộ tài liệu các phân hệ CRM nền tảng hiện hữu | [Khám phá phân hệ ➔](core-crm/TECHNICAL_REFERENCE.md) |
+| **CRM System Overview** | Tổng quan các tính năng nền tảng của hệ thống CRM, bộ lọc nâng cao, phân quyền và điều hướng | [Xem tài liệu ➔](core-crm/TECHNICAL_REFERENCE.md) |
+| **Installation & Configuration** | Hướng dẫn triển khai chi tiết cho môi trường Linux, cấu hình NGINX, Gunicorn, PostgreSQL và Redis | [Xem tài liệu ➔](core-crm/TECHNICAL_REFERENCE.md) |
+| **User Guide** | Cẩm nang hướng dẫn người dùng cuối toàn diện cho các vai trò vận hành | [Xem tài liệu ➔](core-crm/USER_MANUAL.md) |
 
 ### 3. Đặc Tả Chi Tiết 9 AI Agent
 | Agent | Tên Gọi & Trách Nhiệm | Hồ Sơ Đặc Tả |
 |:---|:---|:---:|
-| **Agent 0** | Giám sát An toàn, Kiểm duyệt PII & Chấm điểm Giao dịch (CTQS) | [docs/agents/agent_0_supervisor.md](docs/agents/agent_0_supervisor.md) |
-| **Agent 1** | Điều phối Trung tâm & Phân tuyến Tin nhắn Đa kênh 2 giai đoạn | [docs/agents/agent_1_orchestrator.md](docs/agents/agent_1_orchestrator.md) |
-| **Agent 2** | Dịch vụ Khách hàng & Truy vấn Tri thức Hybrid RAG 4 bước | [docs/agents/agent_2_graphrag_knowledge.md](docs/agents/agent_2_graphrag_knowledge.md) |
-| **Agent 3** | Vận hành Nghiệp vụ, Khử trùng lặp Khách hàng & Phân tích NLQ | [docs/agents/agent_3_operations.md](docs/agents/agent_3_operations.md) |
-| **Agent 4** | Trí tuệ Bán hàng, Chấm điểm Lead Dự đoán & Next Best Action | [docs/agents/agent_4_sales_intelligence.md](docs/agents/agent_4_sales_intelligence.md) |
-| **Agent 5** | Quản lý Công việc & Tự động Bóc tách Tác vụ từ Tờ trình (Memo) | [docs/agents/agent_5_task_management.md](docs/agents/agent_5_task_management.md) |
-| **Agent 6** | Mạng xã hội Đa kênh 24/7 & Trợ lý Soạn thảo Cho Nhân viên (Copilot) | [docs/agents/agent_6_omnichannel_copilot.md](docs/agents/agent_6_omnichannel_copilot.md) |
-| **Agent 7** | Tổng đài Thoại VoIP Zadarma & Bóc băng Cuộc gọi Whisper STT | [docs/agents/agent_7_voip_telephony.md](docs/agents/agent_7_voip_telephony.md) |
-| **Agent 8** | Tiếp thị Thông minh, Phân khúc Tệp Động & Email Marketing Hàng loạt | [docs/agents/agent_8_marketing.md](docs/agents/agent_8_marketing.md) |
+| **Agent 0** | Giám sát An toàn, Kiểm duyệt PII & Chấm điểm Giao dịch (CTQS) | [docs/agents/agent_0_supervisor.md](agents/AGENTS_0_4.md) |
+| **Agent 1** | Điều phối Trung tâm & Phân tuyến Tin nhắn Đa kênh 2 giai đoạn | [docs/agents/agent_1_orchestrator.md](agents/AGENTS_0_4.md) |
+| **Agent 2** | Dịch vụ Khách hàng & Truy vấn Tri thức Hybrid RAG 4 bước | [docs/agents/agent_2_graphrag_knowledge.md](agents/AGENTS_0_4.md) |
+| **Agent 3** | Vận hành Nghiệp vụ, Khử trùng lặp Khách hàng & Phân tích NLQ | [docs/agents/agent_3_operations.md](agents/AGENTS_0_4.md) |
+| **Agent 4** | Trí tuệ Bán hàng, Chấm điểm Lead Dự đoán & Next Best Action | [docs/agents/agent_4_sales_intelligence.md](agents/AGENTS_0_4.md) |
+| **Agent 5** | Quản lý Công việc & Tự động Bóc tách Tác vụ từ Tờ trình (Memo) | [docs/agents/agent_5_task_management.md](agents/AGENTS_5_8.md) |
+| **Agent 6** | Mạng xã hội Đa kênh 24/7 & Trợ lý Soạn thảo Cho Nhân viên (Copilot) | [docs/agents/agent_6_omnichannel_copilot.md](agents/AGENTS_5_8.md) |
+| **Agent 7** | Tổng đài Thoại VoIP Zadarma & Bóc băng Cuộc gọi Whisper STT | [docs/agents/agent_7_voip_telephony.md](agents/AGENTS_5_8.md) |
+| **Agent 8** | Tiếp thị Thông minh, Phân khúc Tệp Động & Email Marketing Hàng loạt | [docs/agents/agent_8_marketing.md](agents/AGENTS_5_8.md) |
 
 ---
 

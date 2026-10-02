@@ -85,8 +85,8 @@ Các bản ghi TARGET bao gồm ID quyết định, ID lượt chạy (run ID), 
 
 ## Tài liệu tham khảo (References)
 
-- [Chính sách tổng thể (Master policy)](../multi_agent_crm_upgrade_specification.md#5-policy-model)
-- [Vòng đời Agent 1 (Agent 1 lifecycle)](agent_1_orchestrator.md)
+- [Chính sách tổng thể (Master policy)](../ARCHITECTURE.md)
+- [Vòng đời Agent 1 (Agent 1 lifecycle)](AGENTS_0_4.md)
 
 
 
@@ -171,10 +171,10 @@ Các kết nối tiếp nhận từ bên ngoài và tự động hóa hướng t
 
 ## Tài liệu tham khảo (References)
 
-- [Vòng đời tổng thể (Master lifecycle)](../multi_agent_crm_upgrade_specification.md#41-lifecycle)
-- [Hướng dẫn LangGraph sidecar](../langgraph_sidecar_execution.md)
-- [Agent 2 GraphRAG-lite](agent_2_graphrag_knowledge.md)
-- [Engine chính sách (Policy engine)](agent_0_supervisor.md)
+- [Vòng đời tổng thể (Master lifecycle)](../ARCHITECTURE.md)
+- [Hướng dẫn LangGraph sidecar](../ARCHITECTURE.md)
+- [Agent 2 GraphRAG-lite](AGENTS_0_4.md)
+- [Engine chính sách (Policy engine)](AGENTS_0_4.md)
 
 
 
@@ -197,7 +197,7 @@ Các kết nối tiếp nhận từ bên ngoài và tự động hóa hướng t
 
 ## 2. Phạm vi và Triết lý Thiết kế: Tại sao dùng GraphRAG-lite?
 
-> **Tài liệu tham khảo chi tiết:** [Master Blueprint Kiến trúc GraphRAG](../graphrag/overview.md) đã được bổ sung, đặc tả chi tiết kiến trúc 6 tầng, pipeline ingestion, và cách tích hợp với LangGraph.
+> **Tài liệu tham khảo chi tiết:** [Master Blueprint Kiến trúc GraphRAG](../graphrag/COMPLETE_GUIDE.md) đã được bổ sung, đặc tả chi tiết kiến trúc 6 tầng, pipeline ingestion, và cách tích hợp với LangGraph.
 
 ### 2.1 Khuyết tật của RAG phẳng truyền thống (Flat Vector RAG)
 RAG truyền thống chỉ chia nhỏ tài liệu thành các đoạn rời rạc (chunks) rồi so khớp độ tương đồng ngữ nghĩa qua vector (Cosine similarity). Cách tiếp cận này bộc lộ những nhược điểm nghiêm trọng trong CRM:
@@ -449,12 +449,12 @@ Một giai đoạn triển khai GraphRAG chỉ được coi là hoàn tất khi 
 
 ## 10. Tài liệu Tham khảo (References)
 
-- [Mục tiêu GraphRAG tổng thể (Master GraphRAG target)](../multi_agent_crm_upgrade_specification.md#6-graphrag-lite-target)
-- [Hướng dẫn LangGraph sidecar](../langgraph_sidecar_execution.md)
-- [Đặc tả chi tiết Phase 07 (GraphRAG Foundation)](../plans/260928-multi-agent-crm-stage-i/phase-07-graphrag-foundation.md)
-- [Đặc tả chi tiết Phase 07 (GraphRAG Foundation)](../../plans/260928-multi-agent-crm-stage-i/phase-07-graphrag-foundation.md)
-- [Trạng thái bàn giao tri thức (Knowledge delivery status)](../site/ai-delivery-status.md)
-- [Tô-pô năng lực Agent (Capability topology)](README.md)
+- [Mục tiêu GraphRAG tổng thể (Master GraphRAG target)](../ARCHITECTURE.md)
+- [Hướng dẫn LangGraph sidecar](../ARCHITECTURE.md)
+- [Đặc tả chi tiết Phase 07 (GraphRAG Foundation)](../plans/STAGE_I_COMPLETE.md)
+- [Đặc tả chi tiết Phase 07 (GraphRAG Foundation)](../plans/STAGE_I_COMPLETE.md)
+- [Trạng thái bàn giao tri thức (Knowledge delivery status)](../site/EXECUTIVE_GUIDE.md)
+- [Tô-pô năng lực Agent (Capability topology)](INDEX.md)
 
 
 
@@ -519,11 +519,11 @@ LLM chỉ trả về một kế hoạch truy vấn (query plan) bị giới hạ
 
 ## Tài liệu tham khảo (References)
 
-- [Các luồng AS-IS và TARGET (AS-IS/TARGET flows)](../modules_and_dataflows.md)
-- [Hướng dẫn LangGraph sidecar](../langgraph_sidecar_execution.md)
-- [Phase 08 Operations proposals](../plans/260928-multi-agent-crm-stage-i/phase-08-operations-proposals.md)
-- [Phase 08 Đề xuất Vận hành (Operations proposals)](../../plans/260928-multi-agent-crm-stage-i/phase-08-operations-proposals.md)
-- [Chính sách (Policy)](agent_0_supervisor.md)
+- [Các luồng AS-IS và TARGET (AS-IS/TARGET flows)](../ARCHITECTURE.md)
+- [Hướng dẫn LangGraph sidecar](../ARCHITECTURE.md)
+- [Phase 08 Operations proposals](../plans/STAGE_I_COMPLETE.md)
+- [Phase 08 Đề xuất Vận hành (Operations proposals)](../plans/STAGE_I_COMPLETE.md)
+- [Chính sách (Policy)](AGENTS_0_4.md)
 
 
 
@@ -590,12 +590,12 @@ Chỉ sử dụng tập phân chia dữ liệu lịch sử có phiên bản (ver
 
 ## Tài liệu tham khảo (References)
 
-- [Agent 2 GraphRAG-lite](agent_2_graphrag_knowledge.md)
-- [Hướng dẫn LangGraph sidecar](../langgraph_sidecar_execution.md)
-- [Phase 09 Cited sales guidance](../plans/260928-multi-agent-crm-stage-i/phase-09-cited-sales-guidance.md)
-- [Phase 09 Chỉ dẫn Bán hàng có Trích dẫn (Cited sales guidance)](../../plans/260928-multi-agent-crm-stage-i/phase-09-cited-sales-guidance.md)
-- [Ma trận chính sách (Policy matrix)](../personas_and_use_cases.md)
-- [Các cổng bàn giao (Delivery gates)](../multi_agent_crm_upgrade_specification.md#9-delivery-phases-and-gates)
+- [Agent 2 GraphRAG-lite](AGENTS_0_4.md)
+- [Hướng dẫn LangGraph sidecar](../ARCHITECTURE.md)
+- [Phase 09 Cited sales guidance](../plans/STAGE_I_COMPLETE.md)
+- [Phase 09 Chỉ dẫn Bán hàng có Trích dẫn (Cited sales guidance)](../plans/STAGE_I_COMPLETE.md)
+- [Ma trận chính sách (Policy matrix)](../ARCHITECTURE.md)
+- [Các cổng bàn giao (Delivery gates)](../ARCHITECTURE.md)
 
 
 

@@ -1,6 +1,6 @@
 # Đặc Tả Giao Diện Lập Trình (API Ingress) Cho AI Agent
 
-> **LƯU Ý**: Tài liệu phụ trợ. Xin vui lòng tham khảo bản quy hoạch tổng thể mới nhất tại [../roadmap/ai_adoption_roadmap.md](../roadmap/ai_adoption_roadmap.md) bao gồm lộ trình 4 giai đoạn, kiến trúc 4 trụ cột và checklist chuẩn hóa.
+> **LƯU Ý**: Tài liệu phụ trợ. Xin vui lòng tham khảo bản quy hoạch tổng thể mới nhất tại [../roadmap/ai_adoption_roadmap.md](../ARCHITECTURE.md) bao gồm lộ trình 4 giai đoạn, kiến trúc 4 trụ cột và checklist chuẩn hóa.
 
 Tài liệu này xác định hợp đồng giao tiếp (API Contract) giữa **Giao diện người dùng (Frontend)**, **Django Control Plane** và **LLM Sidecar (LangGraph)**.
 

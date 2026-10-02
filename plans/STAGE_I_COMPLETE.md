@@ -31,7 +31,7 @@
 - **Cổng nghiệm thu (Gate):** Vượt qua toàn bộ bộ kiểm thử tích hợp trên PostgreSQL, có bằng chứng khôi phục dữ liệu thành công (restore proof), migration `pgvector` có khả năng đảo ngược (reversible), bằng chứng các luồng ghi đã ngừng hoạt động hoàn toàn (writer-quiescence evidence); các luồng gửi ra bên ngoài chỉ được kích hoạt lại sau khi đã xác thực cơ sở dữ liệu đích và ký biên bản chấp thuận thời gian rollback.
 - **Cơ chế Rollback (Rollback):** Quay lui về hệ thống cũ hoặc khôi phục dữ liệu theo quyết định của người phụ trách; lưu trữ đầy đủ bằng chứng đối soát, tuyệt đối không kết hợp việc chuyển đổi DB chung với đợt phát hành AI agent.
 
-Tài liệu tham khảo: [Cổng di chuyển cơ sở dữ liệu chuẩn](../../docs/multi_agent_crm_upgrade_specification.md#7-migration-and-deployment).
+Tài liệu tham khảo: [Cổng di chuyển cơ sở dữ liệu chuẩn](../ARCHITECTURE.md).
 
 
 
@@ -51,7 +51,7 @@ Tài liệu tham khảo: [Cổng di chuyển cơ sở dữ liệu chuẩn](../..
 - **Cổng nghiệm thu (Gate):** Vượt qua toàn bộ bộ kiểm thử hồi quy của Django Admin và ảnh chụp đối chiếu tính tương đương (parity snapshot); thao tác chuyển đổi Deal tuyệt đối không tự động suy diễn việc thu tiền; thao tác Task phải bảo toàn nguyên vẹn tính bất biến của quan hệ công việc cha/con (parent/subtask).
 - **Cơ chế Rollback (Rollback):** Chuyển các điểm gọi (callers) quay lại các lớp Admin cũ nếu ma trận tác động bị sai lệch; bảo lưu tầng service mới và tuyệt đối không để AI agent gọi tới trước khi vượt qua cổng nghiệm thu.
 
-Tài liệu tham khảo: [Ranh giới kiến trúc Agent 3](../../docs/agents/agent_3_operations.md).
+Tài liệu tham khảo: [Ranh giới kiến trúc Agent 3](../agents/AGENTS_0_4.md).
 
 
 
@@ -71,7 +71,7 @@ Tài liệu tham khảo: [Ranh giới kiến trúc Agent 3](../../docs/agents/ag
 - **Cổng nghiệm thu (Gate):** Vượt qua toàn bộ các ca kiểm thử: chống trùng lặp sự kiện, từ chối phiên bản phát hành cũ, ngăn chặn hành động xuyên phòng ban (cross-department denial), xử lý đúng khi đề xuất bị từ chối, giải quyết tranh chấp khi nhận quyền đồng thời (concurrent claim), và phát hiện tính không rõ ràng sau khi ghi. Tuyệt đối không để lộ bất kỳ endpoint công cụ hay model tổng quát (generic) nào ra ngoài.
 - **Cơ chế Rollback (Rollback):** Vô hiệu hóa cổng tiếp nhận (ingress) hoặc thu hồi phiên bản phát hành của agent; bảo lưu toàn bộ nhật ký kiểm toán chỉ thêm (append-only audit) và kiểm tra kỹ lưỡng các tác động nghiệp vụ chưa được giải quyết.
 
-Tài liệu tham khảo: [Chính sách Agent 0](../../docs/agents/agent_0_supervisor.md), [Vòng đời Agent 1](../../docs/agents/agent_1_orchestrator.md).
+Tài liệu tham khảo: [Chính sách Agent 0](../agents/AGENTS_0_4.md), [Vòng đời Agent 1](../agents/AGENTS_0_4.md).
 
 
 
@@ -92,7 +92,7 @@ Tài liệu tham khảo: [Chính sách Agent 0](../../docs/agents/agent_0_superv
 - **Cổng nghiệm thu (Gate):** Vượt qua toàn bộ kiểm thử: thu hồi chứng thư bảo mật, chặn kết nối ra ngoài trái phép, khử PII, từ chối schema cũ, kiểm chứng không thể truy cập CRM DB, và tự khôi phục sau sự cố; chỉ gọi lệnh ngắt `interrupt()` sau khi Django đã lưu bền vững đề xuất vào cơ sở dữ liệu.
 - **Cơ chế Rollback (Rollback):** Vô hiệu hóa phiên bản phát hành hoặc chặn tuyến client; checkpoint tuyệt đối không được phép phát lại các thao tác thay đổi dữ liệu (mutation).
 
-Tài liệu tham khảo: [Hướng dẫn thực thi LangGraph Sidecar](../../docs/langgraph_sidecar_execution.md).
+Tài liệu tham khảo: [Hướng dẫn thực thi LangGraph Sidecar](../ARCHITECTURE.md).
 
 
 
@@ -112,7 +112,7 @@ Tài liệu tham khảo: [Hướng dẫn thực thi LangGraph Sidecar](../../doc
 - **Cổng nghiệm thu (Gate):** Xử lý bấm đúp (double-click) hoặc nhiều yêu cầu phê duyệt đồng thời chỉ trả về đúng một kết quả duy nhất; thao tác từ chối (reject) tuyệt đối không ghi dữ liệu vào CRM; nếu xảy ra timeout sau khi đã ghi dữ liệu, trạng thái phải chuyển thành `NEEDS_ATTENTION`; người chịu trách nhiệm đối soát sẽ xác minh tác động thực tế dựa trên mã tương quan (correlation) và bằng chứng lưu lại.
 - **Cơ chế Rollback (Rollback):** Vô hiệu hóa tính năng phát hành phê duyệt; bảo lưu toàn bộ đề xuất, sổ cái và nhật ký kiểm toán; bất kỳ mục nào chưa giải quyết trong danh sách cần chú ý (`NEEDS_ATTENTION`) sẽ tự động chặn mọi hoạt động tự động hóa tiếp theo.
 
-Tài liệu tham khảo: [Quy trình phê duyệt và tiếp tục của Agent 1](../../docs/agents/agent_1_orchestrator.md).
+Tài liệu tham khảo: [Quy trình phê duyệt và tiếp tục của Agent 1](../agents/AGENTS_0_4.md).
 
 
 
@@ -132,7 +132,7 @@ Tài liệu tham khảo: [Quy trình phê duyệt và tiếp tục của Agent 1
 - **Cổng nghiệm thu (Gate):** Vượt qua các bài kiểm thử giao diện về ACL và khử dữ liệu cá nhân (PII redaction); thao tác từ chối đảm bảo không ghi DB; khi chuyển giao cho con người thì phải khóa chức năng tự động xuất kết quả; hoàn tất xác minh trên trình duyệt và kiểm thử việc tắt tính năng chạy bóng thành công.
 - **Cơ chế Rollback (Rollback):** Vô hiệu hóa giao diện hiển thị hoặc tính năng phát hành mà không làm ảnh hưởng hay phải khôi phục dữ liệu nghiệp vụ CRM.
 
-Tài liệu tham khảo: [Tính bất biến khi bàn giao của Agent 6](../../docs/agents/agent_6_omnichannel_copilot.md).
+Tài liệu tham khảo: [Tính bất biến khi bàn giao của Agent 6](../agents/AGENTS_5_8.md).
 
 
 
@@ -152,7 +152,7 @@ Tài liệu tham khảo: [Tính bất biến khi bàn giao của Agent 6](../../
 - **Cổng nghiệm thu (Gate):** Vượt qua toàn bộ các bài kiểm thử: chặn truy cập theo ACL, loại trừ 100% bản nháp (`draft=True`) và tài liệu chưa xác minh (`verification_required=True`), bảo toàn tính toàn vẹn của trích dẫn, thu hồi nguồn tức thì, ngăn chặn xung đột tranh chấp con trỏ active (pointer race), kiểm thử rollback chỉ mục và đạt chuẩn độ chính xác truy xuất mẫu (golden retrieval).
 - **Cơ chế Rollback (Rollback):** Trỏ phạm vi tri thức (`scope`) quay lại phiên bản chỉ mục hợp lệ trước đó; tuyệt đối không xóa bằng chứng của các lần chạy trước.
 
-Tài liệu tham khảo: [Đặc tả Hệ thống Tri thức Agent 2 GraphRAG-lite](../../docs/agents/agent_2_graphrag_knowledge.md).
+Tài liệu tham khảo: [Đặc tả Hệ thống Tri thức Agent 2 GraphRAG-lite](../agents/AGENTS_0_4.md).
 
 
 
@@ -172,7 +172,7 @@ Tài liệu tham khảo: [Đặc tả Hệ thống Tri thức Agent 2 GraphRAG-l
 - **Cổng nghiệm thu (Gate):** Vượt qua toàn bộ kiểm thử: chứng minh không có thay đổi dữ liệu nguồn, chặn thao tác xuyên phạm vi quyền hạn, ngăn chặn việc nhận trùng đề xuất chuyển đổi, từ chối các mô tả tổng hợp lạ, và xác nhận chỉ thực hiện ghi dữ liệu sau khi có phê duyệt chính thức.
 - **Cơ chế Rollback (Rollback):** Vô hiệu hóa phiên bản phát hành của công cụ; bảo lưu toàn bộ đề xuất và bằng chứng kiểm chứng, tuyệt đối không tự ý chạy các thao tác bù đắp (compensation mutations).
 
-Tài liệu tham khảo: [Đặc tả Nghiệp vụ Vận hành Agent 3](../../docs/agents/agent_3_operations.md).
+Tài liệu tham khảo: [Đặc tả Nghiệp vụ Vận hành Agent 3](../agents/AGENTS_0_4.md).
 
 
 
@@ -192,7 +192,7 @@ Tài liệu tham khảo: [Đặc tả Nghiệp vụ Vận hành Agent 3](../../d
 - **Cổng nghiệm thu (Gate):** Vượt qua toàn bộ kiểm thử: kiểm tra quyền truy cập và tính cập nhật của trích dẫn, xử lý đúng khi thiếu bằng chứng, tính đầy đủ của nguồn gốc dữ liệu, không bịa đặt độ tin cậy khi có khoảng trống dữ liệu (data-gap / no fabricated confidence), khử PII và kiểm tra hồi quy chế độ chỉ đọc.
 - **Cơ chế Rollback (Rollback):** Vô hiệu hóa tính năng phát hành hướng dẫn bán hàng; bảo lưu nhật ký kiểm toán lượt đọc và tuyệt đối không tạo ra bất kỳ đột biến thay đổi dữ liệu nào trên CRM.
 
-Tài liệu tham khảo: [Đặc tả Trí tuệ Bán hàng Agent 4](../../docs/agents/agent_4_sales_intelligence.md).
+Tài liệu tham khảo: [Đặc tả Trí tuệ Bán hàng Agent 4](../agents/AGENTS_0_4.md).
 
 
 
@@ -212,7 +212,7 @@ Tài liệu tham khảo: [Đặc tả Trí tuệ Bán hàng Agent 4](../../docs/
 - **Cổng nghiệm thu (Gate):** Vượt qua các bài kiểm thử: chính sách chuyển giai đoạn so với đóng Deal, ngăn chặn hành động xuyên phòng ban, xử lý trùng lặp yêu cầu phê duyệt, phát hiện thiếu bằng chứng, xử lý tính không rõ ràng sau ghi, đảm bảo tính tương đương với Django Admin và tuyệt đối không tự ý suy diễn việc đã thanh toán.
 - **Cơ chế Rollback (Rollback):** Vô hiệu hóa phiên bản phát hành hoặc cấu hình; đối soát bất kỳ trạng thái nào rơi vào `NEEDS_ATTENTION`; tuyệt đối không thử lại các tác động nghiệp vụ một cách mù quáng.
 
-Tài liệu tham khảo: [Hợp đồng Deal của Agent 3](../../docs/agents/agent_3_operations.md), [Chính sách Agent 4](../../docs/agents/agent_4_sales_intelligence.md).
+Tài liệu tham khảo: [Hợp đồng Deal của Agent 3](../agents/AGENTS_0_4.md), [Chính sách Agent 4](../agents/AGENTS_0_4.md).
 
 
 

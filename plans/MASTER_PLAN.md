@@ -121,16 +121,16 @@ Triển khai các tác nhân từ **Agent 0 đến Agent 4** mà không vượt 
 
 | Phase | Gói công việc | Agent đảm nhiệm | Cổng nghiệm thu chính (Gate) |
 |---:|---|---|---|
-| 01 | [PostgreSQL & Phục hồi](phase-01-postgresql-recovery.md) | Nền tảng (Foundation) | Khôi phục cô lập + Hàng rào chặn ghi (Writer fence) |
-| 02 | [Tính tương đương Dịch vụ](phase-02-service-parity.md) | Nghiệp vụ Domain | Hồi quy toàn diện giữa Admin và non-Admin |
-| 03 | [Tầng điều khiển Django](phase-03-control-plane.md) | Agent 0, 1 | Kiểm soát chính sách + Tính lũy thừa (Idempotency) của sổ cái |
-| 04 | [Hợp đồng LangGraph Sidecar](phase-04-langgraph-sidecar.md) | Agent 1 | Xác thực dịch vụ / Khôi phục khi không có CRM DB |
-| 05 | [Phê duyệt & Đối soát](phase-05-approval-reconciliation.md) | Agent 0, 1 | Nhận quyền nguyên tử (Atomic claim) + Trạng thái NEEDS_ATTENTION |
-| 06 | [Không gian làm việc chỉ đọc](phase-06-readonly-workspace.md) | Agent 1 | Kiểm soát ACL / Khử PII / Chế độ chạy bóng (Shadow) |
-| 07 | [Nền tảng GraphRAG-lite](phase-07-graphrag-foundation.md) | Agent 2 | Chặn ACL / Tính hợp lệ của trích dẫn / Rollback chỉ mục |
-| 08 | [Đề xuất Vận hành](phase-08-operations-proposals.md) | Agent 3 | Tuyệt đối không thay đổi dữ liệu trước khi được phê duyệt |
-| 09 | [Hướng dẫn Bán hàng có trích dẫn](phase-09-cited-sales-guidance.md) | Agent 2, 4 | Dữ liệu đầu ra chỉ đọc, có căn cứ kiểm chứng (Grounded) |
-| 10 | [Đề xuất Deal có giải trình](phase-10-deal-proposals.md) | Agent 3, 4 | Bằng chứng nghiệp vụ service / chính sách / phê duyệt |
+| 01 | [PostgreSQL & Phục hồi](STAGE_I_COMPLETE.md) | Nền tảng (Foundation) | Khôi phục cô lập + Hàng rào chặn ghi (Writer fence) |
+| 02 | [Tính tương đương Dịch vụ](STAGE_I_COMPLETE.md) | Nghiệp vụ Domain | Hồi quy toàn diện giữa Admin và non-Admin |
+| 03 | [Tầng điều khiển Django](STAGE_I_COMPLETE.md) | Agent 0, 1 | Kiểm soát chính sách + Tính lũy thừa (Idempotency) của sổ cái |
+| 04 | [Hợp đồng LangGraph Sidecar](STAGE_I_COMPLETE.md) | Agent 1 | Xác thực dịch vụ / Khôi phục khi không có CRM DB |
+| 05 | [Phê duyệt & Đối soát](STAGE_I_COMPLETE.md) | Agent 0, 1 | Nhận quyền nguyên tử (Atomic claim) + Trạng thái NEEDS_ATTENTION |
+| 06 | [Không gian làm việc chỉ đọc](STAGE_I_COMPLETE.md) | Agent 1 | Kiểm soát ACL / Khử PII / Chế độ chạy bóng (Shadow) |
+| 07 | [Nền tảng GraphRAG-lite](STAGE_I_COMPLETE.md) | Agent 2 | Chặn ACL / Tính hợp lệ của trích dẫn / Rollback chỉ mục |
+| 08 | [Đề xuất Vận hành](STAGE_I_COMPLETE.md) | Agent 3 | Tuyệt đối không thay đổi dữ liệu trước khi được phê duyệt |
+| 09 | [Hướng dẫn Bán hàng có trích dẫn](STAGE_I_COMPLETE.md) | Agent 2, 4 | Dữ liệu đầu ra chỉ đọc, có căn cứ kiểm chứng (Grounded) |
+| 10 | [Đề xuất Deal có giải trình](STAGE_I_COMPLETE.md) | Agent 3, 4 | Bằng chứng nghiệp vụ service / chính sách / phê duyệt |
 
 ## Các phạm vi loại trừ trong Giai đoạn I (Stage I Exclusions)
 
@@ -181,7 +181,7 @@ created: 2026-09-26
 
 # Thực thi Hợp nhất CRM Đa Agent (Unified Multi-Agent CRM Execution)
 
-> **Đây là kế hoạch thực thi duy nhất.** Bắt đầu tại [plans/README.md](../README.md), sau đó chạy phase theo thứ tự dưới đây.
+> **Đây là kế hoạch thực thi duy nhất.** Bắt đầu tại [plans/MASTER_PLAN.md](MASTER_PLAN.md), sau đó chạy phase theo thứ tự dưới đây.
 
 ## Phạm vi (Scope)
 
@@ -203,21 +203,21 @@ Giai đoạn I chỉ triển khai năm agent từ **Agent 0** đến **Agent 4**
 
 | # | File chi tiết | Kết quả đạt được (Outcome) |
 | ---: | --- | --- |
-| 01 | [PostgreSQL migration + recovery](phase-01-postgresql-migration-recovery.md) | Diễn tập cutover, rào chắn ghi (writer fence), khôi phục/quay lui (restore/cutback) |
-| 02 | [Service extraction parity](phase-02-service-extraction-parity.md) | Tính tương đương câu lệnh Admin và non-Admin |
-| 03 | [Django control plane](phase-03-django-control-plane.md) | Run, proposal, policy, ledger, audit, khôi phục sự cố |
-| 04 | [Sidecar + Gemini security](phase-04-sidecar-gemini-security.md) | Ranh giới an toàn AI không truy cập CRM DB |
-| 05 | [Admin governance cockpit](phase-05-admin-governance-cockpit.md) | Phê duyệt (approval), kiểm toán (audit), đối soát (reconciliation) |
-| 06 | [SPA + BFF read-only](phase-06-spa-bff-readonly.md) | Không gian làm việc cho Sales và Operator |
-| 07 | [Knowledge foundation](phase-07-knowledge-foundation.md) | Truy xuất phân tầng theo phạm vi và trích dẫn nguồn |
-| 08 | [Operator intake/dedup/conversion](phase-08-operator-intake-dedup-conversion.md) | Luồng đề xuất chuyển đổi an toàn cho Operator |
-| 09 | [Sales knowledge guidance](phase-09-sales-knowledge-guidance.md) | Hướng dẫn kèm trích dẫn / trả lời không biết (no-answer) |
-| 10 | [Sales Deal guidance](phase-10-sales-deal-guidance.md) | Đề xuất giai đoạn/chốt Deal dưới sự phê duyệt |
-| 11 | [Chief Task/Memo workspace](phase-11-chief-task-memo-workspace.md) | Soạn thảo Task và giao diện giám sát khối lượng công việc |
-| 12 | [Scoped Executive analytics](phase-12-scoped-executive-analytics.md) | Truy vấn ngôn ngữ tự nhiên (NLQ) chỉ đọc dữ liệu tổng hợp |
-| 13 | [Human handoff + Staff Copilot](phase-13-human-handoff-staff-copilot.md) | Quyền kiểm soát của con người và tạo bản nháp |
-| 14 | [Bounded internal action](phase-14-bounded-internal-action.md) | Một nhóm tự động hóa nội bộ có giới hạn nghiêm ngặt |
-| 15 | [Deferred external tracks](phase-15-deferred-external-tracks.md) | Marketing, VoIP, tri thức toàn cục cần phê duyệt riêng |
+| 01 | [PostgreSQL migration + recovery](STAGE_I_COMPLETE.md) | Diễn tập cutover, rào chắn ghi (writer fence), khôi phục/quay lui (restore/cutback) |
+| 02 | [Service extraction parity](STAGE_I_COMPLETE.md) | Tính tương đương câu lệnh Admin và non-Admin |
+| 03 | [Django control plane](STAGE_I_COMPLETE.md) | Run, proposal, policy, ledger, audit, khôi phục sự cố |
+| 04 | [Sidecar + Gemini security](STAGE_I_COMPLETE.md) | Ranh giới an toàn AI không truy cập CRM DB |
+| 05 | [Admin governance cockpit](STAGE_I_COMPLETE.md) | Phê duyệt (approval), kiểm toán (audit), đối soát (reconciliation) |
+| 06 | [SPA + BFF read-only](STAGE_I_COMPLETE.md) | Không gian làm việc cho Sales và Operator |
+| 07 | [Knowledge foundation](STAGE_I_COMPLETE.md) | Truy xuất phân tầng theo phạm vi và trích dẫn nguồn |
+| 08 | [Operator intake/dedup/conversion](STAGE_I_COMPLETE.md) | Luồng đề xuất chuyển đổi an toàn cho Operator |
+| 09 | [Sales knowledge guidance](STAGE_I_COMPLETE.md) | Hướng dẫn kèm trích dẫn / trả lời không biết (no-answer) |
+| 10 | [Sales Deal guidance](STAGE_I_COMPLETE.md) | Đề xuất giai đoạn/chốt Deal dưới sự phê duyệt |
+| 11 | [Chief Task/Memo workspace](UNIFIED_COMPLETE.md) | Soạn thảo Task và giao diện giám sát khối lượng công việc |
+| 12 | [Scoped Executive analytics](UNIFIED_COMPLETE.md) | Truy vấn ngôn ngữ tự nhiên (NLQ) chỉ đọc dữ liệu tổng hợp |
+| 13 | [Human handoff + Staff Copilot](UNIFIED_COMPLETE.md) | Quyền kiểm soát của con người và tạo bản nháp |
+| 14 | [Bounded internal action](UNIFIED_COMPLETE.md) | Một nhóm tự động hóa nội bộ có giới hạn nghiêm ngặt |
+| 15 | [Deferred external tracks](UNIFIED_COMPLETE.md) | Marketing, VoIP, tri thức toàn cục cần phê duyệt riêng |
 
 ## Thứ tự phụ thuộc (Dependency order)
 

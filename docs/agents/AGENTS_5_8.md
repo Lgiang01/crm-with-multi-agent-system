@@ -64,9 +64,9 @@ Việc tạo Task bắt buộc phải có sự xác nhận từ quản lý có t
 
 ## Tài liệu tham khảo (References)
 
-- [Hướng dẫn LangGraph sidecar](../langgraph_sidecar_execution.md)
-- [Ranh giới luồng Task (Task flow boundary)](../modules_and_dataflows.md#53-tasks)
-- [Các chốt chặn theo Use-case (Use-case gates)](../personas_and_use_cases.md)
+- [Hướng dẫn LangGraph sidecar](../ARCHITECTURE.md)
+- [Ranh giới luồng Task (Task flow boundary)](../ARCHITECTURE.md)
+- [Các chốt chặn theo Use-case (Use-case gates)](../ARCHITECTURE.md)
 
 
 
@@ -131,10 +131,10 @@ Bản nháp có thể sử dụng các trích dẫn tri thức đã được ph�
 
 ## Tài liệu tham khảo (References)
 
-- [Agent 2 GraphRAG-lite](agent_2_graphrag_knowledge.md)
-- [Hướng dẫn LangGraph sidecar](../langgraph_sidecar_execution.md)
-- [Chính sách bàn giao người thật (Handoff policy)](../personas_and_use_cases.md#4-human-handoff-policy)
-- [Ranh giới sidecar tổng thể (Master sidecar boundary)](../multi_agent_crm_upgrade_specification.md#32-ownership-rules)
+- [Agent 2 GraphRAG-lite](AGENTS_0_4.md)
+- [Hướng dẫn LangGraph sidecar](../ARCHITECTURE.md)
+- [Chính sách bàn giao người thật (Handoff policy)](../ARCHITECTURE.md)
+- [Ranh giới sidecar tổng thể (Master sidecar boundary)](../ARCHITECTURE.md)
 
 
 
@@ -201,9 +201,9 @@ Model/nhà cung cấp, chất lượng nhận dạng tiếng Việt, tách ngư�
 
 ## Tài liệu tham khảo (References)
 
-- [Hướng dẫn LangGraph sidecar](../langgraph_sidecar_execution.md)
+- [Hướng dẫn LangGraph sidecar](../ARCHITECTURE.md)
 - Webhook hiện tại (Existing webhook): `voip/views/voipwebhook.py`.
-- [Trạng thái bàn giao (Delivery status)](../site/ai-delivery-status.md)
+- [Trạng thái bàn giao (Delivery status)](../site/EXECUTIVE_GUIDE.md)
 
 
 
@@ -270,9 +270,9 @@ Chấm điểm spam, theo dõi mở/nhấp link, giới hạn theo giờ, tỷ l
 
 ## Tài liệu tham khảo (References)
 
-- [Hướng dẫn LangGraph sidecar](../langgraph_sidecar_execution.md)
-- [Luồng Massmail HIỆN TRẠNG (Massmail AS-IS flow)](../modules_and_dataflows.md#54-massmail)
-- [Ma trận chính sách (Policy matrix)](../personas_and_use_cases.md#3-use-case-matrix)
+- [Hướng dẫn LangGraph sidecar](../ARCHITECTURE.md)
+- [Luồng Massmail HIỆN TRẠNG (Massmail AS-IS flow)](../ARCHITECTURE.md)
+- [Ma trận chính sách (Policy matrix)](../ARCHITECTURE.md)
 
 
 

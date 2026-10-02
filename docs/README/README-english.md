@@ -269,15 +269,15 @@ flowchart LR
 
 | Agent ID | Name & Role | Initial Mode | Permanent Safety Boundary | Specification |
 |:---|:---|:---:|:---|:---:|
-| **Agent 0** | **Supervisor & Sentinel Agent**<br>Security guardrails, PII redaction, CTQS scoring, Human Handoff supervision | `DETERMINISTIC` | Only records audit trails and enforces blocks; never directly mutates CRM business state. | [Details ➔](../agents/agent_0_supervisor.md) |
-| **Agent 1** | **Orchestrator & Omnichannel Router**<br>Two-stage intent classification, entity extraction, and task routing | `SHADOW` | Proposes routes only; cannot dispatch unregistered tools or bypass server authorization. | [Details ➔](../agents/agent_1_orchestrator.md) |
-| **Agent 2** | **Customer Service & Knowledge Agent**<br>4-step Hybrid RAG engine, policy verification, and product compatibility | `READ_ONLY` | Strictly limited to verified citations from the approved knowledge corpus. | [Details ➔](../agents/agent_2_graphrag_knowledge.md) |
-| **Agent 3** | **Operations & Workflow Agent**<br>Semantic vector deduplication, deal stage updates, and NLQ analytics | `APPROVAL` | Attaching/merging customer entities or deal transitions always requires human sign-off. | [Details ➔](../agents/agent_3_operations.md) |
-| **Agent 4** | **Lead & Sales Intelligence Agent**<br>Predictive lead scoring, win-probability forecasting, and Next-Best-Action | `READ_ONLY` | Produces explanatory factors only; never automatically writes tags or modifies records. | [Details ➔](../agents/agent_4_sales_intelligence.md) |
-| **Agent 5** | **Task & Workflow Execution Agent**<br>Office memo task decomposition, workload balancing, and overdue alerts | `DRAFT` | Drafts tasks only; authorized managers must confirm assignments before activation. | [Details ➔](../agents/agent_5_task_management.md) |
-| **Agent 6** | **Omnichannel Messaging & Copilot**<br>24/7 social engagement, staff Smart Reply, and Human-in-the-Loop handoff | `DRAFT` | Outbound external messages must be confirmed and dispatched manually by staff. | [Details ➔](../agents/agent_6_omnichannel_copilot.md) |
-| **Agent 7** | **VoIP Telephony & Whisper STT**<br>Caller ID screen pop, speech-to-text call transcription, and auto-ticketing | `PHASE 3B` | Call transcripts and summaries are created as drafts for operator verification. | [Details ➔](../agents/agent_7_voip_telephony.md) |
-| **Agent 8** | **Marketing & Massmail Agent**<br>Dynamic audience segmentation, AI copywriting, and deliverability control | `DRAFT` | Freezes recipient lists and templates; final campaign dispatch requires explicit approval. | [Details ➔](../agents/agent_8_marketing.md) |
+| **Agent 0** | **Supervisor & Sentinel Agent**<br>Security guardrails, PII redaction, CTQS scoring, Human Handoff supervision | `DETERMINISTIC` | Only records audit trails and enforces blocks; never directly mutates CRM business state. | [Details ➔](../agents/AGENTS_0_4.md) |
+| **Agent 1** | **Orchestrator & Omnichannel Router**<br>Two-stage intent classification, entity extraction, and task routing | `SHADOW` | Proposes routes only; cannot dispatch unregistered tools or bypass server authorization. | [Details ➔](../agents/AGENTS_0_4.md) |
+| **Agent 2** | **Customer Service & Knowledge Agent**<br>4-step Hybrid RAG engine, policy verification, and product compatibility | `READ_ONLY` | Strictly limited to verified citations from the approved knowledge corpus. | [Details ➔](../agents/AGENTS_0_4.md) |
+| **Agent 3** | **Operations & Workflow Agent**<br>Semantic vector deduplication, deal stage updates, and NLQ analytics | `APPROVAL` | Attaching/merging customer entities or deal transitions always requires human sign-off. | [Details ➔](../agents/AGENTS_0_4.md) |
+| **Agent 4** | **Lead & Sales Intelligence Agent**<br>Predictive lead scoring, win-probability forecasting, and Next-Best-Action | `READ_ONLY` | Produces explanatory factors only; never automatically writes tags or modifies records. | [Details ➔](../agents/AGENTS_0_4.md) |
+| **Agent 5** | **Task & Workflow Execution Agent**<br>Office memo task decomposition, workload balancing, and overdue alerts | `DRAFT` | Drafts tasks only; authorized managers must confirm assignments before activation. | [Details ➔](../agents/AGENTS_5_8.md) |
+| **Agent 6** | **Omnichannel Messaging & Copilot**<br>24/7 social engagement, staff Smart Reply, and Human-in-the-Loop handoff | `DRAFT` | Outbound external messages must be confirmed and dispatched manually by staff. | [Details ➔](../agents/AGENTS_5_8.md) |
+| **Agent 7** | **VoIP Telephony & Whisper STT**<br>Caller ID screen pop, speech-to-text call transcription, and auto-ticketing | `PHASE 3B` | Call transcripts and summaries are created as drafts for operator verification. | [Details ➔](../agents/AGENTS_5_8.md) |
+| **Agent 8** | **Marketing & Massmail Agent**<br>Dynamic audience segmentation, AI copywriting, and deliverability control | `DRAFT` | Freezes recipient lists and templates; final campaign dispatch requires explicit approval. | [Details ➔](../agents/AGENTS_5_8.md) |
 
 ---
 
@@ -401,18 +401,18 @@ python manage.py runserver 0.0.0.0:8000
 ### 1. Multi-Agent AI Architecture Specifications (TARGET)
 | Document | Scope & Coverage | Link |
 |:---|:---|:---:|
-| **Master Upgrade Specification** | Decoupled Control Plane & LLM Sidecar architecture, design patterns, and lessons learned from RecSys-MLops | [Read Specification ➔](../multi_agent_crm_upgrade_specification.md) |
-| **Modules, Dataflows & Contracts** | AS-IS codebase audit, TARGET design models, DTO schemas, and event lifecycle | [Read Specification ➔](../modules_and_dataflows.md) |
-| **Personas & Use Cases** | 18 operational use cases, permission mappings, and acceptance gates | [Read Specification ➔](../personas_and_use_cases.md) |
-| **9 AI Agents Specifications** | Detailed capability, safety boundaries, and prompt designs for Agent 0 through Agent 8 | [Browse Directory ➔](../agents/README.md) |
+| **Master Upgrade Specification** | Decoupled Control Plane & LLM Sidecar architecture, design patterns, and lessons learned from RecSys-MLops | [Read Specification ➔](../ARCHITECTURE.md) |
+| **Modules, Dataflows & Contracts** | AS-IS codebase audit, TARGET design models, DTO schemas, and event lifecycle | [Read Specification ➔](../ARCHITECTURE.md) |
+| **Personas & Use Cases** | 18 operational use cases, permission mappings, and acceptance gates | [Read Specification ➔](../ARCHITECTURE.md) |
+| **9 AI Agents Specifications** | Detailed capability, safety boundaries, and prompt designs for Agent 0 through Agent 8 | [Browse Directory ➔](../agents/INDEX.md) |
 
 ### 2. Core CRM Platform Documentation (AS-IS Monolith CRM)
 | Document | Scope & Coverage | Link |
 |:---|:---|:---:|
-| **Core CRM Index** | Complete navigation and index of core monolithic Django-CRM apps | [Explore Index ➔](../core-crm/README.md) |
-| **CRM System Overview** | Core CRM application features, advanced filter panel, and role management | [Read Overview ➔](../core-crm/crm_system_overview.md) |
-| **Installation & Configuration** | Production deployment guide with NGINX, Gunicorn, PostgreSQL, and Redis | [Read Guide ➔](../core-crm/installation_and_configuration_guide.md) |
-| **User Guide** | Comprehensive end-user guide covering Requests, Deals, Tasks, and Settings | [Read Guide ➔](../core-crm/django-crm_user_guide.md) |
+| **Core CRM Index** | Complete navigation and index of core monolithic Django-CRM apps | [Explore Index ➔](../core-crm/TECHNICAL_REFERENCE.md) |
+| **CRM System Overview** | Core CRM application features, advanced filter panel, and role management | [Read Overview ➔](../core-crm/TECHNICAL_REFERENCE.md) |
+| **Installation & Configuration** | Production deployment guide with NGINX, Gunicorn, PostgreSQL, and Redis | [Read Guide ➔](../core-crm/TECHNICAL_REFERENCE.md) |
+| **User Guide** | Comprehensive end-user guide covering Requests, Deals, Tasks, and Settings | [Read Guide ➔](../core-crm/USER_MANUAL.md) |
 
 ---
 

@@ -18,7 +18,7 @@
 # [<img src="img/django-crm_logo.png" alt="Ảnh chụp màn hình Django CRM" width="50px" align="center" style="float: center"/>](https://github.com/NotJimmy97/crm-with-multi-agent-system/){target="_blank"} Chào Mừng Đến Với Tài Liệu crm-with-multi-agent-system
 
 **[crm-with-multi-agent-system](https://github.com/NotJimmy97/crm-with-multi-agent-system/){target="_blank"}** là ứng dụng Quản trị Quan hệ Khách hàng (CRM) mã nguồn mở với giao diện web hiện đại.  
-Hệ thống CRM này được xây dựng trên nền tảng [Django Admin](https://docs.djangoproject.com/en/dev/ref/contrib/admin/){target="_blank"} vững chắc bằng ngôn ngữ lập trình [Python](https://www.python.org/){target="_blank"}. Kiến trúc Multi-Agent AI là lộ trình **TARGET**; xem [trạng thái bàn giao](ai-delivery-status.md) trước khi coi capability AI là đã triển khai.
+Hệ thống CRM này được xây dựng trên nền tảng [Django Admin](https://docs.djangoproject.com/en/dev/ref/contrib/admin/){target="_blank"} vững chắc bằng ngôn ngữ lập trình [Python](https://www.python.org/){target="_blank"}. Kiến trúc Multi-Agent AI là lộ trình **TARGET**; xem [trạng thái bàn giao](EXECUTIVE_GUIDE.md) trước khi coi capability AI là đã triển khai.
 
 [<img src="img/django-crm_deals_screenshot_2x1v2.png" alt="Ảnh chụp màn hình CRM Deals" align="center" style="float: center"/>](img/django-crm_deals_screenshot_2x1v2.png){target="_blank"}
 <hr/>
@@ -36,26 +36,26 @@ Hệ thống cung cấp giải pháp CRM toàn diện và bao gồm các phân h
 
 Phân hệ quản lý công việc sẵn sàng sử dụng ngay mà không đòi hỏi cấu hình phức tạp, cho phép từng cá nhân hoặc đội ngũ làm việc với các đối tượng:
 
-- [Công việc (Tasks)](tasks_section.md#tasks) -> Công việc con (Subtasks)
+- [Công việc (Tasks)](TEAM_GUIDE.md) -> Công việc con (Subtasks)
 - Dự án (Projects) -> Công việc -> Công việc con
-- [Tờ trình (Memos)](tasks_section.md#memos) -> Dự án hoặc Công việc
+- [Tờ trình (Memos)](TEAM_GUIDE.md) -> Dự án hoặc Công việc
 
 Mỗi đối tượng trên đều được tích hợp sẵn:
 
-- [<img src="icons/chat-left-text.svg" alt="Biểu tượng Chat" style="vertical-align: sub;" width="17" height="17"> Khung Chat nội bộ](tasks_section.md#chat-in-objects)
+- [<img src="icons/chat-left-text.svg" alt="Biểu tượng Chat" style="vertical-align: sub;" width="17" height="17"> Khung Chat nội bộ](TEAM_GUIDE.md)
 - <span style="vertical-align: baseline"><img src="icons/tags.svg" alt="Biểu tượng Tag" width="17" height="17"></span> Thẻ phân loại (Tags)
 - <span style="vertical-align: baseline"><img src="icons/alarm.svg" alt="Biểu tượng Chuông" width="17" height="17"></span> Lịch nhắc việc (Reminders)
-- [<img src="icons/paperclip.svg" alt="Biểu tượng Đính kèm" style="vertical-align: sub;" width="17" height="17"> Tệp đính kèm](introduction.md#file-object)
+- [<img src="icons/paperclip.svg" alt="Biểu tượng Đính kèm" style="vertical-align: sub;" width="17" height="17"> Tệp đính kèm](GETTING_STARTED.md)
 
 Hệ thống thông báo tức thời qua chuông thông báo CRM và Email luôn sẵn sàng. Mặc định mọi người dùng trong hệ thống đều có quyền truy cập phân hệ Công việc này.
 
-Quyền truy cập vào các phân hệ CRM khác được kiểm soát chặt chẽ dựa trên [vai trò người dùng](adding_crm_users.md#user-groups-roles), ví dụ: [Nhân viên kinh doanh](guide_for_sales_manager.md), [Ban Giám đốc](guide_for_company_executives.md), [Quản trị viên](guide_for_crm_administrator.md).  
+Quyền truy cập vào các phân hệ CRM khác được kiểm soát chặt chẽ dựa trên [vai trò người dùng](ADMIN_GUIDE.md), ví dụ: [Nhân viên kinh doanh](SALES_GUIDE.md), [Ban Giám đốc](EXECUTIVE_GUIDE.md), [Quản trị viên](ADMIN_GUIDE.md).  
 Để khai thác tối đa sức mạnh của hệ thống, bạn cần thiết lập tích hợp:
 
 - Với các website hoặc cổng thông tin của công ty (nhận form yêu cầu).
 - Với hòm thư công ty và hòm thư cá nhân của nhân viên bán hàng (đồng bộ email 2 chiều).
 - Khi cần thiết:
-    - Tích hợp dịch vụ cập nhật tỷ giá [tiền tệ](currencies.md) tự động.
+    - Tích hợp dịch vụ cập nhật tỷ giá [tiền tệ](SALES_GUIDE.md) tự động.
     - Tích hợp dịch vụ tổng đài thoại VoIP (Zadarma PBX).
 
 
@@ -87,7 +87,7 @@ Hệ thống là ứng dụng web tương thích hoàn toàn trên máy tính đ
 ---
 
 ### Khái Niệm Đối Tượng Dữ Liệu (Objects) Trong CRM
-Mọi dữ liệu trong hệ thống đều được quản lý dưới dạng các **Đối tượng (Objects)**: [Công việc (Task)](tasks_section.md#tasks), [Tờ trình (Memo)](tasks_section.md#memos), [Tiềm năng (Lead)](operator_and_sales_manager_roles.md#lead-object), [Cơ hội (Deal)](guide_for_sales_manager.md#deal-object), Email, Khách hàng...
+Mọi dữ liệu trong hệ thống đều được quản lý dưới dạng các **Đối tượng (Objects)**: [Công việc (Task)](TEAM_GUIDE.md), [Tờ trình (Memo)](TEAM_GUIDE.md), [Tiềm năng (Lead)](SALES_GUIDE.md), [Cơ hội (Deal)](SALES_GUIDE.md), Email, Khách hàng...
 
 Người dùng có thể sở hữu 4 quyền hạn cơ bản trên từng đối tượng:
 - *Thêm (Add)*

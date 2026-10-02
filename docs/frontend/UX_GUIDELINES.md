@@ -1,6 +1,6 @@
 # Đặc Tả Giao Diện UX/UI Cho Trợ Lý AI (AI UX Guidelines)
 
-> **LƯU Ý**: Tài liệu phụ trợ. Xin vui lòng tham khảo bản quy hoạch tổng thể mới nhất tại [../roadmap/ai_adoption_roadmap.md](../roadmap/ai_adoption_roadmap.md) bao gồm lộ trình 4 giai đoạn, kiến trúc 4 trụ cột và checklist chuẩn hóa.
+> **LƯU Ý**: Tài liệu phụ trợ. Xin vui lòng tham khảo bản quy hoạch tổng thể mới nhất tại [../roadmap/ai_adoption_roadmap.md](../ARCHITECTURE.md) bao gồm lộ trình 4 giai đoạn, kiến trúc 4 trụ cột và checklist chuẩn hóa.
 
 Tài liệu này định nghĩa nguyên tắc thiết kế và chuẩn mực component cho Frontend (Next.js/React) khi tương tác với các AI Agent của CRM. Mục tiêu tối thượng là xây dựng lòng tin (trust), minh bạch (transparency) và an toàn (safety) cho người dùng cuối.
 

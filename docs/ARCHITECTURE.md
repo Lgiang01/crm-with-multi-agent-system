@@ -68,38 +68,38 @@ Google Gemini API
 
 | Tài liệu | Mục đích |
 |---|---|
-| [multi_agent_crm_upgrade_specification.md](multi_agent_crm_upgrade_specification.md) | Master TO-BE architecture, migration, rollout và release gates |
-| [modules_and_dataflows.md](modules_and_dataflows.md) | AS-IS seams, TARGET contracts, dataflows và API boundary |
-| [personas_and_use_cases.md](personas_and_use_cases.md) | Personas, policy matrix, UAT và acceptance gates |
-| [agents/README.md](agents/README.md) | Capability topology, phase và shared invariants của 9 Agent |
-| [agents/agent_0_supervisor.md](agents/agent_0_supervisor.md) | TARGET policy/audit control plane |
-| [agents/agent_1_orchestrator.md](agents/agent_1_orchestrator.md) | TARGET ingress, sidecar orchestration, approval/resume |
-| [langgraph_sidecar_execution.md](langgraph_sidecar_execution.md) | TARGET StateGraph, checkpoint, approval/resume và Agent 0–8 capability boundary |
-| [agents/agent_2_graphrag_knowledge.md](agents/agent_2_graphrag_knowledge.md) | TARGET GraphRAG-lite/index lifecycle |
-| [plans/README.md](plans/README.md) | Canonical versioned phase packets và release evidence |
-| [plans/README.md](../plans/README.md) | Thư mục kế hoạch thực thi chuẩn tắc và bằng chứng bàn giao |
-| [agents/agent_3_operations.md](agents/agent_3_operations.md) | TARGET Request/Deal/NLQ capability |
-| [agents/agent_4_sales_intelligence.md](agents/agent_4_sales_intelligence.md) | TARGET scoring/NBA capability |
-| [agents/agent_5_task_management.md](agents/agent_5_task_management.md) | TARGET memo/task/workload capability |
-| [agents/agent_6_omnichannel_copilot.md](agents/agent_6_omnichannel_copilot.md) | TARGET conversation/handoff/copilot capability |
-| [agents/agent_7_voip_telephony.md](agents/agent_7_voip_telephony.md) | TARGET Phase 3B telephony capability |
-| [agents/agent_8_marketing.md](agents/agent_8_marketing.md) | TARGET approval-gated marketing capability |
-| [feature-execution-roadmap.md](feature-execution-roadmap.md) | Unified execution plan entrypoint, persona outcomes and release gates |
+| [multi_agent_crm_upgrade_specification.md](ARCHITECTURE.md) | Master TO-BE architecture, migration, rollout và release gates |
+| [modules_and_dataflows.md](ARCHITECTURE.md) | AS-IS seams, TARGET contracts, dataflows và API boundary |
+| [personas_and_use_cases.md](ARCHITECTURE.md) | Personas, policy matrix, UAT và acceptance gates |
+| [agents/README.md](agents/INDEX.md) | Capability topology, phase và shared invariants của 9 Agent |
+| [agents/agent_0_supervisor.md](agents/AGENTS_0_4.md) | TARGET policy/audit control plane |
+| [agents/agent_1_orchestrator.md](agents/AGENTS_0_4.md) | TARGET ingress, sidecar orchestration, approval/resume |
+| [langgraph_sidecar_execution.md](ARCHITECTURE.md) | TARGET StateGraph, checkpoint, approval/resume và Agent 0–8 capability boundary |
+| [agents/agent_2_graphrag_knowledge.md](agents/AGENTS_0_4.md) | TARGET GraphRAG-lite/index lifecycle |
+| [plans/README.md](plans/MASTER_PLAN.md) | Canonical versioned phase packets và release evidence |
+| [plans/README.md](plans/MASTER_PLAN.md) | Thư mục kế hoạch thực thi chuẩn tắc và bằng chứng bàn giao |
+| [agents/agent_3_operations.md](agents/AGENTS_0_4.md) | TARGET Request/Deal/NLQ capability |
+| [agents/agent_4_sales_intelligence.md](agents/AGENTS_0_4.md) | TARGET scoring/NBA capability |
+| [agents/agent_5_task_management.md](agents/AGENTS_5_8.md) | TARGET memo/task/workload capability |
+| [agents/agent_6_omnichannel_copilot.md](agents/AGENTS_5_8.md) | TARGET conversation/handoff/copilot capability |
+| [agents/agent_7_voip_telephony.md](agents/AGENTS_5_8.md) | TARGET Phase 3B telephony capability |
+| [agents/agent_8_marketing.md](agents/AGENTS_5_8.md) | TARGET approval-gated marketing capability |
+| [feature-execution-roadmap.md](ARCHITECTURE.md) | Unified execution plan entrypoint, persona outcomes and release gates |
 
 ### 2. Phân Hệ CRM Nền Tảng Hiện Hữu (AS-IS Core CRM)
 
-Toàn bộ tài liệu kỹ thuật, hướng dẫn vận hành và cẩm nang triển khai của nền tảng Django-CRM nguyên khối được quy hoạch tại [docs/core-crm/](core-crm/README.md):
+Toàn bộ tài liệu kỹ thuật, hướng dẫn vận hành và cẩm nang triển khai của nền tảng Django-CRM nguyên khối được quy hoạch tại [docs/core-crm/](core-crm/TECHNICAL_REFERENCE.md):
 
 | Tài liệu | Mục đích |
 |---|---|
-| [core-crm/README.md](core-crm/README.md) | Bản đồ điều hướng và tổng mục lục tài liệu CRM nền tảng |
-| [core-crm/crm_system_overview.md](core-crm/crm_system_overview.md) | Tổng quan hệ thống CRM, bộ lọc, phân quyền RBAC & tìm kiếm |
-| [core-crm/installation_and_configuration_guide.md](core-crm/installation_and_configuration_guide.md) | Hướng dẫn cài đặt & cấu hình môi trường Production (Linux, NGINX, Gunicorn, PostgreSQL, Redis) |
-| [core-crm/django-crm_user_guide.md](core-crm/django-crm_user_guide.md) | Cẩm nang người dùng cuối toàn diện cho các vai trò vận hành |
-| [core-crm/crm_app_features.md](core-crm/crm_app_features.md) | Chi tiết phân hệ CRM lõi: Request, Lead, Contact, Company, Deal, Payment, Shipment |
-| [core-crm/django-crm_task_features.md](core-crm/django-crm_task_features.md) | Chi tiết phân hệ Quản lý công việc phân cấp (Tasks, Subtasks, Projects) |
-| [core-crm/django-crm_memo_features.md](core-crm/django-crm_memo_features.md) | Chi tiết phân hệ Tờ trình nội bộ (Office Memos) & Nghị quyết (Resolutions) |
-| [core-crm/django-crm_analytics_app_overview.md](core-crm/django-crm_analytics_app_overview.md) | Chi tiết phân hệ Báo cáo thống kê, Phễu chuyển đổi & Ảnh chụp doanh thu định kỳ |
+| [core-crm/README.md](core-crm/TECHNICAL_REFERENCE.md) | Bản đồ điều hướng và tổng mục lục tài liệu CRM nền tảng |
+| [core-crm/crm_system_overview.md](core-crm/TECHNICAL_REFERENCE.md) | Tổng quan hệ thống CRM, bộ lọc, phân quyền RBAC & tìm kiếm |
+| [core-crm/installation_and_configuration_guide.md](core-crm/TECHNICAL_REFERENCE.md) | Hướng dẫn cài đặt & cấu hình môi trường Production (Linux, NGINX, Gunicorn, PostgreSQL, Redis) |
+| [core-crm/django-crm_user_guide.md](core-crm/USER_MANUAL.md) | Cẩm nang người dùng cuối toàn diện cho các vai trò vận hành |
+| [core-crm/crm_app_features.md](core-crm/TECHNICAL_REFERENCE.md) | Chi tiết phân hệ CRM lõi: Request, Lead, Contact, Company, Deal, Payment, Shipment |
+| [core-crm/django-crm_task_features.md](core-crm/TECHNICAL_REFERENCE.md) | Chi tiết phân hệ Quản lý công việc phân cấp (Tasks, Subtasks, Projects) |
+| [core-crm/django-crm_memo_features.md](core-crm/TECHNICAL_REFERENCE.md) | Chi tiết phân hệ Tờ trình nội bộ (Office Memos) & Nghị quyết (Resolutions) |
+| [core-crm/django-crm_analytics_app_overview.md](core-crm/TECHNICAL_REFERENCE.md) | Chi tiết phân hệ Báo cáo thống kê, Phễu chuyển đổi & Ảnh chụp doanh thu định kỳ |
 
 ## Delivery order
 
@@ -112,7 +112,7 @@ Toàn bộ tài liệu kỹ thuật, hướng dẫn vận hành và cẩm nang t
 
 ## Published delivery status
 
-Trang public status tách khỏi design docs: [docs/site/ai-delivery-status.md](site/ai-delivery-status.md). Nó phải được cập nhật chỉ sau khi code/migration/test evidence tồn tại.
+Trang public status tách khỏi design docs: [docs/site/ai-delivery-status.md](site/EXECUTIVE_GUIDE.md). Nó phải được cập nhật chỉ sau khi code/migration/test evidence tồn tại.
 
 ## Non-negotiable gates
 
@@ -133,7 +133,7 @@ Trang public status tách khỏi design docs: [docs/site/ai-delivery-status.md](
 
 # Đặc tả nâng cấp Django CRM thành Multi-Agent Platform
 
-> **LƯU Ý**: Tài liệu gốc. Xin vui lòng tham khảo bản quy hoạch tổng thể mới nhất tại [ai_adoption_roadmap.md](roadmap/ai_adoption_roadmap.md) bao gồm lộ trình 4 giai đoạn, kiến trúc 4 trụ cột và checklist chuẩn hóa.
+> **LƯU Ý**: Tài liệu gốc. Xin vui lòng tham khảo bản quy hoạch tổng thể mới nhất tại [ai_adoption_roadmap.md](ARCHITECTURE.md) bao gồm lộ trình 4 giai đoạn, kiến trúc 4 trụ cột và checklist chuẩn hóa.
 
 ## Trạng thái và phạm vi
 
@@ -324,14 +324,14 @@ Các chốt chặn vận hành tối thiểu: log có cấu trúc đã lọc PII
 
 ## Tài liệu tham khảo (References)
 
-- [Tô-pô năng lực Agent](agents/README.md)
-- [Thực thi LangGraph sidecar](langgraph_sidecar_execution.md)
-- [Điều phối Agent 1](agents/agent_1_orchestrator.md)
-- [Tri thức GraphRAG-lite Agent 2](agents/agent_2_graphrag_knowledge.md)
-- [Kế hoạch chuẩn Stage I](plans/260928-multi-agent-crm-stage-i/plan.md)
-- [Kế hoạch chuẩn Stage I](../plans/260928-multi-agent-crm-stage-i/plan.md)
-- [Modules và luồng dữ liệu](modules_and_dataflows.md)
-- [Personas và kịch bản sử dụng](personas_and_use_cases.md)
+- [Tô-pô năng lực Agent](agents/INDEX.md)
+- [Thực thi LangGraph sidecar](ARCHITECTURE.md)
+- [Điều phối Agent 1](agents/AGENTS_0_4.md)
+- [Tri thức GraphRAG-lite Agent 2](agents/AGENTS_0_4.md)
+- [Kế hoạch chuẩn Stage I](plans/MASTER_PLAN.md)
+- [Kế hoạch chuẩn Stage I](plans/MASTER_PLAN.md)
+- [Modules và luồng dữ liệu](ARCHITECTURE.md)
+- [Personas và kịch bản sử dụng](ARCHITECTURE.md)
 - Tham chiếu cục bộ RecSys-MLops: `/home/nhattu/WorkSpace/MyProjects/RecSys-MLops`
 
 
@@ -481,9 +481,9 @@ Django Ninja adoption is optional implementation detail; public API versioning, 
 
 ## References
 
-- [Master specification](multi_agent_crm_upgrade_specification.md)
-- [Use cases](personas_and_use_cases.md)
-- [Capabilities](agents/README.md)
+- [Master specification](ARCHITECTURE.md)
+- [Use cases](ARCHITECTURE.md)
+- [Capabilities](agents/INDEX.md)
 
 
 
@@ -589,9 +589,9 @@ Do not claim response time, accuracy, uplift, delivery rate, spam avoidance or l
 
 ## References
 
-- [Master architecture](multi_agent_crm_upgrade_specification.md)
-- [Modules and flows](modules_and_dataflows.md)
-- [Capability specs](agents/README.md)
+- [Master architecture](ARCHITECTURE.md)
+- [Modules and flows](ARCHITECTURE.md)
+- [Capability specs](agents/INDEX.md)
 
 
 
@@ -603,7 +603,7 @@ Do not claim response time, accuracy, uplift, delivery rate, spam avoidance or l
 
 # Triển khai LangGraph sidecar cho Multi-Agent CRM
 
-> **LƯU Ý**: Tài liệu phụ trợ. Xin vui lòng tham khảo bản quy hoạch tổng thể mới nhất tại [ai_adoption_roadmap.md](roadmap/ai_adoption_roadmap.md) bao gồm lộ trình 4 giai đoạn, kiến trúc 4 trụ cột và checklist chuẩn hóa.
+> **LƯU Ý**: Tài liệu phụ trợ. Xin vui lòng tham khảo bản quy hoạch tổng thể mới nhất tại [ai_adoption_roadmap.md](ARCHITECTURE.md) bao gồm lộ trình 4 giai đoạn, kiến trúc 4 trụ cột và checklist chuẩn hóa.
 
 ## Trạng thái
 
@@ -700,14 +700,14 @@ Checkpoint chỉ khôi phục execution. Nó không chứng minh domain write, k
 
 ## Liên kết
 
-- [Master architecture](multi_agent_crm_upgrade_specification.md)
-- [Agent 1 orchestration](agents/agent_1_orchestrator.md)
-- [Agent 2 GraphRAG-lite](agents/agent_2_graphrag_knowledge.md)
-- [Stage I plans](plans/260928-multi-agent-crm-stage-i/plan.md)
-- [Đặc tả kiến trúc tổng thể (Master architecture)](multi_agent_crm_upgrade_specification.md)
-- [Điều phối Agent 1 (Agent 1 orchestration)](agents/agent_1_orchestrator.md)
-- [Tri thức GraphRAG-lite Agent 2](agents/agent_2_graphrag_knowledge.md)
-- [Kế hoạch Giai đoạn I (Stage I plans)](../plans/260928-multi-agent-crm-stage-i/plan.md)
+- [Master architecture](ARCHITECTURE.md)
+- [Agent 1 orchestration](agents/AGENTS_0_4.md)
+- [Agent 2 GraphRAG-lite](agents/AGENTS_0_4.md)
+- [Stage I plans](plans/MASTER_PLAN.md)
+- [Đặc tả kiến trúc tổng thể (Master architecture)](ARCHITECTURE.md)
+- [Điều phối Agent 1 (Agent 1 orchestration)](agents/AGENTS_0_4.md)
+- [Tri thức GraphRAG-lite Agent 2](agents/AGENTS_0_4.md)
+- [Kế hoạch Giai đoạn I (Stage I plans)](plans/MASTER_PLAN.md)
 
 
 
@@ -723,8 +723,8 @@ Checkpoint chỉ khôi phục execution. Nó không chứng minh domain write, k
 ## Status
 ## Trạng thái
 
-**TARGET execution roadmap — no phase is implemented by this document.** It coordinates the architecture specification and one versioned [canonical Stage I plan](plans/260928-multi-agent-crm-stage-i/plan.md).
-**Lộ trình thực thi MỤC TIÊU (TARGET) — chưa có phase nào được triển khai trong tài liệu này.** Tài liệu này điều phối đặc tả kiến trúc và [kế hoạch chuẩn tắc Giai đoạn I](../plans/260928-multi-agent-crm-stage-i/plan.md).
+**TARGET execution roadmap — no phase is implemented by this document.** It coordinates the architecture specification and one versioned [canonical Stage I plan](plans/MASTER_PLAN.md).
+**Lộ trình thực thi MỤC TIÊU (TARGET) — chưa có phase nào được triển khai trong tài liệu này.** Tài liệu này điều phối đặc tả kiến trúc và [kế hoạch chuẩn tắc Giai đoạn I](plans/MASTER_PLAN.md).
 
 ## Delivery model
 ## Mô hình bàn giao
@@ -748,11 +748,11 @@ Kế hoạch nền tảng hạ tầng
 ## Program plan
 ## Chương trình kế hoạch
 
-[Unified Multi-Agent CRM Execution](plans/260928-multi-agent-crm-stage-i/plan.md)
-[Kế hoạch thực thi chuẩn tắc Giai đoạn I](../plans/260928-multi-agent-crm-stage-i/plan.md)
+[Unified Multi-Agent CRM Execution](plans/MASTER_PLAN.md)
+[Kế hoạch thực thi chuẩn tắc Giai đoạn I](plans/MASTER_PLAN.md)
 
-> **Kế hoạch thực thi versioned:** [docs/plans/README.md](plans/README.md). `plans/` ở repository root là workspace internal bị Git ignore, không phải nguồn canonical.
-> **Kế hoạch thực thi chuẩn tắc:** Toàn bộ kế hoạch được quản lý duy nhất tại thư mục [`plans/README.md`](../plans/README.md).
+> **Kế hoạch thực thi versioned:** [docs/plans/README.md](plans/MASTER_PLAN.md). `plans/` ở repository root là workspace internal bị Git ignore, không phải nguồn canonical.
+> **Kế hoạch thực thi chuẩn tắc:** Toàn bộ kế hoạch được quản lý duy nhất tại thư mục [`plans/README.md`](plans/MASTER_PLAN.md).
 
 ### Giai đoạn I — phạm vi triển khai (Agent 0–4)
 
@@ -787,31 +787,31 @@ Giai đoạn I chỉ triển khai năm agent từ **Agent 0** đến **Agent 4**
 | Phase | Canonical plan | Primary outcome | Scope Giai đoạn I |
 | Phase | Kế hoạch chuẩn tắc | Kết quả chính | Phạm vi Giai đoạn I |
 |---:|---|---|---|
-| 01 | [PostgreSQL/recovery](plans/260928-multi-agent-crm-stage-i/phase-01-postgresql-recovery.md) | PostgreSQL cutover and writer fence | Bắt buộc |
-| 02 | [Service parity](plans/260928-multi-agent-crm-stage-i/phase-02-service-parity.md) | Complete Admin/non-Admin command parity | Bắt buộc |
-| 03 | [Control plane](plans/260928-multi-agent-crm-stage-i/phase-03-control-plane.md) | Policy, proposal, ledger and recovery | Bắt buộc |
-| 04 | [LangGraph sidecar](plans/260928-multi-agent-crm-stage-i/phase-04-langgraph-sidecar.md) | No-CRM-DB Gemini sidecar | Bắt buộc |
-| 05 | [Approval/reconciliation](plans/260928-multi-agent-crm-stage-i/phase-05-approval-reconciliation.md) | Approval/audit/reconciliation UI | Bắt buộc |
-| 06 | [Read-only workspace](plans/260928-multi-agent-crm-stage-i/phase-06-readonly-workspace.md) | Read-only Sales/Operator workspaces | Bắt buộc |
-| 07 | [GraphRAG foundation](plans/260928-multi-agent-crm-stage-i/phase-07-graphrag-foundation.md) | ACL-filtered local retrieval | Bắt buộc |
-| 08 | [Operations proposals](plans/260928-multi-agent-crm-stage-i/phase-08-operations-proposals.md) | Dedup/conversion proposal workflow | Bắt buộc |
-| 09 | [Cited sales guidance](plans/260928-multi-agent-crm-stage-i/phase-09-cited-sales-guidance.md) | Cited product/policy guidance | Bắt buộc |
-| 10 | [Deal proposals](plans/260928-multi-agent-crm-stage-i/phase-10-deal-proposals.md) | Explainable Deal proposals | Bắt buộc |
+| 01 | [PostgreSQL/recovery](plans/STAGE_I_COMPLETE.md) | PostgreSQL cutover and writer fence | Bắt buộc |
+| 02 | [Service parity](plans/STAGE_I_COMPLETE.md) | Complete Admin/non-Admin command parity | Bắt buộc |
+| 03 | [Control plane](plans/STAGE_I_COMPLETE.md) | Policy, proposal, ledger and recovery | Bắt buộc |
+| 04 | [LangGraph sidecar](plans/STAGE_I_COMPLETE.md) | No-CRM-DB Gemini sidecar | Bắt buộc |
+| 05 | [Approval/reconciliation](plans/STAGE_I_COMPLETE.md) | Approval/audit/reconciliation UI | Bắt buộc |
+| 06 | [Read-only workspace](plans/STAGE_I_COMPLETE.md) | Read-only Sales/Operator workspaces | Bắt buộc |
+| 07 | [GraphRAG foundation](plans/STAGE_I_COMPLETE.md) | ACL-filtered local retrieval | Bắt buộc |
+| 08 | [Operations proposals](plans/STAGE_I_COMPLETE.md) | Dedup/conversion proposal workflow | Bắt buộc |
+| 09 | [Cited sales guidance](plans/STAGE_I_COMPLETE.md) | Cited product/policy guidance | Bắt buộc |
+| 10 | [Deal proposals](plans/STAGE_I_COMPLETE.md) | Explainable Deal proposals | Bắt buộc |
 | 11 | Chưa có canonical packet | Memo/task drafts and workload view | Hoãn |
 | 12 | Chưa có canonical packet | Scoped aggregate NLQ | Tùy chọn |
 | 13 | Chưa có canonical packet | Human-control and staff drafts | Hoãn |
 | 14 | Chưa có canonical packet | One reversible internal automation | Hoãn |
 | 15 | Chưa có canonical packet | Marketing, VoIP, global knowledge require new plans | Hoãn |
-| 01 | [PostgreSQL/recovery](../plans/260928-multi-agent-crm-stage-i/phase-01-postgresql-recovery.md) | Chuyển đổi PostgreSQL và rào chắn dừng ghi (writer fence) | Bắt buộc |
-| 02 | [Service parity](../plans/260928-multi-agent-crm-stage-i/phase-02-service-parity.md) | Tương đương lệnh hoàn toàn giữa Admin và non-Admin | Bắt buộc |
-| 03 | [Control plane](../plans/260928-multi-agent-crm-stage-i/phase-03-control-plane.md) | Chính sách (Policy), đề xuất, sổ cái và phục hồi | Bắt buộc |
-| 04 | [LangGraph sidecar](../plans/260928-multi-agent-crm-stage-i/phase-04-langgraph-sidecar.md) | Sidecar Gemini không truy cập CRM DB | Bắt buộc |
-| 05 | [Approval/reconciliation](../plans/260928-multi-agent-crm-stage-i/phase-05-approval-reconciliation.md) | Giao diện phê duyệt/kiểm toán/đối soát | Bắt buộc |
-| 06 | [Read-only workspace](../plans/260928-multi-agent-crm-stage-i/phase-06-readonly-workspace.md) | Không gian làm việc Sales/Operator chỉ đọc | Bắt buộc |
-| 07 | [GraphRAG foundation](../plans/260928-multi-agent-crm-stage-i/phase-07-graphrag-foundation.md) | Truy xuất cục bộ có phân quyền ACL | Bắt buộc |
-| 08 | [Operations proposals](../plans/260928-multi-agent-crm-stage-i/phase-08-operations-proposals.md) | Luồng đề xuất khử trùng lặp và chuyển đổi | Bắt buộc |
-| 09 | [Cited sales guidance](../plans/260928-multi-agent-crm-stage-i/phase-09-cited-sales-guidance.md) | Chỉ dẫn sản phẩm/chính sách có trích dẫn | Bắt buộc |
-| 10 | [Deal proposals](../plans/260928-multi-agent-crm-stage-i/phase-10-deal-proposals.md) | Đề xuất Deal có khả năng giải trình | Bắt buộc |
+| 01 | [PostgreSQL/recovery](plans/STAGE_I_COMPLETE.md) | Chuyển đổi PostgreSQL và rào chắn dừng ghi (writer fence) | Bắt buộc |
+| 02 | [Service parity](plans/STAGE_I_COMPLETE.md) | Tương đương lệnh hoàn toàn giữa Admin và non-Admin | Bắt buộc |
+| 03 | [Control plane](plans/STAGE_I_COMPLETE.md) | Chính sách (Policy), đề xuất, sổ cái và phục hồi | Bắt buộc |
+| 04 | [LangGraph sidecar](plans/STAGE_I_COMPLETE.md) | Sidecar Gemini không truy cập CRM DB | Bắt buộc |
+| 05 | [Approval/reconciliation](plans/STAGE_I_COMPLETE.md) | Giao diện phê duyệt/kiểm toán/đối soát | Bắt buộc |
+| 06 | [Read-only workspace](plans/STAGE_I_COMPLETE.md) | Không gian làm việc Sales/Operator chỉ đọc | Bắt buộc |
+| 07 | [GraphRAG foundation](plans/STAGE_I_COMPLETE.md) | Truy xuất cục bộ có phân quyền ACL | Bắt buộc |
+| 08 | [Operations proposals](plans/STAGE_I_COMPLETE.md) | Luồng đề xuất khử trùng lặp và chuyển đổi | Bắt buộc |
+| 09 | [Cited sales guidance](plans/STAGE_I_COMPLETE.md) | Chỉ dẫn sản phẩm/chính sách có trích dẫn | Bắt buộc |
+| 10 | [Deal proposals](plans/STAGE_I_COMPLETE.md) | Đề xuất Deal có khả năng giải trình | Bắt buộc |
 | 11 | Chưa có gói chuẩn tắc | Bản nháp Memo/Task và góc nhìn khối lượng công việc | Hoãn |
 | 12 | Chưa có gói chuẩn tắc | Truy vấn ngôn ngữ tự nhiên tổng hợp có phạm vi (Scoped NLQ) | Tùy chọn |
 | 13 | Chưa có gói chuẩn tắc | Kiểm soát của con người và bản nháp cho nhân sự | Hoãn |
@@ -858,8 +858,8 @@ Mọi phase đều duy trì trạng thái MỤC TIÊU (TARGET) cho đến khi c�
 ## Validation
 ## Đánh giá và nghiệm thu
 
-Before code changes, use each packet’s release gate. After implementation, update [AI delivery status](site/ai-delivery-status.md) only with source, migration, test and deploy evidence.
-Trước khi thay đổi mã nguồn, hãy đối chiếu cổng nghiệm thu phát hành của từng gói công việc. Sau khi triển khai, chỉ cập nhật [Trạng thái bàn giao AI](site/ai-delivery-status.md) khi đã có đầy đủ bằng chứng về mã nguồn, migration, kiểm thử và triển khai thực tế.
+Before code changes, use each packet’s release gate. After implementation, update [AI delivery status](site/EXECUTIVE_GUIDE.md) only with source, migration, test and deploy evidence.
+Trước khi thay đổi mã nguồn, hãy đối chiếu cổng nghiệm thu phát hành của từng gói công việc. Sau khi triển khai, chỉ cập nhật [Trạng thái bàn giao AI](site/EXECUTIVE_GUIDE.md) khi đã có đầy đủ bằng chứng về mã nguồn, migration, kiểm thử và triển khai thực tế.
 
 
 

@@ -1,10 +1,10 @@
 # Tô-pô năng lực Agent (Capability topology)
 
-> **LƯU Ý**: Tài liệu phụ trợ. Xin vui lòng tham khảo bản quy hoạch tổng thể mới nhất tại [../roadmap/ai_adoption_roadmap.md](../roadmap/ai_adoption_roadmap.md) bao gồm lộ trình 4 giai đoạn, kiến trúc 4 trụ cột và checklist chuẩn hóa.
+> **LƯU Ý**: Tài liệu phụ trợ. Xin vui lòng tham khảo bản quy hoạch tổng thể mới nhất tại [../roadmap/ai_adoption_roadmap.md](../ARCHITECTURE.md) bao gồm lộ trình 4 giai đoạn, kiến trúc 4 trụ cột và checklist chuẩn hóa.
 
 ## Trạng thái (Status)
 
-**Đặc tả MỤC TIÊU (TARGET) — chưa triển khai.** CRM hiện tại chưa có `agent_runtime`, LangGraph, Gemini SDK, Celery, Django Ninja, PostgreSQL/pgvector hoặc các domain service mục tiêu. Xem [Trạng thái bàn giao AI (AI delivery status)](../site/ai-delivery-status.md).
+**Đặc tả MỤC TIÊU (TARGET) — chưa triển khai.** CRM hiện tại chưa có `agent_runtime`, LangGraph, Gemini SDK, Celery, Django Ninja, PostgreSQL/pgvector hoặc các domain service mục tiêu. Xem [Trạng thái bàn giao AI (AI delivery status)](../site/EXECUTIVE_GUIDE.md).
 
 ## Kiến trúc tô-pô (Topology)
 
@@ -26,8 +26,8 @@ Django là nguồn chân lý nghiệp vụ (business truth). Sidecar không nắ
 
 Một `StateGraph` phẳng nhận capability allowlist từ Django, không dùng supervisor/swarm hay self-routing. Agent 0 (policy) và Agent 1 (ingress/run) thuộc Django control plane; Agent 2–4 là Stage I nodes `knowledge`, `operations`, `sales`; Agent 5–8 là routes deferred chỉ trả draft/proposal khi phase riêng mở gate. Checkpoint dùng `thread_id = AgentRun UUID`, chỉ khôi phục execution và không thay thế proposal, policy, approval hay ledger Django.
 
-Xem [hướng dẫn LangGraph sidecar](../langgraph_sidecar_execution.md) và [canonical Stage I plan](../plans/260928-multi-agent-crm-stage-i/plan.md).
-Xem [hướng dẫn LangGraph sidecar](../langgraph_sidecar_execution.md) và [kế hoạch chuẩn tắc Giai đoạn I](../../plans/260928-multi-agent-crm-stage-i/plan.md).
+Xem [hướng dẫn LangGraph sidecar](../ARCHITECTURE.md) và [canonical Stage I plan](../plans/MASTER_PLAN.md).
+Xem [hướng dẫn LangGraph sidecar](../ARCHITECTURE.md) và [kế hoạch chuẩn tắc Giai đoạn I](../plans/MASTER_PLAN.md).
 
 ## Ma trận trạng thái (Status matrix)
 
@@ -67,12 +67,12 @@ Xem [hướng dẫn LangGraph sidecar](../langgraph_sidecar_execution.md) và [k
 
 ## Các Agent thành phần (Spokes)
 
-- [Agent 0 — Chính sách (Policy)](agent_0_supervisor.md)
-- [Agent 1 — Điều phối (Coordinator)](agent_1_orchestrator.md)
-- [Agent 2 — Tri thức GraphRAG-lite (Knowledge)](agent_2_graphrag_knowledge.md)
-- [Agent 3 — Vận hành (Operations)](agent_3_operations.md)
-- [Agent 4 — Trí tuệ bán hàng (Sales Intelligence)](agent_4_sales_intelligence.md)
-- [Agent 5 — Quản lý công việc (Task)](agent_5_task_management.md)
-- [Agent 6 — Trợ lý Copilot (Copilot)](agent_6_omnichannel_copilot.md)
-- [Agent 7 — Thoại VoIP (VoIP)](agent_7_voip_telephony.md)
-- [Agent 8 — Tiếp thị (Marketing)](agent_8_marketing.md)
+- [Agent 0 — Chính sách (Policy)](AGENTS_0_4.md)
+- [Agent 1 — Điều phối (Coordinator)](AGENTS_0_4.md)
+- [Agent 2 — Tri thức GraphRAG-lite (Knowledge)](AGENTS_0_4.md)
+- [Agent 3 — Vận hành (Operations)](AGENTS_0_4.md)
+- [Agent 4 — Trí tuệ bán hàng (Sales Intelligence)](AGENTS_0_4.md)
+- [Agent 5 — Quản lý công việc (Task)](AGENTS_5_8.md)
+- [Agent 6 — Trợ lý Copilot (Copilot)](AGENTS_5_8.md)
+- [Agent 7 — Thoại VoIP (VoIP)](AGENTS_5_8.md)
+- [Agent 8 — Tiếp thị (Marketing)](AGENTS_5_8.md)
