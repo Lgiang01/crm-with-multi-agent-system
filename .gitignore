@@ -135,7 +135,8 @@ pytest.ini
 .codegraph/
 
 # Internal planning & workspace notes
-/plans/
+/plans/*
+!/plans/*.md
 
 # Internal hidden directories
 .*/
