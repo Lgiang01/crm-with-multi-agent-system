@@ -37,10 +37,10 @@ class EntityNotFoundError(ServiceError):
 def get_revision(obj: Any) -> str:
     """
     Returns deterministic revision token based on update_date.
-    Compatible with string integer timestamps and ISO formats.
+    Uses microsecond precision integer timestamp to ensure monotonic updates.
     """
     if hasattr(obj, 'update_date') and obj.update_date:
-        return str(int(obj.update_date.timestamp()))
+        return str(int(obj.update_date.timestamp() * 1000000))
     return "0"
 
 
@@ -109,6 +109,11 @@ def check_actor_permission(actor: ActorContext, obj: Any) -> bool:
         if hasattr(obj, 'co_owner') and hasattr(obj.co_owner, 'filter'):
             if obj.co_owner.filter(id=actor.user_id).exists():
                 return True
+
+    # Check for responsible persons on Task
+    if hasattr(obj, 'responsible') and hasattr(obj.responsible, 'filter'):
+        if obj.responsible.filter(id=actor.user_id).exists():
+            return True
 
     # If actor is manager in the same department
     if actor.is_manager and getattr(obj, 'department_id', None) == actor.department_id:

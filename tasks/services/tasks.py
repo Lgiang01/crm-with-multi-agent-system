@@ -116,6 +116,10 @@ def update_task_status(actor: ActorContext, dto: UpdateTaskStatusDTO) -> Command
         except Task.DoesNotExist:
             raise EntityNotFoundError(f"Task {dto.task_id} does not exist.")
 
+        # Check permissions (PERM-01, PERM-03)
+        if not check_actor_permission(actor, task):
+            raise PermissionDeniedError("PERM-03: Actor does not have permission to update this Task.")
+
         current_rev = get_revision(task)
         if dto.expected_revision and dto.expected_revision != current_rev:
             raise StaleRevisionError(

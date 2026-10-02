@@ -418,8 +418,8 @@ class TestIndependentAuditInvariantsAndParity(BaseTestCase):
 
     def test_inv_task_02_cannot_close_parent_with_active_subtask(self):
         """TASK-02: Cannot close parent task when subtasks are still active."""
-        parent = Task.objects.create(name="Parent Task", stage=self.task_new_stage)
-        subtask = Task.objects.create(name="Subtask Active", task=parent, stage=self.task_in_prog)
+        parent = Task.objects.create(name="Parent Task", owner=self.owner, stage=self.task_new_stage)
+        subtask = Task.objects.create(name="Subtask Active", owner=self.owner, task=parent, stage=self.task_in_prog)
 
         dto = UpdateTaskStatusDTO(
             task_id=parent.id,
@@ -431,9 +431,9 @@ class TestIndependentAuditInvariantsAndParity(BaseTestCase):
 
     def test_inv_task_03_auto_close_parent_when_team_subtasks_done(self):
         """TASK-03: Parent auto closes when all child subtasks are completed."""
-        parent = Task.objects.create(name="Auto Parent Task", stage=self.task_new_stage)
-        sub1 = Task.objects.create(name="Sub 1", task=parent, stage=self.task_new_stage)
-        sub2 = Task.objects.create(name="Sub 2", task=parent, stage=self.task_new_stage)
+        parent = Task.objects.create(name="Auto Parent Task", owner=self.owner, stage=self.task_new_stage)
+        sub1 = Task.objects.create(name="Sub 1", owner=self.owner, task=parent, stage=self.task_new_stage)
+        sub2 = Task.objects.create(name="Sub 2", owner=self.owner, task=parent, stage=self.task_new_stage)
 
         # Complete sub1
         update_task_status(
