@@ -134,5 +134,8 @@ pytest.ini
 # Code intelligence
 .codegraph/
 
+# Internal planning & workspace notes
+/plans/
+
 # Internal hidden directories
 .*/

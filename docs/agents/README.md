@@ -1,5 +1,7 @@
 # Tô-pô năng lực Agent (Capability topology)
 
+> **LƯU Ý**: Tài liệu phụ trợ. Xin vui lòng tham khảo bản quy hoạch tổng thể mới nhất tại [../roadmap/ai_adoption_roadmap.md](../roadmap/ai_adoption_roadmap.md) bao gồm lộ trình 4 giai đoạn, kiến trúc 4 trụ cột và checklist chuẩn hóa.
+
 ## Trạng thái (Status)
 
 **Đặc tả MỤC TIÊU (TARGET) — chưa triển khai.** CRM hiện tại chưa có `agent_runtime`, LangGraph, Gemini SDK, Celery, Django Ninja, PostgreSQL/pgvector hoặc các domain service mục tiêu. Xem [Trạng thái bàn giao AI (AI delivery status)](../site/ai-delivery-status.md).
@@ -24,12 +26,13 @@ Django là nguồn chân lý nghiệp vụ (business truth). Sidecar không nắ
 
 Một `StateGraph` phẳng nhận capability allowlist từ Django, không dùng supervisor/swarm hay self-routing. Agent 0 (policy) và Agent 1 (ingress/run) thuộc Django control plane; Agent 2–4 là Stage I nodes `knowledge`, `operations`, `sales`; Agent 5–8 là routes deferred chỉ trả draft/proposal khi phase riêng mở gate. Checkpoint dùng `thread_id = AgentRun UUID`, chỉ khôi phục execution và không thay thế proposal, policy, approval hay ledger Django.
 
+Xem [hướng dẫn LangGraph sidecar](../langgraph_sidecar_execution.md) và [canonical Stage I plan](../plans/260928-multi-agent-crm-stage-i/plan.md).
 Xem [hướng dẫn LangGraph sidecar](../langgraph_sidecar_execution.md) và [kế hoạch chuẩn tắc Giai đoạn I](../../plans/260928-multi-agent-crm-stage-i/plan.md).
 
 ## Ma trận trạng thái (Status matrix)
 
 | Thành phần (Component) | Trạng thái (Status) | Chế độ bàn giao ban đầu (Initial delivery mode) |
-|---|---|---|
+| --- | --- | --- |
 | Agent 0 policy/audit | TARGET | Chặn/ghi nhận đề xuất; không biến đổi dữ liệu nghiệp vụ |
 | Agent 1 run/sidecar coordinator | TARGET | Chế độ chạy bóng chỉ đọc (read-only shadow) |
 | Agent 2 knowledge | TARGET | Hệ thống GraphRAG-lite: truy xuất cục bộ, duyệt đồ thị 1–2 hop, trích dẫn nguồn |

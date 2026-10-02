@@ -55,5 +55,6 @@ LLM chỉ trả về một kế hoạch truy vấn (query plan) bị giới hạ
 
 - [Các luồng AS-IS và TARGET (AS-IS/TARGET flows)](../modules_and_dataflows.md)
 - [Hướng dẫn LangGraph sidecar](../langgraph_sidecar_execution.md)
+- [Phase 08 Operations proposals](../plans/260928-multi-agent-crm-stage-i/phase-08-operations-proposals.md)
 - [Phase 08 Đề xuất Vận hành (Operations proposals)](../../plans/260928-multi-agent-crm-stage-i/phase-08-operations-proposals.md)
 - [Chính sách (Policy)](agent_0_supervisor.md)

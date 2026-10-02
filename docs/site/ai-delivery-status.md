@@ -20,15 +20,23 @@ This page separates shipped CRM behavior from planned multi-agent architecture. 
 | VoIP STT/screen pop | Deferred Phase 3B | Provider event contract, privacy, load and end-to-end tests required |
 | AI marketing dispatch | Deferred | Approval snapshot, suppression, delivery/audit tests required |
 
+## Architecture documents
 ## Tài liệu kiến trúc
 
+Canonical TARGET design files are published in this site. They are implementation guidance, not shipped capability claims:
 Các tệp thiết kế MỤC TIÊU (TARGET) chuẩn tắc được xuất bản tại đây. Chúng đóng vai trò là hướng dẫn triển khai, không phải tuyên bố về năng lực đã có sẵn trong mã nguồn:
 
+- [Master multi-agent specification](../multi_agent_crm_upgrade_specification.md)
+- [LangGraph sidecar execution](../langgraph_sidecar_execution.md)
+- [Agent 2 GraphRAG-lite](../agents/agent_2_graphrag_knowledge.md)
+- [Canonical Stage I plans](../plans/260928-multi-agent-crm-stage-i/plan.md)
 - [Đặc tả tổng thể hệ thống multi-agent](../multi_agent_crm_upgrade_specification.md)
 - [Thực thi sidecar LangGraph](../langgraph_sidecar_execution.md)
 - [Agent 2 Tri thức GraphRAG-lite](../agents/agent_2_graphrag_knowledge.md)
 - [Kế hoạch chuẩn tắc Giai đoạn I (Stage I)](../../plans/260928-multi-agent-crm-stage-i/plan.md)
 
+## Release rule
 ## Quy tắc phát hành
 
+Architecture documents are TARGET specifications. Existing code, migrations, tests and deployment configuration are implementation truth.
 Các tài liệu kiến trúc là đặc tả MỤC TIÊU (TARGET). Mã nguồn, migrations, bộ kiểm thử và cấu hình triển khai thực tế mới là căn cứ xác thực duy nhất cho năng lực hệ thống.

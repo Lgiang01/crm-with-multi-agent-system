@@ -28,6 +28,18 @@ nav:
       - Agent 6 — Copilot/handoff: agents/agent_6_omnichannel_copilot.md
       - Agent 7 — VoIP: agents/agent_7_voip_telephony.md
       - Agent 8 — Marketing: agents/agent_8_marketing.md
+  - Canonical Stage I plans:
+      - Tổng quan Phase 01–10: plans/260928-multi-agent-crm-stage-i/plan.md
+      - Phase 01 — PostgreSQL recovery: plans/260928-multi-agent-crm-stage-i/phase-01-postgresql-recovery.md
+      - Phase 02 — Service parity: plans/260928-multi-agent-crm-stage-i/phase-02-service-parity.md
+      - Phase 03 — Control plane: plans/260928-multi-agent-crm-stage-i/phase-03-control-plane.md
+      - Phase 04 — LangGraph sidecar: plans/260928-multi-agent-crm-stage-i/phase-04-langgraph-sidecar.md
+      - Phase 05 — Approval/reconciliation: plans/260928-multi-agent-crm-stage-i/phase-05-approval-reconciliation.md
+      - Phase 06 — Read-only workspace: plans/260928-multi-agent-crm-stage-i/phase-06-readonly-workspace.md
+      - Phase 07 — GraphRAG foundation: plans/260928-multi-agent-crm-stage-i/phase-07-graphrag-foundation.md
+      - Phase 08 — Operations proposals: plans/260928-multi-agent-crm-stage-i/phase-08-operations-proposals.md
+      - Phase 09 — Cited sales guidance: plans/260928-multi-agent-crm-stage-i/phase-09-cited-sales-guidance.md
+      - Phase 10 — Deal proposals: plans/260928-multi-agent-crm-stage-i/phase-10-deal-proposals.md
   - Cài đặt và cấu hình:
       - Cài đặt phần mềm CRM: site/installation.md
       - Cấu hình thiết lập Django CRM: site/django_crm_settings.md

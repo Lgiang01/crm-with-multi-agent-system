@@ -11,20 +11,22 @@
 
 ## 2. Phạm vi và Triết lý Thiết kế: Tại sao dùng GraphRAG-lite?
 
+> **Tài liệu tham khảo chi tiết:** [Master Blueprint Kiến trúc GraphRAG](../graphrag/overview.md) đã được bổ sung, đặc tả chi tiết kiến trúc 6 tầng, pipeline ingestion, và cách tích hợp với LangGraph.
+
 ### 2.1 Khuyết tật của RAG phẳng truyền thống (Flat Vector RAG)
 RAG truyền thống chỉ chia nhỏ tài liệu thành các đoạn rời rạc (chunks) rồi so khớp độ tương đồng ngữ nghĩa qua vector (Cosine similarity). Cách tiếp cận này bộc lộ những nhược điểm nghiêm trọng trong CRM:
 1. **Mất liên kết quan hệ (Broken Relational Context):** Không nắm bắt được cấu trúc phân cấp sản phẩm (Product Hierarchy), quan hệ tương thích giữa các gói dịch vụ, hoặc điều khoản loại trừ.
 2. **Không phân định được thứ bậc quy định:** Không nhận biết được chính sách đặc thù nào sẽ phủ quyết (override/supersede) chính sách chung.
 3. **Nguy cơ ảo giác (Hallucination):** Khi LLM ghép nối các chunk rời rạc không có liên kết logic chặt chẽ, mô hình dễ tự suy diễn các cam kết kỹ thuật hoặc điều khoản giá sai lệch.
 
-### 2.2 Giải pháp GraphRAG-lite (Vector Lai Đồ thị Quan hệ)
+### 2.2 Giải pháp GraphRAG (Vector Lai Đồ thị Quan hệ)
 Agent 2 kết hợp **Vector Semantic Search** với **Duyệt đồ thị quan hệ 1–2 bước (1–2 hop relational traversal)**:
 - **Vector search** giúp tìm nhanh các đoạn văn bản tương đồng ngữ nghĩa với câu hỏi.
 - **Knowledge Graph** kết nối các thực thể (Entity) qua các mối quan hệ có hướng (Relation) đã được kiểm chứng (như `COMPATIBLE_WITH`, `GOVERNED_BY`, `REQUIRES`), giúp mở rộng ngữ cảnh đầy đủ, chính xác và có thể kiểm chứng nguồn gốc.
 
 ### 2.3 Ranh giới phạm vi MVP (MVP Boundary)
-- **Hỗ trợ:** Truy xuất cục bộ (Local Retrieval) kết hợp duyệt quan hệ 1–2 hop.
-- **Tạm hoãn:** Tuyệt đối không áp dụng các thuật toán phân cụm Leiden đắt đỏ, báo cáo tóm tắt cộng đồng (community summaries), Global Search hay DRIFT Search cho đến khi có mô hình dữ liệu, chuẩn benchmark chất lượng và ngân sách vận hành được phê duyệt riêng.
+- **Hỗ trợ:** Truy xuất cục bộ (Local Retrieval) kết hợp duyệt quan hệ 1–2 hop (dùng PostgreSQL + pgvector).
+- **Tạm hoãn:** Tuyệt đối không áp dụng các thuật toán phân cụm Leiden đắt đỏ, báo cáo tóm tắt cộng đồng (community summaries), Global Search hay DRIFT Search cho đến khi có mô hình dữ liệu, chuẩn benchmark chất lượng và ngân sách vận hành được phê duyệt riêng. (Đã được định hình trong lộ trình tại `docs/graphrag/overview.md`).
 
 ---
 
@@ -263,6 +265,7 @@ Một giai đoạn triển khai GraphRAG chỉ được coi là hoàn tất khi 
 
 - [Mục tiêu GraphRAG tổng thể (Master GraphRAG target)](../multi_agent_crm_upgrade_specification.md#6-graphrag-lite-target)
 - [Hướng dẫn LangGraph sidecar](../langgraph_sidecar_execution.md)
+- [Đặc tả chi tiết Phase 07 (GraphRAG Foundation)](../plans/260928-multi-agent-crm-stage-i/phase-07-graphrag-foundation.md)
 - [Đặc tả chi tiết Phase 07 (GraphRAG Foundation)](../../plans/260928-multi-agent-crm-stage-i/phase-07-graphrag-foundation.md)
 - [Trạng thái bàn giao tri thức (Knowledge delivery status)](../site/ai-delivery-status.md)
 - [Tô-pô năng lực Agent (Capability topology)](README.md)

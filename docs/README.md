@@ -55,6 +55,7 @@ Google Gemini API
 | [agents/agent_1_orchestrator.md](agents/agent_1_orchestrator.md) | TARGET ingress, sidecar orchestration, approval/resume |
 | [langgraph_sidecar_execution.md](langgraph_sidecar_execution.md) | TARGET StateGraph, checkpoint, approval/resume và Agent 0–8 capability boundary |
 | [agents/agent_2_graphrag_knowledge.md](agents/agent_2_graphrag_knowledge.md) | TARGET GraphRAG-lite/index lifecycle |
+| [plans/README.md](plans/README.md) | Canonical versioned phase packets và release evidence |
 | [plans/README.md](../plans/README.md) | Thư mục kế hoạch thực thi chuẩn tắc và bằng chứng bàn giao |
 | [agents/agent_3_operations.md](agents/agent_3_operations.md) | TARGET Request/Deal/NLQ capability |
 | [agents/agent_4_sales_intelligence.md](agents/agent_4_sales_intelligence.md) | TARGET scoring/NBA capability |

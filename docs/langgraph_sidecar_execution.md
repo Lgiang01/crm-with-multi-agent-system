@@ -1,5 +1,7 @@
 # Triển khai LangGraph sidecar cho Multi-Agent CRM
 
+> **LƯU Ý**: Tài liệu phụ trợ. Xin vui lòng tham khảo bản quy hoạch tổng thể mới nhất tại [ai_adoption_roadmap.md](roadmap/ai_adoption_roadmap.md) bao gồm lộ trình 4 giai đoạn, kiến trúc 4 trụ cột và checklist chuẩn hóa.
+
 ## Trạng thái
 
 **TARGET — chưa triển khai.** Tài liệu này mô tả ranh giới runtime cho Agent 0–8. Không xác nhận `agent_runtime`, LangGraph, Gemini, checkpointer hay sidecar đã tồn tại.
@@ -29,7 +31,7 @@ Sidecar không có CRM database credential, ORM, ModelAdmin, Django session hay 
 Dùng một `StateGraph` phẳng, không dùng supervisor/swarm hay graph tự do chọn agent/tool.
 
 | Node | Owner | Input đã tin cậy | Output được phép |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | `route_capability` | Sidecar | `capability` allowlist do Django cấp | một route tĩnh |
 | `knowledge` | Agent 2 | query + ACL-filtered evidence DTO | answer grounded hoặc `NO_RELEVANT_KNOWLEDGE` |
 | `operations` | Agent 3 | scoped facts + release/tool versions | proposal schema-valid |
@@ -73,7 +75,7 @@ Checkpoint chỉ khôi phục execution. Nó không chứng minh domain write, k
 ## Ánh xạ năng lực Agent 0–8 (Capability mapping)
 
 | Agent | Vai trò trong LangGraph | Giai đoạn bàn giao |
-|---:|---|---|
+| ---: | --- | --- |
 | 0 | Chính sách/kiểm toán Django nằm ngoài graph (Django policy/audit) | Stage I |
 | 1 | Điều phối luồng vào/lượt chạy Django; nguồn định tuyến xác định | Stage I |
 | 2 | Node truy xuất có căn cứ, chỉ cung cấp trích dẫn | Phase 07/09 |
@@ -95,6 +97,10 @@ Checkpoint chỉ khôi phục execution. Nó không chứng minh domain write, k
 
 ## Liên kết
 
+- [Master architecture](multi_agent_crm_upgrade_specification.md)
+- [Agent 1 orchestration](agents/agent_1_orchestrator.md)
+- [Agent 2 GraphRAG-lite](agents/agent_2_graphrag_knowledge.md)
+- [Stage I plans](plans/260928-multi-agent-crm-stage-i/plan.md)
 - [Đặc tả kiến trúc tổng thể (Master architecture)](multi_agent_crm_upgrade_specification.md)
 - [Điều phối Agent 1 (Agent 1 orchestration)](agents/agent_1_orchestrator.md)
 - [Tri thức GraphRAG-lite Agent 2](agents/agent_2_graphrag_knowledge.md)

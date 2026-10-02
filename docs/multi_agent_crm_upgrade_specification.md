@@ -1,5 +1,7 @@
 # Đặc tả nâng cấp Django CRM thành Multi-Agent Platform
 
+> **LƯU Ý**: Tài liệu gốc. Xin vui lòng tham khảo bản quy hoạch tổng thể mới nhất tại [ai_adoption_roadmap.md](roadmap/ai_adoption_roadmap.md) bao gồm lộ trình 4 giai đoạn, kiến trúc 4 trụ cột và checklist chuẩn hóa.
+
 ## Trạng thái và phạm vi
 
 **TARGET architecture — chưa triển khai.** Tài liệu là kim chỉ nam thiết kế sau audit source CRM và RecSys-MLops. Không được diễn giải các model, API, sidecar, migration, SLO hay tool dưới đây là capability hiện hữu trước khi có code, migration, test và deploy evidence.
@@ -7,7 +9,7 @@
 ## 1. AS-IS đã xác minh
 
 | Mảng | Sự thật hiện hữu | Source |
-|---|---|---|
+| --- | --- | --- |
 | Web/runtime | Django MVT và Django Admin; WSGI | `webcrm/urls.py:14`, `webcrm/settings.py:155` |
 | Database | SQLite mặc định; MySQL/PostgreSQL chỉ là options comment | `webcrm/settings.py:27` |
 | CRM mutation | Request/contact/lead flow nằm trong `RequestAdmin`; Deal transition/close nằm trong `DealAdmin` | `crm/site/requestadmin.py:256`, `crm/site/dealadmin.py:419` |
@@ -46,7 +48,7 @@ context chỉ đọc + đề xuất có cấu trúc + không ORM/không truy c�
 ### 3.2 Quy tắc sở hữu (Ownership rules)
 
 | Chủ thể (Owner) | Bắt buộc sở hữu | Tuyệt đối không sở hữu |
-|---|---|---|
+| --- | --- | --- |
 | Django CRM | Tác nhân đã xác thực, quyền hạn bản ghi, trạng thái nghiệp vụ, chính sách, phê duyệt, tính lũy nghiệm, kiểm toán, thao tác ghi thực tế | Vòng lặp suy luận LLM (reasoning loop) |
 | LLM sidecar | Định hình context, gọi Gemini, đề xuất hợp lệ schema, checkpoint thực thi | Database CRM, ORM, ModelAdmin, thay đổi dữ liệu bên ngoài |
 | Gemini | Suy luận, trích xuất, phân loại, soạn thảo văn bản, đề xuất công cụ | Cấp quyền, phê duyệt chính sách, ghi dữ liệu CRM, chân lý kiểm toán |
@@ -68,7 +70,7 @@ Một đề xuất phải được lưu bền vững và kiểm tra chính sách
 Tất cả các bản ghi dưới đây là các Django model **MỤC TIÊU (TARGET)**; hiện chưa có model nào tồn tại trong mã nguồn.
 
 | Bản ghi | Mục đích | Bất biến bắt buộc |
-|---|---|---|
+| --- | --- | --- |
 | `AgentRun` | Vòng đời nghiệp vụ bền vững | Run ID do server tạo, tác nhân, trạng thái, bản release, phạm vi lũy nghiệm |
 | `ActionProposal` | Một hành động tool đề xuất | `tool_call_id` bất biến, hash đầu vào, ID bằng chứng, trạng thái phê duyệt |
 | `PolicyDecision` | Phán quyết tiền định | Phạm vi trích xuất từ tác nhân đã xác thực, phiên bản registry, lý do, dấu thời gian |
@@ -93,7 +95,7 @@ Endpoint tiếp tục (resume) trích xuất tác nhân từ request đã xác t
 Chính sách là code Python tiền định, được hỗ trợ bởi một registry công cụ tĩnh. Không để LLM này đi phê duyệt LLM khác.
 
 | Kiểm tra | Nguồn phía Server | Xử lý khi thất bại |
-|---|---|---|
+| --- | --- | --- |
 | Danh tính và phân quyền | Request đã xác thực + service phân quyền hiện hữu + query bản ghi có phạm vi | `BLOCKED` |
 | Tool / Phiên bản | Registry hiện tại và bản chụp release | `BLOCKED` |
 | Bản ghi đích / Quyền sở hữu | Bản ghi đích được nạp ở server, không lấy từ payload client | `BLOCKED` |
@@ -106,7 +108,7 @@ Chính sách là code Python tiền định, được hỗ trợ bởi một reg
 ### Ma trận hành động có thẩm quyền (Authoritative action matrix)
 
 | Hành động | Chế độ release ban đầu | Yêu cầu ở giai đoạn sau |
-|---|---|---|
+| --- | --- | --- |
 | Đọc / tìm kiếm / phân loại / tóm tắt | Chỉ đọc / Chạy bóng (read-only/shadow) | Các bài test ACL và trích dẫn |
 | Soạn nháp câu trả lời / báo giá / đề xuất task | Chỉ tạo bản nháp (draft only) | Con người xác nhận nội dung đã render |
 | Task nội bộ / lời nhắc | Phê duyệt trước (approval first) | Tự động có giới hạn sau khi chứng minh tính lũy nghiệm/thẩm quyền |
@@ -117,26 +119,32 @@ Chính sách là code Python tiền định, được hỗ trợ bởi một reg
 ## 6. Mục tiêu GraphRAG-lite (GraphRAG-lite target)
 
 ### 6.1 Phạm vi
+
 MVP hỗ trợ **truy xuất cục bộ + duyệt quan hệ 1–2 bước (1–2 hop relational traversal)**. Các tính năng phân cụm Leiden / tóm tắt cộng đồng / DRIFT bị loại trừ cho đến khi có mô hình dữ liệu, benchmark và bằng chứng đánh giá riêng biệt.
 
 Chỉ nạp các phiên bản nguồn được công bố rõ ràng:
+
 - `help.Paragraph`: đúng ngôn ngữ, không phải bản nháp, đã xác thực khi chính sách yêu cầu, và hiển thị nhóm tương thích với tác nhân truy vấn.
 - `crm.Product`: phân phạm vi theo phòng ban / ngữ cảnh được cấp quyền.
 
 Tuyệt đối không đánh chỉ mục toàn cục đối với Deal, Payment, Contact, email riêng tư, chat khách hàng hay bản gỡ băng cuộc gọi. Khi quyền/phiên bản nguồn thay đổi hoặc bị thu hồi, vô hiệu hóa các chunk bị ảnh hưởng trước lần truy xuất tiếp theo.
 
 ### 6.2 Hợp đồng dữ liệu và trích dẫn (Data and citation contract)
+
 Mỗi chunk/entity/relation lưu trữ `source_model`, `source_id`, phiên bản/mã băm nguồn, nhãn truy cập, ID lượt chạy chỉ mục, provider/model/số chiều/chuẩn hóa embedding, và thời gian tạo. Mỗi trích dẫn câu trả lời phải công khai phiên bản nguồn bất biến và `index_run_id`; trích dẫn được kiểm tra lại quyền truy cập nguồn trước khi gửi phản hồi.
 
 Provider embedding có thể thay thế. Mặc định dùng embedding cục bộ cho dữ liệu nhạy cảm. Gemini embedding chỉ được dùng cho tập dữ liệu rủi ro thấp đã duyệt sau khi xem xét gói dịch vụ, chính sách lưu giữ dữ liệu, khu vực địa lý và DPA. Thay đổi model, số chiều hoặc độ đo khoảng cách đòi hỏi một lượt chạy chỉ mục mới và full reindex.
 
 ### 6.3 Thăng cấp chỉ mục (Index promotion)
+
 Sử dụng một con trỏ chỉ mục active trên mỗi phạm vi/tenant. Dựng lượt chạy chỉ mục staging, xác thực số lượng nguồn / schema / tính hợp lệ của vector / truy vấn mẫu golden retrieval / các ca từ chối ACL, sau đó thăng cấp qua transaction + cập nhật phiên bản con trỏ có điều kiện. Tồn tại duy nhất một con trỏ active cho mỗi phạm vi. Rollback chỉ thay đổi con trỏ; tuyệt đối không xóa bằng chứng lượt chạy.
 
 ## 7. Di chuyển dữ liệu và triển khai (Migration and deployment)
 
 ### 7.1 Di chuyển PostgreSQL là một cổng độc lập
+
 Database hiện tại là SQLite. PostgreSQL 16 + pgvector chỉ trở thành mục tiêu sau khi:
+
 1. Hoàn tất kiểm kê production và đánh giá tính tương thích;
 2. Diễn tập sao lưu và phục hồi;
 3. Diễn tập di chuyển dữ liệu độc lập với việc xác thực checksum / số lượng dòng / phân quyền;
@@ -146,6 +154,7 @@ Database hiện tại là SQLite. PostgreSQL 16 + pgvector chỉ trở thành m�
 Không tự động hóa thao tác ghi của AI trước khi bằng chứng di chuyển dữ liệu được phê duyệt.
 
 ### 7.2 Tô-pô đề xuất ưu tiên máy ảo (VM-first topology)
+
 **MỤC TIÊU (TARGET), chưa phải file compose hiện tại.** Tô-pô đề xuất ban đầu có 7 service: `nginx`, `django-web`, `llm-sidecar`, `postgres`, `redis`, `celery-indexer`, `celery-beat`. Chỉ bổ sung worker riêng biệt khi có yêu cầu cách ly hàng đợi đo đạc được.
 
 Các chốt chặn vận hành tối thiểu: log có cấu trúc đã lọc PII, gửi cảnh báo khi lỗi tính sẵn sàng / error / hàng đợi / backup, sao lưu mã hóa, bằng chứng phục hồi hàng tháng, ghim chặt phiên bản phụ thuộc (dependency pinning), inject secret bên ngoài git, hạn mức token / tool / thời gian / đồng thời, và smoke test có xác thực.
@@ -161,7 +170,7 @@ Các chốt chặn vận hành tối thiểu: log có cấu trúc đã lọc PII
 ## 9. Các giai đoạn và chốt chặn bàn giao (Delivery phases and gates)
 
 | Phase | Phạm vi | Chốt chặn bắt buộc |
-|---|---|---|
+| --- | --- | --- |
 | 0 | Di chuyển DB / Phục hồi | Diễn tập phục hồi và phê duyệt cutover |
 | 1 | Bóc tách service + Bản ghi control-plane | Bộ test hồi quy Admin hiện hữu vẫn pass 100% |
 | 2 | Sidecar chỉ đọc chạy bóng | Các test trích dẫn, ACL, làm sạch PII, xử lý lỗi provider |
@@ -186,6 +195,7 @@ Các chốt chặn vận hành tối thiểu: log có cấu trúc đã lọc PII
 - [Thực thi LangGraph sidecar](langgraph_sidecar_execution.md)
 - [Điều phối Agent 1](agents/agent_1_orchestrator.md)
 - [Tri thức GraphRAG-lite Agent 2](agents/agent_2_graphrag_knowledge.md)
+- [Kế hoạch chuẩn Stage I](plans/260928-multi-agent-crm-stage-i/plan.md)
 - [Kế hoạch chuẩn Stage I](../plans/260928-multi-agent-crm-stage-i/plan.md)
 - [Modules và luồng dữ liệu](modules_and_dataflows.md)
 - [Personas và kịch bản sử dụng](personas_and_use_cases.md)
