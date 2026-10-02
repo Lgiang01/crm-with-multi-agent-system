@@ -340,3 +340,7 @@ if TESTING:
     SECURE_SSL_REDIRECT = False
     LANGUAGE_CODE = 'en'
     LANGUAGES = [('en', ''), ('uk', '')]
+
+# Phase 02: Service Parity Feature Flag (1-second rollback)
+CRM_DOMAIN_SERVICES_ENABLED = False
+

@@ -1,4 +1,5 @@
 from urllib.parse import urlencode
+from django.conf import settings
 from django.contrib import admin
 from django.contrib import messages
 from django.contrib.contenttypes.models import ContentType
@@ -226,6 +227,10 @@ class TaskAdmin(TasksBaseModelAdmin):
         return readonly_fields
 
     def save_model(self, request, obj, form, change):
+        if getattr(settings, 'CRM_DOMAIN_SERVICES_ENABLED', False):
+            from tasks.adapters import execute_task_admin_save_model
+            execute_task_admin_save_model(self, request, obj, form, change)
+            return
         main_task_changed = False
         main_task = obj.task
 

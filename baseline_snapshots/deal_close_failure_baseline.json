@@ -1,0 +1,12 @@
+{
+  "deal_id": 2,
+  "active": false,
+  "closing_reason_id": 1,
+  "remaining_payments": [
+    {
+      "id": 1,
+      "status": "r",
+      "amount": "300.00"
+    }
+  ]
+}

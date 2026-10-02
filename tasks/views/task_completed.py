@@ -25,6 +25,17 @@ def task_completed(request: WSGIRequest, token: str,
         user = USER_MODEL.objects.get(id=object_id)
     except USER_MODEL.DoesNotExist:
         return HttpResponse(_("The user does not exist"))
+    if getattr(settings, 'CRM_DOMAIN_SERVICES_ENABLED', False):
+        from tasks.adapters import execute_task_completed
+        err = execute_task_completed(task, user)
+        msg = _("The task is closed")
+        if err:
+            msg = err
+        return TemplateResponse(
+            request,
+            "common/centered_msg.html", {'msg': f"CRM: {msg}"}
+        )
+
     tc = TaskCompleted()
     tc.do(task, user)
     msg = _("The task is closed")

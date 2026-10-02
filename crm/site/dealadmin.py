@@ -417,6 +417,10 @@ class DealAdmin(CrmModelAdmin):
         return super().response_post_save_change(request, obj)
 
     def save_model(self, request, obj, form, change):
+        if getattr(settings, 'CRM_DOMAIN_SERVICES_ENABLED', False):
+            from crm.adapters import execute_deal_admin_save_model
+            execute_deal_admin_save_model(self, request, obj, form, change)
+            return
         now = get_now()
         today = get_today()
         formatted_today = date_format(
@@ -495,6 +499,10 @@ class DealAdmin(CrmModelAdmin):
         super().save_model(request, obj, form, change)
 
     def save_related(self, request, form, formsets, change):
+        if getattr(settings, 'CRM_DOMAIN_SERVICES_ENABLED', False):
+            from crm.adapters import execute_deal_admin_save_related
+            execute_deal_admin_save_related(self, request, form, formsets, change)
+            return
         super().save_related(request, form, formsets, change)
         remind_me(request, form, change)
         # If the deal is closed as unsuccessful, delete unreceived payments
@@ -505,7 +513,7 @@ class DealAdmin(CrmModelAdmin):
                     status=Payment.RECEIVED,
                 ).delete()
         # Add products to the request if none are specified in it
-        if not obj.request.products.exists() and Output.objects.filter(deal=obj).exists():
+        if obj.request and not obj.request.products.exists() and Output.objects.filter(deal=obj).exists():
             outputs = Output.objects.filter(deal=obj)
             for o in outputs:
                 obj.request.products.add(o.product)

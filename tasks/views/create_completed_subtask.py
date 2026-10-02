@@ -50,6 +50,13 @@ def create_completed_subtask(request: WSGIRequest, object_id: int) -> HttpRespon
     if redirect_url:
         return HttpResponseRedirect(redirect_url)
 
+    if getattr(settings, 'CRM_DOMAIN_SERVICES_ENABLED', False):
+        from tasks.adapters import execute_create_completed_subtask
+        err = execute_create_completed_subtask(request, object_id)
+        if err:
+            messages.error(request, err)
+        return HttpResponseRedirect(reverse('site:tasks_task_changelist'))
+
     add_subtask_url = TaskAdmin.get_add_subtask_url(object_id)
     cs = CreateSubtask()
     err = cs.do(add_subtask_url, request.user)
@@ -72,6 +79,19 @@ def email_subtask_completion(request: WSGIRequest, token: str, object_id: int
         user = USER_MODEL.objects.get(id=object_id)
     except USER_MODEL.DoesNotExist:
         return HttpResponse(_("The user does not exist"))
+
+    if getattr(settings, 'CRM_DOMAIN_SERVICES_ENABLED', False):
+        from tasks.adapters import execute_create_completed_subtask
+        err = execute_create_completed_subtask(request, task.id, user=user)
+        msg = _("The task is closed")
+        if err:
+            messages.error(request, err)
+            msg = err
+        return TemplateResponse(
+            request,
+            "common/centered_msg.html", {'msg': f"CRM: {msg}"}
+        )
+
     add_subtask_url = TaskAdmin.get_add_subtask_url(task.id)
     cs = CreateSubtask()
     err = cs.do(add_subtask_url, user)

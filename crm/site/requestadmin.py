@@ -1,4 +1,5 @@
 import threading
+from django.conf import settings
 from django.contrib import admin
 from django.contrib import messages
 from django.contrib.auth import get_user_model
@@ -254,6 +255,10 @@ class RequestAdmin(CrmModelAdmin):
         return super().response_post_save_change(request, obj)
 
     def save_model(self, request, obj, form, change):
+        if getattr(settings, 'CRM_DOMAIN_SERVICES_ENABLED', False):
+            from crm.adapters import execute_request_admin_save_model
+            execute_request_admin_save_model(self, request, obj, form, change)
+            return
         company = None
         parse_contacts_name(obj)
         if not change:
@@ -313,6 +318,10 @@ class RequestAdmin(CrmModelAdmin):
         super().save_model(request, obj, form, change)
 
     def save_related(self, request, form, formsets, change):
+        if getattr(settings, 'CRM_DOMAIN_SERVICES_ENABLED', False):
+            from crm.adapters import execute_request_admin_save_related
+            execute_request_admin_save_related(self, request, form, formsets, change)
+            return
         super().save_related(request, form, formsets, change)
         obj = form.instance
         if not obj.products.exists():
