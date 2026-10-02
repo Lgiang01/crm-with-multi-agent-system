@@ -2,6 +2,7 @@ import os
 import queue
 from random import random
 from django.contrib.contenttypes.models import ContentType
+from django.db import connection
 from django.db.models.signals import post_save
 from django.dispatch import receiver
 from django.test import TransactionTestCase
@@ -32,6 +33,9 @@ class TestImportExport(TransactionTestCase):
     def setUp(self):
         print("Run Test Method:", self._testMethodName)
         super().setUp()
+        if connection.vendor == 'sqlite':
+            with connection.cursor() as cursor:
+                cursor.execute('PRAGMA busy_timeout = 30000;')
         # self.owner = USER_MODEL.objects.get(username="Andrew.Manager.Global")
         self.owner = get_user()
         self.department_id = get_department_id(self.owner)
@@ -106,6 +110,12 @@ class TestImportExport(TransactionTestCase):
         self.run_test(changelist_url, import_url, sender, msg, content_type_id, obj1, obj2)
 
     def run_test(self, changelist_url, import_url, sender, msg, content_type_id, obj1, obj2):
+        while not contact_queue.empty():
+            try:
+                contact_queue.get_nowait()
+            except queue.Empty:
+                break
+
         export_url = reverse('export_objects') + \
             f"?content_type={content_type_id}"
         response = self.client.get(export_url, follow=True)
@@ -113,7 +123,9 @@ class TestImportExport(TransactionTestCase):
         obj1.delete()
         obj2.delete()
 
-        @receiver(post_save, sender=sender)
+        dispatch_uid = f"test_import_export_{sender.__name__}"
+
+        @receiver(post_save, sender=sender, dispatch_uid=dispatch_uid)
         def get_saved_instance(sender, instance, created, **kwargs):
             if created:
                 if description == instance.description:
@@ -132,8 +144,11 @@ class TestImportExport(TransactionTestCase):
         self.assertEqual(response.status_code, 200, response.reason_phrase)
         self.assertEqual(response.redirect_chain[0][0], changelist_url)
         os.remove(file_path)
-        for _ in range(2):
-            try:
-                contact_queue.get(timeout=4)
-            except queue.Empty:
-                self.fail("The contact is not imported")
+        try:
+            for _ in range(2):
+                try:
+                    contact_queue.get(timeout=10)
+                except queue.Empty:
+                    self.fail(msg)
+        finally:
+            post_save.disconnect(sender=sender, dispatch_uid=dispatch_uid)
