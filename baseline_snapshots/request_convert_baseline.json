@@ -1,0 +1,11 @@
+{
+  "request_id": 5,
+  "pending": false,
+  "deal_id": 6,
+  "deal_name": "baseline inquiry",
+  "deal_stage_id": 46,
+  "deal_owner_id": 36,
+  "deal_department_id": 9,
+  "contact_id": null,
+  "company_id": null
+}
