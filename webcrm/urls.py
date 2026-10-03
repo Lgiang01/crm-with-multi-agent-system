@@ -13,6 +13,7 @@ from massmail.views.get_oauth2_tokens import get_refresh_token
 
 urlpatterns = [
     path('favicon.ico', FaviconRedirect.as_view()),
+    path('', include('agent_runtime.api.urls')),
     path('voip/', include('voip.urls')),
     path(
         'OAuth-2/authorize/',

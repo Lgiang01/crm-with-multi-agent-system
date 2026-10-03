@@ -1,0 +1,83 @@
+from django.db import models
+from django.utils.translation import gettext_lazy as _
+
+
+class RunStatus(models.TextChoices):
+    """11 FSM states of AgentRun lifecycle."""
+    RECEIVED = 'RECEIVED', _('Received')
+    ROUTED = 'ROUTED', _('Routed')
+    PROPOSED = 'PROPOSED', _('Proposed')
+    POLICY_CHECKED = 'POLICY_CHECKED', _('Policy Checked')
+    WAITING_HUMAN = 'WAITING_HUMAN', _('Waiting Human')
+    CLAIMED = 'CLAIMED', _('Claimed')
+    EXECUTING = 'EXECUTING', _('Executing')
+    COMPLETED = 'COMPLETED', _('Completed')
+    BLOCKED = 'BLOCKED', _('Blocked')
+    CANCELLED = 'CANCELLED', _('Cancelled')
+    NEEDS_ATTENTION = 'NEEDS_ATTENTION', _('Needs Attention')
+
+
+class ProposalStatus(models.TextChoices):
+    """Lifecycle statuses for ActionProposal approval."""
+    PROPOSED = 'PROPOSED', _('Proposed')
+    APPROVED = 'APPROVED', _('Approved')
+    REJECTED = 'REJECTED', _('Rejected')
+    EXECUTED = 'EXECUTED', _('Executed')
+    CANCELLED = 'CANCELLED', _('Cancelled')
+    EXPIRED = 'EXPIRED', _('Expired')
+
+
+class RiskTier(models.TextChoices):
+    """Risk tiers for policy gating."""
+    LOW = 'LOW', _('Low')
+    MEDIUM = 'MEDIUM', _('Medium')
+    HIGH = 'HIGH', _('High')
+    CRITICAL = 'CRITICAL', _('Critical')
+
+
+class PolicyVerdict(models.TextChoices):
+    """Deterministic policy engine verdicts."""
+    BLOCKED = 'BLOCKED', _('Blocked')
+    REQUIRE_APPROVAL = 'REQUIRE_APPROVAL', _('Require Approval')
+    ALLOW_BOUNDED = 'ALLOW_BOUNDED', _('Allow Bounded')
+    NEEDS_ATTENTION = 'NEEDS_ATTENTION', _('Needs Attention')
+
+
+class LedgerStatus(models.TextChoices):
+    """Execution ledger state machine."""
+    CLAIMED = 'CLAIMED', _('Claimed')
+    COMPLETED = 'COMPLETED', _('Completed')
+    FAILED = 'FAILED', _('Failed')
+    NEEDS_ATTENTION = 'NEEDS_ATTENTION', _('Needs Attention')
+
+
+class OutboxStatus(models.TextChoices):
+    """Transactional outbox delivery statuses."""
+    PENDING = 'PENDING', _('Pending')
+    LEASED = 'LEASED', _('Leased')
+    PROCESSED = 'PROCESSED', _('Processed')
+    FAILED = 'FAILED', _('Failed')
+    DEAD_LETTER = 'DEAD_LETTER', _('Dead Letter')
+
+
+class HandoffStatus(models.TextChoices):
+    """Human handoff queue statuses."""
+    PENDING = 'PENDING', _('Pending')
+    ASSIGNED = 'ASSIGNED', _('Assigned')
+    RESOLVED = 'RESOLVED', _('Resolved')
+    DISMISSED = 'DISMISSED', _('Dismissed')
+
+
+class IndexSlot(models.TextChoices):
+    """Blue/Green slot for zero-downtime knowledge indexing."""
+    BLUE = 'BLUE', _('Blue')
+    GREEN = 'GREEN', _('Green')
+
+
+class IndexRunStatus(models.TextChoices):
+    """Knowledge index lifecycle statuses."""
+    BUILDING = 'BUILDING', _('Building')
+    VALIDATING = 'VALIDATING', _('Validating')
+    ACTIVE = 'ACTIVE', _('Active')
+    RETIRED = 'RETIRED', _('Retired')
+    FAILED = 'FAILED', _('Failed')
