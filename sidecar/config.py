@@ -4,9 +4,12 @@ INVAR-P04-01: Sidecar config is completely decoupled from Django.
 Zero CRM database access. Direct DB connection strings are strictly forbidden.
 """
 
+from pathlib import Path
 from typing import Optional
 from pydantic import Field
 from pydantic_settings import BaseSettings, SettingsConfigDict
+
+_BASE_DIR = Path(__file__).resolve().parent
 
 
 class SidecarSettings(BaseSettings):
@@ -15,7 +18,11 @@ class SidecarSettings(BaseSettings):
     Enforces fail-closed validation and process isolation.
     """
     model_config = SettingsConfigDict(
-        env_file=".env",
+        env_file=(
+            str(_BASE_DIR / ".env"),
+            "sidecar/.env",
+            ".env",
+        ),
         env_file_encoding="utf-8",
         extra="forbid",  # INVAR-P04-03: Fail-closed on unknown fields
     )

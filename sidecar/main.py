@@ -35,8 +35,12 @@ app = FastAPI(
 )
 
 # Initialize Provider & Graph instance
-# If GEMINI_API_KEY is mock-key-dev, use MockLLMProvider for deterministic tests
-if settings.GEMINI_API_KEY == "mock-key-dev":
+# If GEMINI_API_KEY is mock or placeholder, use MockLLMProvider for deterministic tests
+if (
+    settings.GEMINI_API_KEY.startswith("mock")
+    or "your_paid" in settings.GEMINI_API_KEY
+    or not settings.GEMINI_API_KEY
+):
     provider = MockLLMProvider(default_text="Automated reasoning analysis.")
 else:
     provider = GeminiProvider(
