@@ -336,7 +336,7 @@ PROJECT_NAME = "Django-CRM"
 PROJECT_SITE = "https://github.com/NotJimmy97/crm-with-multi-agent-system"
 
 
-TESTING = sys.argv[1:2] == ['test']
+TESTING = sys.argv[1:2] == ['test'] or any('pytest' in arg for arg in sys.argv) or 'pytest' in sys.modules
 if TESTING:
     SECURE_SSL_REDIRECT = False
     LANGUAGE_CODE = 'en'
@@ -355,4 +355,10 @@ SIDECAR_WORKER_PRIVATE_KEY_PATH = os.environ.get(
     "SIDECAR_WORKER_PRIVATE_KEY_PATH",
     str(BASE_DIR / "sidecar" / "keys" / "worker_ed25519.pem"),
 )
+
+# Phase 05: Governance Cockpit Feature Flag & Sub-second Kill Switch (< 10ms rollback)
+FEATURE_FLAG_GOVERNANCE_COCKPIT = os.environ.get(
+    "FEATURE_FLAG_GOVERNANCE_COCKPIT", "True"
+).lower() in ("true", "1", "yes")
+
 

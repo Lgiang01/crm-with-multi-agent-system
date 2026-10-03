@@ -133,6 +133,12 @@ class AgentRun(models.Model):
         verbose_name = _('Agent Run')
         verbose_name_plural = _('Agent Runs')
         ordering = ['-created_at']
+        indexes = [
+            models.Index(
+                fields=['status', 'department', 'created_at'],
+                name='idx_run_stat_dept_created'
+            ),
+        ]
         constraints = [
             models.UniqueConstraint(
                 fields=['actor', 'idempotency_key_hash'],

@@ -161,6 +161,10 @@ def claim_and_execute(
         call_input = dict(proposal.sanitized_input or {})
         if idempotency_key and 'idempotency_key' not in call_input:
             call_input['idempotency_key'] = idempotency_key
+        if proposal.target_object_id and 'target_id' not in call_input:
+            call_input['target_id'] = proposal.target_object_id
+            if 'lead_id' not in call_input and proposal.target_content_type and proposal.target_content_type.model == 'lead':
+                call_input['lead_id'] = proposal.target_object_id
 
         try:
             domain_result = invoke_domain_service(

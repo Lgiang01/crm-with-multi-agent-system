@@ -8,6 +8,7 @@ from langgraph.checkpoint.memory import MemorySaver
 from langgraph.graph import END, START, StateGraph
 
 from sidecar.graph.nodes import (
+    handle_resume_node,
     make_agent_node,
     render_response_node,
     route_node,
@@ -20,9 +21,12 @@ from sidecar.providers.mock import MockLLMProvider
 
 
 def route_decision(state: AgentGraphState) -> str:
-    """Conditional routing based on agent_type or error."""
+    """Conditional routing based on agent_type, error, or resume."""
     if state.get("execution_state") == "FAILED":
         return "render_response"
+
+    if state.get("decision") or state.get("resume_decision"):
+        return "handle_resume"
 
     agent_type = state.get("agent_type", "KNOWLEDGE_RETRIEVAL")
     if agent_type == "OPERATIONS":
@@ -61,6 +65,7 @@ def build_reasoning_graph(
     builder.add_node("sales_agent", make_agent_node("SALES_OUTREACH", llm_provider))
     builder.add_node("submit_proposal", submit_proposal_node)
     builder.add_node("wait_human", wait_human_node)
+    builder.add_node("handle_resume", handle_resume_node)
     builder.add_node("render_response", render_response_node)
 
     # 2. Add Edges
@@ -73,6 +78,7 @@ def build_reasoning_graph(
             "knowledge_agent": "knowledge_agent",
             "operations_agent": "operations_agent",
             "sales_agent": "sales_agent",
+            "handle_resume": "handle_resume",
             "render_response": "render_response",
         },
     )
@@ -91,6 +97,7 @@ def build_reasoning_graph(
     )
 
     builder.add_edge("wait_human", "render_response")
+    builder.add_edge("handle_resume", "render_response")
     builder.add_edge("render_response", END)
 
     # Compile with checkpointer

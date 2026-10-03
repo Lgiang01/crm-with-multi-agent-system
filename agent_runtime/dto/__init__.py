@@ -11,6 +11,7 @@ from agent_runtime.dto.sidecar_dtos import (
     ActionProposalDTO,
     StepExecutionDTO,
     AgentRunResponseDTO,
+    AgentRunResumeRequestDTO,
 )
 
 __all__ = [
@@ -22,4 +23,5 @@ __all__ = [
     "ActionProposalDTO",
     "StepExecutionDTO",
     "AgentRunResponseDTO",
+    "AgentRunResumeRequestDTO",
 ]

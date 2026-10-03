@@ -1,0 +1,72 @@
+{# Diff Viewer Component — 2-column side-by-side on Desktop (>=768px), 1-column stacked on Mobile (<768px) #}
+<section class="gov-section gov-diff-section" aria-labelledby="diff-section-heading">
+  <div class="gov-section-header">
+    <h2 id="diff-section-heading" class="gov-section-title">State Diff Inspection (Before vs. Proposed)</h2>
+    <div class="gov-diff-meta">
+      <span class="gov-badge gov-badge-neutral">
+        Target: {{ diff.target_type|default:"Unknown" }}{% if diff.target_id %} #{{ diff.target_id }}{% endif %}
+      </span>
+      {% if diff.is_new_record %}
+        <span class="gov-badge gov-badge-info">NEW RECORD</span>
+      {% elif diff.has_changes %}
+        <span class="gov-badge gov-badge-warning">MUTATION DETECTED</span>
+      {% else %}
+        <span class="gov-badge gov-badge-neutral">NO FIELD DIFF</span>
+      {% endif %}
+    </div>
+  </div>
+
+  {% if diff_fields %}
+    <div class="gov-diff-list" role="region" aria-label="Field-level state comparison">
+      {% for field in diff_fields %}
+        <div class="gov-diff-item {% if field.is_redacted %}gov-diff-item--redacted{% elif field.is_changed %}gov-diff-item--changed{% else %}gov-diff-item--unchanged{% endif %}"
+             data-field-name="{{ field.field_name }}"
+             data-change-type="{{ field.change_type }}">
+          <div class="gov-diff-field-header">
+            <span class="gov-diff-field-name">{{ field.field_name }}</span>
+            <div class="gov-diff-field-badges">
+              <span class="gov-badge {% if field.change_type == 'REDACTED' %}gov-badge-danger{% elif field.change_type == 'ADDED' %}gov-badge-success{% elif field.change_type == 'MODIFIED' %}gov-badge-warning{% else %}gov-badge-neutral{% endif %}">
+                {{ field.change_type }}
+              </span>
+              {% if field.is_sensitive %}
+                <span class="gov-badge gov-badge-danger">SENSITIVE</span>
+              {% endif %}
+            </div>
+          </div>
+
+          <div class="gov-diff-columns">
+            <div class="gov-diff-col gov-diff-col--current">
+              <div class="gov-diff-col-label">Current CRM State</div>
+              <div class="gov-diff-col-value">
+                {% if field.current_value == "[REDACTED]" %}
+                  <span class="gov-redacted-marker" aria-label="Redacted field value">[REDACTED]</span>
+                {% elif field.current_value is None %}
+                  <span class="gov-empty-val">— (None)</span>
+                {% else %}
+                  <code>{{ field.current_value }}</code>
+                {% endif %}
+              </div>
+            </div>
+
+            <div class="gov-diff-col gov-diff-col--proposed {% if field.is_changed %}gov-diff-col--highlight{% endif %}">
+              <div class="gov-diff-col-label">Proposed Agent State</div>
+              <div class="gov-diff-col-value">
+                {% if field.proposed_value == "[REDACTED]" %}
+                  <span class="gov-redacted-marker" aria-label="Redacted field value">[REDACTED]</span>
+                {% elif field.proposed_value is None %}
+                  <span class="gov-empty-val">— (None)</span>
+                {% else %}
+                  <code>{{ field.proposed_value }}</code>
+                {% endif %}
+              </div>
+            </div>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <div class="gov-empty-state" role="status">
+      <p>No field-level diff entries available for this proposal payload.</p>
+    </div>
+  {% endif %}
+</section>

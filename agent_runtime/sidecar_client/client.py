@@ -106,3 +106,24 @@ class SidecarClient:
             )
 
         return response.json()
+
+    def resume_run(
+        self,
+        run_id: Union[str, uuid.UUID],
+        resume_payload: Union[Dict[str, Any], Any],
+        timeout_seconds: Optional[float] = None,
+        custom_jti: Optional[str] = None,
+    ) -> Any:
+        """
+        Synchronously dispatch a Human-in-the-Loop resume decision to the Sidecar.
+        INVAR-P04-02: Synchronous transport returning validated AgentRunResponseDTO.
+        """
+        from agent_runtime.sidecar_client.resume import resume_agent_run
+
+        return resume_agent_run(
+            client=self,
+            run_id=run_id,
+            resume_payload=resume_payload,
+            timeout_seconds=timeout_seconds,
+            custom_jti=custom_jti,
+        )

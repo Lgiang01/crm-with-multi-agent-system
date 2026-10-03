@@ -72,3 +72,14 @@ class AgentRunResponseDTO(BaseModel):
     steps: List[StepExecutionDTO] = Field(default_factory=list)
     total_tokens_used: int = Field(ge=0)
     error_message: Optional[str] = None
+
+
+class AgentRunResumeRequestDTO(BaseModel):
+    model_config = ConfigDict(extra="forbid", frozen=True)
+    run_id: UUID
+    proposal_id: UUID
+    tool_call_id: str
+    decision: str  # APPROVED or REJECTED
+    ledger_status: Optional[str] = None
+    result_payload: Optional[Dict[str, Any]] = None
+    rejection_reason: Optional[str] = None

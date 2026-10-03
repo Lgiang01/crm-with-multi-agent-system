@@ -1,0 +1,105 @@
+{# Action Controls Component — Enforces Kill Switch, Optimistic Revision Locking, Rejection >=10 chars, and No Blind Retry on NEEDS_ATTENTION #}
+<section class="gov-section gov-actions-section" aria-labelledby="governance-actions-heading" id="governance-status-region" aria-live="polite">
+  <div class="gov-section-header">
+    <h2 id="governance-actions-heading" class="gov-section-title">Governance Decision Controls</h2>
+    <span class="gov-badge gov-badge-neutral">Revision v{{ proposal.revision }}</span>
+  </div>
+
+  {% if not cockpit_enabled %}
+    <div class="gov-kill-switch-banner" role="alert" data-testid="kill-switch-banner">
+      <strong>Kill Switch Active (FEATURE_FLAG_GOVERNANCE_COCKPIT=False):</strong>
+      Governance mutation controls are currently disabled. All proposal, policy, and ledger records remain strictly read-only.
+    </div>
+  {% elif is_needs_attention %}
+    {# INVAR-P05-05: NEEDS_ATTENTION shows ONLY Reconcile form (no blind retry button) #}
+    <div class="gov-reconcile-panel" data-testid="reconcile-panel">
+      <div class="gov-alert-warning" role="status">
+        <strong>Ambiguous State (NEEDS_ATTENTION):</strong>
+        Automatic or blind retry is strictly prohibited (INVAR-P05-05). Verify CRM state and provide an audit evidence note (&ge; 10 characters) to reconcile.
+      </div>
+
+      {% if proposal.can_reconcile %}
+        <form method="post" action="{{ reconcile_url }}" class="gov-form gov-reconcile-form" data-testid="reconcile-form">
+          {% csrf_token %}
+          <input type="hidden" name="expected_revision" value="{{ proposal.revision }}">
+
+          <div class="gov-form-group">
+            <label for="id_resolution" class="gov-form-label">Reconciliation Resolution (Required)</label>
+            <select id="id_resolution" name="resolution" class="gov-select" required>
+              <option value="OVERRIDE_APPROVE">OVERRIDE_APPROVE — Force approve &amp; record override decision</option>
+              <option value="OVERRIDE_REJECT">OVERRIDE_REJECT — Force reject (Zero CRM mutation)</option>
+              <option value="FORCE_CANCEL">FORCE_CANCEL — Cancel orphaned run and preserve audit</option>
+            </select>
+          </div>
+
+          <div class="gov-form-group">
+            <label for="id_evidence_note" class="gov-form-label">Audit Evidence Note (Minimum 10 characters required)</label>
+            <textarea id="id_evidence_note"
+                      name="evidence_note"
+                      class="gov-textarea"
+                      rows="3"
+                      minlength="10"
+                      required
+                      placeholder="Document CRM verification, correlation IDs, and justification (min 10 chars)..."></textarea>
+          </div>
+
+          <div class="gov-form-actions">
+            <button type="submit" class="gov-btn gov-btn-reconcile" data-testid="submit-reconcile-btn">
+              Confirm Evidence &amp; Reconcile
+            </button>
+          </div>
+        </form>
+      {% else %}
+        <p class="gov-permission-note">Only authorized Administrators or Managers in scope can reconcile proposals in NEEDS_ATTENTION.</p>
+      {% endif %}
+    </div>
+  {% elif proposal.can_approve or proposal.can_reject %}
+    <div class="gov-decision-grid">
+      {% if proposal.can_approve %}
+        <div class="gov-decision-card gov-decision-card--approve">
+          <h3 class="gov-card-subtitle">Approve &amp; Execute Proposal</h3>
+          <p class="gov-card-desc">
+            Atomically claims proposal at revision <strong>v{{ proposal.revision }}</strong>, executes one bounded domain mutation via the Execution Ledger, and resumes the HITL run.
+          </p>
+          <form method="post" action="{{ approve_url }}" class="gov-form gov-approve-form" data-testid="approve-form">
+            {% csrf_token %}
+            <input type="hidden" name="expected_revision" value="{{ proposal.revision }}">
+            <button type="submit" class="gov-btn gov-btn-approve" data-testid="submit-approve-btn">
+              Approve Proposal (v{{ proposal.revision }})
+            </button>
+          </form>
+        </div>
+      {% endif %}
+
+      {% if proposal.can_reject %}
+        <div class="gov-decision-card gov-decision-card--reject">
+          <h3 class="gov-card-subtitle">Reject Proposal (Zero Domain Mutation)</h3>
+          <p class="gov-card-desc">
+            Marks proposal as <code>REJECTED</code> and cancels the run without touching any CRM domain record (INVAR-P05-04).
+          </p>
+          <form method="post" action="{{ reject_url }}" class="gov-form gov-reject-form" data-testid="reject-form">
+            {% csrf_token %}
+            <input type="hidden" name="expected_revision" value="{{ proposal.revision }}">
+            <div class="gov-form-group">
+              <label for="id_rejection_reason" class="gov-form-label">Rejection Reason (Minimum 10 characters required)</label>
+              <textarea id="id_rejection_reason"
+                        name="rejection_reason"
+                        class="gov-textarea"
+                        rows="3"
+                        minlength="10"
+                        required
+                        placeholder="Provide explicit audit reason for rejecting this proposal (min 10 chars)..."></textarea>
+            </div>
+            <button type="submit" class="gov-btn gov-btn-reject" data-testid="submit-reject-btn">
+              Reject Proposal
+            </button>
+          </form>
+        </div>
+      {% endif %}
+    </div>
+  {% else %}
+    <div class="gov-resolved-banner" role="status" data-testid="resolved-status-banner">
+      Proposal is currently in terminal or non-claimable state (<strong>{{ proposal.status }}</strong>) or requires higher role authority for risk tier <strong>{{ proposal.risk_tier }}</strong>.
+    </div>
+  {% endif %}
+</section>

@@ -30,8 +30,11 @@ document.addEventListener('DOMContentLoaded', function () {
 
     openProposalBtns.forEach(btn => {
         btn.addEventListener('click', function (e) {
-            e.preventDefault();
-            openProposalModal();
+            const href = btn.getAttribute('href');
+            if (proposalModal && href === '#ai-proposals-cockpit') {
+                e.preventDefault();
+                openProposalModal();
+            }
         });
     });
 

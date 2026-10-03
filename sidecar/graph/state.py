@@ -31,3 +31,13 @@ class AgentGraphState(TypedDict, total=False):
     execution_state: str
     error_message: Optional[str]
     requires_human_approval: bool
+
+    # HITL Resume Fields (WP4)
+    decision: Optional[str]
+    resume_decision: Optional[str]
+    proposal_id: Optional[str]
+    tool_call_id: Optional[str]
+    ledger_status: Optional[str]
+    result_payload: Optional[Dict[str, Any]]
+    tool_result: Optional[Dict[str, Any]]
+    rejection_reason: Optional[str]

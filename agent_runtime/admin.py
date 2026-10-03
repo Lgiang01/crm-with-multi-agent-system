@@ -2,6 +2,8 @@ from django.contrib import admin
 from django.utils.html import format_html
 
 from agent_runtime.admin_base import ReadOnlyControlPlaneAdmin
+from agent_runtime.admin_governance import GovernanceControlPlaneAdmin
+from crm.site.crmadminsite import crm_site
 from agent_runtime.models import (
     ActionProposal,
     AgentRelease,
@@ -65,7 +67,7 @@ class AgentRunAdmin(ReadOnlyControlPlaneAdmin):
 
 
 @admin.register(ActionProposal)
-class ActionProposalAdmin(ReadOnlyControlPlaneAdmin):
+class ActionProposalAdmin(GovernanceControlPlaneAdmin):
     list_display = (
         'id_short', 'run_short', 'tool_call_id', 'action_key',
         'risk_tier_badge', 'status_badge', 'created_at'
@@ -105,6 +107,11 @@ class ActionProposalAdmin(ReadOnlyControlPlaneAdmin):
         fg, bg = status_colors.get(obj.status, ('#374151', '#F9FAFB'))
         return self.render_badge(obj.status, fg, bg)
     status_badge.short_description = 'Status'
+
+
+if ActionProposal not in crm_site._registry:
+    crm_site.register(ActionProposal, ActionProposalAdmin)
+
 
 
 @admin.register(PolicyDecision)
@@ -219,3 +226,15 @@ class KnowledgeIndexRunAdmin(ReadOnlyControlPlaneAdmin):
 class KnowledgeActivePointerAdmin(ReadOnlyControlPlaneAdmin):
     list_display = ('scope', 'version', 'active_run', 'updated_at')
     search_fields = ('scope', 'version_token')
+
+
+for _model, _admin_class in [
+    (HandoffCase, HandoffCaseAdmin),
+    (AgentRun, AgentRunAdmin),
+    (PolicyDecision, PolicyDecisionAdmin),
+    (ToolInvocation, ToolInvocationAdmin),
+    (OutboxEvent, OutboxEventAdmin),
+    (AgentRelease, AgentReleaseAdmin),
+]:
+    if _model not in crm_site._registry:
+        crm_site.register(_model, _admin_class)

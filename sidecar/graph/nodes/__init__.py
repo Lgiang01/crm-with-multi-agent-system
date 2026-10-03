@@ -8,6 +8,7 @@ import uuid
 from typing import Any, Dict, List, Optional
 from sidecar.graph.state import AgentGraphState
 from sidecar.providers.base import BaseLLMProvider
+from sidecar.graph.nodes.resume import handle_resume_node
 
 
 class GraphBudgetExceeded(Exception):
@@ -17,6 +18,10 @@ class GraphBudgetExceeded(Exception):
 
 def check_budget_guards(state: AgentGraphState) -> Optional[str]:
     """Check whether step, tool, or token budget has been breached."""
+    # When resuming a human decision, do not block terminal closure on step count
+    if state.get("decision") or state.get("resume_decision"):
+        return None
+
     max_steps = state.get("budget_max_steps", 10)
     current_step = state.get("current_step", 0)
     if current_step >= max_steps:
@@ -210,3 +215,15 @@ def render_response_node(state: AgentGraphState) -> Dict[str, Any]:
         "execution_state": exec_state,
         "steps_history": steps_history,
     }
+
+
+__all__ = [
+    "GraphBudgetExceeded",
+    "check_budget_guards",
+    "route_node",
+    "make_agent_node",
+    "submit_proposal_node",
+    "wait_human_node",
+    "render_response_node",
+    "handle_resume_node",
+]
