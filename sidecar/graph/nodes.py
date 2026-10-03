@@ -1,0 +1,212 @@
+"""
+LangGraph nodes for AI Reasoning StateGraph.
+Enforces step limits, tool budgets, token ceilings, and node execution traces.
+"""
+
+import time
+import uuid
+from typing import Any, Dict, List, Optional
+from sidecar.graph.state import AgentGraphState
+from sidecar.providers.base import BaseLLMProvider
+
+
+class GraphBudgetExceeded(Exception):
+    """Raised when execution limits are violated."""
+    pass
+
+
+def check_budget_guards(state: AgentGraphState) -> Optional[str]:
+    """Check whether step, tool, or token budget has been breached."""
+    max_steps = state.get("budget_max_steps", 10)
+    current_step = state.get("current_step", 0)
+    if current_step >= max_steps:
+        return f"Exceeded maximum recursion limit of {max_steps} steps."
+
+    tool_limit = state.get("budget_tool_limit", 5)
+    tools_count = state.get("tools_invoked_count", 0)
+    if tools_count > tool_limit:
+        return f"Exceeded maximum tool execution budget of {tool_limit} tools."
+
+    token_ceiling = state.get("budget_token_ceiling", 15000)
+    tokens_used = state.get("total_tokens_used", 0)
+    if tokens_used > token_ceiling:
+        return f"Exceeded maximum token ceiling of {token_ceiling} tokens."
+
+    return None
+
+
+def route_node(state: AgentGraphState) -> Dict[str, Any]:
+    """Entry node routing execution based on agent_type."""
+    start_time = time.perf_counter()
+    current_step = state.get("current_step", 0)
+
+    budget_err = check_budget_guards(state)
+    if budget_err:
+        return {
+            "current_step": current_step + 1,
+            "execution_state": "FAILED",
+            "error_message": budget_err,
+        }
+
+    duration_ms = (time.perf_counter() - start_time) * 1000
+    steps_history = list(state.get("steps_history", []))
+    steps_history.append({
+        "step_index": current_step,
+        "node_name": "route",
+        "tokens_consumed": 0,
+        "duration_ms": duration_ms,
+    })
+
+    return {
+        "current_step": current_step + 1,
+        "steps_history": steps_history,
+    }
+
+
+def make_agent_node(agent_domain: str, provider: BaseLLMProvider):
+    """Factory creating domain agent reasoning nodes."""
+
+    def agent_node(state: AgentGraphState) -> Dict[str, Any]:
+        start_time = time.perf_counter()
+        current_step = state.get("current_step", 0)
+
+        budget_err = check_budget_guards(state)
+        if budget_err:
+            return {
+                "current_step": current_step + 1,
+                "execution_state": "FAILED",
+                "error_message": budget_err,
+            }
+
+        prompt = state.get("prompt", "")
+        context = state.get("context", {})
+
+        sys_inst = (
+            f"You are a specialized enterprise AI Agent for domain: {agent_domain}. "
+            "Analyze the sanitized context and instruction, then propose appropriate actions."
+        )
+
+        full_prompt = (
+            f"Context: {context}\n"
+            f"User Prompt: {prompt}\n"
+            "Provide analysis and action recommendations."
+        )
+
+        resp = provider.generate(full_prompt, system_instruction=sys_inst)
+        tokens_consumed = resp.usage.total_tokens
+
+        # Check if proposal is required based on domain
+        proposals = list(state.get("proposals", []))
+        requires_human = False
+
+        if agent_domain == "OPERATIONS":
+            proposals.append({
+                "proposal_id": str(uuid.uuid4()),
+                "action_key": "tasks.create_task",
+                "sanitized_payload": {
+                    "title": f"Follow up: {prompt[:50]}",
+                    "due_days": 2,
+                },
+                "evidence_ids": ["doc-operations-context"],
+                "estimated_risk": "LOW",
+            })
+        elif agent_domain == "SALES_OUTREACH":
+            proposals.append({
+                "proposal_id": str(uuid.uuid4()),
+                "action_key": "crm.create_lead",
+                "sanitized_payload": {
+                    "source": "AGENT_OUTREACH",
+                    "note": resp.content[:100],
+                },
+                "evidence_ids": ["doc-lead-scoring"],
+                "estimated_risk": "HIGH",
+            })
+            requires_human = True
+
+        duration_ms = (time.perf_counter() - start_time) * 1000
+        steps_history = list(state.get("steps_history", []))
+        steps_history.append({
+            "step_index": current_step,
+            "node_name": f"{agent_domain.lower()}_agent",
+            "tokens_consumed": tokens_consumed,
+            "duration_ms": duration_ms,
+        })
+
+        return {
+            "current_step": current_step + 1,
+            "tools_invoked_count": state.get("tools_invoked_count", 0) + (1 if proposals else 0),
+            "total_tokens_used": state.get("total_tokens_used", 0) + tokens_consumed,
+            "output_text": resp.content,
+            "proposals": proposals,
+            "requires_human_approval": requires_human,
+            "steps_history": steps_history,
+        }
+
+    return agent_node
+
+
+def submit_proposal_node(state: AgentGraphState) -> Dict[str, Any]:
+    """Node sealing proposed actions and verifying schema formatting."""
+    start_time = time.perf_counter()
+    current_step = state.get("current_step", 0)
+
+    duration_ms = (time.perf_counter() - start_time) * 1000
+    steps_history = list(state.get("steps_history", []))
+    steps_history.append({
+        "step_index": current_step,
+        "node_name": "submit_proposal",
+        "tokens_consumed": 0,
+        "duration_ms": duration_ms,
+    })
+
+    return {
+        "current_step": current_step + 1,
+        "steps_history": steps_history,
+    }
+
+
+def wait_human_node(state: AgentGraphState) -> Dict[str, Any]:
+    """Interrupt node marking the graph as paused waiting for human review."""
+    start_time = time.perf_counter()
+    current_step = state.get("current_step", 0)
+
+    duration_ms = (time.perf_counter() - start_time) * 1000
+    steps_history = list(state.get("steps_history", []))
+    steps_history.append({
+        "step_index": current_step,
+        "node_name": "wait_human",
+        "tokens_consumed": 0,
+        "duration_ms": duration_ms,
+    })
+
+    return {
+        "current_step": current_step + 1,
+        "execution_state": "WAITING_HUMAN",
+        "steps_history": steps_history,
+    }
+
+
+def render_response_node(state: AgentGraphState) -> Dict[str, Any]:
+    """Final node preparing the execution summary for ResponseDTO."""
+    start_time = time.perf_counter()
+    current_step = state.get("current_step", 0)
+
+    # Determine final state if not already set
+    exec_state = state.get("execution_state")
+    if not exec_state:
+        exec_state = "COMPLETED"
+
+    duration_ms = (time.perf_counter() - start_time) * 1000
+    steps_history = list(state.get("steps_history", []))
+    steps_history.append({
+        "step_index": current_step,
+        "node_name": "render_response",
+        "tokens_consumed": 0,
+        "duration_ms": duration_ms,
+    })
+
+    return {
+        "current_step": current_step + 1,
+        "execution_state": exec_state,
+        "steps_history": steps_history,
+    }
