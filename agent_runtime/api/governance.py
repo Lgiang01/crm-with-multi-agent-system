@@ -48,6 +48,11 @@ from agent_runtime.services.exceptions import (
     ProposalNotClaimable,
     RevisionConflict,
 )
+from agent_runtime.ledger.exceptions import (
+    AmbiguousExecutionError,
+    ConflictError,
+    LedgerError,
+)
 from agent_runtime.services.projection import GovernanceProjectionService
 from agent_runtime.services.reconciliation import (
     InsufficientEvidenceError,
@@ -473,6 +478,12 @@ class GovernanceProposalApproveView(View):
                 },
                 status_code=409,
             )
+        except ConflictError as exc:
+            return api_error(
+                code="CONFLICT",
+                message=str(exc),
+                status_code=409,
+            )
         except AlreadyClaimed as exc:
             return api_error(
                 code="ALREADY_CLAIMED",
@@ -484,6 +495,12 @@ class GovernanceProposalApproveView(View):
             if "does not exist" in str(exc):
                 return api_error(code="NOT_FOUND", message=str(exc), status_code=404)
             return api_error(code="INVALID_STATE", message=str(exc), status_code=409)
+        except (AmbiguousExecutionError, LedgerError) as exc:
+            return api_error(
+                code="DOMAIN_EXECUTION_ERROR",
+                message=str(exc),
+                status_code=422,
+            )
 
         return api_success(data=result, status_code=200)
 

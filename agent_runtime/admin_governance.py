@@ -57,6 +57,11 @@ from agent_runtime.services.exceptions import (
     ProposalNotClaimable,
     RevisionConflict,
 )
+from agent_runtime.ledger.exceptions import (
+    AmbiguousExecutionError,
+    ConflictError,
+    LedgerError,
+)
 from agent_runtime.services.projection import GovernanceProjectionService, ProjectedProposal
 from agent_runtime.services.reconciliation import (
     VALID_RESOLUTIONS,
@@ -699,11 +704,18 @@ class GovernanceControlPlaneAdmin(ReadOnlyControlPlaneAdmin):
             )
         except (CrossDepartmentAccess, InsufficientPermission) as exc:
             return HttpResponseForbidden(f"FORBIDDEN: {exc}")
-        except (RevisionConflict, AlreadyClaimed) as exc:
+        except (RevisionConflict, AlreadyClaimed, ConflictError) as exc:
             return HttpResponse(f"CONFLICT: {exc}", status=409)
         except ProposalNotClaimable as exc:
             status_code = 404 if 'does not exist' in str(exc) else 400
             return HttpResponse(f"INVALID_STATE: {exc}", status=status_code)
+        except (AmbiguousExecutionError, LedgerError) as exc:
+            if request.content_type == 'application/json' or request.headers.get('accept') == 'application/json':
+                return HttpResponse(f"DOMAIN_EXECUTION_ERROR: {exc}", status=422)
+            messages.error(request, f"Không thể thực thi lệnh nghiệp vụ: {exc}")
+            return HttpResponseRedirect(
+                self._reverse_admin_url('agent_runtime_actionproposal_detail', proposal_id)
+            )
 
         messages.success(request, f"Proposal {proposal_id} approved and executed atomically.")
         return HttpResponseRedirect(
