@@ -17,6 +17,7 @@ from sidecar.schemas.response import (
     StepExecutionDTO,
     AgentRunResponseDTO,
 )
+from sidecar.schemas.resume import AgentRunResumeRequestDTO
 
 __all__ = [
     "SidecarAgentType",
@@ -28,4 +29,5 @@ __all__ = [
     "ActionProposalDTO",
     "StepExecutionDTO",
     "AgentRunResponseDTO",
+    "AgentRunResumeRequestDTO",
 ]

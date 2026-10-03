@@ -14,6 +14,7 @@ import uvicorn
 from sidecar.auth.middleware import authenticate_agent_run
 from sidecar.checkpoint import get_checkpointer
 from sidecar.config import settings
+from sidecar.endpoints.resume import router as resume_router
 from sidecar.graph.builder import build_reasoning_graph
 from sidecar.graph.state import AgentGraphState
 from sidecar.providers.gemini import GeminiProvider
@@ -54,6 +55,8 @@ reasoning_graph = build_reasoning_graph(
     provider=provider,
     checkpointer=get_checkpointer(),
 )
+app.state.reasoning_graph = reasoning_graph
+app.include_router(resume_router)
 
 
 @app.get("/healthz", tags=["Probes"])

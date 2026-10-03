@@ -11,6 +11,7 @@ from agent_runtime.sidecar_client.client import (
     SidecarResponseError,
     SidecarKillSwitchActiveError,
 )
+from agent_runtime.sidecar_client.resume import resume_agent_run
 
 __all__ = [
     "SidecarSigner",
@@ -20,4 +21,5 @@ __all__ = [
     "SidecarTimeoutError",
     "SidecarResponseError",
     "SidecarKillSwitchActiveError",
+    "resume_agent_run",
 ]
