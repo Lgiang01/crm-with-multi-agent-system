@@ -336,7 +336,7 @@ PROJECT_NAME = "Django-CRM"
 PROJECT_SITE = "https://github.com/NotJimmy97/crm-with-multi-agent-system"
 
 
-TESTING = sys.argv[1:2] == ['test']
+TESTING = sys.argv[1:2] == ['test'] or any('pytest' in arg for arg in sys.argv) or 'pytest' in sys.modules
 if TESTING:
     SECURE_SSL_REDIRECT = False
     LANGUAGE_CODE = 'en'

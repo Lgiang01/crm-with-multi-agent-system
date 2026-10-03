@@ -65,6 +65,8 @@ def resolve_actor_context(actor: Any) -> ActorContext:
     """Ensure actor is resolved to an ActorContext instance."""
     if isinstance(actor, ActorContext):
         return actor
+    if hasattr(actor, 'user') and hasattr(getattr(actor, 'user'), 'is_authenticated'):
+        return ActorContext.from_user(actor.user)
     if actor is not None and hasattr(actor, 'is_authenticated'):
         return ActorContext.from_user(actor)
     raise ValueError(f"Cannot resolve ActorContext from {type(actor)}: {actor}")
