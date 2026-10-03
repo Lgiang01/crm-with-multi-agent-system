@@ -356,3 +356,9 @@ SIDECAR_WORKER_PRIVATE_KEY_PATH = os.environ.get(
     str(BASE_DIR / "sidecar" / "keys" / "worker_ed25519.pem"),
 )
 
+# Phase 05: Governance Cockpit Feature Flag & Sub-second Kill Switch (< 10ms rollback)
+FEATURE_FLAG_GOVERNANCE_COCKPIT = os.environ.get(
+    "FEATURE_FLAG_GOVERNANCE_COCKPIT", "True"
+).lower() in ("true", "1", "yes")
+
+

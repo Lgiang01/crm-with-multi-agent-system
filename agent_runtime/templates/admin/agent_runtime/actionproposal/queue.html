@@ -1,0 +1,616 @@
+{% extends "admin/base_site.html" %}
+{% load i18n static %}
+
+{% block extrastyle %}
+{{ block.super }}
+<style>
+  /* Warm Monochrome + Pastel Accents — Phase 05 Governance Cockpit */
+  :root {
+    --gov-bg: #FAF9F6;
+    --gov-surface: #FFFFFF;
+    --gov-surface-muted: #F5F5F4;
+    --gov-border: #E5E4E0;
+    --gov-border-strong: #D6D3D1;
+    --gov-text: #1C1917;
+    --gov-text-muted: #57534E;
+    --gov-focus: #0284C7;
+    --gov-spruce: #0B363B;
+    --gov-approve-bg: #15803D;
+    --gov-approve-fg: #FFFFFF;
+    --gov-reject-bg: #B91C1C;
+    --gov-reject-fg: #FFFFFF;
+    --gov-reconcile-bg: #6D28D9;
+    --gov-reconcile-fg: #FFFFFF;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    max-width: 100%;
+    overflow-x: hidden;
+    background-color: var(--gov-bg);
+    color: var(--gov-text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+    box-sizing: border-box;
+  }
+
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+
+  #container, #main, #content-start, #content {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
+    padding-left: 0;
+    padding-right: 0;
+  }
+
+  #content {
+    padding: 16px;
+    max-width: 1380px;
+    margin: 0 auto;
+  }
+
+  /* Enforce WCAG 2.1 AA >= 44x44px touch targets across all links and buttons */
+  #header a,
+  #site-name a,
+  .breadcrumbs a,
+  #container > p > a,
+  .gov-cockpit a,
+  .gov-cockpit button,
+  .gov-cockpit input[type="text"],
+  .gov-cockpit input[type="search"],
+  .gov-cockpit select {
+    min-height: 44px;
+    min-width: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .gov-cockpit a:focus-visible,
+  .gov-cockpit button:focus-visible,
+  .gov-cockpit input:focus-visible,
+  .gov-cockpit select:focus-visible,
+  .gov-cockpit textarea:focus-visible {
+    outline: 2px solid var(--gov-focus);
+    outline-offset: 2px;
+  }
+
+  .gov-header-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 16px;
+    background: var(--gov-surface);
+    border: 1px solid var(--gov-border);
+    border-radius: 4px;
+    margin-bottom: 16px;
+  }
+
+  .gov-header-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: var(--gov-text-muted);
+  }
+
+  .gov-kill-switch-banner {
+    background: #FEF2F2;
+    border: 1px solid #FECACA;
+    color: #991B1B;
+    padding: 14px 16px;
+    border-radius: 4px;
+    margin-bottom: 16px;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  /* Filter Tabs */
+  .gov-tabs-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 16px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--gov-border);
+  }
+
+  .gov-tab {
+    min-height: 44px;
+    min-width: 44px;
+    padding: 8px 14px;
+    border-radius: 4px;
+    border: 1px solid var(--gov-border-strong);
+    background: var(--gov-surface);
+    color: var(--gov-text);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    gap: 8px;
+    transition: background-color 0.12s ease;
+  }
+
+  .gov-tab:hover {
+    background: var(--gov-surface-muted);
+    color: var(--gov-text);
+  }
+
+  .gov-tab--active {
+    background: var(--gov-spruce);
+    color: #FFFFFF !important;
+    border-color: var(--gov-spruce);
+  }
+
+  .gov-tab-count {
+    display: inline-block;
+    padding: 2px 6px;
+    border-radius: 3px;
+    font-size: 11px;
+    background: rgba(0, 0, 0, 0.08);
+    color: inherit;
+  }
+
+  .gov-tab--active .gov-tab-count {
+    background: rgba(255, 255, 255, 0.22);
+    color: #FFFFFF;
+  }
+
+  /* Filter Toolbar */
+  .gov-filter-form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    background: var(--gov-surface);
+    border: 1px solid var(--gov-border);
+    padding: 12px;
+    border-radius: 4px;
+    margin-bottom: 16px;
+  }
+
+  .gov-input,
+  .gov-select {
+    min-height: 44px;
+    padding: 8px 12px;
+    border: 1px solid var(--gov-border-strong);
+    border-radius: 4px;
+    background: #FFFFFF;
+    color: var(--gov-text);
+    font-size: 13px;
+    max-width: 100%;
+  }
+
+  .gov-btn {
+    min-height: 44px;
+    min-width: 44px;
+    padding: 8px 16px;
+    border-radius: 4px;
+    border: 1px solid var(--gov-border-strong);
+    background: var(--gov-surface);
+    color: var(--gov-text);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    gap: 6px;
+  }
+
+  .gov-btn-primary {
+    background: var(--gov-spruce);
+    color: #FFFFFF !important;
+    border-color: var(--gov-spruce);
+  }
+
+  .gov-btn-approve {
+    background: var(--gov-approve-bg);
+    color: var(--gov-approve-fg) !important;
+    border-color: #166534;
+  }
+
+  /* Badges */
+  .gov-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px 8px;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    white-space: nowrap;
+  }
+
+  .gov-badge-low, .gov-badge-approved, .gov-badge-executed {
+    background: #F0FDF4;
+    color: #15803D;
+    border-color: #BBF7D0;
+  }
+
+  .gov-badge-medium, .gov-badge-proposed, .gov-badge-waiting {
+    background: #FFFBEB;
+    color: #B45309;
+    border-color: #FDE68A;
+  }
+
+  .gov-badge-high, .gov-badge-critical, .gov-badge-rejected, .gov-badge-blocked {
+    background: #FEF2F2;
+    color: #B91C1C;
+    border-color: #FECACA;
+  }
+
+  .gov-badge-attention {
+    background: #FAF5FF;
+    color: #7E22CE;
+    border-color: #E9D5FF;
+  }
+
+  .gov-badge-neutral {
+    background: #F5F5F4;
+    color: #44403C;
+    border-color: #E7E5E4;
+  }
+
+  /* Queue Table */
+  .gov-table-card {
+    background: var(--gov-surface);
+    border: 1px solid var(--gov-border);
+    border-radius: 4px;
+    width: 100%;
+  }
+
+  .gov-table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+  }
+
+  .gov-table th,
+  .gov-table td {
+    padding: 12px 10px;
+    text-align: left;
+    border-bottom: 1px solid var(--gov-border);
+    font-size: 13px;
+    vertical-align: middle;
+    word-break: break-word;
+    overflow-wrap: anywhere;
+  }
+
+  .gov-table th {
+    background: var(--gov-surface-muted);
+    color: var(--gov-text-muted);
+    font-weight: 600;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+  }
+
+  .gov-id-mono {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 12px;
+    color: var(--gov-text);
+  }
+
+  .gov-actions-cell {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+
+  .gov-inline-form {
+    display: inline-flex;
+    margin: 0;
+  }
+
+  .gov-empty-state {
+    padding: 40px 20px;
+    text-align: center;
+    color: var(--gov-text-muted);
+    font-size: 14px;
+  }
+
+  /* Pagination */
+  .gov-pagination {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 14px 16px;
+    background: var(--gov-surface);
+    border: 1px solid var(--gov-border);
+    border-top: none;
+    border-radius: 0 0 4px 4px;
+  }
+
+  .gov-page-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  /* Responsive Mobile (< 768px) — Stacked Cards with Zero Horizontal Overflow */
+  @media (max-width: 767px) {
+    #content {
+      padding: 10px;
+    }
+
+    .gov-filter-form {
+      flex-direction: column;
+      align-items: stretch;
+    }
+
+    .gov-input, .gov-select, .gov-filter-form .gov-btn {
+      width: 100%;
+    }
+
+    .gov-table,
+    .gov-table thead,
+    .gov-table tbody,
+    .gov-table th,
+    .gov-table td,
+    .gov-table tr {
+      display: block;
+      width: 100%;
+    }
+
+    .gov-table thead tr {
+      position: absolute;
+      top: -9999px;
+      left: -9999px;
+    }
+
+    .gov-table tbody tr {
+      border-bottom: 2px solid var(--gov-border-strong);
+      padding: 10px 12px;
+    }
+
+    .gov-table td {
+      border: none;
+      padding: 6px 0;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .gov-table td::before {
+      content: attr(data-label);
+      font-weight: 600;
+      font-size: 12px;
+      color: var(--gov-text-muted);
+      text-transform: uppercase;
+    }
+  }
+</style>
+{% endblock %}
+
+{% block usertools %}
+<div id="user-tools" class="gov-cockpit">
+  <span style="padding: 0 8px;">Actor: <strong>{{ actor_username }}</strong> ({{ actor_role }})</span>
+  <a href="{{ queue_url }}" class="gov-btn" style="margin-left: 8px;">Governance Queue</a>
+</div>
+{% endblock %}
+
+{% block nav-sidebar %}{% endblock %}
+
+{% block breadcrumbs %}
+<div class="breadcrumbs gov-cockpit">
+  <a href="{% url 'admin:index' %}">{% translate 'Home' %}</a>
+  &rsaquo;
+  <a href="{{ queue_url }}">Governance Proposal Queue</a>
+</div>
+{% endblock %}
+
+{% block content %}
+<div class="gov-cockpit" id="governance-cockpit-root">
+  {% if not cockpit_enabled %}
+    <div class="gov-kill-switch-banner" role="alert" data-testid="kill-switch-banner">
+      <strong>Kill Switch Active (FEATURE_FLAG_GOVERNANCE_COCKPIT=False):</strong>
+      Governance mutation actions are disabled. Queue remains available in read-only audit mode.
+    </div>
+  {% endif %}
+
+  <div class="gov-header-bar">
+    <div>
+      <strong style="font-size: 15px;">Human-in-the-Loop Proposal Queue</strong>
+      <div class="gov-header-meta">
+        <span>Operator: <strong>{{ actor_username }}</strong></span>
+        <span>&bull;</span>
+        <span>Role: <strong>{{ actor_role }}</strong></span>
+        <span>&bull;</span>
+        <span>Total Scoped Items: <strong>{{ paginator.count }}</strong></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Preset Filter Tabs -->
+  <nav class="gov-tabs-nav" aria-label="Proposal queue filter tabs" role="tablist">
+    <a href="{{ queue_url }}?tab=WAITING_HUMAN"
+       role="tab"
+       aria-selected="{% if current_tab == 'WAITING_HUMAN' %}true{% else %}false{% endif %}"
+       class="gov-tab {% if current_tab == 'WAITING_HUMAN' %}gov-tab--active{% endif %}"
+       data-tab="WAITING_HUMAN">
+      <span>WAITING_HUMAN</span>
+      <span class="gov-tab-count">{{ tab_counts.WAITING_HUMAN }}</span>
+    </a>
+    <a href="{{ queue_url }}?tab=BLOCKED"
+       role="tab"
+       aria-selected="{% if current_tab == 'BLOCKED' %}true{% else %}false{% endif %}"
+       class="gov-tab {% if current_tab == 'BLOCKED' %}gov-tab--active{% endif %}"
+       data-tab="BLOCKED">
+      <span>BLOCKED</span>
+      <span class="gov-tab-count">{{ tab_counts.BLOCKED }}</span>
+    </a>
+    <a href="{{ queue_url }}?tab=NEEDS_ATTENTION"
+       role="tab"
+       aria-selected="{% if current_tab == 'NEEDS_ATTENTION' %}true{% else %}false{% endif %}"
+       class="gov-tab {% if current_tab == 'NEEDS_ATTENTION' %}gov-tab--active{% endif %}"
+       data-tab="NEEDS_ATTENTION">
+      <span>NEEDS_ATTENTION</span>
+      <span class="gov-tab-count">{{ tab_counts.NEEDS_ATTENTION }}</span>
+    </a>
+    <a href="{{ queue_url }}?tab=MY_APPROVALS"
+       role="tab"
+       aria-selected="{% if current_tab == 'MY_APPROVALS' %}true{% else %}false{% endif %}"
+       class="gov-tab {% if current_tab == 'MY_APPROVALS' %}gov-tab--active{% endif %}"
+       data-tab="MY_APPROVALS">
+      <span>My Approvals</span>
+      <span class="gov-tab-count">{{ tab_counts.MY_APPROVALS }}</span>
+    </a>
+    <a href="{{ queue_url }}?tab=ALL"
+       role="tab"
+       aria-selected="{% if current_tab == 'ALL' %}true{% else %}false{% endif %}"
+       class="gov-tab {% if current_tab == 'ALL' %}gov-tab--active{% endif %}"
+       data-tab="ALL">
+      <span>All</span>
+      <span class="gov-tab-count">{{ tab_counts.ALL }}</span>
+    </a>
+  </nav>
+
+  <!-- Search & Risk Filter Form -->
+  <form method="get" action="{{ queue_url }}" class="gov-filter-form" role="search">
+    <input type="hidden" name="tab" value="{{ current_tab }}">
+    <label for="id_q" class="gov-sr-only" style="font-size: 12px; font-weight: 600;">Search:</label>
+    <input type="search"
+           id="id_q"
+           name="q"
+           value="{{ search_query }}"
+           placeholder="Search Proposal ID, Run ID, Action Key..."
+           class="gov-input">
+
+    <label for="id_risk_tier" style="font-size: 12px; font-weight: 600;">Risk Tier:</label>
+    <select id="id_risk_tier" name="risk_tier" class="gov-select">
+      <option value="">All Risk Tiers</option>
+      <option value="LOW" {% if risk_filter == 'LOW' %}selected{% endif %}>LOW</option>
+      <option value="MEDIUM" {% if risk_filter == 'MEDIUM' %}selected{% endif %}>MEDIUM</option>
+      <option value="HIGH" {% if risk_filter == 'HIGH' %}selected{% endif %}>HIGH</option>
+      <option value="CRITICAL" {% if risk_filter == 'CRITICAL' %}selected{% endif %}>CRITICAL</option>
+    </select>
+
+    <button type="submit" class="gov-btn gov-btn-primary">Apply Filter</button>
+    <a href="{{ queue_url }}?tab=ALL" class="gov-btn">Reset</a>
+  </form>
+
+  <!-- Queue List Region with aria-live="polite" -->
+  <div id="governance-queue-region" aria-live="polite" class="gov-table-card">
+    {% if proposals %}
+      <table class="gov-table" aria-label="Action Proposals Governance Queue">
+        <thead>
+          <tr>
+            <th scope="col">Proposal / Run ID</th>
+            <th scope="col">Action Key</th>
+            <th scope="col">Risk Tier</th>
+            <th scope="col">Status</th>
+            <th scope="col">Department</th>
+            <th scope="col">Created At</th>
+            <th scope="col">Claimed By</th>
+            <th scope="col">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for item in proposals %}
+            <tr data-proposal-id="{{ item.id }}">
+              <td data-label="Proposal / Run ID">
+                <div>
+                  <span class="gov-id-mono" title="{{ item.id }}">{{ item.id_short }}</span>
+                  <div style="font-size: 11px; color: var(--gov-text-muted);">
+                    Run: <span class="gov-id-mono">{{ item.run_id_short }}</span>
+                  </div>
+                </div>
+              </td>
+              <td data-label="Action Key">
+                <strong>{{ item.action_key }}</strong>
+                {% if item.target_content_type %}
+                  <div style="font-size: 11px; color: var(--gov-text-muted);">
+                    {{ item.target_content_type }} #{{ item.target_object_id }}
+                  </div>
+                {% endif %}
+              </td>
+              <td data-label="Risk Tier">
+                <span class="gov-badge {% if item.risk_tier == 'LOW' %}gov-badge-low{% elif item.risk_tier == 'MEDIUM' %}gov-badge-medium{% else %}gov-badge-high{% endif %}">
+                  {{ item.risk_tier }}
+                </span>
+              </td>
+              <td data-label="Status">
+                {% if item.run_status == 'NEEDS_ATTENTION' or item.policy_verdict == 'NEEDS_ATTENTION' %}
+                  <span class="gov-badge gov-badge-attention">NEEDS_ATTENTION</span>
+                {% elif item.status == 'APPROVED' or item.status == 'EXECUTED' %}
+                  <span class="gov-badge gov-badge-approved">{{ item.status }}</span>
+                {% elif item.status == 'REJECTED' or item.run_status == 'BLOCKED' %}
+                  <span class="gov-badge gov-badge-rejected">{{ item.status }}</span>
+                {% else %}
+                  <span class="gov-badge gov-badge-waiting">{{ item.status }}</span>
+                {% endif %}
+              </td>
+              <td data-label="Department">
+                <span class="gov-badge gov-badge-neutral">{{ item.department_display }}</span>
+              </td>
+              <td data-label="Created At">
+                <time datetime="{{ item.created_at|date:'c' }}">{{ item.created_at|date:"Y-m-d H:i" }}</time>
+              </td>
+              <td data-label="Claimed By">
+                {{ item.claimed_by_username|default:"—" }}
+              </td>
+              <td data-label="Actions">
+                <div class="gov-actions-cell">
+                  <a href="{{ item.detail_url }}"
+                     class="gov-btn"
+                     data-testid="view-detail-{{ item.id }}">
+                    View Detail
+                  </a>
+                  {% if cockpit_enabled and item.can_approve and item.run_status != 'NEEDS_ATTENTION' %}
+                    <form method="post" action="{{ item.approve_url }}" class="gov-inline-form">
+                      {% csrf_token %}
+                      <input type="hidden" name="expected_revision" value="{{ item.revision }}">
+                      <button type="submit"
+                              class="gov-btn gov-btn-approve"
+                              data-testid="inline-approve-{{ item.id }}">
+                        Approve
+                      </button>
+                    </form>
+                  {% endif %}
+                </div>
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    {% else %}
+      <div class="gov-empty-state" data-testid="queue-empty-state">
+        <strong>No proposals match the selected governance filter.</strong>
+        <p style="margin-top: 6px;">Switch filter tabs or clear search parameters to inspect other proposals within your department scope.</p>
+      </div>
+    {% endif %}
+  </div>
+
+  <!-- Pagination (20 items/page) -->
+  <nav class="gov-pagination" aria-label="Proposal queue pagination">
+    <div style="font-size: 13px; color: var(--gov-text-muted);">
+      Page <strong>{{ page_obj.number }}</strong> of <strong>{{ paginator.num_pages }}</strong>
+      ({{ paginator.count }} total proposals, 20 per page)
+    </div>
+    <div class="gov-page-links">
+      {% if page_obj.has_previous %}
+        <a href="{{ queue_url }}?tab={{ current_tab }}&amp;page={{ page_obj.previous_page_number }}{% if risk_filter %}&amp;risk_tier={{ risk_filter }}{% endif %}{% if search_query %}&amp;q={{ search_query }}{% endif %}"
+           class="gov-btn">
+          &laquo; Previous
+        </a>
+      {% endif %}
+      {% if page_obj.has_next %}
+        <a href="{{ queue_url }}?tab={{ current_tab }}&amp;page={{ page_obj.next_page_number }}{% if risk_filter %}&amp;risk_tier={{ risk_filter }}{% endif %}{% if search_query %}&amp;q={{ search_query }}{% endif %}"
+           class="gov-btn">
+          Next &raquo;
+        </a>
+      {% endif %}
+    </div>
+  </nav>
+</div>
+{% endblock %}

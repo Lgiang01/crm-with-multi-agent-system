@@ -32,8 +32,22 @@ class DiffField:
     is_sensitive: bool = False
     is_redacted: bool = False
 
+    @property
+    def change_type(self) -> str:
+        """Human-readable change classification for Governance Cockpit UI."""
+        if self.is_redacted:
+            return "REDACTED"
+        if not self.is_changed:
+            return "UNCHANGED"
+        if self.current_value is None:
+            return "ADDED"
+        if self.proposed_value is None:
+            return "REMOVED"
+        return "MODIFIED"
+
     def to_dict(self) -> Dict[str, Any]:
         return asdict(self)
+
 
 
 @dataclass

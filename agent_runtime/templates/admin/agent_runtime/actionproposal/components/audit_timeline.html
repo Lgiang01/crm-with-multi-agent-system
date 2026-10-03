@@ -1,0 +1,35 @@
+{# Immutable Audit Timeline Component #}
+<section class="gov-section gov-timeline-section" aria-labelledby="audit-timeline-heading">
+  <div class="gov-section-header">
+    <h2 id="audit-timeline-heading" class="gov-section-title">Immutable Audit Timeline</h2>
+    <span class="gov-badge gov-badge-neutral">Append-Only Ledger</span>
+  </div>
+
+  {% if audit_timeline %}
+    <ol class="gov-timeline-list" aria-label="Proposal lifecycle events">
+      {% for event in audit_timeline %}
+        <li class="gov-timeline-item" data-step="{{ event.step }}">
+          <div class="gov-timeline-marker" aria-hidden="true"></div>
+          <div class="gov-timeline-content">
+            <div class="gov-timeline-top">
+              <strong class="gov-timeline-title">{{ event.title }}</strong>
+              <span class="gov-badge gov-badge-neutral">{{ event.badge }}</span>
+            </div>
+            <div class="gov-timeline-meta">
+              <span>Actor: <strong>{{ event.actor }}</strong></span>
+              <span>&bull;</span>
+              <time datetime="{{ event.timestamp|date:'c' }}">
+                {{ event.timestamp|date:"Y-m-d H:i:s" }}
+              </time>
+            </div>
+            <p class="gov-timeline-detail">{{ event.detail }}</p>
+          </div>
+        </li>
+      {% endfor %}
+    </ol>
+  {% else %}
+    <div class="gov-empty-state">
+      <p>No audit events recorded.</p>
+    </div>
+  {% endif %}
+</section>

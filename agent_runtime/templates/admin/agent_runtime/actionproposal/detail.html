@@ -1,0 +1,601 @@
+{% extends "admin/base_site.html" %}
+{% load i18n static %}
+
+{% block extrastyle %}
+{{ block.super }}
+<style>
+  /* Warm Monochrome + Pastel Accents — Phase 05 Governance Cockpit Detail */
+  :root {
+    --gov-bg: #FAF9F6;
+    --gov-surface: #FFFFFF;
+    --gov-surface-muted: #F5F5F4;
+    --gov-border: #E5E4E0;
+    --gov-border-strong: #D6D3D1;
+    --gov-text: #1C1917;
+    --gov-text-muted: #57534E;
+    --gov-focus: #0284C7;
+    --gov-spruce: #0B363B;
+    --gov-approve-bg: #15803D;
+    --gov-reject-bg: #B91C1C;
+    --gov-reconcile-bg: #6D28D9;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    max-width: 100%;
+    overflow-x: hidden;
+    background-color: var(--gov-bg);
+    color: var(--gov-text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+    box-sizing: border-box;
+  }
+
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+
+  #container, #main, #content-start, #content {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
+    padding-left: 0;
+    padding-right: 0;
+  }
+
+  #content {
+    padding: 16px;
+    max-width: 1380px;
+    margin: 0 auto;
+  }
+
+  /* Enforce WCAG 2.1 AA >= 44x44px touch targets */
+  #header a,
+  #site-name a,
+  .breadcrumbs a,
+  #container > p > a,
+  .gov-cockpit a,
+  .gov-cockpit button,
+  .gov-cockpit select,
+  .gov-cockpit input[type="text"],
+  .gov-cockpit textarea {
+    min-height: 44px;
+    min-width: 44px;
+  }
+
+  #header a,
+  #site-name a,
+  .breadcrumbs a,
+  #container > p > a,
+  .gov-cockpit a,
+  .gov-cockpit button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .gov-cockpit a:focus-visible,
+  .gov-cockpit button:focus-visible,
+  .gov-cockpit select:focus-visible,
+  .gov-cockpit textarea:focus-visible {
+    outline: 2px solid var(--gov-focus);
+    outline-offset: 2px;
+  }
+
+  .gov-top-nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+
+  .gov-btn {
+    min-height: 44px;
+    min-width: 44px;
+    padding: 8px 16px;
+    border-radius: 4px;
+    border: 1px solid var(--gov-border-strong);
+    background: var(--gov-surface);
+    color: var(--gov-text);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    gap: 6px;
+  }
+
+  .gov-btn-approve {
+    background: var(--gov-approve-bg);
+    color: #FFFFFF !important;
+    border-color: #166534;
+  }
+
+  .gov-btn-reject {
+    background: var(--gov-reject-bg);
+    color: #FFFFFF !important;
+    border-color: #991B1B;
+  }
+
+  .gov-btn-reconcile {
+    background: var(--gov-reconcile-bg);
+    color: #FFFFFF !important;
+    border-color: #5B21B6;
+  }
+
+  /* Badges */
+  .gov-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px 8px;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 600;
+    border: 1px solid rgba(0, 0, 0, 0.08);
+  }
+
+  .gov-badge-success {
+    background: #F0FDF4;
+    color: #15803D;
+    border-color: #BBF7D0;
+  }
+
+  .gov-badge-warning {
+    background: #FFFBEB;
+    color: #B45309;
+    border-color: #FDE68A;
+  }
+
+  .gov-badge-danger {
+    background: #FEF2F2;
+    color: #B91C1C;
+    border-color: #FECACA;
+  }
+
+  .gov-badge-info {
+    background: #F0F9FF;
+    color: #0369A1;
+    border-color: #BAE6FD;
+  }
+
+  .gov-badge-neutral {
+    background: #F5F5F4;
+    color: #44403C;
+    border-color: #E7E5E4;
+  }
+
+  .gov-redacted-marker {
+    display: inline-block;
+    padding: 2px 8px;
+    background: #FEF2F2;
+    color: #991B1B;
+    border: 1px dashed #F87171;
+    border-radius: 3px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 12px;
+    font-weight: 700;
+  }
+
+  /* Metadata Grid */
+  .gov-section {
+    background: var(--gov-surface);
+    border: 1px solid var(--gov-border);
+    border-radius: 4px;
+    padding: 16px;
+    margin-bottom: 16px;
+    width: 100%;
+  }
+
+  .gov-section-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding-bottom: 12px;
+    margin-bottom: 14px;
+    border-bottom: 1px solid var(--gov-border);
+  }
+
+  .gov-section-title {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--gov-text);
+  }
+
+  .gov-meta-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 12px;
+  }
+
+  .gov-meta-item {
+    padding: 10px 12px;
+    background: var(--gov-surface-muted);
+    border: 1px solid var(--gov-border);
+    border-radius: 4px;
+    word-break: break-word;
+    overflow-wrap: anywhere;
+  }
+
+  .gov-meta-label {
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    color: var(--gov-text-muted);
+    margin-bottom: 4px;
+  }
+
+  .gov-meta-value {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--gov-text);
+  }
+
+  /* Diff Viewer — 2 Columns Side-by-Side on Desktop (>= 768px), Stacked on Mobile (< 768px) */
+  .gov-diff-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .gov-diff-item {
+    border: 1px solid var(--gov-border);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+
+  .gov-diff-item--changed {
+    border-color: #FCD34D;
+  }
+
+  .gov-diff-item--redacted {
+    border-color: #FCA5A5;
+  }
+
+  .gov-diff-field-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 8px 12px;
+    background: var(--gov-surface-muted);
+    border-bottom: 1px solid var(--gov-border);
+  }
+
+  .gov-diff-field-name {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 13px;
+    font-weight: 700;
+  }
+
+  .gov-diff-columns {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 0;
+  }
+
+  .gov-diff-col {
+    padding: 12px;
+    word-break: break-word;
+    overflow-wrap: anywhere;
+  }
+
+  .gov-diff-col--current {
+    background: #FAFAF9;
+    border-right: 1px solid var(--gov-border);
+  }
+
+  .gov-diff-col--proposed {
+    background: #FFFFFF;
+  }
+
+  .gov-diff-col--highlight {
+    background: #F0FDF4;
+  }
+
+  .gov-diff-col-label {
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    color: var(--gov-text-muted);
+    margin-bottom: 6px;
+  }
+
+  .gov-diff-col-value code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 13px;
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+
+  .gov-empty-val {
+    color: var(--gov-text-muted);
+    font-style: italic;
+    font-size: 12px;
+  }
+
+  /* Decision Controls & Forms */
+  .gov-decision-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 16px;
+  }
+
+  .gov-decision-card {
+    padding: 16px;
+    border: 1px solid var(--gov-border);
+    border-radius: 4px;
+    background: var(--gov-surface-muted);
+  }
+
+  .gov-card-subtitle {
+    margin: 0 0 8px 0;
+    font-size: 14px;
+    font-weight: 700;
+  }
+
+  .gov-card-desc {
+    margin: 0 0 12px 0;
+    font-size: 13px;
+    color: var(--gov-text-muted);
+    line-height: 1.45;
+  }
+
+  .gov-form-group {
+    margin-bottom: 12px;
+  }
+
+  .gov-form-label {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 6px;
+  }
+
+  .gov-select,
+  .gov-textarea {
+    width: 100%;
+    max-width: 100%;
+    padding: 10px 12px;
+    border: 1px solid var(--gov-border-strong);
+    border-radius: 4px;
+    background: #FFFFFF;
+    color: var(--gov-text);
+    font-size: 13px;
+    font-family: inherit;
+  }
+
+  .gov-kill-switch-banner {
+    background: #FEF2F2;
+    border: 1px solid #FECACA;
+    color: #991B1B;
+    padding: 14px 16px;
+    border-radius: 4px;
+    font-size: 14px;
+  }
+
+  .gov-alert-warning {
+    background: #FAF5FF;
+    border: 1px solid #E9D5FF;
+    color: #6B21A8;
+    padding: 12px 14px;
+    border-radius: 4px;
+    margin-bottom: 14px;
+    font-size: 13px;
+  }
+
+  .gov-resolved-banner {
+    background: var(--gov-surface-muted);
+    border: 1px solid var(--gov-border);
+    padding: 12px 14px;
+    border-radius: 4px;
+    font-size: 13px;
+  }
+
+  /* Audit Timeline */
+  .gov-timeline-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .gov-timeline-item {
+    display: flex;
+    gap: 12px;
+    padding: 12px;
+    border: 1px solid var(--gov-border);
+    border-radius: 4px;
+    background: var(--gov-surface-muted);
+  }
+
+  .gov-timeline-marker {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--gov-spruce);
+    margin-top: 5px;
+    flex-shrink: 0;
+  }
+
+  .gov-timeline-content {
+    flex: 1;
+    min-width: 0;
+    word-break: break-word;
+  }
+
+  .gov-timeline-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 4px;
+  }
+
+  .gov-timeline-meta {
+    font-size: 12px;
+    color: var(--gov-text-muted);
+    margin-bottom: 6px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .gov-timeline-detail {
+    margin: 0;
+    font-size: 13px;
+    color: var(--gov-text);
+  }
+
+  /* Mobile (< 768px) — Stacked 1-Column Layout */
+  @media (max-width: 767px) {
+    #content {
+      padding: 10px;
+    }
+
+    .gov-diff-columns {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .gov-diff-col--current {
+      border-right: none;
+      border-bottom: 1px solid var(--gov-border);
+    }
+
+    .gov-decision-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .gov-meta-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>
+{% endblock %}
+
+{% block usertools %}
+<div id="user-tools" class="gov-cockpit">
+  <span style="padding: 0 8px;">Actor: <strong>{{ actor_username }}</strong> ({{ actor_role }})</span>
+  <a href="{{ queue_url }}" class="gov-btn" style="margin-left: 8px;">&larr; Back to Queue</a>
+</div>
+{% endblock %}
+
+{% block nav-sidebar %}{% endblock %}
+
+{% block breadcrumbs %}
+<div class="breadcrumbs gov-cockpit">
+  <a href="{% url 'admin:index' %}">{% translate 'Home' %}</a>
+  &rsaquo;
+  <a href="{{ queue_url }}">Governance Queue</a>
+  &rsaquo;
+  <span>Proposal {{ proposal.id }}</span>
+</div>
+{% endblock %}
+
+{% block content %}
+<div class="gov-cockpit" id="governance-detail-root">
+  <div class="gov-top-nav">
+    <a href="{{ queue_url }}" class="gov-btn" data-testid="back-to-queue-link">&larr; Back to Proposal Queue</a>
+    <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center;">
+      {% if run_admin_url %}
+        <a href="{{ run_admin_url }}" class="gov-btn">Inspect AgentRun</a>
+      {% endif %}
+      {% if target_admin_url %}
+        <a href="{{ target_admin_url }}" class="gov-btn">Open Target CRM Object</a>
+      {% endif %}
+    </div>
+  </div>
+
+  <!-- Proposal Metadata Summary -->
+  <section class="gov-section" aria-labelledby="proposal-metadata-heading">
+    <div class="gov-section-header">
+      <h2 id="proposal-metadata-heading" class="gov-section-title">Proposal Metadata &amp; Policy Contract</h2>
+      <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+        <span class="gov-badge {% if proposal.risk_tier == 'LOW' %}gov-badge-success{% elif proposal.risk_tier == 'MEDIUM' %}gov-badge-warning{% else %}gov-badge-danger{% endif %}">
+          Risk: {{ proposal.risk_tier }}
+        </span>
+        <span class="gov-badge {% if is_needs_attention %}gov-badge-danger{% elif proposal.status == 'APPROVED' or proposal.status == 'EXECUTED' %}gov-badge-success{% elif proposal.status == 'REJECTED' %}gov-badge-danger{% else %}gov-badge-warning{% endif %}">
+          Status: {% if is_needs_attention %}NEEDS_ATTENTION ({{ proposal.status }}){% else %}{{ proposal.status }}{% endif %}
+        </span>
+      </div>
+    </div>
+
+    <div class="gov-meta-grid">
+      <div class="gov-meta-item">
+        <div class="gov-meta-label">Proposal ID</div>
+        <div class="gov-meta-value"><code>{{ proposal.id }}</code></div>
+      </div>
+      <div class="gov-meta-item">
+        <div class="gov-meta-label">Agent Run ID</div>
+        <div class="gov-meta-value">
+          <code>{{ proposal.run_id }}</code>
+          {% if run_status %}<span>({{ run_status }})</span>{% endif %}
+        </div>
+      </div>
+      <div class="gov-meta-item">
+        <div class="gov-meta-label">Action Key</div>
+        <div class="gov-meta-value">{{ proposal.action_key }}</div>
+      </div>
+      <div class="gov-meta-item">
+        <div class="gov-meta-label">Target Object &amp; Revision</div>
+        <div class="gov-meta-value">
+          {{ proposal.target_content_type|default:"—" }} #{{ proposal.target_object_id|default:"—" }}
+          <div style="font-size: 11px; color: var(--gov-text-muted);">
+            Target Rev: {{ proposal.target_revision|default:"—" }} | Proposal Rev: v{{ proposal.revision }}
+          </div>
+        </div>
+      </div>
+      <div class="gov-meta-item">
+        <div class="gov-meta-label">Department &amp; Release</div>
+        <div class="gov-meta-value">{{ department_display }} | Release: {{ release_version }}</div>
+      </div>
+      <div class="gov-meta-item">
+        <div class="gov-meta-label">Policy Verdict &amp; Reason Code</div>
+        <div class="gov-meta-value">
+          {{ proposal.policy_verdict|default:"PENDING" }}
+          {% if proposal.policy_reason_code %}
+            <span style="font-size: 12px; color: var(--gov-text-muted);">({{ proposal.policy_reason_code }})</span>
+          {% endif %}
+        </div>
+      </div>
+      <div class="gov-meta-item">
+        <div class="gov-meta-label">Evidence Revisions</div>
+        <div class="gov-meta-value">
+          {% if proposal.evidence_revision_ids %}
+            {{ proposal.evidence_revision_ids|join:", " }}
+          {% else %}
+            —
+          {% endif %}
+        </div>
+      </div>
+      <div class="gov-meta-item">
+        <div class="gov-meta-label">Claim &amp; Resolution</div>
+        <div class="gov-meta-value">
+          Claimed by: {{ proposal.claimed_by_username|default:"Unclaimed" }}
+          {% if proposal.approved_by_username %}
+            | Approved by: {{ proposal.approved_by_username }}
+          {% elif proposal.rejected_by_username %}
+            | Rejected by: {{ proposal.rejected_by_username }}
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2-Column Side-by-Side Diff Viewer (Stacked on Mobile < 768px) -->
+  {% include "admin/agent_runtime/actionproposal/components/diff_viewer.html" %}
+
+  <!-- Governance Decision Controls (Approve / Reject / Reconcile / Kill Switch) -->
+  {% include "admin/agent_runtime/actionproposal/components/action_buttons.html" %}
+
+  <!-- Immutable Audit Timeline -->
+  {% include "admin/agent_runtime/actionproposal/components/audit_timeline.html" %}
+</div>
+{% endblock %}

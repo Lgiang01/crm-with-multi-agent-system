@@ -2,7 +2,16 @@ from django.urls import path
 from django.views.decorators.csrf import csrf_exempt
 
 from agent_runtime.api.cockpit import SidecarHealthCheckView
-from agent_runtime.api.governance import GovernanceReconciliationView
+from agent_runtime.api.governance import (
+    GovernanceKnowledgePointerSwapView,
+    GovernanceProposalApproveView,
+    GovernanceProposalDetailView,
+    GovernanceProposalListView,
+    GovernanceProposalReconcileView,
+    GovernanceProposalRejectView,
+    GovernanceReconciliationView,
+    GovernanceReleaseActionView,
+)
 from agent_runtime.api.ingress import (
     ActionProposalListView,
     AgentRunDetailView,
@@ -21,8 +30,19 @@ urlpatterns = [
     # Internal Sidecar boundary (LangGraph sidecar - INVAR-02)
     path('internal/v1/agent-runs/<uuid:run_id>/proposal', csrf_exempt(SidecarProposalIngressView.as_view()), name='sidecar_proposal'),
 
-    # Governance & Reconciliation boundary (INVAR-05)
+    # Phase 05 Governance Cockpit REST boundary (WP2)
+    path('api/v1/governance/proposals', GovernanceProposalListView.as_view(), name='governance_proposal_list'),
+    path('api/v1/governance/proposals/<uuid:proposal_id>', GovernanceProposalDetailView.as_view(), name='governance_proposal_detail'),
+    path('api/v1/governance/proposals/<uuid:proposal_id>/approve', csrf_exempt(GovernanceProposalApproveView.as_view()), name='governance_proposal_approve'),
+    path('api/v1/governance/proposals/<uuid:proposal_id>/reject', csrf_exempt(GovernanceProposalRejectView.as_view()), name='governance_proposal_reject'),
+    path('api/v1/governance/proposals/<uuid:proposal_id>/reconcile', csrf_exempt(GovernanceProposalReconcileView.as_view()), name='governance_proposal_reconcile'),
+
+    # Phase 03/04 backward-compatible Reconciliation boundary (INVAR-05)
     path('api/v1/governance/<uuid:proposal_id>/reconcile', csrf_exempt(GovernanceReconciliationView.as_view()), name='governance_reconcile'),
+
+    # Phase 05 Release & Knowledge Pointer CAS Control boundary (WP5/WP2)
+    path('api/v1/governance/releases/<uuid:release_id>/<str:action>', csrf_exempt(GovernanceReleaseActionView.as_view()), name='governance_release_action'),
+    path('api/v1/governance/knowledge-pointers/swap', csrf_exempt(GovernanceKnowledgePointerSwapView.as_view()), name='governance_knowledge_pointer_swap'),
 
     # Admin Cockpit Monitoring boundary (WP7)
     path('api/v1/cockpit/sidecar-health', SidecarHealthCheckView.as_view(), name='cockpit_sidecar_health'),

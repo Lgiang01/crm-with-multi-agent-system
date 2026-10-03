@@ -62,6 +62,22 @@ class CrmAdminSite(BaseSite):
         ]
         return my_urls + urls
 
+    def each_context(self, request):
+        context = super().each_context(request)
+        from agent_runtime.kill_switch import is_governance_cockpit_enabled
+        cockpit_enabled = is_governance_cockpit_enabled()
+        context['governance_cockpit_enabled'] = cockpit_enabled
+        if cockpit_enabled:
+            try:
+                context['governance_queue_url'] = reverse(
+                    f'{self.name}:agent_runtime_actionproposal_queue'
+                )
+            except Exception:
+                context['governance_queue_url'] = None
+        else:
+            context['governance_queue_url'] = None
+        return context
+
     def import_objects(self, request: WSGIRequest, **kwargs
                        ) -> Union[HttpResponseRedirect, TemplateResponse]:
         request.current_app = self.name
@@ -104,3 +120,4 @@ class CrmAdminSite(BaseSite):
 
 crm_site = CrmAdminSite(name='site')
 crm_site.disable_action('delete_selected')
+
