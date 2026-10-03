@@ -50,6 +50,9 @@ class ProposalIngestService:
         """
         Atomically process sidecar ResponseDTO and advance AgentRun state.
         """
+        if isinstance(response_dto, dict):
+            response_dto = AgentRunResponseDTO.model_validate(response_dto)
+
         run = AgentRun.objects.filter(id=run_id).select_related('actor', 'department').first()
         if not run:
             raise AgentRunNotFoundError(f"AgentRun with ID '{run_id}' not found.")
