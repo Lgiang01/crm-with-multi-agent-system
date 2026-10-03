@@ -90,10 +90,40 @@ class ActionProposal(models.Model):
         related_name='approved_proposals',
         verbose_name=_('Approved By')
     )
+    claimed_by = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name='claimed_proposals',
+        verbose_name=_('Claimed By')
+    )
+    claimed_at = models.DateTimeField(
+        null=True,
+        blank=True,
+        verbose_name=_('Claimed At')
+    )
+    rejected_by = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name='rejected_proposals',
+        verbose_name=_('Rejected By')
+    )
+    revision = models.PositiveIntegerField(
+        default=1,
+        verbose_name=_('Revision')
+    )
     rejection_reason = models.TextField(
         blank=True,
         default='',
         verbose_name=_('Rejection Reason')
+    )
+    reconciliation_note = models.TextField(
+        blank=True,
+        default='',
+        verbose_name=_('Reconciliation Note')
     )
     expires_at = models.DateTimeField(
         null=True,
@@ -115,6 +145,16 @@ class ActionProposal(models.Model):
         verbose_name = _('Action Proposal')
         verbose_name_plural = _('Action Proposals')
         ordering = ['-created_at']
+        indexes = [
+            models.Index(
+                fields=['status', 'created_at'],
+                name='idx_prop_status_created'
+            ),
+            models.Index(
+                fields=['status', 'risk_tier', 'created_at'],
+                name='idx_prop_stat_risk_created'
+            ),
+        ]
         constraints = [
             models.UniqueConstraint(
                 fields=['run', 'tool_call_id'],
