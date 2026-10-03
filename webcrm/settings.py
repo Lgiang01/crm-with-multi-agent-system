@@ -348,3 +348,11 @@ CRM_DOMAIN_SERVICES_ENABLED = False
 # Phase 03: Django Control Plane Feature Flag & Kill Switch (< 1-second rollback)
 CONTROL_PLANE_ENABLED = True
 
+# Phase 04: AI Reasoning Sidecar & Transport Security (Sub-second Kill Switch)
+SIDECAR_ENABLED = os.environ.get("SIDECAR_ENABLED", "True").lower() in ("true", "1", "yes")
+SIDECAR_BASE_URL = os.environ.get("SIDECAR_BASE_URL", "http://127.0.0.1:8001")
+SIDECAR_WORKER_PRIVATE_KEY_PATH = os.environ.get(
+    "SIDECAR_WORKER_PRIVATE_KEY_PATH",
+    str(BASE_DIR / "sidecar" / "keys" / "worker_ed25519.pem"),
+)
+
