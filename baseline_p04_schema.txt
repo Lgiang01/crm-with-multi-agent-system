@@ -1,0 +1,916 @@
+--
+-- PostgreSQL database dump
+--
+
+\restrict ALolkkhxlAio2pcHe1tE4yzVGv6K1mjagmgwrQkiHUh1J78xJOKEldh2HhzBHwG
+
+-- Dumped from database version 16.15 (Debian 16.15-1.pgdg12+2)
+-- Dumped by pg_dump version 16.15 (Debian 16.15-1.pgdg12+2)
+
+SET statement_timeout = 0;
+SET lock_timeout = 0;
+SET idle_in_transaction_session_timeout = 0;
+SET client_encoding = 'UTF8';
+SET standard_conforming_strings = on;
+SELECT pg_catalog.set_config('search_path', '', false);
+SET check_function_bodies = false;
+SET xmloption = content;
+SET client_min_messages = warning;
+SET row_security = off;
+
+SET default_tablespace = '';
+
+SET default_table_access_method = heap;
+
+--
+-- Name: agent_runtime_actionproposal; Type: TABLE; Schema: public; Owner: crm_user
+--
+
+CREATE TABLE public.agent_runtime_actionproposal (
+    id uuid NOT NULL,
+    tool_call_id character varying(255) NOT NULL,
+    action_key character varying(100) NOT NULL,
+    risk_tier character varying(20) NOT NULL,
+    sanitized_input jsonb NOT NULL,
+    evidence_revision_ids jsonb NOT NULL,
+    status character varying(30) NOT NULL,
+    target_object_id character varying(255),
+    target_revision character varying(64) NOT NULL,
+    rejection_reason text NOT NULL,
+    expires_at timestamp with time zone,
+    created_at timestamp with time zone NOT NULL,
+    resolved_at timestamp with time zone,
+    approved_by_id integer,
+    target_content_type_id integer,
+    run_id uuid NOT NULL,
+    CONSTRAINT chk_action_proposal_risk_tier CHECK (((risk_tier)::text = ANY ((ARRAY['LOW'::character varying, 'MEDIUM'::character varying, 'HIGH'::character varying, 'CRITICAL'::character varying])::text[]))),
+    CONSTRAINT chk_action_proposal_status CHECK (((status)::text = ANY ((ARRAY['PROPOSED'::character varying, 'APPROVED'::character varying, 'REJECTED'::character varying, 'EXECUTED'::character varying, 'CANCELLED'::character varying, 'EXPIRED'::character varying])::text[])))
+);
+
+
+ALTER TABLE public.agent_runtime_actionproposal OWNER TO crm_user;
+
+--
+-- Name: agent_runtime_agentrelease; Type: TABLE; Schema: public; Owner: crm_user
+--
+
+CREATE TABLE public.agent_runtime_agentrelease (
+    id uuid NOT NULL,
+    name character varying(100) NOT NULL,
+    version character varying(50) NOT NULL,
+    is_active boolean NOT NULL,
+    prompt_hash character varying(64) NOT NULL,
+    provider_hash character varying(64) NOT NULL,
+    tool_hash character varying(64) NOT NULL,
+    policy_hash character varying(64) NOT NULL,
+    allowed_capabilities jsonb NOT NULL,
+    egress_allowlist jsonb NOT NULL,
+    created_at timestamp with time zone NOT NULL,
+    activated_at timestamp with time zone
+);
+
+
+ALTER TABLE public.agent_runtime_agentrelease OWNER TO crm_user;
+
+--
+-- Name: agent_runtime_agentrun; Type: TABLE; Schema: public; Owner: crm_user
+--
+
+CREATE TABLE public.agent_runtime_agentrun (
+    id uuid NOT NULL,
+    target_object_id character varying(255),
+    target_revision character varying(64) NOT NULL,
+    idempotency_key_hash character varying(64) NOT NULL,
+    context_hash character varying(64) NOT NULL,
+    status character varying(30) NOT NULL,
+    source_channel character varying(50) NOT NULL,
+    input_event_key character varying(255) NOT NULL,
+    resolved_scope jsonb NOT NULL,
+    token_budget integer NOT NULL,
+    tokens_used integer NOT NULL,
+    error_message text NOT NULL,
+    created_at timestamp with time zone NOT NULL,
+    updated_at timestamp with time zone NOT NULL,
+    completed_at timestamp with time zone,
+    actor_id integer NOT NULL,
+    department_id integer,
+    release_id uuid,
+    target_content_type_id integer,
+    CONSTRAINT chk_agent_run_status CHECK (((status)::text = ANY ((ARRAY['RECEIVED'::character varying, 'ROUTED'::character varying, 'PROPOSED'::character varying, 'POLICY_CHECKED'::character varying, 'WAITING_HUMAN'::character varying, 'CLAIMED'::character varying, 'EXECUTING'::character varying, 'COMPLETED'::character varying, 'BLOCKED'::character varying, 'CANCELLED'::character varying, 'NEEDS_ATTENTION'::character varying])::text[])))
+);
+
+
+ALTER TABLE public.agent_runtime_agentrun OWNER TO crm_user;
+
+--
+-- Name: agent_runtime_handoffcase; Type: TABLE; Schema: public; Owner: crm_user
+--
+
+CREATE TABLE public.agent_runtime_handoffcase (
+    id uuid NOT NULL,
+    case_number character varying(64) NOT NULL,
+    status character varying(30) NOT NULL,
+    reason_code character varying(100) NOT NULL,
+    summary text NOT NULL,
+    channel character varying(50) NOT NULL,
+    created_at timestamp with time zone NOT NULL,
+    resolved_at timestamp with time zone,
+    assigned_agent_id integer,
+    run_id uuid NOT NULL,
+    CONSTRAINT chk_handoff_case_status CHECK (((status)::text = ANY ((ARRAY['PENDING'::character varying, 'ASSIGNED'::character varying, 'RESOLVED'::character varying, 'DISMISSED'::character varying])::text[])))
+);
+
+
+ALTER TABLE public.agent_runtime_handoffcase OWNER TO crm_user;
+
+--
+-- Name: agent_runtime_knowledgeactivepointer; Type: TABLE; Schema: public; Owner: crm_user
+--
+
+CREATE TABLE public.agent_runtime_knowledgeactivepointer (
+    scope character varying(50) NOT NULL,
+    version_token character varying(64) NOT NULL,
+    version integer NOT NULL,
+    updated_at timestamp with time zone NOT NULL,
+    active_run_id uuid NOT NULL
+);
+
+
+ALTER TABLE public.agent_runtime_knowledgeactivepointer OWNER TO crm_user;
+
+--
+-- Name: agent_runtime_knowledgeindexrun; Type: TABLE; Schema: public; Owner: crm_user
+--
+
+CREATE TABLE public.agent_runtime_knowledgeindexrun (
+    id uuid NOT NULL,
+    slot character varying(10) NOT NULL,
+    model_name character varying(100) NOT NULL,
+    dimensions integer NOT NULL,
+    status character varying(30) NOT NULL,
+    manifest jsonb NOT NULL,
+    validation_evidence jsonb NOT NULL,
+    created_at timestamp with time zone NOT NULL,
+    completed_at timestamp with time zone,
+    CONSTRAINT chk_knowledge_index_slot CHECK (((slot)::text = ANY ((ARRAY['BLUE'::character varying, 'GREEN'::character varying])::text[]))),
+    CONSTRAINT chk_knowledge_index_status CHECK (((status)::text = ANY ((ARRAY['BUILDING'::character varying, 'VALIDATING'::character varying, 'ACTIVE'::character varying, 'RETIRED'::character varying, 'FAILED'::character varying])::text[])))
+);
+
+
+ALTER TABLE public.agent_runtime_knowledgeindexrun OWNER TO crm_user;
+
+--
+-- Name: agent_runtime_outboxevent; Type: TABLE; Schema: public; Owner: crm_user
+--
+
+CREATE TABLE public.agent_runtime_outboxevent (
+    event_id uuid NOT NULL,
+    business_key character varying(255) NOT NULL,
+    event_type character varying(100) NOT NULL,
+    schema_version character varying(20) NOT NULL,
+    producer character varying(100) NOT NULL,
+    payload jsonb NOT NULL,
+    payload_hash character varying(64) NOT NULL,
+    redaction_class character varying(50) NOT NULL,
+    status character varying(30) NOT NULL,
+    lease_token character varying(64),
+    lease_expires_at timestamp with time zone,
+    retry_count integer NOT NULL,
+    available_at timestamp with time zone NOT NULL,
+    created_at timestamp with time zone NOT NULL,
+    processed_at timestamp with time zone,
+    error_log text NOT NULL,
+    CONSTRAINT chk_outbox_event_status CHECK (((status)::text = ANY ((ARRAY['PENDING'::character varying, 'LEASED'::character varying, 'PROCESSED'::character varying, 'FAILED'::character varying, 'DEAD_LETTER'::character varying])::text[])))
+);
+
+
+ALTER TABLE public.agent_runtime_outboxevent OWNER TO crm_user;
+
+--
+-- Name: agent_runtime_policydecision; Type: TABLE; Schema: public; Owner: crm_user
+--
+
+CREATE TABLE public.agent_runtime_policydecision (
+    id uuid NOT NULL,
+    verdict character varying(30) NOT NULL,
+    reason_code character varying(100) NOT NULL,
+    policy_version character varying(50) NOT NULL,
+    scope_hash character varying(64) NOT NULL,
+    evidence_hash character varying(64) NOT NULL,
+    evaluator_version character varying(50) NOT NULL,
+    violation_details jsonb NOT NULL,
+    decided_at timestamp with time zone NOT NULL,
+    proposal_id uuid,
+    run_id uuid NOT NULL,
+    CONSTRAINT chk_policy_decision_verdict CHECK (((verdict)::text = ANY ((ARRAY['BLOCKED'::character varying, 'REQUIRE_APPROVAL'::character varying, 'ALLOW_BOUNDED'::character varying, 'NEEDS_ATTENTION'::character varying])::text[])))
+);
+
+
+ALTER TABLE public.agent_runtime_policydecision OWNER TO crm_user;
+
+--
+-- Name: agent_runtime_toolinvocation; Type: TABLE; Schema: public; Owner: crm_user
+--
+
+CREATE TABLE public.agent_runtime_toolinvocation (
+    id uuid NOT NULL,
+    tool_call_id character varying(255) NOT NULL,
+    claim_token character varying(64) NOT NULL,
+    claim_expires_at timestamp with time zone,
+    command_name character varying(100) NOT NULL,
+    status character varying(30) NOT NULL,
+    result_payload_hash character varying(64) NOT NULL,
+    result_payload jsonb NOT NULL,
+    error_message text NOT NULL,
+    created_at timestamp with time zone NOT NULL,
+    completed_at timestamp with time zone,
+    outbox_event_id uuid,
+    proposal_id uuid NOT NULL,
+    run_id uuid NOT NULL,
+    CONSTRAINT chk_tool_invocation_status CHECK (((status)::text = ANY ((ARRAY['CLAIMED'::character varying, 'COMPLETED'::character varying, 'FAILED'::character varying, 'NEEDS_ATTENTION'::character varying])::text[])))
+);
+
+
+ALTER TABLE public.agent_runtime_toolinvocation OWNER TO crm_user;
+
+--
+-- Name: agent_runtime_actionproposal agent_runtime_actionproposal_pkey; Type: CONSTRAINT; Schema: public; Owner: crm_user
+--
+
+ALTER TABLE ONLY public.agent_runtime_actionproposal
+    ADD CONSTRAINT agent_runtime_actionproposal_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: agent_runtime_agentrelease agent_runtime_agentrelease_pkey; Type: CONSTRAINT; Schema: public; Owner: crm_user
+--
+
+ALTER TABLE ONLY public.agent_runtime_agentrelease
+    ADD CONSTRAINT agent_runtime_agentrelease_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: agent_runtime_agentrelease agent_runtime_agentrelease_version_key; Type: CONSTRAINT; Schema: public; Owner: crm_user
+--
+
+ALTER TABLE ONLY public.agent_runtime_agentrelease
+    ADD CONSTRAINT agent_runtime_agentrelease_version_key UNIQUE (version);
+
+
+--
+-- Name: agent_runtime_agentrun agent_runtime_agentrun_pkey; Type: CONSTRAINT; Schema: public; Owner: crm_user
+--
+
+ALTER TABLE ONLY public.agent_runtime_agentrun
+    ADD CONSTRAINT agent_runtime_agentrun_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: agent_runtime_handoffcase agent_runtime_handoffcase_case_number_key; Type: CONSTRAINT; Schema: public; Owner: crm_user
+--
+
+ALTER TABLE ONLY public.agent_runtime_handoffcase
+    ADD CONSTRAINT agent_runtime_handoffcase_case_number_key UNIQUE (case_number);
+
+
+--
+-- Name: agent_runtime_handoffcase agent_runtime_handoffcase_pkey; Type: CONSTRAINT; Schema: public; Owner: crm_user
+--
+
+ALTER TABLE ONLY public.agent_runtime_handoffcase
+    ADD CONSTRAINT agent_runtime_handoffcase_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: agent_runtime_handoffcase agent_runtime_handoffcase_run_id_key; Type: CONSTRAINT; Schema: public; Owner: crm_user
+--
+
+ALTER TABLE ONLY public.agent_runtime_handoffcase
+    ADD CONSTRAINT agent_runtime_handoffcase_run_id_key UNIQUE (run_id);
+
+
+--
+-- Name: agent_runtime_knowledgeactivepointer agent_runtime_knowledgeactivepointer_pkey; Type: CONSTRAINT; Schema: public; Owner: crm_user
+--
+
+ALTER TABLE ONLY public.agent_runtime_knowledgeactivepointer
+    ADD CONSTRAINT agent_runtime_knowledgeactivepointer_pkey PRIMARY KEY (scope);
+
+
+--
+-- Name: agent_runtime_knowledgeindexrun agent_runtime_knowledgeindexrun_pkey; Type: CONSTRAINT; Schema: public; Owner: crm_user
+--
+
+ALTER TABLE ONLY public.agent_runtime_knowledgeindexrun
+    ADD CONSTRAINT agent_runtime_knowledgeindexrun_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: agent_runtime_outboxevent agent_runtime_outboxevent_pkey; Type: CONSTRAINT; Schema: public; Owner: crm_user
+--
+
+ALTER TABLE ONLY public.agent_runtime_outboxevent
+    ADD CONSTRAINT agent_runtime_outboxevent_pkey PRIMARY KEY (event_id);
+
+
+--
+-- Name: agent_runtime_policydecision agent_runtime_policydecision_pkey; Type: CONSTRAINT; Schema: public; Owner: crm_user
+--
+
+ALTER TABLE ONLY public.agent_runtime_policydecision
+    ADD CONSTRAINT agent_runtime_policydecision_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: agent_runtime_toolinvocation agent_runtime_toolinvocation_pkey; Type: CONSTRAINT; Schema: public; Owner: crm_user
+--
+
+ALTER TABLE ONLY public.agent_runtime_toolinvocation
+    ADD CONSTRAINT agent_runtime_toolinvocation_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: agent_runtime_toolinvocation agent_runtime_toolinvocation_proposal_id_key; Type: CONSTRAINT; Schema: public; Owner: crm_user
+--
+
+ALTER TABLE ONLY public.agent_runtime_toolinvocation
+    ADD CONSTRAINT agent_runtime_toolinvocation_proposal_id_key UNIQUE (proposal_id);
+
+
+--
+-- Name: agent_runtime_actionproposal uq_action_proposal_run_tool_call; Type: CONSTRAINT; Schema: public; Owner: crm_user
+--
+
+ALTER TABLE ONLY public.agent_runtime_actionproposal
+    ADD CONSTRAINT uq_action_proposal_run_tool_call UNIQUE (run_id, tool_call_id);
+
+
+--
+-- Name: agent_runtime_agentrun uq_agent_run_actor_idempotency; Type: CONSTRAINT; Schema: public; Owner: crm_user
+--
+
+ALTER TABLE ONLY public.agent_runtime_agentrun
+    ADD CONSTRAINT uq_agent_run_actor_idempotency UNIQUE (actor_id, idempotency_key_hash);
+
+
+--
+-- Name: agent_runtime_toolinvocation uq_tool_invocation_run_tool_call; Type: CONSTRAINT; Schema: public; Owner: crm_user
+--
+
+ALTER TABLE ONLY public.agent_runtime_toolinvocation
+    ADD CONSTRAINT uq_tool_invocation_run_tool_call UNIQUE (run_id, tool_call_id);
+
+
+--
+-- Name: agent_runtime_actionproposal_action_key_b101a555; Type: INDEX; Schema: public; Owner: crm_user
+--
+
+CREATE INDEX agent_runtime_actionproposal_action_key_b101a555 ON public.agent_runtime_actionproposal USING btree (action_key);
+
+
+--
+-- Name: agent_runtime_actionproposal_action_key_b101a555_like; Type: INDEX; Schema: public; Owner: crm_user
+--
+
+CREATE INDEX agent_runtime_actionproposal_action_key_b101a555_like ON public.agent_runtime_actionproposal USING btree (action_key varchar_pattern_ops);
+
+
+--
+-- Name: agent_runtime_actionproposal_approved_by_id_98d4ebaa; Type: INDEX; Schema: public; Owner: crm_user
+--
+
+CREATE INDEX agent_runtime_actionproposal_approved_by_id_98d4ebaa ON public.agent_runtime_actionproposal USING btree (approved_by_id);
+
+
+--
+-- Name: agent_runtime_actionproposal_created_at_205d8430; Type: INDEX; Schema: public; Owner: crm_user
+--
+
+CREATE INDEX agent_runtime_actionproposal_created_at_205d8430 ON public.agent_runtime_actionproposal USING btree (created_at);
+
+
+--
+-- Name: agent_runtime_actionproposal_risk_tier_8adca893; Type: INDEX; Schema: public; Owner: crm_user
+--
+
+CREATE INDEX agent_runtime_actionproposal_risk_tier_8adca893 ON public.agent_runtime_actionproposal USING btree (risk_tier);
+
+
+--
+-- Name: agent_runtime_actionproposal_risk_tier_8adca893_like; Type: INDEX; Schema: public; Owner: crm_user
+--
+
+CREATE INDEX agent_runtime_actionproposal_risk_tier_8adca893_like ON public.agent_runtime_actionproposal USING btree (risk_tier varchar_pattern_ops);
+
+
+--
+-- Name: agent_runtime_actionproposal_run_id_c7a18d5e; Type: INDEX; Schema: public; Owner: crm_user
+--
+
+CREATE INDEX agent_runtime_actionproposal_run_id_c7a18d5e ON public.agent_runtime_actionproposal USING btree (run_id);
+
+
+--
+-- Name: agent_runtime_actionproposal_status_3fc0ffdd; Type: INDEX; Schema: public; Owner: crm_user
+--
+
+CREATE INDEX agent_runtime_actionproposal_status_3fc0ffdd ON public.agent_runtime_actionproposal USING btree (status);
+
+
+--
+-- Name: agent_runtime_actionproposal_status_3fc0ffdd_like; Type: INDEX; Schema: public; Owner: crm_user
+--
+
+CREATE INDEX agent_runtime_actionproposal_status_3fc0ffdd_like ON public.agent_runtime_actionproposal USING btree (status varchar_pattern_ops);
+
+
+--
+-- Name: agent_runtime_actionproposal_target_content_type_id_4d4d6f0b; Type: INDEX; Schema: public; Owner: crm_user
+--
+
+CREATE INDEX agent_runtime_actionproposal_target_content_type_id_4d4d6f0b ON public.agent_runtime_actionproposal USING btree (target_content_type_id);
+
+
+--
+-- Name: agent_runtime_agentrelease_is_active_929c76c1; Type: INDEX; Schema: public; Owner: crm_user
+--
+
+CREATE INDEX agent_runtime_agentrelease_is_active_929c76c1 ON public.agent_runtime_agentrelease USING btree (is_active);
+
+
+--
+-- Name: agent_runtime_agentrelease_version_48c6a5d3_like; Type: INDEX; Schema: public; Owner: crm_user
+--
+
+CREATE INDEX agent_runtime_agentrelease_version_48c6a5d3_like ON public.agent_runtime_agentrelease USING btree (version varchar_pattern_ops);
+
+
+--
+-- Name: agent_runtime_agentrun_actor_id_1447b292; Type: INDEX; Schema: public; Owner: crm_user
+--
+
+CREATE INDEX agent_runtime_agentrun_actor_id_1447b292 ON public.agent_runtime_agentrun USING btree (actor_id);
+
+
+--
+-- Name: agent_runtime_agentrun_created_at_6dd138e8; Type: INDEX; Schema: public; Owner: crm_user
+--
+
+CREATE INDEX agent_runtime_agentrun_created_at_6dd138e8 ON public.agent_runtime_agentrun USING btree (created_at);
+
+
+--
+-- Name: agent_runtime_agentrun_department_id_3aeb5f80; Type: INDEX; Schema: public; Owner: crm_user
+--
+
+CREATE INDEX agent_runtime_agentrun_department_id_3aeb5f80 ON public.agent_runtime_agentrun USING btree (department_id);
+
+
+--
+-- Name: agent_runtime_agentrun_idempotency_key_hash_d6924b7c; Type: INDEX; Schema: public; Owner: crm_user
+--
+
+CREATE INDEX agent_runtime_agentrun_idempotency_key_hash_d6924b7c ON public.agent_runtime_agentrun USING btree (idempotency_key_hash);
+
+
+--
+-- Name: agent_runtime_agentrun_idempotency_key_hash_d6924b7c_like; Type: INDEX; Schema: public; Owner: crm_user
+--
+
+CREATE INDEX agent_runtime_agentrun_idempotency_key_hash_d6924b7c_like ON public.agent_runtime_agentrun USING btree (idempotency_key_hash varchar_pattern_ops);
+
+
+--
+-- Name: agent_runtime_agentrun_input_event_key_0a2dea19; Type: INDEX; Schema: public; Owner: crm_user
+--
+
+CREATE INDEX agent_runtime_agentrun_input_event_key_0a2dea19 ON public.agent_runtime_agentrun USING btree (input_event_key);
+
+
+--
+-- Name: agent_runtime_agentrun_input_event_key_0a2dea19_like; Type: INDEX; Schema: public; Owner: crm_user
+--
+
+CREATE INDEX agent_runtime_agentrun_input_event_key_0a2dea19_like ON public.agent_runtime_agentrun USING btree (input_event_key varchar_pattern_ops);
+
+
+--
+-- Name: agent_runtime_agentrun_release_id_c88c244a; Type: INDEX; Schema: public; Owner: crm_user
+--
+
+CREATE INDEX agent_runtime_agentrun_release_id_c88c244a ON public.agent_runtime_agentrun USING btree (release_id);
+
+
+--
+-- Name: agent_runtime_agentrun_status_12840406; Type: INDEX; Schema: public; Owner: crm_user
+--
+
+CREATE INDEX agent_runtime_agentrun_status_12840406 ON public.agent_runtime_agentrun USING btree (status);
+
+
+--
+-- Name: agent_runtime_agentrun_status_12840406_like; Type: INDEX; Schema: public; Owner: crm_user
+--
+
+CREATE INDEX agent_runtime_agentrun_status_12840406_like ON public.agent_runtime_agentrun USING btree (status varchar_pattern_ops);
+
+
+--
+-- Name: agent_runtime_agentrun_target_content_type_id_5359f680; Type: INDEX; Schema: public; Owner: crm_user
+--
+
+CREATE INDEX agent_runtime_agentrun_target_content_type_id_5359f680 ON public.agent_runtime_agentrun USING btree (target_content_type_id);
+
+
+--
+-- Name: agent_runtime_handoffcase_assigned_agent_id_c9059b6c; Type: INDEX; Schema: public; Owner: crm_user
+--
+
+CREATE INDEX agent_runtime_handoffcase_assigned_agent_id_c9059b6c ON public.agent_runtime_handoffcase USING btree (assigned_agent_id);
+
+
+--
+-- Name: agent_runtime_handoffcase_case_number_4f87e62f_like; Type: INDEX; Schema: public; Owner: crm_user
+--
+
+CREATE INDEX agent_runtime_handoffcase_case_number_4f87e62f_like ON public.agent_runtime_handoffcase USING btree (case_number varchar_pattern_ops);
+
+
+--
+-- Name: agent_runtime_handoffcase_created_at_5c6f33bc; Type: INDEX; Schema: public; Owner: crm_user
+--
+
+CREATE INDEX agent_runtime_handoffcase_created_at_5c6f33bc ON public.agent_runtime_handoffcase USING btree (created_at);
+
+
+--
+-- Name: agent_runtime_handoffcase_reason_code_3921cd6b; Type: INDEX; Schema: public; Owner: crm_user
+--
+
+CREATE INDEX agent_runtime_handoffcase_reason_code_3921cd6b ON public.agent_runtime_handoffcase USING btree (reason_code);
+
+
+--
+-- Name: agent_runtime_handoffcase_reason_code_3921cd6b_like; Type: INDEX; Schema: public; Owner: crm_user
+--
+
+CREATE INDEX agent_runtime_handoffcase_reason_code_3921cd6b_like ON public.agent_runtime_handoffcase USING btree (reason_code varchar_pattern_ops);
+
+
+--
+-- Name: agent_runtime_handoffcase_status_ca01fd89; Type: INDEX; Schema: public; Owner: crm_user
+--
+
+CREATE INDEX agent_runtime_handoffcase_status_ca01fd89 ON public.agent_runtime_handoffcase USING btree (status);
+
+
+--
+-- Name: agent_runtime_handoffcase_status_ca01fd89_like; Type: INDEX; Schema: public; Owner: crm_user
+--
+
+CREATE INDEX agent_runtime_handoffcase_status_ca01fd89_like ON public.agent_runtime_handoffcase USING btree (status varchar_pattern_ops);
+
+
+--
+-- Name: agent_runtime_knowledgeactivepointer_active_run_id_1c35f4b1; Type: INDEX; Schema: public; Owner: crm_user
+--
+
+CREATE INDEX agent_runtime_knowledgeactivepointer_active_run_id_1c35f4b1 ON public.agent_runtime_knowledgeactivepointer USING btree (active_run_id);
+
+
+--
+-- Name: agent_runtime_knowledgeactivepointer_scope_5c8e23fd_like; Type: INDEX; Schema: public; Owner: crm_user
+--
+
+CREATE INDEX agent_runtime_knowledgeactivepointer_scope_5c8e23fd_like ON public.agent_runtime_knowledgeactivepointer USING btree (scope varchar_pattern_ops);
+
+
+--
+-- Name: agent_runtime_knowledgeindexrun_created_at_b40bf394; Type: INDEX; Schema: public; Owner: crm_user
+--
+
+CREATE INDEX agent_runtime_knowledgeindexrun_created_at_b40bf394 ON public.agent_runtime_knowledgeindexrun USING btree (created_at);
+
+
+--
+-- Name: agent_runtime_knowledgeindexrun_status_718f9a09; Type: INDEX; Schema: public; Owner: crm_user
+--
+
+CREATE INDEX agent_runtime_knowledgeindexrun_status_718f9a09 ON public.agent_runtime_knowledgeindexrun USING btree (status);
+
+
+--
+-- Name: agent_runtime_knowledgeindexrun_status_718f9a09_like; Type: INDEX; Schema: public; Owner: crm_user
+--
+
+CREATE INDEX agent_runtime_knowledgeindexrun_status_718f9a09_like ON public.agent_runtime_knowledgeindexrun USING btree (status varchar_pattern_ops);
+
+
+--
+-- Name: agent_runtime_outboxevent_available_at_79a545a6; Type: INDEX; Schema: public; Owner: crm_user
+--
+
+CREATE INDEX agent_runtime_outboxevent_available_at_79a545a6 ON public.agent_runtime_outboxevent USING btree (available_at);
+
+
+--
+-- Name: agent_runtime_outboxevent_business_key_d41866a4; Type: INDEX; Schema: public; Owner: crm_user
+--
+
+CREATE INDEX agent_runtime_outboxevent_business_key_d41866a4 ON public.agent_runtime_outboxevent USING btree (business_key);
+
+
+--
+-- Name: agent_runtime_outboxevent_business_key_d41866a4_like; Type: INDEX; Schema: public; Owner: crm_user
+--
+
+CREATE INDEX agent_runtime_outboxevent_business_key_d41866a4_like ON public.agent_runtime_outboxevent USING btree (business_key varchar_pattern_ops);
+
+
+--
+-- Name: agent_runtime_outboxevent_created_at_75ee48eb; Type: INDEX; Schema: public; Owner: crm_user
+--
+
+CREATE INDEX agent_runtime_outboxevent_created_at_75ee48eb ON public.agent_runtime_outboxevent USING btree (created_at);
+
+
+--
+-- Name: agent_runtime_outboxevent_event_type_8f5435bf; Type: INDEX; Schema: public; Owner: crm_user
+--
+
+CREATE INDEX agent_runtime_outboxevent_event_type_8f5435bf ON public.agent_runtime_outboxevent USING btree (event_type);
+
+
+--
+-- Name: agent_runtime_outboxevent_event_type_8f5435bf_like; Type: INDEX; Schema: public; Owner: crm_user
+--
+
+CREATE INDEX agent_runtime_outboxevent_event_type_8f5435bf_like ON public.agent_runtime_outboxevent USING btree (event_type varchar_pattern_ops);
+
+
+--
+-- Name: agent_runtime_outboxevent_lease_token_1322d92e; Type: INDEX; Schema: public; Owner: crm_user
+--
+
+CREATE INDEX agent_runtime_outboxevent_lease_token_1322d92e ON public.agent_runtime_outboxevent USING btree (lease_token);
+
+
+--
+-- Name: agent_runtime_outboxevent_lease_token_1322d92e_like; Type: INDEX; Schema: public; Owner: crm_user
+--
+
+CREATE INDEX agent_runtime_outboxevent_lease_token_1322d92e_like ON public.agent_runtime_outboxevent USING btree (lease_token varchar_pattern_ops);
+
+
+--
+-- Name: agent_runtime_outboxevent_status_330bc6fa; Type: INDEX; Schema: public; Owner: crm_user
+--
+
+CREATE INDEX agent_runtime_outboxevent_status_330bc6fa ON public.agent_runtime_outboxevent USING btree (status);
+
+
+--
+-- Name: agent_runtime_outboxevent_status_330bc6fa_like; Type: INDEX; Schema: public; Owner: crm_user
+--
+
+CREATE INDEX agent_runtime_outboxevent_status_330bc6fa_like ON public.agent_runtime_outboxevent USING btree (status varchar_pattern_ops);
+
+
+--
+-- Name: agent_runtime_policydecision_decided_at_37431ec1; Type: INDEX; Schema: public; Owner: crm_user
+--
+
+CREATE INDEX agent_runtime_policydecision_decided_at_37431ec1 ON public.agent_runtime_policydecision USING btree (decided_at);
+
+
+--
+-- Name: agent_runtime_policydecision_proposal_id_902bf0b7; Type: INDEX; Schema: public; Owner: crm_user
+--
+
+CREATE INDEX agent_runtime_policydecision_proposal_id_902bf0b7 ON public.agent_runtime_policydecision USING btree (proposal_id);
+
+
+--
+-- Name: agent_runtime_policydecision_reason_code_3e84d8d0; Type: INDEX; Schema: public; Owner: crm_user
+--
+
+CREATE INDEX agent_runtime_policydecision_reason_code_3e84d8d0 ON public.agent_runtime_policydecision USING btree (reason_code);
+
+
+--
+-- Name: agent_runtime_policydecision_reason_code_3e84d8d0_like; Type: INDEX; Schema: public; Owner: crm_user
+--
+
+CREATE INDEX agent_runtime_policydecision_reason_code_3e84d8d0_like ON public.agent_runtime_policydecision USING btree (reason_code varchar_pattern_ops);
+
+
+--
+-- Name: agent_runtime_policydecision_run_id_d2e0b245; Type: INDEX; Schema: public; Owner: crm_user
+--
+
+CREATE INDEX agent_runtime_policydecision_run_id_d2e0b245 ON public.agent_runtime_policydecision USING btree (run_id);
+
+
+--
+-- Name: agent_runtime_policydecision_verdict_88f765c8; Type: INDEX; Schema: public; Owner: crm_user
+--
+
+CREATE INDEX agent_runtime_policydecision_verdict_88f765c8 ON public.agent_runtime_policydecision USING btree (verdict);
+
+
+--
+-- Name: agent_runtime_policydecision_verdict_88f765c8_like; Type: INDEX; Schema: public; Owner: crm_user
+--
+
+CREATE INDEX agent_runtime_policydecision_verdict_88f765c8_like ON public.agent_runtime_policydecision USING btree (verdict varchar_pattern_ops);
+
+
+--
+-- Name: agent_runtime_toolinvocation_claim_token_6effc938; Type: INDEX; Schema: public; Owner: crm_user
+--
+
+CREATE INDEX agent_runtime_toolinvocation_claim_token_6effc938 ON public.agent_runtime_toolinvocation USING btree (claim_token);
+
+
+--
+-- Name: agent_runtime_toolinvocation_claim_token_6effc938_like; Type: INDEX; Schema: public; Owner: crm_user
+--
+
+CREATE INDEX agent_runtime_toolinvocation_claim_token_6effc938_like ON public.agent_runtime_toolinvocation USING btree (claim_token varchar_pattern_ops);
+
+
+--
+-- Name: agent_runtime_toolinvocation_command_name_12911676; Type: INDEX; Schema: public; Owner: crm_user
+--
+
+CREATE INDEX agent_runtime_toolinvocation_command_name_12911676 ON public.agent_runtime_toolinvocation USING btree (command_name);
+
+
+--
+-- Name: agent_runtime_toolinvocation_command_name_12911676_like; Type: INDEX; Schema: public; Owner: crm_user
+--
+
+CREATE INDEX agent_runtime_toolinvocation_command_name_12911676_like ON public.agent_runtime_toolinvocation USING btree (command_name varchar_pattern_ops);
+
+
+--
+-- Name: agent_runtime_toolinvocation_created_at_e8fdf7d2; Type: INDEX; Schema: public; Owner: crm_user
+--
+
+CREATE INDEX agent_runtime_toolinvocation_created_at_e8fdf7d2 ON public.agent_runtime_toolinvocation USING btree (created_at);
+
+
+--
+-- Name: agent_runtime_toolinvocation_outbox_event_id_3d385b79; Type: INDEX; Schema: public; Owner: crm_user
+--
+
+CREATE INDEX agent_runtime_toolinvocation_outbox_event_id_3d385b79 ON public.agent_runtime_toolinvocation USING btree (outbox_event_id);
+
+
+--
+-- Name: agent_runtime_toolinvocation_run_id_f9504ae0; Type: INDEX; Schema: public; Owner: crm_user
+--
+
+CREATE INDEX agent_runtime_toolinvocation_run_id_f9504ae0 ON public.agent_runtime_toolinvocation USING btree (run_id);
+
+
+--
+-- Name: agent_runtime_toolinvocation_status_18212fe6; Type: INDEX; Schema: public; Owner: crm_user
+--
+
+CREATE INDEX agent_runtime_toolinvocation_status_18212fe6 ON public.agent_runtime_toolinvocation USING btree (status);
+
+
+--
+-- Name: agent_runtime_toolinvocation_status_18212fe6_like; Type: INDEX; Schema: public; Owner: crm_user
+--
+
+CREATE INDEX agent_runtime_toolinvocation_status_18212fe6_like ON public.agent_runtime_toolinvocation USING btree (status varchar_pattern_ops);
+
+
+--
+-- Name: agent_runtime_actionproposal agent_runtime_action_approved_by_id_98d4ebaa_fk_auth_user; Type: FK CONSTRAINT; Schema: public; Owner: crm_user
+--
+
+ALTER TABLE ONLY public.agent_runtime_actionproposal
+    ADD CONSTRAINT agent_runtime_action_approved_by_id_98d4ebaa_fk_auth_user FOREIGN KEY (approved_by_id) REFERENCES public.auth_user(id) DEFERRABLE INITIALLY DEFERRED;
+
+
+--
+-- Name: agent_runtime_actionproposal agent_runtime_action_run_id_c7a18d5e_fk_agent_run; Type: FK CONSTRAINT; Schema: public; Owner: crm_user
+--
+
+ALTER TABLE ONLY public.agent_runtime_actionproposal
+    ADD CONSTRAINT agent_runtime_action_run_id_c7a18d5e_fk_agent_run FOREIGN KEY (run_id) REFERENCES public.agent_runtime_agentrun(id) DEFERRABLE INITIALLY DEFERRED;
+
+
+--
+-- Name: agent_runtime_actionproposal agent_runtime_action_target_content_type__4d4d6f0b_fk_django_co; Type: FK CONSTRAINT; Schema: public; Owner: crm_user
+--
+
+ALTER TABLE ONLY public.agent_runtime_actionproposal
+    ADD CONSTRAINT agent_runtime_action_target_content_type__4d4d6f0b_fk_django_co FOREIGN KEY (target_content_type_id) REFERENCES public.django_content_type(id) DEFERRABLE INITIALLY DEFERRED;
+
+
+--
+-- Name: agent_runtime_agentrun agent_runtime_agentr_release_id_c88c244a_fk_agent_run; Type: FK CONSTRAINT; Schema: public; Owner: crm_user
+--
+
+ALTER TABLE ONLY public.agent_runtime_agentrun
+    ADD CONSTRAINT agent_runtime_agentr_release_id_c88c244a_fk_agent_run FOREIGN KEY (release_id) REFERENCES public.agent_runtime_agentrelease(id) DEFERRABLE INITIALLY DEFERRED;
+
+
+--
+-- Name: agent_runtime_agentrun agent_runtime_agentr_target_content_type__5359f680_fk_django_co; Type: FK CONSTRAINT; Schema: public; Owner: crm_user
+--
+
+ALTER TABLE ONLY public.agent_runtime_agentrun
+    ADD CONSTRAINT agent_runtime_agentr_target_content_type__5359f680_fk_django_co FOREIGN KEY (target_content_type_id) REFERENCES public.django_content_type(id) DEFERRABLE INITIALLY DEFERRED;
+
+
+--
+-- Name: agent_runtime_agentrun agent_runtime_agentrun_actor_id_1447b292_fk_auth_user_id; Type: FK CONSTRAINT; Schema: public; Owner: crm_user
+--
+
+ALTER TABLE ONLY public.agent_runtime_agentrun
+    ADD CONSTRAINT agent_runtime_agentrun_actor_id_1447b292_fk_auth_user_id FOREIGN KEY (actor_id) REFERENCES public.auth_user(id) DEFERRABLE INITIALLY DEFERRED;
+
+
+--
+-- Name: agent_runtime_agentrun agent_runtime_agentrun_department_id_3aeb5f80_fk_auth_group_id; Type: FK CONSTRAINT; Schema: public; Owner: crm_user
+--
+
+ALTER TABLE ONLY public.agent_runtime_agentrun
+    ADD CONSTRAINT agent_runtime_agentrun_department_id_3aeb5f80_fk_auth_group_id FOREIGN KEY (department_id) REFERENCES public.auth_group(id) DEFERRABLE INITIALLY DEFERRED;
+
+
+--
+-- Name: agent_runtime_handoffcase agent_runtime_handof_assigned_agent_id_c9059b6c_fk_auth_user; Type: FK CONSTRAINT; Schema: public; Owner: crm_user
+--
+
+ALTER TABLE ONLY public.agent_runtime_handoffcase
+    ADD CONSTRAINT agent_runtime_handof_assigned_agent_id_c9059b6c_fk_auth_user FOREIGN KEY (assigned_agent_id) REFERENCES public.auth_user(id) DEFERRABLE INITIALLY DEFERRED;
+
+
+--
+-- Name: agent_runtime_handoffcase agent_runtime_handof_run_id_daf8a3f7_fk_agent_run; Type: FK CONSTRAINT; Schema: public; Owner: crm_user
+--
+
+ALTER TABLE ONLY public.agent_runtime_handoffcase
+    ADD CONSTRAINT agent_runtime_handof_run_id_daf8a3f7_fk_agent_run FOREIGN KEY (run_id) REFERENCES public.agent_runtime_agentrun(id) DEFERRABLE INITIALLY DEFERRED;
+
+
+--
+-- Name: agent_runtime_knowledgeactivepointer agent_runtime_knowle_active_run_id_1c35f4b1_fk_agent_run; Type: FK CONSTRAINT; Schema: public; Owner: crm_user
+--
+
+ALTER TABLE ONLY public.agent_runtime_knowledgeactivepointer
+    ADD CONSTRAINT agent_runtime_knowle_active_run_id_1c35f4b1_fk_agent_run FOREIGN KEY (active_run_id) REFERENCES public.agent_runtime_knowledgeindexrun(id) DEFERRABLE INITIALLY DEFERRED;
+
+
+--
+-- Name: agent_runtime_policydecision agent_runtime_policy_proposal_id_902bf0b7_fk_agent_run; Type: FK CONSTRAINT; Schema: public; Owner: crm_user
+--
+
+ALTER TABLE ONLY public.agent_runtime_policydecision
+    ADD CONSTRAINT agent_runtime_policy_proposal_id_902bf0b7_fk_agent_run FOREIGN KEY (proposal_id) REFERENCES public.agent_runtime_actionproposal(id) DEFERRABLE INITIALLY DEFERRED;
+
+
+--
+-- Name: agent_runtime_policydecision agent_runtime_policy_run_id_d2e0b245_fk_agent_run; Type: FK CONSTRAINT; Schema: public; Owner: crm_user
+--
+
+ALTER TABLE ONLY public.agent_runtime_policydecision
+    ADD CONSTRAINT agent_runtime_policy_run_id_d2e0b245_fk_agent_run FOREIGN KEY (run_id) REFERENCES public.agent_runtime_agentrun(id) DEFERRABLE INITIALLY DEFERRED;
+
+
+--
+-- Name: agent_runtime_toolinvocation agent_runtime_toolin_outbox_event_id_3d385b79_fk_agent_run; Type: FK CONSTRAINT; Schema: public; Owner: crm_user
+--
+
+ALTER TABLE ONLY public.agent_runtime_toolinvocation
+    ADD CONSTRAINT agent_runtime_toolin_outbox_event_id_3d385b79_fk_agent_run FOREIGN KEY (outbox_event_id) REFERENCES public.agent_runtime_outboxevent(event_id) DEFERRABLE INITIALLY DEFERRED;
+
+
+--
+-- Name: agent_runtime_toolinvocation agent_runtime_toolin_proposal_id_4e02cd6f_fk_agent_run; Type: FK CONSTRAINT; Schema: public; Owner: crm_user
+--
+
+ALTER TABLE ONLY public.agent_runtime_toolinvocation
+    ADD CONSTRAINT agent_runtime_toolin_proposal_id_4e02cd6f_fk_agent_run FOREIGN KEY (proposal_id) REFERENCES public.agent_runtime_actionproposal(id) DEFERRABLE INITIALLY DEFERRED;
+
+
+--
+-- Name: agent_runtime_toolinvocation agent_runtime_toolin_run_id_f9504ae0_fk_agent_run; Type: FK CONSTRAINT; Schema: public; Owner: crm_user
+--
+
+ALTER TABLE ONLY public.agent_runtime_toolinvocation
+    ADD CONSTRAINT agent_runtime_toolin_run_id_f9504ae0_fk_agent_run FOREIGN KEY (run_id) REFERENCES public.agent_runtime_agentrun(id) DEFERRABLE INITIALLY DEFERRED;
+
+
+--
+-- PostgreSQL database dump complete
+--
+
+\unrestrict ALolkkhxlAio2pcHe1tE4yzVGv6K1mjagmgwrQkiHUh1J78xJOKEldh2HhzBHwG
+
