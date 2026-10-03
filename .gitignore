@@ -140,3 +140,7 @@ pytest.ini
 
 # Internal hidden directories
 .*/
+
+# Phase 04 Sidecar isolation & secrets
+sidecar/.env
+sidecar/keys/*.pem

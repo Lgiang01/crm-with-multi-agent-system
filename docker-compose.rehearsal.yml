@@ -10,6 +10,8 @@ services:
       - "127.0.0.1:5432:5432"
     volumes:
       - crm_pg16_rehearsal_data:/var/lib/postgresql/data
+    networks:
+      - crm_db_net
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U crm_user -d crm_db"]
       interval: 5s
@@ -17,6 +19,34 @@ services:
       retries: 10
       start_period: 5s
 
+  sidecar-rehearsal:
+    build:
+      context: .
+      dockerfile: sidecar/Dockerfile.sidecar
+    container_name: crm_sidecar_rehearsal
+    ports:
+      - "127.0.0.1:8001:8001"
+    environment:
+      SIDECAR_HOST: "0.0.0.0"
+      SIDECAR_PORT: "8001"
+      GEMINI_API_KEY: "mock-key-dev"
+    networks:
+      - sidecar_net
+    healthcheck:
+      test: ["CMD-SHELL", "python3 -c \"import urllib.request; urllib.request.urlopen('http://localhost:8001/healthz')\""]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+      start_period: 5s
+
 volumes:
   crm_pg16_rehearsal_data:
     name: crm_pg16_rehearsal_data
+
+networks:
+  crm_db_net:
+    name: crm_db_net
+    internal: false
+  sidecar_net:
+    name: sidecar_net
+    internal: false
