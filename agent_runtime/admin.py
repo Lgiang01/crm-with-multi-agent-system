@@ -226,3 +226,15 @@ class KnowledgeIndexRunAdmin(ReadOnlyControlPlaneAdmin):
 class KnowledgeActivePointerAdmin(ReadOnlyControlPlaneAdmin):
     list_display = ('scope', 'version', 'active_run', 'updated_at')
     search_fields = ('scope', 'version_token')
+
+
+for _model, _admin_class in [
+    (HandoffCase, HandoffCaseAdmin),
+    (AgentRun, AgentRunAdmin),
+    (PolicyDecision, PolicyDecisionAdmin),
+    (ToolInvocation, ToolInvocationAdmin),
+    (OutboxEvent, OutboxEventAdmin),
+    (AgentRelease, AgentReleaseAdmin),
+]:
+    if _model not in crm_site._registry:
+        crm_site.register(_model, _admin_class)

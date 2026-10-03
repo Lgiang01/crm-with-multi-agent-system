@@ -73,9 +73,22 @@ class CrmAdminSite(BaseSite):
                     f'{self.name}:agent_runtime_actionproposal_queue'
                 )
             except Exception:
-                context['governance_queue_url'] = None
+                try:
+                    context['governance_queue_url'] = reverse(
+                        'admin:agent_runtime_actionproposal_queue'
+                    )
+                except Exception:
+                    context['governance_queue_url'] = None
+            try:
+                from agent_runtime.models import ActionProposal, ProposalStatus
+                context['pending_proposals_count'] = ActionProposal.objects.filter(
+                    status__in=[ProposalStatus.PROPOSED]
+                ).count()
+            except Exception:
+                context['pending_proposals_count'] = None
         else:
             context['governance_queue_url'] = None
+            context['pending_proposals_count'] = 0
         return context
 
     def import_objects(self, request: WSGIRequest, **kwargs

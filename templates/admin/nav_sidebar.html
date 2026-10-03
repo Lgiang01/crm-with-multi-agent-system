@@ -167,19 +167,21 @@
       <div class="axiom-workspace-models">
         <table>
           <tbody>
-            <tr class="model-ai-proposals{% if 'ai-proposals' in request.path %} current-model{% endif %}">
+            <tr class="model-ai-proposals{% if 'actionproposal' in request.path or 'ai-proposals' in request.path %} current-model{% endif %}">
               <th scope="row">
-                <a href="#ai-proposals-cockpit" class="axiom-open-proposals-btn">
+                <a href="{% if governance_queue_url %}{{ governance_queue_url }}{% elif 'admin' in request.META.PATH_INFO %}{% url 'admin:agent_runtime_actionproposal_queue' %}{% else %}{% url 'site:agent_runtime_actionproposal_queue' %}{% endif %}" class="axiom-open-proposals-btn">
                   <i class="material-icons model-icon" style="color: var(--color-verdant-300);">rule</i>
                   <span>{% translate "Duyệt đề xuất AI" %}</span>
-                  <span class="axiom-badge-counter">3</span>
+                  {% if pending_proposals_count is not None and pending_proposals_count > 0 %}
+                    <span class="axiom-badge-counter">{{ pending_proposals_count }}</span>
+                  {% endif %}
                 </a>
               </th>
               <td></td>
             </tr>
-            <tr class="model-ai-handoff">
+            <tr class="model-ai-handoff{% if 'handoffcase' in request.path %} current-model{% endif %}">
               <th scope="row">
-                <a href="#ai-handoff-status" class="axiom-open-handoff-btn">
+                <a href="{% if 'admin' in request.META.PATH_INFO %}{% url 'admin:agent_runtime_handoffcase_changelist' %}{% else %}{% url 'site:agent_runtime_handoffcase_changelist' %}{% endif %}" class="axiom-open-handoff-btn">
                   <i class="material-icons model-icon">sync_alt</i>
                   <span>{% translate "Bàn giao & Handoff" %}</span>
                 </a>
