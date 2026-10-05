@@ -56,7 +56,18 @@ __all__ = [
     "DiffField",
     "GovernanceProjectionService",
     "ProjectedProposal",
+    "WorkspaceProjectionService",
+    "ProjectedDeal",
+    "ProjectedRequest",
+    "ProjectedTask",
 ]
+
+from agent_runtime.services.workspace_projection import (
+    ProjectedDeal,
+    ProjectedRequest,
+    ProjectedTask,
+    WorkspaceProjectionService,
+)
 
 try:
     from agent_runtime.services.reconciliation import (
