@@ -59,14 +59,14 @@
     </div>
 
     <!-- Handoff Isolation Lock Banner (INVAR-P06-05) -->
-    {% if handoff_lock and handoff_lock.is_locked %}
+    {% if handoff_lock.external_send_locked or handoff_lock.is_locked %}
       <div class="gov-state-box gov-state-forbidden" style="margin: 12px 0; text-align: left; padding: 14px 16px;">
         <div style="display: flex; align-items: center; gap: 10px;">
           <span style="font-size: 20px;" aria-hidden="true">🔒</span>
           <div>
             <strong style="font-size: 14px;">Bản ghi đang bị khóa bàn giao (Handoff Lock Active)</strong>
             <p style="margin: 2px 0 0; font-size: 12px;">
-              Bản ghi này đang thuộc phiên bàn giao xử lý thủ công (Case ID: {{ handoff_lock.case_id|default:"Active" }}).
+              Bản ghi này đang thuộc phiên bàn giao xử lý thủ công (Case ID: {% firstof handoff_lock.case_number handoff_lock.case_id "Active" %}).
               Mọi đề xuất hoặc hành động tự động từ Agent đều bị chặn theo bất biến INVAR-P06-05.
             </p>
           </div>
