@@ -38,12 +38,19 @@
     box-sizing: border-box;
   }
 
-  #container, #main, #content-start, #content {
+  #container, #main, #content {
     width: 100%;
     max-width: 100%;
     overflow-x: hidden;
     padding-left: 0;
     padding-right: 0;
+  }
+
+  #content-start {
+    flex: 1 1 0% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    overflow-x: hidden;
   }
 
   #content {
@@ -350,6 +357,26 @@
       width: 100%;
     }
 
+    #main {
+      flex-direction: column !important;
+    }
+
+    #main > #nav-sidebar,
+    .main.shifted > #nav-sidebar {
+      flex: 0 0 auto !important;
+      width: 100% !important;
+      max-width: 100% !important;
+      max-height: 220px !important;
+      position: static !important;
+      overflow-y: auto !important;
+      border-right: none !important;
+      border-bottom: 1px solid var(--gov-border) !important;
+    }
+
+    #toggle-nav-sidebar {
+      display: none !important;
+    }
+
     .gov-table,
     .gov-table thead,
     .gov-table tbody,
@@ -389,6 +416,33 @@
       text-transform: uppercase;
     }
   }
+
+  /* Prevent header overlap on narrow viewports (375px) */
+  #header {
+    height: auto !important;
+    min-height: 56px !important;
+    max-height: none !important;
+    flex-wrap: wrap !important;
+    gap: 8px !important;
+    padding-top: 8px !important;
+    padding-bottom: 8px !important;
+  }
+
+  #user-tools {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    gap: 6px !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+  }
+
+  @media (max-width: 767px) {
+    #user-tools {
+      width: 100% !important;
+      justify-content: space-between !important;
+    }
+  }
 </style>
 {% endblock %}
 
@@ -398,8 +452,6 @@
   <a href="{{ queue_url }}" class="gov-btn" style="margin-left: 8px;">Governance Queue</a>
 </div>
 {% endblock %}
-
-{% block nav-sidebar %}{% endblock %}
 
 {% block breadcrumbs %}
 <div class="breadcrumbs gov-cockpit">
@@ -433,7 +485,7 @@
 
   <!-- Preset Filter Tabs -->
   <nav class="gov-tabs-nav" aria-label="Proposal queue filter tabs" role="tablist">
-    <a href="{{ queue_url }}?tab=WAITING_HUMAN"
+    <a href="{{ queue_url }}?tab=WAITING_HUMAN{% if risk_filter %}&amp;risk_tier={{ risk_filter|urlencode }}{% endif %}{% if search_query %}&amp;q={{ search_query|urlencode }}{% endif %}"
        role="tab"
        aria-selected="{% if current_tab == 'WAITING_HUMAN' %}true{% else %}false{% endif %}"
        class="gov-tab {% if current_tab == 'WAITING_HUMAN' %}gov-tab--active{% endif %}"
@@ -441,7 +493,7 @@
       <span>WAITING_HUMAN</span>
       <span class="gov-tab-count">{{ tab_counts.WAITING_HUMAN }}</span>
     </a>
-    <a href="{{ queue_url }}?tab=BLOCKED"
+    <a href="{{ queue_url }}?tab=BLOCKED{% if risk_filter %}&amp;risk_tier={{ risk_filter|urlencode }}{% endif %}{% if search_query %}&amp;q={{ search_query|urlencode }}{% endif %}"
        role="tab"
        aria-selected="{% if current_tab == 'BLOCKED' %}true{% else %}false{% endif %}"
        class="gov-tab {% if current_tab == 'BLOCKED' %}gov-tab--active{% endif %}"
@@ -449,7 +501,7 @@
       <span>BLOCKED</span>
       <span class="gov-tab-count">{{ tab_counts.BLOCKED }}</span>
     </a>
-    <a href="{{ queue_url }}?tab=NEEDS_ATTENTION"
+    <a href="{{ queue_url }}?tab=NEEDS_ATTENTION{% if risk_filter %}&amp;risk_tier={{ risk_filter|urlencode }}{% endif %}{% if search_query %}&amp;q={{ search_query|urlencode }}{% endif %}"
        role="tab"
        aria-selected="{% if current_tab == 'NEEDS_ATTENTION' %}true{% else %}false{% endif %}"
        class="gov-tab {% if current_tab == 'NEEDS_ATTENTION' %}gov-tab--active{% endif %}"
@@ -457,7 +509,7 @@
       <span>NEEDS_ATTENTION</span>
       <span class="gov-tab-count">{{ tab_counts.NEEDS_ATTENTION }}</span>
     </a>
-    <a href="{{ queue_url }}?tab=MY_APPROVALS"
+    <a href="{{ queue_url }}?tab=MY_APPROVALS{% if risk_filter %}&amp;risk_tier={{ risk_filter|urlencode }}{% endif %}{% if search_query %}&amp;q={{ search_query|urlencode }}{% endif %}"
        role="tab"
        aria-selected="{% if current_tab == 'MY_APPROVALS' %}true{% else %}false{% endif %}"
        class="gov-tab {% if current_tab == 'MY_APPROVALS' %}gov-tab--active{% endif %}"
@@ -465,7 +517,7 @@
       <span>My Approvals</span>
       <span class="gov-tab-count">{{ tab_counts.MY_APPROVALS }}</span>
     </a>
-    <a href="{{ queue_url }}?tab=ALL"
+    <a href="{{ queue_url }}?tab=ALL{% if risk_filter %}&amp;risk_tier={{ risk_filter|urlencode }}{% endif %}{% if search_query %}&amp;q={{ search_query|urlencode }}{% endif %}"
        role="tab"
        aria-selected="{% if current_tab == 'ALL' %}true{% else %}false{% endif %}"
        class="gov-tab {% if current_tab == 'ALL' %}gov-tab--active{% endif %}"
@@ -540,11 +592,15 @@
                 </span>
               </td>
               <td data-label="Status">
-                {% if item.run_status == 'NEEDS_ATTENTION' or item.policy_verdict == 'NEEDS_ATTENTION' %}
-                  <span class="gov-badge gov-badge-attention">NEEDS_ATTENTION</span>
-                {% elif item.status == 'APPROVED' or item.status == 'EXECUTED' %}
+                {% if item.status == 'EXECUTED' %}
                   <span class="gov-badge gov-badge-approved">{{ item.status }}</span>
-                {% elif item.status == 'REJECTED' or item.run_status == 'BLOCKED' %}
+                {% elif item.status == 'REJECTED' or item.status == 'CANCELLED' or item.status == 'EXPIRED' %}
+                  <span class="gov-badge gov-badge-rejected">{{ item.status }}</span>
+                {% elif item.run_status == 'NEEDS_ATTENTION' or item.policy_verdict == 'NEEDS_ATTENTION' %}
+                  <span class="gov-badge gov-badge-attention">NEEDS_ATTENTION</span>
+                {% elif item.status == 'APPROVED' %}
+                  <span class="gov-badge gov-badge-approved">{{ item.status }}</span>
+                {% elif item.run_status == 'BLOCKED' %}
                   <span class="gov-badge gov-badge-rejected">{{ item.status }}</span>
                 {% else %}
                   <span class="gov-badge gov-badge-waiting">{{ item.status }}</span>

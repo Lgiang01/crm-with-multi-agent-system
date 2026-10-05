@@ -96,15 +96,17 @@ FORBIDDEN_CLIENT_AUTHORITY_KEYS = frozenset({
 })
 
 
-def find_forbidden_client_key(mapping: Any) -> Optional[str]:
+def find_forbidden_client_key(mapping: Any, allowed_keys=()) -> Optional[str]:
     """
     Detect if a request payload or query dict attempts to supply server-derived
     authority attributes (INVAR-P05-02).
     """
     if not isinstance(mapping, dict) and not hasattr(mapping, 'keys'):
         return None
+    allowed_set = {str(k).lower() for k in allowed_keys} if allowed_keys else set()
     for key in mapping.keys():
-        if str(key).lower() in FORBIDDEN_CLIENT_AUTHORITY_KEYS:
+        key_lower = str(key).lower()
+        if key_lower in FORBIDDEN_CLIENT_AUTHORITY_KEYS and key_lower not in allowed_set:
             return str(key)
     return None
 
@@ -258,16 +260,27 @@ class GovernanceControlPlaneAdmin(ReadOnlyControlPlaneAdmin):
         latest_decision = proposal.policy_decisions.order_by('-decided_at').first()
         latest_verdict = latest_decision.verdict if latest_decision else None
         run_status = proposal.run.status if proposal.run else None
+        is_terminal_proposal = proposal.status in (
+            ProposalStatus.EXECUTED,
+            ProposalStatus.REJECTED,
+            ProposalStatus.CANCELLED,
+            ProposalStatus.EXPIRED,
+        )
 
         is_needs_attn = (
-            run_status == RunStatus.NEEDS_ATTENTION
-            or latest_verdict == PolicyVerdict.NEEDS_ATTENTION
-            or proposal.status == 'NEEDS_ATTENTION'
+            proposal.status == 'NEEDS_ATTENTION'
+            or (
+                not is_terminal_proposal
+                and (
+                    run_status == RunStatus.NEEDS_ATTENTION
+                    or latest_verdict == PolicyVerdict.NEEDS_ATTENTION
+                )
+            )
         )
         is_blocked = (
-            run_status == RunStatus.BLOCKED
-            or proposal.status == ProposalStatus.REJECTED
+            proposal.status == ProposalStatus.REJECTED
             or latest_verdict == PolicyVerdict.BLOCKED
+            or (not is_terminal_proposal and run_status == RunStatus.BLOCKED)
         )
 
         if tab == 'WAITING_HUMAN':
@@ -294,7 +307,7 @@ class GovernanceControlPlaneAdmin(ReadOnlyControlPlaneAdmin):
         Renders the ACL-projected, PII-redacted Proposal Queue with preset tabs
         and 20-items/page deterministic pagination.
         """
-        forbidden_key = find_forbidden_client_key(request.GET)
+        forbidden_key = find_forbidden_client_key(request.GET, allowed_keys=('risk_tier',))
         if forbidden_key:
             return HttpResponseBadRequest(
                 f"VALIDATION_ERROR: Server-derived authority violation: "
@@ -419,7 +432,6 @@ class GovernanceControlPlaneAdmin(ReadOnlyControlPlaneAdmin):
             'title': 'AI Governance Cockpit — Proposal Queue',
             'subtitle': 'Human-in-the-Loop Approval, Audit & Reconciliation',
             'opts': self.model._meta,
-            'is_nav_sidebar_enabled': False,
             'cockpit_enabled': cockpit_enabled,
             'proposals': projected_items,
             'page_obj': page_obj,
@@ -539,18 +551,25 @@ class GovernanceControlPlaneAdmin(ReadOnlyControlPlaneAdmin):
 
         return timeline
 
-    def detail_view(self, request, proposal_id) -> HttpResponse:
+    def detail_view(
+        self,
+        request,
+        proposal_id,
+        error_banner: Optional[str] = None,
+        status_code: int = 200,
+    ) -> HttpResponse:
         """
         GET /admin/agent_runtime/actionproposal/<uuid:proposal_id>/detail/
         Renders the projected proposal detail, 2-column side-by-side Diff Viewer,
         audit timeline, and governance action controls.
         """
-        forbidden_key = find_forbidden_client_key(request.GET)
-        if forbidden_key:
-            return HttpResponseBadRequest(
-                f"VALIDATION_ERROR: Server-derived authority violation: "
-                f"field '{forbidden_key}' cannot be supplied by client (INVAR-P05-02)."
-            )
+        if error_banner is None:
+            forbidden_key = find_forbidden_client_key(request.GET)
+            if forbidden_key:
+                return HttpResponseBadRequest(
+                    f"VALIDATION_ERROR: Server-derived authority violation: "
+                    f"field '{forbidden_key}' cannot be supplied by client (INVAR-P05-02)."
+                )
 
         actor = ActorContext.from_user(request.user)
         if not has_governance_role(actor):
@@ -589,19 +608,30 @@ class GovernanceControlPlaneAdmin(ReadOnlyControlPlaneAdmin):
 
         cockpit_enabled = is_governance_cockpit_enabled()
         run_status = proposal.run.status if proposal.run else ""
+        is_terminal_proposal = projected.status in (
+            ProposalStatus.EXECUTED,
+            ProposalStatus.REJECTED,
+            ProposalStatus.CANCELLED,
+            ProposalStatus.EXPIRED,
+        )
         is_needs_attention = (
-            run_status == RunStatus.NEEDS_ATTENTION
-            or projected.policy_verdict == PolicyVerdict.NEEDS_ATTENTION
-            or projected.status == 'NEEDS_ATTENTION'
+            projected.status == 'NEEDS_ATTENTION'
+            or (
+                not is_terminal_proposal
+                and (
+                    run_status == RunStatus.NEEDS_ATTENTION
+                    or projected.policy_verdict == PolicyVerdict.NEEDS_ATTENTION
+                )
+            )
         )
 
         # Deep links
         run_admin_url = None
         if proposal.run_id:
-            try:
-                run_admin_url = reverse('admin:agent_runtime_agentrun_change', args=[proposal.run_id])
-            except NoReverseMatch:
-                run_admin_url = None
+            resolved_run_url = self._reverse_admin_url(
+                'agent_runtime_agentrun_change', proposal.run_id
+            )
+            run_admin_url = resolved_run_url if resolved_run_url != '#' else None
 
         target_admin_url = None
         if proposal.target_content_type and proposal.target_object_id:
@@ -621,8 +651,8 @@ class GovernanceControlPlaneAdmin(ReadOnlyControlPlaneAdmin):
             'title': f"Proposal Governance — {projected.action_key}",
             'subtitle': f"Proposal ID: {projected.id}",
             'opts': self.model._meta,
-            'is_nav_sidebar_enabled': False,
             'cockpit_enabled': cockpit_enabled,
+            'governance_error_banner': error_banner,
             'proposal': projected,
             'diff': proposal_diff,
             'diff_fields': proposal_diff.fields,
@@ -657,7 +687,33 @@ class GovernanceControlPlaneAdmin(ReadOnlyControlPlaneAdmin):
                 else 'Operator'
             ),
         }
-        return TemplateResponse(request, self.detail_template_name, context)
+        return TemplateResponse(request, self.detail_template_name, context, status=status_code)
+
+    def _render_mutation_error(
+        self,
+        request,
+        proposal_id,
+        error_text: str,
+        status_code: int,
+    ) -> HttpResponse:
+        """
+        Render the Governance Detail Cockpit with an inline error banner and
+        matching HTTP status code (400/403/409), falling back to plain-text
+        HttpResponse when the proposal does not exist or cross-dept access is denied.
+        """
+        if status_code != 404:
+            try:
+                resp = self.detail_view(
+                    request,
+                    proposal_id,
+                    error_banner=error_text,
+                    status_code=status_code,
+                )
+                if getattr(resp, 'status_code', None) == status_code and isinstance(resp, TemplateResponse):
+                    return resp
+            except Http404:
+                pass
+        return HttpResponse(error_text, status=status_code)
 
     def approve_view(self, request, proposal_id) -> HttpResponse:
         """
@@ -676,9 +732,14 @@ class GovernanceControlPlaneAdmin(ReadOnlyControlPlaneAdmin):
         payload = self._extract_request_payload(request)
         forbidden_key = find_forbidden_client_key(payload)
         if forbidden_key:
-            return HttpResponseBadRequest(
-                f"VALIDATION_ERROR: Server-derived authority violation: "
-                f"field '{forbidden_key}' cannot be supplied by client (INVAR-P05-02)."
+            return self._render_mutation_error(
+                request,
+                proposal_id,
+                (
+                    f"VALIDATION_ERROR: Server-derived authority violation: "
+                    f"field '{forbidden_key}' cannot be supplied by client (INVAR-P05-02)."
+                ),
+                status_code=400,
             )
 
         actor = ActorContext.from_user(request.user)
@@ -688,7 +749,12 @@ class GovernanceControlPlaneAdmin(ReadOnlyControlPlaneAdmin):
             try:
                 expected_revision = int(expected_revision_raw)
             except (ValueError, TypeError):
-                return HttpResponseBadRequest("VALIDATION_ERROR: expected_revision must be an integer.")
+                return self._render_mutation_error(
+                    request,
+                    proposal_id,
+                    "VALIDATION_ERROR: expected_revision must be an integer.",
+                    status_code=400,
+                )
 
         idempotency_key = (
             request.headers.get('Idempotency-Key')
@@ -703,12 +769,18 @@ class GovernanceControlPlaneAdmin(ReadOnlyControlPlaneAdmin):
                 idempotency_key=idempotency_key,
             )
         except (CrossDepartmentAccess, InsufficientPermission) as exc:
-            return HttpResponseForbidden(f"FORBIDDEN: {exc}")
+            return self._render_mutation_error(
+                request, proposal_id, f"FORBIDDEN: {exc}", status_code=403
+            )
         except (RevisionConflict, AlreadyClaimed, ConflictError) as exc:
-            return HttpResponse(f"CONFLICT: {exc}", status=409)
+            return self._render_mutation_error(
+                request, proposal_id, f"CONFLICT: {exc}", status_code=409
+            )
         except ProposalNotClaimable as exc:
             status_code = 404 if 'does not exist' in str(exc) else 400
-            return HttpResponse(f"INVALID_STATE: {exc}", status=status_code)
+            return self._render_mutation_error(
+                request, proposal_id, f"INVALID_STATE: {exc}", status_code=status_code
+            )
         except (AmbiguousExecutionError, LedgerError) as exc:
             if request.content_type == 'application/json' or request.headers.get('accept') == 'application/json':
                 return HttpResponse(f"DOMAIN_EXECUTION_ERROR: {exc}", status=422)
@@ -739,9 +811,14 @@ class GovernanceControlPlaneAdmin(ReadOnlyControlPlaneAdmin):
         payload = self._extract_request_payload(request)
         forbidden_key = find_forbidden_client_key(payload)
         if forbidden_key:
-            return HttpResponseBadRequest(
-                f"VALIDATION_ERROR: Server-derived authority violation: "
-                f"field '{forbidden_key}' cannot be supplied by client (INVAR-P05-02)."
+            return self._render_mutation_error(
+                request,
+                proposal_id,
+                (
+                    f"VALIDATION_ERROR: Server-derived authority violation: "
+                    f"field '{forbidden_key}' cannot be supplied by client (INVAR-P05-02)."
+                ),
+                status_code=400,
             )
 
         actor = ActorContext.from_user(request.user)
@@ -755,7 +832,12 @@ class GovernanceControlPlaneAdmin(ReadOnlyControlPlaneAdmin):
             try:
                 expected_revision = int(expected_revision_raw)
             except (ValueError, TypeError):
-                return HttpResponseBadRequest("VALIDATION_ERROR: expected_revision must be an integer.")
+                return self._render_mutation_error(
+                    request,
+                    proposal_id,
+                    "VALIDATION_ERROR: expected_revision must be an integer.",
+                    status_code=400,
+                )
 
         try:
             RejectionService.reject_proposal(
@@ -765,14 +847,22 @@ class GovernanceControlPlaneAdmin(ReadOnlyControlPlaneAdmin):
                 expected_revision=expected_revision,
             )
         except InvalidRejectionReason as exc:
-            return HttpResponseBadRequest(f"INVALID_REJECTION_REASON: {exc}")
+            return self._render_mutation_error(
+                request, proposal_id, f"INVALID_REJECTION_REASON: {exc}", status_code=400
+            )
         except (CrossDepartmentAccess, InsufficientPermission) as exc:
-            return HttpResponseForbidden(f"FORBIDDEN: {exc}")
+            return self._render_mutation_error(
+                request, proposal_id, f"FORBIDDEN: {exc}", status_code=403
+            )
         except RevisionConflict as exc:
-            return HttpResponse(f"CONFLICT: {exc}", status=409)
+            return self._render_mutation_error(
+                request, proposal_id, f"CONFLICT: {exc}", status_code=409
+            )
         except ProposalNotClaimable as exc:
             status_code = 404 if 'does not exist' in str(exc) else 400
-            return HttpResponse(f"INVALID_STATE: {exc}", status=status_code)
+            return self._render_mutation_error(
+                request, proposal_id, f"INVALID_STATE: {exc}", status_code=status_code
+            )
 
         messages.success(
             request,
@@ -799,9 +889,14 @@ class GovernanceControlPlaneAdmin(ReadOnlyControlPlaneAdmin):
         payload = self._extract_request_payload(request)
         forbidden_key = find_forbidden_client_key(payload)
         if forbidden_key:
-            return HttpResponseBadRequest(
-                f"VALIDATION_ERROR: Server-derived authority violation: "
-                f"field '{forbidden_key}' cannot be supplied by client (INVAR-P05-02)."
+            return self._render_mutation_error(
+                request,
+                proposal_id,
+                (
+                    f"VALIDATION_ERROR: Server-derived authority violation: "
+                    f"field '{forbidden_key}' cannot be supplied by client (INVAR-P05-02)."
+                ),
+                status_code=400,
             )
 
         actor = ActorContext.from_user(request.user)
@@ -830,11 +925,17 @@ class GovernanceControlPlaneAdmin(ReadOnlyControlPlaneAdmin):
         except ProposalNotFoundError as exc:
             return HttpResponse(f"NOT_FOUND: {exc}", status=404)
         except (InsufficientEvidenceError, InvalidStateError, ValueError) as exc:
-            return HttpResponseBadRequest(f"VALIDATION_ERROR: {exc}")
+            return self._render_mutation_error(
+                request, proposal_id, f"VALIDATION_ERROR: {exc}", status_code=400
+            )
         except ReconciliationPermissionError as exc:
-            return HttpResponseForbidden(f"FORBIDDEN: {exc}")
+            return self._render_mutation_error(
+                request, proposal_id, f"FORBIDDEN: {exc}", status_code=403
+            )
         except ReconciliationConflictError as exc:
-            return HttpResponse(f"CONFLICT: {exc}", status=409)
+            return self._render_mutation_error(
+                request, proposal_id, f"CONFLICT: {exc}", status_code=409
+            )
 
         messages.success(
             request,

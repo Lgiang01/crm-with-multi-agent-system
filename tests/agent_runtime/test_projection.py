@@ -328,7 +328,7 @@ class GovernanceProjectionServiceTestCase(TestCase):
         self.assertFalse(p_claimed.can_claim)
 
     def test_permissions_can_approve_and_reject(self):
-        """Validates risk-tier based approval permissions."""
+        """Validates Admin and same-department Chief approval permissions (INVAR-P05-02 / PERM-02)."""
         # High risk proposal in Sales
         high_risk_prop = ActionProposal.objects.create(
             run=self.run,
@@ -338,21 +338,30 @@ class GovernanceProjectionServiceTestCase(TestCase):
             status=ProposalStatus.PROPOSED,
         )
 
-        # Operators cannot approve or reject high risk
+        # Operators and Managers cannot approve or reject
         p_op = GovernanceProjectionService.project_proposal(high_risk_prop, self.sales_op_ctx)
         self.assertFalse(p_op.can_approve)
         self.assertFalse(p_op.can_reject)
 
-        # Chiefs and Superusers can approve and reject high risk
+        p_mgr = GovernanceProjectionService.project_proposal(high_risk_prop, self.sales_manager_ctx)
+        self.assertFalse(p_mgr.can_approve)
+        self.assertFalse(p_mgr.can_reject)
+
+        # Same-dept Chief and Superuser can approve and reject
         p_chief = GovernanceProjectionService.project_proposal(high_risk_prop, self.sales_chief_ctx)
         self.assertTrue(p_chief.can_approve)
         self.assertTrue(p_chief.can_reject)
+
+        # Cross-dept Chief CANNOT approve or reject
+        p_other_chief = GovernanceProjectionService.project_proposal(high_risk_prop, self.support_chief_ctx)
+        self.assertFalse(p_other_chief.can_approve)
+        self.assertFalse(p_other_chief.can_reject)
 
         p_admin = GovernanceProjectionService.project_proposal(high_risk_prop, self.admin_ctx)
         self.assertTrue(p_admin.can_approve)
         self.assertTrue(p_admin.can_reject)
 
-        # Low risk proposal
+        # Low risk proposal in Sales — still requires Chief or Admin for HITL approval
         low_risk_prop = ActionProposal.objects.create(
             run=self.run,
             tool_call_id="call-low-risk",
@@ -361,12 +370,14 @@ class GovernanceProjectionServiceTestCase(TestCase):
             status=ProposalStatus.PROPOSED,
         )
 
-        # Operator in same dept can approve low risk
-        p_low_op = GovernanceProjectionService.project_proposal(low_risk_prop, self.sales_op_ctx)
-        self.assertTrue(p_low_op.can_approve)
-        self.assertTrue(p_low_op.can_reject)
+        p_low_chief = GovernanceProjectionService.project_proposal(low_risk_prop, self.sales_chief_ctx)
+        self.assertTrue(p_low_chief.can_approve)
+        self.assertTrue(p_low_chief.can_reject)
 
-        # Operator in other dept CANNOT approve low risk
+        p_low_op = GovernanceProjectionService.project_proposal(low_risk_prop, self.sales_op_ctx)
+        self.assertFalse(p_low_op.can_approve)
+        self.assertFalse(p_low_op.can_reject)
+
         p_other_op = GovernanceProjectionService.project_proposal(low_risk_prop, self.support_op_ctx)
         self.assertFalse(p_other_op.can_approve)
         self.assertFalse(p_other_op.can_reject)
@@ -379,15 +390,15 @@ class GovernanceProjectionServiceTestCase(TestCase):
             action_key="crm.create_lead",
             risk_tier=RiskTier.LOW,
             status=ProposalStatus.PROPOSED,
-            claimed_by=self.sales_op,
+            claimed_by=self.sales_chief,
             claimed_at=timezone.now(),
         )
 
-        # Claimer can approve
-        p_claimer = GovernanceProjectionService.project_proposal(proposal, self.sales_op_ctx)
+        # Claiming Chief can approve
+        p_claimer = GovernanceProjectionService.project_proposal(proposal, self.sales_chief_ctx)
         self.assertTrue(p_claimer.can_approve)
 
-        # Another manager cannot approve if claimed by someone else (unless superuser)
+        # Another non-superuser cannot approve if claimed by someone else
         p_mgr = GovernanceProjectionService.project_proposal(proposal, self.sales_manager_ctx)
         self.assertFalse(p_mgr.can_approve)
 

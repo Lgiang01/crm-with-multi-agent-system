@@ -40,6 +40,9 @@
               <div class="gov-diff-col-value">
                 {% if field.current_value == "[REDACTED]" %}
                   <span class="gov-redacted-marker" aria-label="Redacted field value">[REDACTED]</span>
+                  <div style="font-size: 11px; color: var(--gov-text-muted); margin-top: 4px;">
+                    {% if field.is_changed %}PII masked — underlying value differs from proposed state{% else %}PII masked — unchanged{% endif %}
+                  </div>
                 {% elif field.current_value is None %}
                   <span class="gov-empty-val">— (None)</span>
                 {% else %}
@@ -53,6 +56,9 @@
               <div class="gov-diff-col-value">
                 {% if field.proposed_value == "[REDACTED]" %}
                   <span class="gov-redacted-marker" aria-label="Redacted field value">[REDACTED]</span>
+                  <div data-testid="pii-modified-indicator" style="font-size: 11px; color: var(--gov-text-muted); margin-top: 4px;">
+                    {% if field.is_changed %}PII masked — underlying value modified (verify on Target CRM Object before approval){% else %}PII masked — unchanged{% endif %}
+                  </div>
                 {% elif field.proposed_value is None %}
                   <span class="gov-empty-val">— (None)</span>
                 {% else %}
