@@ -10,6 +10,7 @@ Enforces:
 - Zero raw token leakage in response payload.
 """
 
+import json
 import logging
 from decimal import Decimal
 from typing import Any, Dict, List, Optional
@@ -18,6 +19,7 @@ from django.conf import settings
 from django.contrib import admin
 from django.contrib.contenttypes.models import ContentType
 from django.db.models import Q
+from django.shortcuts import redirect, render
 from django.urls import reverse
 from django.utils import timezone
 from django.utils.decorators import method_decorator
@@ -1275,4 +1277,316 @@ def workspace_detail_view(request, record_type, record_id):
     and GET /api/v1/workspace/<str:record_type>/<str:record_id>.
     """
     return handle_workspace_detail(request, record_type, record_id)
+
+
+# ==============================================================================
+# WP4: Workspace Read-Only HTML Views & Landing Dispatch
+# ==============================================================================
+
+def handle_workspace_landing(request: Any):
+    """
+    Landing dispatcher for /workspace.
+    Redirects to /workspace/sales or /workspace/operator based on resolved persona kind.
+    """
+    actor, auth_err = authenticate_workspace_actor(request)
+    if auth_err:
+        return redirect("/admin/login/?next=/workspace")
+
+    actor_ctx = ActorContext.from_user(actor, request=request)
+    sync_actor_attributes(actor, actor_ctx)
+
+    if (actor_ctx.is_operator or actor_ctx.is_superoperator) and not (
+        actor_ctx.is_manager or actor_ctx.is_chief or actor_ctx.is_superuser
+    ):
+        return redirect("/workspace/operator")
+    return redirect("/workspace/sales")
+
+
+@method_decorator(require_GET, name="dispatch")
+@method_decorator(require_workspace_bff, name="dispatch")
+class WorkspaceLandingView(View):
+    """Class-based view for GET /workspace landing."""
+
+    def get(self, request, *args, **kwargs):
+        return handle_workspace_landing(request)
+
+
+@require_GET
+@require_workspace_bff
+def workspace_landing_view(request):
+    """Function-based view for GET /workspace landing."""
+    return handle_workspace_landing(request)
+
+
+def handle_workspace_sales_html(request: Any):
+    """
+    HTML View Handler for Sales My Work: GET /workspace/sales.
+    Reuses handle_workspace_deals for scoping, filtering, and data projection.
+    """
+    actor, auth_err = authenticate_workspace_actor(request)
+    if auth_err:
+        return render(
+            request,
+            "agent_runtime/workspace/components/forbidden.html",
+            {"forbidden_message": "Yêu cầu đăng nhập hoặc phiên làm việc không hợp lệ."},
+            status=401,
+        )
+
+    actor_ctx = ActorContext.from_user(actor, request=request)
+    sync_actor_attributes(actor, actor_ctx)
+
+    resp = handle_workspace_deals(request)
+    if resp.status_code == 403:
+        return render(
+            request,
+            "agent_runtime/workspace/components/forbidden.html",
+            {
+                "actor_username": actor.username if hasattr(actor, "username") else str(actor),
+                "actor_role": getattr(actor_ctx, "role", "User"),
+                "forbidden_message": "Bạn không có quyền truy cập dữ liệu bán hàng trong phạm vi này.",
+            },
+            status=403,
+        )
+    elif resp.status_code != 200:
+        return render(
+            request,
+            "agent_runtime/workspace/components/ambiguous_error.html",
+            {
+                "actor_username": actor.username if hasattr(actor, "username") else str(actor),
+                "actor_role": getattr(actor_ctx, "role", "User"),
+            },
+            status=resp.status_code,
+        )
+
+    try:
+        content_data = json.loads(resp.content.decode("utf-8"))
+        payload = content_data.get("data", {})
+    except Exception:
+        payload = {}
+
+    stages_qs = Stage.objects.all().order_by("index_number")
+    if actor_ctx.department_id:
+        dept_stages = stages_qs.filter(department=actor_ctx.department_id)
+        if dept_stages.exists():
+            stages_qs = dept_stages
+
+    context = {
+        "active_nav": "sales",
+        "actor_username": actor.username if hasattr(actor, "username") else str(actor),
+        "actor_role": (
+            "Superuser" if actor_ctx.is_superuser
+            else "Superoperator" if actor_ctx.is_superoperator
+            else "Chief" if actor_ctx.is_chief
+            else "Manager" if actor_ctx.is_manager
+            else "Operator" if actor_ctx.is_operator
+            else "User"
+        ),
+        "actor_dept_name": f"Dept #{actor_ctx.department_id}" if actor_ctx.department_id else "Global",
+        "scope_label": (
+            f"Phòng ban #{actor_ctx.department_id}" if actor_ctx.department_id
+            else "Tất cả phòng ban (Global)"
+        ),
+        "total_deals": payload.get("total_deals", 0),
+        "total_leads": payload.get("total_leads", 0),
+        "funnel": payload.get("funnel", []),
+        "deals": payload.get("items", []),
+        "ai_features": AI_FEATURE_STATES,
+        "stages_list": stages_qs,
+        "query_q": request.GET.get("q", "").strip(),
+        "current_stage": request.GET.get("stage", ""),
+        "urgent_only": request.GET.get("urgent") in ("true", "1", "True", True),
+        "current_page": payload.get("pagination", {}).get("page", 1),
+    }
+    return render(request, "agent_runtime/workspace/sales.html", context)
+
+
+@method_decorator(require_GET, name="dispatch")
+@method_decorator(require_workspace_bff, name="dispatch")
+class WorkspaceSalesHtmlView(View):
+    """Class-based view for GET /workspace/sales."""
+
+    def get(self, request, *args, **kwargs):
+        return handle_workspace_sales_html(request)
+
+
+@require_GET
+@require_workspace_bff
+def workspace_sales_html_view(request):
+    """Function-based view for GET /workspace/sales."""
+    return handle_workspace_sales_html(request)
+
+
+def handle_workspace_operator_html(request: Any):
+    """
+    HTML View Handler for Operator Inbox: GET /workspace/operator.
+    Reuses handle_workspace_requests for department scoping and request projection.
+    """
+    actor, auth_err = authenticate_workspace_actor(request)
+    if auth_err:
+        return render(
+            request,
+            "agent_runtime/workspace/components/forbidden.html",
+            {"forbidden_message": "Yêu cầu đăng nhập hoặc phiên làm việc không hợp lệ."},
+            status=401,
+        )
+
+    actor_ctx = ActorContext.from_user(actor, request=request)
+    sync_actor_attributes(actor, actor_ctx)
+
+    resp = handle_workspace_requests(request)
+    if resp.status_code == 403:
+        return render(
+            request,
+            "agent_runtime/workspace/components/forbidden.html",
+            {
+                "actor_username": actor.username if hasattr(actor, "username") else str(actor),
+                "actor_role": getattr(actor_ctx, "role", "User"),
+                "forbidden_message": "Bạn không có quyền truy cập hộp thư Operator.",
+            },
+            status=403,
+        )
+    elif resp.status_code != 200:
+        return render(
+            request,
+            "agent_runtime/workspace/components/ambiguous_error.html",
+            {
+                "actor_username": actor.username if hasattr(actor, "username") else str(actor),
+                "actor_role": getattr(actor_ctx, "role", "User"),
+            },
+            status=resp.status_code,
+        )
+
+    try:
+        content_data = json.loads(resp.content.decode("utf-8"))
+        payload = content_data.get("data", {})
+    except Exception:
+        payload = {}
+
+    context = {
+        "active_nav": "operator",
+        "actor_username": actor.username if hasattr(actor, "username") else str(actor),
+        "actor_role": (
+            "Superuser" if actor_ctx.is_superuser
+            else "Superoperator" if actor_ctx.is_superoperator
+            else "Chief" if actor_ctx.is_chief
+            else "Manager" if actor_ctx.is_manager
+            else "Operator" if actor_ctx.is_operator
+            else "User"
+        ),
+        "actor_dept_name": f"Dept #{actor_ctx.department_id}" if actor_ctx.department_id else "Global",
+        "scope_label": (
+            f"Phòng ban #{actor_ctx.department_id}" if actor_ctx.department_id
+            else "Tất cả phòng ban (Global)"
+        ),
+        "total_pending": payload.get("total_pending", 0),
+        "total_requests": payload.get("total_requests", 0),
+        "requests": payload.get("items", []),
+        "filter_mode": request.GET.get("filter", "pending"),
+        "query_q": request.GET.get("q", "").strip(),
+        "current_page": payload.get("pagination", {}).get("page", 1),
+    }
+    return render(request, "agent_runtime/workspace/operator.html", context)
+
+
+@method_decorator(require_GET, name="dispatch")
+@method_decorator(require_workspace_bff, name="dispatch")
+class WorkspaceOperatorHtmlView(View):
+    """Class-based view for GET /workspace/operator."""
+
+    def get(self, request, *args, **kwargs):
+        return handle_workspace_operator_html(request)
+
+
+@require_GET
+@require_workspace_bff
+def workspace_operator_html_view(request):
+    """Function-based view for GET /workspace/operator."""
+    return handle_workspace_operator_html(request)
+
+
+def handle_workspace_detail_html(request: Any, record_type: str, record_id: str):
+    """
+    HTML View Handler for Workspace Detail: GET /workspace/detail/<record_type>/<record_id>.
+    Reuses handle_workspace_detail for permissions, handoff lock, shadow eval, and audit context.
+    """
+    actor, auth_err = authenticate_workspace_actor(request)
+    if auth_err:
+        return render(
+            request,
+            "agent_runtime/workspace/components/forbidden.html",
+            {"forbidden_message": "Yêu cầu đăng nhập hoặc phiên làm việc không hợp lệ."},
+            status=401,
+        )
+
+    actor_ctx = ActorContext.from_user(actor, request=request)
+    sync_actor_attributes(actor, actor_ctx)
+
+    resp = handle_workspace_detail(request, record_type, record_id)
+    if resp.status_code == 403:
+        return render(
+            request,
+            "agent_runtime/workspace/components/forbidden.html",
+            {
+                "actor_username": actor.username if hasattr(actor, "username") else str(actor),
+                "actor_role": getattr(actor_ctx, "role", "User"),
+                "forbidden_message": "Bản ghi không tồn tại hoặc bạn không có quyền truy cập.",
+            },
+            status=403,
+        )
+    elif resp.status_code != 200:
+        return render(
+            request,
+            "agent_runtime/workspace/components/ambiguous_error.html",
+            {
+                "actor_username": actor.username if hasattr(actor, "username") else str(actor),
+                "actor_role": getattr(actor_ctx, "role", "User"),
+            },
+            status=resp.status_code,
+        )
+
+    try:
+        content_data = json.loads(resp.content.decode("utf-8"))
+        payload = content_data.get("data", {})
+    except Exception:
+        payload = {}
+
+    context = {
+        "active_nav": "detail",
+        "actor_username": actor.username if hasattr(actor, "username") else str(actor),
+        "actor_role": (
+            "Superuser" if actor_ctx.is_superuser
+            else "Superoperator" if actor_ctx.is_superoperator
+            else "Chief" if actor_ctx.is_chief
+            else "Manager" if actor_ctx.is_manager
+            else "Operator" if actor_ctx.is_operator
+            else "User"
+        ),
+        "actor_dept_name": f"Dept #{actor_ctx.department_id}" if actor_ctx.department_id else "Global",
+        "record_type": payload.get("record_type", record_type),
+        "record_id": payload.get("record_id", record_id),
+        "data": payload.get("data", {}),
+        "target_revision": payload.get("target_revision", ""),
+        "handoff_lock": payload.get("handoff_lock", {}),
+        "shadow_evaluation": payload.get("shadow_evaluation", {}),
+        "audit_context": payload.get("audit_context", {}),
+        "admin_url": payload.get("admin_url", ""),
+    }
+    return render(request, "agent_runtime/workspace/detail.html", context)
+
+
+@method_decorator(require_GET, name="dispatch")
+@method_decorator(require_workspace_bff, name="dispatch")
+class WorkspaceDetailHtmlView(View):
+    """Class-based view for GET /workspace/detail/<record_type>/<record_id>."""
+
+    def get(self, request, record_type, record_id, *args, **kwargs):
+        return handle_workspace_detail_html(request, record_type, record_id)
+
+
+@require_GET
+@require_workspace_bff
+def workspace_detail_html_view(request, record_type, record_id):
+    """Function-based view for GET /workspace/detail/<record_type>/<record_id>."""
+    return handle_workspace_detail_html(request, record_type, record_id)
+
 

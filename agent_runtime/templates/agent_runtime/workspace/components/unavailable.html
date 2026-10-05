@@ -1,0 +1,7 @@
+{# agent_runtime/templates/agent_runtime/workspace/components/unavailable.html #}
+<span class="gov-badge gov-badge-unavailable" title="Tính năng AI đang trong kế hoạch phát hành Phase {{ feature.target_phase|default:'08' }}">
+  <span class="gov-badge-dot" aria-hidden="true"></span>
+  <span class="gov-badge-label">
+    {{ feature.description|default:feature_name|default:"Tính năng" }} (Chưa phát hành — Phase {{ feature.target_phase|default:"08" }})
+  </span>
+</span>

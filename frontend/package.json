@@ -1,0 +1,25 @@
+{
+  "name": "axiom-crm-frontend",
+  "version": "0.6.0",
+  "private": true,
+  "type": "module",
+  "description": "Axiom CRM Read-Only Workspace SPA (Next.js App Router — Phase 06 WP4)",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "test:contract": "node --test contract-tests/bff_contracts.test.ts",
+    "test": "node --test contract-tests/bff_contracts.test.ts"
+  },
+  "dependencies": {
+    "next": "^14.2.15",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^20.14.0",
+    "@types/react": "^18.3.3",
+    "@types/react-dom": "^18.3.0",
+    "typescript": "^5.4.5"
+  }
+}

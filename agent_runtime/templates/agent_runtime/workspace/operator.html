@@ -1,0 +1,211 @@
+{% extends "agent_runtime/workspace/base.html" %}
+{% load i18n static %}
+
+{% block title %}Operator Inbox — Axiom CRM Workspace{% endblock %}
+
+{% block breadcrumbs %}
+  <span class="gov-breadcrumbs-sep">/</span>
+  <span aria-current="page" style="font-weight: 600; color: var(--gov-text);">Operator Inbox</span>
+{% endblock %}
+
+{% block content %}
+<div class="gov-operator-workbench">
+  <!-- Page Header & Scoped Indicator -->
+  <div class="gov-card" style="margin-bottom: 16px;">
+    <div class="gov-card-header" style="border-bottom: none; margin-bottom: 0; padding-bottom: 0;">
+      <div>
+        <h1 class="gov-card-title" style="font-size: 22px; display: flex; align-items: center; gap: 10px;">
+          <span>Operator Inbox</span>
+          <span class="gov-badge gov-badge-info" style="font-size: 11px;">
+            Scope: {{ scope_label|default:"Department Scope" }}
+          </span>
+        </h1>
+        <p style="margin: 4px 0 0; color: var(--gov-text-muted); font-size: 13px;">
+          Hàng đợi tiếp nhận yêu cầu khách hàng (Requests Queue). Chế độ chỉ đọc nghiêm ngặt — không có thao tác tự động gộp hoặc chuyển đổi ngầm.
+        </p>
+      </div>
+
+      <!-- Quick Metrics Counters -->
+      <div style="display: flex; gap: 16px; align-items: center;">
+        <div style="text-align: right;">
+          <div style="font-size: 11px; text-transform: uppercase; color: var(--gov-text-muted); font-weight: 600;">Yêu cầu Đang chờ (Pending)</div>
+          <div style="font-size: 20px; font-weight: 700; color: var(--gov-text);">{{ total_pending|default:"0" }}</div>
+        </div>
+        <div style="height: 32px; width: 1px; background: var(--gov-border);"></div>
+        <div style="text-align: right;">
+          <div style="font-size: 11px; text-transform: uppercase; color: var(--gov-text-muted); font-weight: 600;">Tổng số trong phòng ban</div>
+          <div style="font-size: 20px; font-weight: 700; color: var(--gov-text);">{{ total_requests|default:"0" }}</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- AI Features Roadmap Notice (Unavailable in Phase 06) -->
+  <div class="gov-card" style="padding: 14px 18px; margin-bottom: 16px; background: var(--gov-surface-muted);">
+    <div style="font-size: 12px; font-weight: 700; text-transform: uppercase; color: var(--gov-text-muted); margin-bottom: 8px;">
+      Trạng thái tính năng AI Operator (Phase 06 Read-Only Boundary)
+    </div>
+    <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+      <span class="gov-badge gov-badge-unavailable" title="Dự kiến phát hành Phase 08">
+        <span class="gov-badge-dot" aria-hidden="true"></span>
+        <span>Request AI Dedup &amp; Conversion (Chưa phát hành — Phase 08)</span>
+      </span>
+      <span class="gov-badge gov-badge-unavailable" title="Dự kiến phát hành Phase 09">
+        <span class="gov-badge-dot" aria-hidden="true"></span>
+        <span>Smart Reply Draft &amp; Omnichannel Handoff (Chưa phát hành — Phase 09)</span>
+      </span>
+      <span class="gov-badge gov-badge-unavailable" title="Dự kiến phát hành Phase 10">
+        <span class="gov-badge-dot" aria-hidden="true"></span>
+        <span>AI Auto-Triage &amp; Routing (Chưa phát hành — Phase 10)</span>
+      </span>
+    </div>
+  </div>
+
+  <!-- Filters & Search Toolbar -->
+  <div class="gov-card">
+    <form method="get" action="/workspace/operator" class="gov-filter-group" style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center;">
+      <!-- Filter preset: Pending vs All -->
+      <div style="display: flex; border: 1px solid var(--gov-border-strong); border-radius: 4px; overflow: hidden;">
+        <a href="?filter=pending{% if query_q %}&q={{ query_q }}{% endif %}" class="gov-touch-target" style="padding: 8px 16px; font-size: 13px; font-weight: 600; text-decoration: none; background: {% if filter_mode != 'all' %}var(--gov-primary){% else %}var(--gov-surface){% endif %}; color: {% if filter_mode != 'all' %}#FFFFFF{% else %}var(--gov-text){% endif %};">
+          Chờ xử lý (Pending)
+        </a>
+        <a href="?filter=all{% if query_q %}&q={{ query_q }}{% endif %}" class="gov-touch-target" style="padding: 8px 16px; font-size: 13px; font-weight: 600; text-decoration: none; background: {% if filter_mode == 'all' %}var(--gov-primary){% else %}var(--gov-surface){% endif %}; color: {% if filter_mode == 'all' %}#FFFFFF{% else %}var(--gov-text){% endif %};">
+          Tất cả (All)
+        </a>
+      </div>
+
+      <!-- Search input -->
+      <div style="flex: 1 1 240px; min-width: 200px;">
+        <label for="operator-search-input" class="sr-only">Tìm kiếm Request theo ID, Ticket hoặc Tiêu đề</label>
+        <input
+          id="operator-search-input"
+          type="search"
+          name="q"
+          value="{{ query_q|default:'' }}"
+          placeholder="Tìm ID (ID123), ticket (ticket:TCK-1) hoặc tiêu đề..."
+          class="gov-touch-target"
+          style="width: 100%; padding: 8px 12px; border: 1px solid var(--gov-border-strong); border-radius: 4px; font-size: 13px;"
+        >
+      </div>
+
+      <input type="hidden" name="filter" value="{{ filter_mode|default:'pending' }}">
+
+      <!-- Action Buttons -->
+      <div style="display: flex; gap: 8px;">
+        <button type="submit" class="gov-btn gov-btn-primary">Lọc</button>
+        {% if query_q or filter_mode == 'all' %}
+          <a href="/workspace/operator" class="gov-btn gov-btn-secondary">Mặc định</a>
+        {% endif %}
+      </div>
+    </form>
+  </div>
+
+  <!-- Requests Queue Table -->
+  <div class="gov-card">
+    <div class="gov-card-header">
+      <h2 class="gov-card-title" style="font-size: 16px;">
+        Hàng Đợi Yêu Cầu (Incoming Requests Queue)
+      </h2>
+      <span style="font-size: 12px; color: var(--gov-text-muted);">
+        Hiển thị trang {{ current_page|default:1 }} &bull; Tối đa 20 bản ghi/trang
+      </span>
+    </div>
+
+    {% if requests %}
+      <!-- Desktop Table -->
+      <div class="gov-table-container">
+        <table class="gov-table">
+          <caption>Danh sách yêu cầu khách hàng trong phạm vi</caption>
+          <thead>
+            <tr>
+              <th scope="col">Ticket / ID</th>
+              <th scope="col">Tiêu đề Yêu Cầu (Request Title)</th>
+              <th scope="col">Nguồn / Loại (Source / Type)</th>
+              <th scope="col">Trạng thái (Status)</th>
+              <th scope="col" class="gov-col-optional">Khách hàng / Công ty</th>
+              <th scope="col" class="gov-col-optional">Thời gian tạo</th>
+              <th scope="col" style="text-align: center;">Thao tác</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for req in requests %}
+              <tr>
+                <td>
+                  <a href="/workspace/detail/request/{{ req.id }}" style="font-weight: 700; color: var(--gov-focus); text-decoration: none;">
+                    {{ req.ticket|default:req.id }}
+                  </a>
+                </td>
+                <td style="font-weight: 600;">
+                  <a href="/workspace/detail/request/{{ req.id }}" style="color: var(--gov-text); text-decoration: none;">
+                    {% firstof req.request_for req.name "Yêu cầu không tiêu đề" %}
+                  </a>
+                  {% if req.verification_required %}
+                    <br>
+                    <span class="gov-badge gov-badge-unavailable" style="font-size: 10px; margin-top: 4px;">
+                      ⚠️ Cần xác minh thủ công (Verification Required)
+                    </span>
+                  {% endif %}
+                </td>
+                <td>
+                  <span style="font-weight: 500;">{{ req.source_name|default:"Trực tiếp" }}</span>
+                  {% if req.request_type_name %}
+                    <br><small style="color: var(--gov-text-muted);">Loại: {{ req.request_type_name }}</small>
+                  {% endif %}
+                </td>
+                <td>
+                  {% if req.pending %}
+                    <span class="gov-badge gov-badge-info">Đang chờ xử lý</span>
+                  {% else %}
+                    <span class="gov-badge gov-badge-unlocked">Đã xử lý</span>
+                  {% endif %}
+                </td>
+                <td class="gov-col-optional" style="color: var(--gov-text-muted);">
+                  {% if req.company_name %}
+                    <strong>{{ req.company_name }}</strong><br>
+                  {% endif %}
+                  {{ req.contact_name|default:"—" }}
+                </td>
+                <td class="gov-col-optional" style="color: var(--gov-text-muted); font-size: 12px;">
+                  {{ req.created_at|default:req.creation_date|default:"—" }}
+                </td>
+                <td style="text-align: center; white-space: nowrap;">
+                  <a href="/workspace/detail/request/{{ req.id }}" class="gov-btn gov-btn-secondary gov-btn-sm" style="margin-right: 4px;">
+                    Chi tiết
+                  </a>
+                  {% if req.admin_url %}
+                    <a href="{{ req.admin_url }}" class="gov-btn gov-btn-outline gov-btn-sm" target="_blank" rel="noopener noreferrer" title="Mở trong Django Admin">
+                      Admin &nearr;
+                    </a>
+                  {% endif %}
+                </td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Pagination bar -->
+      {% if paginator and paginator.num_pages > 1 %}
+        <nav class="gov-pagination" aria-label="Phân trang" style="display: flex; justify-content: center; gap: 8px; margin-top: 16px;">
+          {% if page_obj.has_previous %}
+            <a href="?page={{ page_obj.previous_page_number }}{% if query_q %}&q={{ query_q }}{% endif %}&filter={{ filter_mode|default:'pending' }}" class="gov-btn gov-btn-secondary">
+              &larr; Trang trước
+            </a>
+          {% endif %}
+          <span style="display: inline-flex; align-items: center; padding: 0 12px; font-size: 13px; font-weight: 600;">
+            Trang {{ page_obj.number }} / {{ paginator.num_pages }}
+          </span>
+          {% if page_obj.has_next %}
+            <a href="?page={{ page_obj.next_page_number }}{% if query_q %}&q={{ query_q }}{% endif %}&filter={{ filter_mode|default:'pending' }}" class="gov-btn gov-btn-secondary">
+              Trang sau &rarr;
+            </a>
+          {% endif %}
+        </nav>
+      {% endif %}
+
+    {% else %}
+      {% include "agent_runtime/workspace/components/empty.html" with empty_title="Hộp thư đến đang trống" empty_message="Hiện không có yêu cầu nào đang chờ xử lý trong phạm vi phòng ban hiện tại." reset_url="/workspace/operator" %}
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

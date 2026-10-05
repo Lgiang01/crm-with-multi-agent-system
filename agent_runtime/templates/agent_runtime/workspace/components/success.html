@@ -1,0 +1,12 @@
+{# agent_runtime/templates/agent_runtime/workspace/components/success.html #}
+<div class="gov-state-box gov-state-success" role="status" aria-label="Dữ liệu sẵn sàng">
+  <div class="gov-state-icon" aria-hidden="true">
+    <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+      <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+    </svg>
+  </div>
+  <h3 class="gov-state-title">Dữ liệu sẵn sàng (Scope: {{ scope_display|default:scope_label|default:"Đã phân quyền" }})</h3>
+  <p class="gov-state-desc">
+    Dữ liệu được trích xuất an toàn từ CRM Control Plane. Thời điểm cập nhật: <strong>{{ generated_at|default:"Vừa xong" }}</strong>.
+  </p>
+</div>

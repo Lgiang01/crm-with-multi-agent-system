@@ -1,0 +1,21 @@
+{# agent_runtime/templates/agent_runtime/workspace/components/empty.html #}
+<div class="gov-state-box gov-state-empty" role="region" aria-label="Không có dữ liệu">
+  <div class="gov-state-icon" aria-hidden="true">
+    <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+      <path d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/>
+    </svg>
+  </div>
+  <h3 class="gov-state-title">
+    {% if empty_title %}{{ empty_title }}{% else %}Không có bản ghi nào trong phạm vi hiện hành{% endif %}
+  </h3>
+  <p class="gov-state-desc">
+    {% if empty_message %}
+      {{ empty_message }}
+    {% else %}
+      Phạm vi được phân quyền hiện tại không có dữ liệu nào khớp với bộ lọc. Hãy thử làm mới hoặc xóa bộ lọc tìm kiếm.
+    {% endif %}
+  </p>
+  {% if reset_url %}
+    <a href="{{ reset_url }}" class="gov-btn gov-btn-secondary">Xóa bộ lọc</a>
+  {% endif %}
+</div>

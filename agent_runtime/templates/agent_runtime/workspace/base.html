@@ -1,0 +1,665 @@
+{% load i18n static %}
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <title>{% block title %}{{ title|default:"Axiom CRM — Workspace" }}{% endblock %}</title>
+
+  <style>
+    /* Warm Monochrome + Pastel Accents Design Tokens (Phase 06 WP4) */
+    :root {
+      --gov-bg: #FAF9F6;
+      --gov-surface: #FFFFFF;
+      --gov-surface-muted: #F5F5F4;
+      --gov-border: #E5E4E0;
+      --gov-border-strong: #D6D3D1;
+      --gov-text: #1C1917;
+      --gov-text-muted: #57534E;
+      --gov-focus: #0284C7;
+      --gov-spruce: #0B363B;
+      --gov-primary: #0F172A;
+      --gov-primary-hover: #1E293B;
+
+      /* Pastel Accents */
+      --gov-pastel-green-bg: #DCFCE7;
+      --gov-pastel-green-text: #166534;
+      --gov-pastel-green-border: #BBF7D0;
+
+      --gov-pastel-amber-bg: #FEF3C7;
+      --gov-pastel-amber-text: #92400E;
+      --gov-pastel-amber-border: #FDE68A;
+
+      --gov-pastel-red-bg: #FEE2E2;
+      --gov-pastel-red-text: #991B1B;
+      --gov-pastel-red-border: #FECACA;
+
+      --gov-pastel-blue-bg: #E0F2FE;
+      --gov-pastel-blue-text: #075985;
+      --gov-pastel-blue-border: #BAE6FD;
+
+      --gov-pastel-purple-bg: #F3E8FF;
+      --gov-pastel-purple-text: #6B21A8;
+      --gov-pastel-purple-border: #E9D5FF;
+
+      --gov-pastel-slate-bg: #F1F5F9;
+      --gov-pastel-slate-text: #334155;
+      --gov-pastel-slate-border: #CBD5E1;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      min-height: 100vh;
+      background-color: var(--gov-bg);
+      color: var(--gov-text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-size: 14px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    /* Accessibility Skip Link */
+    .gov-skip-link {
+      position: absolute;
+      top: -100px;
+      left: 16px;
+      z-index: 9999;
+      padding: 12px 16px;
+      background: var(--gov-spruce);
+      color: #FFFFFF;
+      text-decoration: none;
+      font-weight: 600;
+      border-radius: 4px;
+      transition: top 0.2s ease;
+      min-height: 44px;
+      min-width: 44px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .gov-skip-link:focus {
+      top: 16px;
+      outline: 3px solid var(--gov-focus);
+      outline-offset: 2px;
+    }
+
+    /* Screen reader only utility */
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    /* Enforce 44x44px touch targets across interactive elements */
+    .gov-btn,
+    .gov-nav-link,
+    .gov-touch-target,
+    .gov-pagination a,
+    .gov-pagination button,
+    .gov-filter-group input,
+    .gov-filter-group select,
+    .gov-filter-group button {
+      min-height: 44px;
+      min-width: 44px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-sizing: border-box;
+    }
+
+    /* Focus visible indicator */
+    a:focus-visible,
+    button:focus-visible,
+    input:focus-visible,
+    select:focus-visible,
+    textarea:focus-visible {
+      outline: 2px solid var(--gov-focus);
+      outline-offset: 2px;
+    }
+
+    /* App Shell Container */
+    .gov-shell {
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      width: 100%;
+      max-width: 100%;
+      overflow-x: hidden;
+    }
+
+    /* Header & Navigation */
+    .gov-header {
+      background: var(--gov-surface);
+      border-bottom: 1px solid var(--gov-border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      width: 100%;
+    }
+
+    .gov-header-inner {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 0 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: 56px;
+    }
+
+    .gov-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--gov-text);
+      font-weight: 700;
+      font-size: 16px;
+      min-height: 44px;
+    }
+
+    .gov-brand-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      background: var(--gov-pastel-blue-bg);
+      color: var(--gov-pastel-blue-text);
+      border: 1px solid var(--gov-pastel-blue-border);
+    }
+
+    .gov-nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .gov-nav-link {
+      padding: 8px 14px;
+      text-decoration: none;
+      color: var(--gov-text-muted);
+      border-radius: 4px;
+      font-weight: 500;
+      transition: all 0.15s ease;
+    }
+    .gov-nav-link:hover {
+      color: var(--gov-text);
+      background: var(--gov-surface-muted);
+    }
+    .gov-nav-link.active {
+      color: var(--gov-spruce);
+      background: var(--gov-pastel-blue-bg);
+      font-weight: 600;
+    }
+
+    .gov-user-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--gov-text-muted);
+    }
+
+    .gov-role-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 10px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 11px;
+      background: var(--gov-surface-muted);
+      border: 1px solid var(--gov-border);
+      color: var(--gov-text);
+    }
+
+    /* Breadcrumbs */
+    .gov-breadcrumbs-bar {
+      background: var(--gov-surface);
+      border-bottom: 1px solid var(--gov-border);
+      width: 100%;
+    }
+    .gov-breadcrumbs-inner {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--gov-text-muted);
+      overflow-x: auto;
+      white-space: nowrap;
+    }
+    .gov-breadcrumbs-inner a {
+      color: var(--gov-text-muted);
+      text-decoration: none;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+    }
+    .gov-breadcrumbs-inner a:hover {
+      color: var(--gov-text);
+      text-decoration: underline;
+    }
+    .gov-breadcrumbs-sep {
+      color: var(--gov-border-strong);
+      user-select: none;
+    }
+
+    /* Main Content Area */
+    .gov-main {
+      flex: 1 0 auto;
+      max-width: 1440px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 24px 16px 48px;
+      overflow-x: hidden;
+    }
+
+    /* Common Card & Panel styles */
+    .gov-card {
+      background: var(--gov-surface);
+      border: 1px solid var(--gov-border);
+      border-radius: 6px;
+      padding: 20px;
+      margin-bottom: 20px;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+    }
+
+    .gov-card-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--gov-border);
+      padding-bottom: 12px;
+    }
+
+    .gov-card-title {
+      font-size: 18px;
+      font-weight: 700;
+      margin: 0;
+      color: var(--gov-text);
+    }
+
+    /* Button Tokens */
+    .gov-btn {
+      padding: 8px 16px;
+      border-radius: 4px;
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background 0.15s ease;
+    }
+    .gov-btn-primary {
+      background: var(--gov-primary);
+      color: #FFFFFF;
+    }
+    .gov-btn-primary:hover {
+      background: var(--gov-primary-hover);
+    }
+    .gov-btn-secondary {
+      background: var(--gov-surface-muted);
+      color: var(--gov-text);
+      border-color: var(--gov-border-strong);
+    }
+    .gov-btn-secondary:hover {
+      background: #E7E5E4;
+    }
+    .gov-btn-outline {
+      background: transparent;
+      color: var(--gov-text);
+      border-color: var(--gov-border);
+    }
+    .gov-btn-outline:hover {
+      background: var(--gov-surface-muted);
+    }
+    .gov-btn-sm {
+      min-height: 44px;
+      padding: 4px 12px;
+      font-size: 12px;
+    }
+
+    /* Badges */
+    .gov-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 8px;
+      border-radius: 4px;
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1;
+      white-space: nowrap;
+    }
+    .gov-badge-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+    .gov-badge-unavailable {
+      background: var(--gov-pastel-amber-bg);
+      color: var(--gov-pastel-amber-text);
+      border: 1px solid var(--gov-pastel-amber-border);
+    }
+    .gov-badge-locked {
+      background: var(--gov-pastel-red-bg);
+      color: var(--gov-pastel-red-text);
+      border: 1px solid var(--gov-pastel-red-border);
+    }
+    .gov-badge-unlocked {
+      background: var(--gov-pastel-green-bg);
+      color: var(--gov-pastel-green-text);
+      border: 1px solid var(--gov-pastel-green-border);
+    }
+    .gov-badge-info {
+      background: var(--gov-pastel-blue-bg);
+      color: var(--gov-pastel-blue-text);
+      border: 1px solid var(--gov-pastel-blue-border);
+    }
+
+    /* 8 UI States Containers */
+    .gov-state-box {
+      padding: 24px;
+      border-radius: 6px;
+      border: 1px solid var(--gov-border);
+      text-align: center;
+      margin: 16px 0;
+      background: var(--gov-surface);
+    }
+    .gov-state-icon {
+      margin-bottom: 12px;
+      color: var(--gov-text-muted);
+    }
+    .gov-state-title {
+      font-size: 16px;
+      font-weight: 700;
+      margin: 0 0 8px;
+      color: var(--gov-text);
+    }
+    .gov-state-desc {
+      font-size: 13px;
+      color: var(--gov-text-muted);
+      max-width: 540px;
+      margin: 0 auto 16px;
+      line-height: 1.5;
+    }
+    .gov-state-actions {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .gov-state-empty {
+      background: var(--gov-surface);
+      border-color: var(--gov-border);
+    }
+    .gov-state-forbidden {
+      background: var(--gov-pastel-red-bg);
+      border-color: var(--gov-pastel-red-border);
+      color: var(--gov-pastel-red-text);
+    }
+    .gov-state-forbidden .gov-state-title,
+    .gov-state-forbidden .gov-state-icon {
+      color: var(--gov-pastel-red-text);
+    }
+    .gov-state-stale {
+      background: var(--gov-pastel-slate-bg);
+      border-color: var(--gov-pastel-slate-border);
+    }
+    .gov-state-degraded {
+      background: var(--gov-pastel-amber-bg);
+      border-color: var(--gov-pastel-amber-border);
+    }
+    .gov-state-degraded .gov-state-title {
+      color: var(--gov-pastel-amber-text);
+    }
+    .gov-state-success {
+      background: var(--gov-pastel-green-bg);
+      border-color: var(--gov-pastel-green-border);
+    }
+    .gov-state-success .gov-state-title {
+      color: var(--gov-pastel-green-text);
+    }
+    .gov-state-error {
+      background: var(--gov-pastel-red-bg);
+      border-color: var(--gov-pastel-red-border);
+    }
+    .gov-state-error .gov-state-title {
+      color: var(--gov-pastel-red-text);
+    }
+
+    /* Skeleton Loading with Shimmer */
+    .gov-skeleton-container {
+      padding: 16px;
+      background: var(--gov-surface);
+      border: 1px solid var(--gov-border);
+      border-radius: 6px;
+    }
+    .gov-skeleton-line {
+      height: 16px;
+      background: linear-gradient(90deg, #E5E4E0 25%, #F5F5F4 50%, #E5E4E0 75%);
+      background-size: 200% 100%;
+      animation: govShimmer 1.5s infinite;
+      border-radius: 4px;
+      margin-bottom: 12px;
+    }
+    @keyframes govShimmer {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+    .gov-skeleton-title {
+      width: 40%;
+      height: 24px;
+      margin-bottom: 20px;
+    }
+    .gov-skeleton-w-75 { width: 75%; }
+    .gov-skeleton-w-50 { width: 50%; }
+    .gov-skeleton-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+    .gov-skeleton-card {
+      padding: 16px;
+      border: 1px solid var(--gov-border);
+      border-radius: 4px;
+    }
+    .gov-skeleton-table {
+      margin-top: 16px;
+    }
+    .gov-skeleton-row {
+      height: 36px;
+      margin-bottom: 8px;
+    }
+
+    /* Table Styles */
+    .gov-table-container {
+      width: 100%;
+      overflow-x: auto;
+      border: 1px solid var(--gov-border);
+      border-radius: 6px;
+      background: var(--gov-surface);
+      margin-bottom: 20px;
+    }
+    .gov-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 13px;
+    }
+    .gov-table th {
+      background: var(--gov-surface-muted);
+      color: var(--gov-text);
+      font-weight: 600;
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--gov-border-strong);
+      white-space: nowrap;
+    }
+    .gov-table td {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--gov-border);
+      color: var(--gov-text);
+      vertical-align: middle;
+    }
+    .gov-table tr:last-child td {
+      border-bottom: none;
+    }
+    .gov-table tr:hover td {
+      background-color: #FAFAF9;
+    }
+
+    /* Responsive Matrix: 3 Breakpoints */
+    /* 375px: Mobile stacked */
+    @media (max-width: 640px) {
+      .gov-header-inner {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 12px 16px;
+      }
+      .gov-nav {
+        width: 100%;
+        overflow-x: auto;
+        padding-bottom: 4px;
+      }
+      .gov-user-meta {
+        width: 100%;
+        justify-content: space-between;
+      }
+      .gov-card-header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .gov-main {
+        padding: 16px 12px 32px;
+      }
+      /* Hide secondary columns on mobile table, rely on detail drilldown */
+      .gov-col-optional {
+        display: none;
+      }
+    }
+
+    /* 768px: Tablet split */
+    @media (min-width: 641px) and (max-width: 1024px) {
+      .gov-split-layout {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+      }
+    }
+
+    /* 1440px+: Desktop dense workbench */
+    @media (min-width: 1025px) {
+      .gov-desktop-dense {
+        display: grid;
+        grid-template-columns: 2fr 1fr;
+        gap: 20px;
+      }
+    }
+
+    /* Footer */
+    .gov-footer {
+      background: var(--gov-surface);
+      border-top: 1px solid var(--gov-border);
+      padding: 16px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--gov-text-muted);
+      margin-top: auto;
+    }
+  </style>
+  {% block extrahead %}{% endblock %}
+</head>
+<body>
+  <!-- Accessibility Skip Link -->
+  <a href="#main-content" class="gov-skip-link">Chuyển đến nội dung chính (Skip to content)</a>
+
+  <!-- ARIA Live Regions for Accessibility -->
+  <div id="aria-status" role="status" aria-live="polite" class="sr-only"></div>
+  <div id="aria-alert" role="alert" aria-live="assertive" class="sr-only"></div>
+
+  <div class="gov-shell">
+    <!-- Top Navigation Header -->
+    <header class="gov-header" role="banner">
+      <div class="gov-header-inner">
+        <div style="display: flex; align-items: center; gap: 12px;">
+          <a href="/workspace" class="gov-brand" aria-label="Axiom CRM Workspace">
+            <span>Axiom CRM</span>
+            <span class="gov-brand-badge">Read-Only Workspace</span>
+          </a>
+        </div>
+
+        <nav class="gov-nav" role="navigation" aria-label="Điều hướng chính">
+          <a href="/workspace/sales" class="gov-nav-link {% if active_nav == 'sales' %}active{% endif %}">
+            Sales My Work
+          </a>
+          <a href="/workspace/operator" class="gov-nav-link {% if active_nav == 'operator' %}active{% endif %}">
+            Operator Inbox
+          </a>
+          {% if admin_site_url %}
+            <a href="{{ admin_site_url }}" class="gov-nav-link" target="_blank" rel="noopener noreferrer">
+              Django Admin
+            </a>
+          {% endif %}
+        </nav>
+
+        <div class="gov-user-meta">
+          <span class="gov-role-pill">
+            {{ actor_role|default:"User" }}
+            {% if actor_dept_name %} &bull; {{ actor_dept_name }}{% endif %}
+          </span>
+          <span style="font-weight: 600; color: var(--gov-text);">
+            {{ actor_username|default:"Authenticated" }}
+          </span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Breadcrumbs -->
+    <nav class="gov-breadcrumbs-bar" aria-label="Breadcrumb">
+      <div class="gov-breadcrumbs-inner">
+        <a href="/workspace">Workspace</a>
+        {% block breadcrumbs %}{% endblock %}
+      </div>
+    </nav>
+
+    <!-- Main Content landmark -->
+    <main id="main-content" class="gov-main" role="main" tabindex="-1">
+      {% block content %}{% endblock %}
+    </main>
+
+    <!-- Footer -->
+    <footer class="gov-footer" role="contentinfo">
+      <div>Axiom CRM Control Plane &bull; Phase 06 Workspace UI (Read-Only BFF) &bull; Zero Token in HTML Invariant Verified</div>
+    </footer>
+  </div>
+
+  {% block extra_scripts %}{% endblock %}
+</body>
+</html>

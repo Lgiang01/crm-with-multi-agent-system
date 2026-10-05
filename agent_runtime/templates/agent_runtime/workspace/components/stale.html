@@ -1,0 +1,15 @@
+{# agent_runtime/templates/agent_runtime/workspace/components/stale.html #}
+<div class="gov-state-box gov-state-stale" role="status" aria-label="Dữ liệu phiên bản cũ">
+  <div class="gov-state-icon" aria-hidden="true">
+    <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+      <path d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+    </svg>
+  </div>
+  <h3 class="gov-state-title">Phiên bản dữ liệu cũ (Stale Revision)</h3>
+  <p class="gov-state-desc">
+    Dữ liệu hiển thị có thể đã thay đổi hoặc phiên làm việc đã được cập nhật. Vui lòng tải lại trang để đồng bộ với phiên bản mới nhất.
+  </p>
+  <div class="gov-state-actions">
+    <button type="button" class="gov-btn gov-btn-secondary" onclick="window.location.reload();">Tải lại dữ liệu</button>
+  </div>
+</div>
