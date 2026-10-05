@@ -166,27 +166,25 @@ class TestPhase05DashboardStateBaseline(TestCase):
         self.assertIn('task_workload', modules)
         workload = modules['task_workload']
 
-        # INVARIANT BREAK CAPTURED: FieldError caught and stored in state='error'
-        self.assertEqual(workload['state'], 'error')
-        self.assertIn('priority', workload['error_message'])
-        self.assertIn('Non-relational field given in select_related', workload['error_message'])
+        # WP0 FIX: FieldError resolved by using select_related('stage', 'owner', 'project')
+        self.assertEqual(workload['state'], 'ready')
+        self.assertNotIn('error_message', workload)
 
     def test_build_task_modules_always_errors_due_to_priority_field(self):
         """
-        BASELINE — captures current behavior including known bugs FINDING-03:
-        Even when 0 tasks exist in DB, list(upcoming_tasks) evaluates the queryset with
-        select_related('priority'), which immediately raises FieldError. Thus, task_workload
-        always returns state='error' under Phase 05 code.
+        WP0 RESOLVED (formerly FINDING-03):
+        When 0 tasks exist in DB, task_workload evaluates cleanly to state='empty'
+        without raising FieldError.
         """
         request = self.factory.get('/site/')
         request.user = self.taskop_user
 
-        # Even with 0 tasks in DB, query evaluation triggers FieldError
+        # With 0 tasks in DB, query evaluation cleanly returns empty state
         modules = build_task_modules(self.taskop_user, request)
         self.assertIn('task_workload', modules)
         workload = modules['task_workload']
-        self.assertEqual(workload['state'], 'error')
-        self.assertIn('Non-relational field given in select_related', workload['error_message'])
+        self.assertEqual(workload['state'], 'empty')
+        self.assertNotIn('error_message', workload)
 
     def test_build_operator_modules_ready_and_empty(self):
         """build_operator_modules captures ready state with requests, empty state with zero."""

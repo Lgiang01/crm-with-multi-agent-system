@@ -91,7 +91,7 @@
               {% for deal in chief.recent_deals %}
                 <tr>
                   <td class="col-deal-name">
-                    <a href="{% url 'admin:crm_deal_change' deal.pk %}" class="table-record-link">{{ deal.name }}</a>
+                    <a href="{% url 'site:crm_deal_change' deal.pk %}" class="table-record-link">{{ deal.name }}</a>
                   </td>
                   <td>{{ deal.owner.get_full_name|default:deal.owner.username }}</td>
                   <td><span class="badge-stage">{{ deal.stage.name|default:"—" }}</span></td>

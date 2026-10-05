@@ -64,7 +64,7 @@ class Lead(BaseCounterparty, BaseContact, Base1):
         return self.full_name
 
     def get_absolute_url(self):
-        return reverse('admin:crm_lead_change', args=(self.id,))
+        return reverse('site:crm_lead_change', args=(self.id,))
 
     @property
     def full_name(self):

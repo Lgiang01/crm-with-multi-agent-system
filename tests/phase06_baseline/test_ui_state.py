@@ -238,7 +238,7 @@ class TestPhase05UIStateBaseline(TestCase):
         modules = resp_task.context["dashboard"]["modules"]
         self.assertIn("task_workload", modules)
 
-        # FINDING-03 verification: FieldError causes task_workload state == 'error'
+        # FINDING-03 verification: Under WP0 fix, state is cleanly 'empty' without FieldError
         task_workload = modules["task_workload"]
-        self.assertEqual(task_workload["state"], "error")
-        self.assertIn("Non-relational field given in select_related: 'priority'", task_workload["error_message"])
+        self.assertEqual(task_workload["state"], "empty")
+        self.assertNotIn("error_message", task_workload)

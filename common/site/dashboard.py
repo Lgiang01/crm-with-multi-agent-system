@@ -129,7 +129,7 @@ def build_task_modules(user, request) -> Dict[str, Any]:
 
         today = timezone.now().date()
         overdue_count = task_qs.filter(due_date__lt=today).count()
-        upcoming_tasks = task_qs.select_related('stage', 'priority').order_by('due_date')[:8]
+        upcoming_tasks = task_qs.select_related('stage', 'owner', 'project').order_by('due_date')[:8]
 
         modules['task_workload'] = {
             'state': 'ready' if total_tasks > 0 else 'empty',

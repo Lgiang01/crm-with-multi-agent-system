@@ -52,7 +52,7 @@
               {% for task in workload.tasks %}
                 <tr>
                   <td class="col-deal-name">
-                    <a href="{% url 'admin:tasks_task_change' task.pk %}" class="table-record-link">{{ task.name }}</a>
+                    <a href="{% url 'site:tasks_task_change' task.pk %}" class="table-record-link">{{ task.name }}</a>
                   </td>
                   <td class="col-deadline">{{ task.due_date|date:"d-m-Y"|default:"—" }}</td>
                   <td><span class="badge-stage">{{ task.stage.name|default:"—" }}</span></td>
