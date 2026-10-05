@@ -1328,7 +1328,11 @@ def handle_workspace_sales_html(request: Any):
         return render(
             request,
             "agent_runtime/workspace/components/forbidden.html",
-            {"forbidden_message": "Yêu cầu đăng nhập hoặc phiên làm việc không hợp lệ."},
+            {
+                "forbidden_message": "Yêu cầu đăng nhập hoặc phiên làm việc không hợp lệ.",
+                "is_unauthenticated": True,
+                "status_code": 401,
+            },
             status=401,
         )
 
@@ -1366,9 +1370,11 @@ def handle_workspace_sales_html(request: Any):
 
     stages_qs = Stage.objects.all().order_by("index_number")
     if actor_ctx.department_id:
-        dept_stages = stages_qs.filter(department=actor_ctx.department_id)
+        dept_stages = stages_qs.filter(department_id=actor_ctx.department_id)
         if dept_stages.exists():
             stages_qs = dept_stages
+    if stages_qs.exclude(name__iexact="request").exists():
+        stages_qs = stages_qs.exclude(name__iexact="request")
 
     context = {
         "active_nav": "sales",
@@ -1426,7 +1432,11 @@ def handle_workspace_operator_html(request: Any):
         return render(
             request,
             "agent_runtime/workspace/components/forbidden.html",
-            {"forbidden_message": "Yêu cầu đăng nhập hoặc phiên làm việc không hợp lệ."},
+            {
+                "forbidden_message": "Yêu cầu đăng nhập hoặc phiên làm việc không hợp lệ.",
+                "is_unauthenticated": True,
+                "status_code": 401,
+            },
             status=401,
         )
 
@@ -1514,7 +1524,11 @@ def handle_workspace_detail_html(request: Any, record_type: str, record_id: str)
         return render(
             request,
             "agent_runtime/workspace/components/forbidden.html",
-            {"forbidden_message": "Yêu cầu đăng nhập hoặc phiên làm việc không hợp lệ."},
+            {
+                "forbidden_message": "Yêu cầu đăng nhập hoặc phiên làm việc không hợp lệ.",
+                "is_unauthenticated": True,
+                "status_code": 401,
+            },
             status=401,
         )
 

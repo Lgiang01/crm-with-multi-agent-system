@@ -263,6 +263,12 @@ class WorkspaceProjectionService:
                 actor=actor_ctx,
                 target_department_id=target_dept_id,
             )
+            # Ensure business currency amount is preserved for Sales Workspace
+            redacted_data["amount"] = amt_str
+            try:
+                redacted_data["amount_formatted"] = f"{Decimal(amt_str):,.2f}"
+            except Exception:
+                redacted_data["amount_formatted"] = amt_str
             projected_items.append(redacted_data)
 
         return projected_items
@@ -473,9 +479,11 @@ class WorkspaceProjectionService:
             }
             funnel.append({
                 "stage": stg.name,
+                "stage_name": stg.name,
                 "index": stg.index_number,
                 "count": entry["count"],
                 "totals_by_currency": totals_by_curr,
+                "currency_breakdown": totals_by_curr,
             })
 
         return funnel

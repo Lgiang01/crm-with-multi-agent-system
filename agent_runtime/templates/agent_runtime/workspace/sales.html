@@ -73,7 +73,7 @@
     <!-- Visual Stage Progress Bar -->
     <div style="display: flex; gap: 4px; margin-bottom: 16px; height: 12px; border-radius: 6px; overflow: hidden; background: var(--gov-border);">
       {% for stage in funnel %}
-        <div style="flex: {{ stage.count|default:1 }}; background: var(--gov-spruce); opacity: 0.8;" title="{{ stage.stage_name }}: {{ stage.count }} deals"></div>
+        <div style="flex: {{ stage.count|default:1 }}; background: var(--gov-spruce); opacity: 0.8;" title="{{ stage.stage|default:stage.stage_name }}: {{ stage.count }} deals"></div>
       {% endfor %}
     </div>
 
@@ -92,21 +92,27 @@
           {% for stage in funnel %}
             <tr>
               <td>
-                <strong>{{ stage.stage_name }}</strong>
+                <strong>{{ stage.stage|default:stage.stage_name }}</strong>
                 {% if stage.is_success %}
                   <span class="gov-badge gov-badge-unlocked" style="font-size: 10px; margin-left: 6px;">Win / Closed</span>
                 {% endif %}
               </td>
               <td style="text-align: right; font-weight: 600;">{{ stage.count }}</td>
               <td style="text-align: right;">
-                {% if stage.currency_breakdown %}
+                {% if stage.totals_by_currency %}
+                  {% for cur, amt in stage.totals_by_currency.items %}
+                    <span style="display: inline-block; margin-left: 8px;">
+                      {{ cur }} <strong>{{ amt }}</strong>
+                    </span>
+                  {% endfor %}
+                {% elif stage.currency_breakdown %}
                   {% for cur, amt in stage.currency_breakdown.items %}
                     <span style="display: inline-block; margin-left: 8px;">
-                      {{ cur }}: <strong>{{ amt }}</strong>
+                      {{ cur }} <strong>{{ amt }}</strong>
                     </span>
                   {% endfor %}
                 {% else %}
-                  {{ stage.total_amount_formatted|default:"—" }}
+                  —
                 {% endif %}
               </td>
             </tr>

@@ -5,7 +5,13 @@
       <path d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
     </svg>
   </div>
-  <h3 class="gov-state-title">403 — Quyền truy cập bị từ chối</h3>
+  <h3 class="gov-state-title">
+    {% if is_unauthenticated or status_code == 401 %}
+      401 — Yêu cầu xác thực
+    {% else %}
+      403 — Quyền truy cập bị từ chối
+    {% endif %}
+  </h3>
   <p class="gov-state-desc">
     {% if forbidden_message %}
       {{ forbidden_message }}
@@ -13,7 +19,12 @@
       Tài khoản hiện tại không có quyền xem hoặc phạm vi dữ liệu đã bị giới hạn bởi chính sách phòng ban.
     {% endif %}
   </p>
-  <div class="gov-state-actions">
+  <div class="gov-state-actions" style="display: flex; gap: 0.75rem; justify-content: center; flex-wrap: wrap;">
+    {% if is_unauthenticated or status_code == 401 %}
+      <a href="{% url 'site:login' %}?next={{ request.path|urlencode }}" class="gov-btn gov-btn-primary">
+        🔑 Đăng nhập lại
+      </a>
+    {% endif %}
     <a href="/workspace" class="gov-btn gov-btn-secondary">Về Trang chủ Workspace</a>
   </div>
 </div>

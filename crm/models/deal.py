@@ -65,7 +65,7 @@ class Deal(Base1):
         blank=True,
         null=True,
         default=0,
-        max_digits=10,
+        max_digits=18,
         decimal_places=2,
         verbose_name=_("Amount"),
         help_text=_("Total deal amount without VAT")

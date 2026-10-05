@@ -17,9 +17,9 @@ EMAIL_PATTERN = re.compile(
 PHONE_PATTERN = re.compile(
     r"(?:\+?84|0)(?:3[2-9]|5[689]|7[06-9]|8[1-5]|9[0-9])[0-9]{7}\b|\b\d{3}[-.]?\d{3}[-.]?\d{4}\b"
 )
-# CCCD (Vietnamese Citizen ID): 12 digits or 9 digits CMND
+# CCCD (Vietnamese Citizen ID): 12 digits or 9 digits CMND (must not be part of decimal numbers)
 CCCD_PATTERN = re.compile(
-    r"\b\d{12}\b|\b\d{9}\b"
+    r"(?<![\d.])(?:\d{12}|\d{9})(?![\d.])"
 )
 # Credit card: 13-19 digits, with or without spaces/dashes
 CREDIT_CARD_PATTERN = re.compile(
