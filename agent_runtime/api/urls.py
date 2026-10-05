@@ -18,10 +18,15 @@ from agent_runtime.api.ingress import (
     AgentRunIngressView,
 )
 from agent_runtime.api.internal import SidecarProposalIngressView
+from agent_runtime.api.workspace import WorkspaceBootstrapView
 
 app_name = 'agent_runtime'
 
 urlpatterns = [
+    # Phase 06 Workspace BFF Bootstrap boundary (WP1)
+    path('workspace/bootstrap', WorkspaceBootstrapView.as_view(), name='workspace_bootstrap'),
+    path('api/v1/workspace/bootstrap', WorkspaceBootstrapView.as_view(), name='api_workspace_bootstrap'),
+
     # Ingress boundary (Client / Webhook)
     path('api/v1/agent-runs', csrf_exempt(AgentRunIngressView.as_view()), name='agent_run_create'),
     path('api/v1/agent-runs/<uuid:run_id>', AgentRunDetailView.as_view(), name='agent_run_detail'),
