@@ -35,12 +35,19 @@
     box-sizing: border-box;
   }
 
-  #container, #main, #content-start, #content {
+  #container, #main, #content {
     width: 100%;
     max-width: 100%;
     overflow-x: hidden;
     padding-left: 0;
     padding-right: 0;
+  }
+
+  #content-start {
+    flex: 1 1 0% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    overflow-x: hidden;
   }
 
   #content {
@@ -460,6 +467,26 @@
       padding: 10px;
     }
 
+    #main {
+      flex-direction: column !important;
+    }
+
+    #main > #nav-sidebar,
+    .main.shifted > #nav-sidebar {
+      flex: 0 0 auto !important;
+      width: 100% !important;
+      max-width: 100% !important;
+      max-height: 220px !important;
+      position: static !important;
+      overflow-y: auto !important;
+      border-right: none !important;
+      border-bottom: 1px solid var(--gov-border) !important;
+    }
+
+    #toggle-nav-sidebar {
+      display: none !important;
+    }
+
     .gov-diff-columns {
       grid-template-columns: minmax(0, 1fr);
     }
@@ -477,6 +504,33 @@
       grid-template-columns: minmax(0, 1fr);
     }
   }
+
+  /* Prevent header overlap on narrow viewports (375px) */
+  #header {
+    height: auto !important;
+    min-height: 56px !important;
+    max-height: none !important;
+    flex-wrap: wrap !important;
+    gap: 8px !important;
+    padding-top: 8px !important;
+    padding-bottom: 8px !important;
+  }
+
+  #user-tools {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    gap: 6px !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+  }
+
+  @media (max-width: 767px) {
+    #user-tools {
+      width: 100% !important;
+      justify-content: space-between !important;
+    }
+  }
 </style>
 {% endblock %}
 
@@ -486,8 +540,6 @@
   <a href="{{ queue_url }}" class="gov-btn" style="margin-left: 8px;">&larr; Back to Queue</a>
 </div>
 {% endblock %}
-
-{% block nav-sidebar %}{% endblock %}
 
 {% block breadcrumbs %}
 <div class="breadcrumbs gov-cockpit">
@@ -501,6 +553,11 @@
 
 {% block content %}
 <div class="gov-cockpit" id="governance-detail-root">
+  {% if governance_error_banner %}
+    <div class="gov-kill-switch-banner" role="alert" data-testid="governance-error-banner" style="margin-bottom: 16px;">
+      <strong>Governance Action Rejected:</strong> {{ governance_error_banner }}
+    </div>
+  {% endif %}
   <div class="gov-top-nav">
     <a href="{{ queue_url }}" class="gov-btn" data-testid="back-to-queue-link">&larr; Back to Proposal Queue</a>
     <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center;">

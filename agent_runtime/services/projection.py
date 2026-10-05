@@ -241,15 +241,12 @@ class GovernanceProjectionService:
         ):
             return False
 
-        # High or Critical risk requires Chief or Superoperator or Superuser
-        if proposal.risk_tier in (RiskTier.HIGH, RiskTier.CRITICAL):
-            return bool(actor.is_superuser or actor.is_chief or actor.is_superoperator)
-
-        # Low or Medium risk allows Managers or Department Operators
-        if actor.is_superuser or actor.is_chief or actor.is_superoperator or actor.is_manager:
+        # Admin / Superoperator can approve across all departments
+        if actor.is_superuser or actor.is_superoperator:
             return True
 
-        if actor.is_operator:
+        # Department Chief can approve proposals within their own department
+        if actor.is_chief:
             return bool(
                 target_dept_id is not None
                 and actor.department_id is not None

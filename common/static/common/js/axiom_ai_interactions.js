@@ -178,6 +178,7 @@ document.addEventListener('DOMContentLoaded', function () {
     // --- 3. CONTEXTUAL AI COPILOT DRAWER CONTROLLER ---
     const copilotDrawer = document.getElementById('axiom-copilot-drawer');
     const openCopilotTrigger = document.getElementById('axiom-open-copilot-trigger');
+    const openCopilotBtns = document.querySelectorAll('.axiom-open-copilot-trigger-btn');
     const closeCopilotBtn = document.getElementById('axiom-close-copilot-btn');
 
     function toggleCopilot() {
@@ -189,6 +190,10 @@ document.addEventListener('DOMContentLoaded', function () {
     if (openCopilotTrigger) {
         openCopilotTrigger.addEventListener('click', toggleCopilot);
     }
+
+    openCopilotBtns.forEach(btn => {
+        btn.addEventListener('click', toggleCopilot);
+    });
 
     if (closeCopilotBtn) {
         closeCopilotBtn.addEventListener('click', function () {

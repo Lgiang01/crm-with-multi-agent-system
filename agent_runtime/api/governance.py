@@ -230,7 +230,7 @@ class GovernanceProposalListView(View):
                 status_code=401,
             )
 
-        forbidden_key = find_forbidden_client_key(request.GET)
+        forbidden_key = find_forbidden_client_key(request.GET, allowed_keys=('risk_tier',))
         if forbidden_key:
             return api_error(
                 code="VALIDATION_ERROR",

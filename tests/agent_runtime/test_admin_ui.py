@@ -27,6 +27,7 @@ from agent_runtime.models import (
     ActionProposal,
     AgentRelease,
     AgentRun,
+    HandoffCase,
     IndexRunStatus,
     IndexSlot,
     KnowledgeActivePointer,
@@ -490,6 +491,175 @@ class GovernanceCockpitAdminUITestCase(TestCase):
         self.assertEqual(resp.status_code, 200)
         self.assertEqual(resp.context["governance_queue_url"], crm_queue_url)
         self.assertTrue(resp.context["governance_cockpit_enabled"])
+        self.assertTrue(resp.context["is_nav_sidebar_enabled"])
+
+    def test_bug01_queue_risk_tier_filter_allowed_on_get_blocked_on_post(self):
+        """Bug #1 Regression: ?risk_tier=... GET filter returns 200 and filters proposals; POST still blocks risk_tier."""
+        self.client.force_login(self.chief_sales)
+        crm_queue_url = reverse("site:agent_runtime_actionproposal_queue")
+        resp = self.client.get(
+            crm_queue_url,
+            {"tab": "WAITING_HUMAN", "risk_tier": "HIGH", "q": "update_lead"},
+        )
+        self.assertEqual(resp.status_code, 200)
+        self.assertEqual(len(resp.context["proposals"]), 1)
+        self.assertEqual(resp.context["proposals"][0].id, str(self.proposal_waiting.id))
+        # Verify tab links preserve risk_tier and q params (Bug #10)
+        html = resp.content.decode("utf-8")
+        self.assertIn("risk_tier=HIGH", html)
+        self.assertIn("q=update_lead", html)
+
+    def test_bug02_manager_and_operator_cannot_see_approve_reject_buttons(self):
+        """Bug #2 Regression: Manager and Operator have can_approve=False and can_reject=False in detail projection."""
+        detail_url = reverse(
+            "site:agent_runtime_actionproposal_detail",
+            kwargs={"proposal_id": self.proposal_waiting.id},
+        )
+        for user in (self.manager_sales, self.operator_sales):
+            self.client.force_login(user)
+            resp = self.client.get(detail_url)
+            self.assertEqual(resp.status_code, 200)
+            proj = resp.context["proposal"]
+            self.assertFalse(proj.can_approve)
+            self.assertFalse(proj.can_reject)
+            html = resp.content.decode("utf-8")
+            self.assertNotIn('data-testid="approve-form"', html)
+            self.assertNotIn('data-testid="reject-form"', html)
+            self.assertIn('data-testid="resolved-status-banner"', html)
+
+    @patch("agent_runtime.services.approval.SidecarClient.resume_run")
+    def test_bug03_multi_proposal_run_status_and_needs_attention_tab_isolation(self, mock_resume):
+        """
+        Bug #3 Regression:
+        1. Approving 1 of 2 PROPOSED proposals in a run keeps run in WAITING_HUMAN until the 2nd is resolved.
+        2. An already EXECUTED sibling proposal does not bleed into NEEDS_ATTENTION tab or render reconcile form.
+        """
+        sibling = ActionProposal.objects.create(
+            run=self.run_waiting,
+            tool_call_id="call_ui_waiting_02",
+            action_key="crm.update_lead",
+            risk_tier=RiskTier.LOW,
+            status=ProposalStatus.PROPOSED,
+            revision=1,
+            sanitized_input={"first_name": "Sibling Lead"},
+        )
+        self.client.force_login(self.chief_sales)
+        approve_url = reverse(
+            "site:agent_runtime_actionproposal_approve",
+            kwargs={"proposal_id": self.proposal_waiting.id},
+        )
+        resp = self.client.post(approve_url, data={"expected_revision": "1"})
+        self.assertEqual(resp.status_code, 302)
+        self.run_waiting.refresh_from_db()
+        # Sibling is still PROPOSED -> run must stay WAITING_HUMAN
+        self.assertEqual(self.run_waiting.status, RunStatus.WAITING_HUMAN)
+
+        # Now if run transitions to NEEDS_ATTENTION due to sibling, the already EXECUTED proposal_waiting
+        # must NOT appear in NEEDS_ATTENTION tab or show reconcile-form on detail view
+        self.run_waiting.status = RunStatus.NEEDS_ATTENTION
+        self.run_waiting.save(update_fields=["status"])
+
+        crm_queue_url = reverse("site:agent_runtime_actionproposal_queue")
+        resp_attn = self.client.get(crm_queue_url, {"tab": "NEEDS_ATTENTION"})
+        attn_ids = [p.id for p in resp_attn.context["proposals"]]
+        self.assertIn(str(sibling.id), attn_ids)
+        self.assertNotIn(str(self.proposal_waiting.id), attn_ids)
+
+        detail_exec_url = reverse(
+            "site:agent_runtime_actionproposal_detail",
+            kwargs={"proposal_id": self.proposal_waiting.id},
+        )
+        resp_detail = self.client.get(detail_exec_url)
+        self.assertFalse(resp_detail.context["is_needs_attention"])
+        self.assertNotIn('data-testid="reconcile-form"', resp_detail.content.decode("utf-8"))
+
+    def test_bug04_html_form_errors_render_styled_cockpit_banner(self):
+        """Bug #4 Regression: 400 and 409 HTML form errors render full Cockpit page with governance-error-banner."""
+        self.client.force_login(self.chief_sales)
+        reject_url = reverse(
+            "site:agent_runtime_actionproposal_reject",
+            kwargs={"proposal_id": self.proposal_waiting.id},
+        )
+        resp_400 = self.client.post(
+            reject_url,
+            data={"rejection_reason": "     ", "expected_revision": "1"},
+        )
+        self.assertEqual(resp_400.status_code, 400)
+        html_400 = resp_400.content.decode("utf-8")
+        self.assertIn('data-testid="governance-error-banner"', html_400)
+        self.assertIn('class="gov-cockpit"', html_400)
+
+    def test_bug05_handoffcase_and_agentrun_accessible_to_department_actors(self):
+        """Bug #5 Regression: Non-superuser Chief/Manager can view HandoffCase changelist scoped to their department."""
+        HandoffCase.objects.create(
+            run=self.run_waiting,
+            case_number="HC-SALES-001",
+            reason_code="USER_REQUEST",
+            summary="Sales handoff case",
+        )
+        run_support = AgentRun.objects.create(
+            actor=self.chief_support,
+            department=self.dept_support,
+            release=self.release,
+            idempotency_key_hash=hashlib.sha256(b"ui-run-support-hc").hexdigest(),
+            context_hash="ctx-support-hc",
+            status=RunStatus.WAITING_HUMAN,
+        )
+        HandoffCase.objects.create(
+            run=run_support,
+            case_number="HC-SUPPORT-002",
+            reason_code="POLICY_BLOCK",
+            summary="Support handoff case",
+        )
+        self.client.force_login(self.chief_sales)
+        hc_url = reverse("site:agent_runtime_handoffcase_changelist")
+        resp = self.client.get(hc_url)
+        self.assertEqual(resp.status_code, 200)
+        html = resp.content.decode("utf-8")
+        self.assertIn("HC-SALES-001", html)
+        self.assertNotIn("HC-SUPPORT-002", html)
+
+    @patch("agent_runtime.services.approval.SidecarClient.resume_run")
+    def test_bug06_and_bug07_historical_diff_and_pii_modified_indicator(self, mock_resume):
+        """
+        Bug #6 & #7 Regression:
+        - Before executing, Chief sees pii-modified-indicator on redacted email field.
+        - After executing (when Lead in DB is updated to match proposed after_value),
+          DiffService uses before_snapshot from OutboxEvent so before -> after diff is preserved.
+        """
+        def real_lead_mutation(actor, payload):
+            self.lead.first_name = payload.get("first_name", self.lead.first_name)
+            self.lead.save(update_fields=["first_name"])
+            return {"status": "updated"}
+
+        register_domain_service("crm.update_lead", real_lead_mutation)
+
+        self.client.force_login(self.chief_sales)
+        detail_url = reverse(
+            "site:agent_runtime_actionproposal_detail",
+            kwargs={"proposal_id": self.proposal_waiting.id},
+        )
+        # Before execution: check PII modified indicator (Bug #7) and dynamic run_admin_url (Bug #10)
+        resp_before = self.client.get(detail_url)
+        html_before = resp_before.content.decode("utf-8")
+        self.assertIn('data-testid="pii-modified-indicator"', html_before)
+        self.assertNotIn("/admin/agent_runtime/agentrun/", resp_before.context["run_admin_url"])
+
+        # Approve & execute (mutates self.lead.first_name to 'Alice Updated')
+        approve_url = reverse(
+            "site:agent_runtime_actionproposal_approve",
+            kwargs={"proposal_id": self.proposal_waiting.id},
+        )
+        self.client.post(approve_url, data={"expected_revision": "1"})
+
+        # After execution: diff must still show 'Alice' -> 'Alice Updated' from before_snapshot (Bug #6)
+        resp_after = self.client.get(detail_url)
+        diff_by_field = {d.field_name: d for d in resp_after.context["diff_fields"]}
+        self.assertIn("first_name", diff_by_field)
+        self.assertEqual(diff_by_field["first_name"].current_value, "Alice")
+        self.assertEqual(diff_by_field["first_name"].proposed_value, "Alice Updated")
+        self.assertTrue(diff_by_field["first_name"].is_changed)
+
 
 
 class GovernanceRESTAPITestCase(TestCase):

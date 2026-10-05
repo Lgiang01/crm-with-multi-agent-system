@@ -102,4 +102,11 @@
       Proposal is currently in terminal or non-claimable state (<strong>{{ proposal.status }}</strong>) or requires higher role authority for risk tier <strong>{{ proposal.risk_tier }}</strong>.
     </div>
   {% endif %}
+  <script>
+    document.querySelectorAll('#id_rejection_reason, #id_evidence_note').forEach(function (el) {
+      el.addEventListener('change', function () {
+        this.value = this.value.trim();
+      });
+    });
+  </script>
 </section>

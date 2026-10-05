@@ -166,6 +166,34 @@ def claim_and_execute(
             if 'lead_id' not in call_input and proposal.target_content_type and proposal.target_content_type.model == 'lead':
                 call_input['lead_id'] = proposal.target_object_id
 
+        # Capture pre-execution target field snapshot for post-execution audit diff (Bug #6)
+        before_snapshot: Optional[Dict[str, Any]] = None
+        if proposal.target_content_type and proposal.target_object_id:
+            try:
+                model_cls = proposal.target_content_type.model_class()
+                target_obj = model_cls.objects.filter(pk=proposal.target_object_id).first() if model_cls else None
+                if target_obj is not None:
+                    raw_changes = call_input.get('changes') if isinstance(call_input.get('changes'), dict) else (
+                        call_input.get('fields') if isinstance(call_input.get('fields'), dict) else proposal.sanitized_input
+                    )
+                    if isinstance(raw_changes, dict):
+                        before_snapshot = {}
+                        for k in raw_changes.keys():
+                            if hasattr(target_obj, k):
+                                val = getattr(target_obj, k)
+                                if hasattr(val, 'pk'):
+                                    val = val.pk
+                                elif isinstance(val, (datetime.date, datetime.datetime, uuid.UUID)):
+                                    val = str(val)
+                                before_snapshot[k] = val
+                            elif hasattr(target_obj, f"{k}_id"):
+                                before_snapshot[k] = getattr(target_obj, f"{k}_id")
+                            else:
+                                before_snapshot[k] = None
+            except (AttributeError, LookupError, ValueError, TypeError) as exc:
+                logger.debug("Could not capture before_snapshot for proposal %s: %s", proposal.id, exc)
+                before_snapshot = None
+
         try:
             domain_result = invoke_domain_service(
                 command_name=proposal.action_key,
@@ -191,6 +219,8 @@ def claim_and_execute(
             'result_hash': result_hash,
             'result': domain_result,
         }
+        if before_snapshot is not None:
+            outbox_payload['before_snapshot'] = before_snapshot
         outbox_event = OutboxEvent.objects.create(
             business_key=f"run:{proposal.run.id}:proposal:{proposal.id}",
             event_type="proposal.executed",
@@ -222,9 +252,18 @@ def claim_and_execute(
         proposal.save(update_fields=['status', 'resolved_at'])
 
         if proposal.run.status == RunStatus.EXECUTING:
-            proposal.run.status = RunStatus.COMPLETED
-            proposal.run.completed_at = completed_timestamp
-            proposal.run.save(update_fields=['status', 'completed_at', 'updated_at'])
+            has_pending_siblings = (
+                proposal.run.proposals.exclude(id=proposal.id)
+                .filter(status=ProposalStatus.PROPOSED)
+                .exists()
+            )
+            if has_pending_siblings:
+                proposal.run.status = RunStatus.WAITING_HUMAN
+                proposal.run.save(update_fields=['status', 'updated_at'])
+            else:
+                proposal.run.status = RunStatus.COMPLETED
+                proposal.run.completed_at = completed_timestamp
+                proposal.run.save(update_fields=['status', 'completed_at', 'updated_at'])
 
         return {
             'status': tool_invocation.status,

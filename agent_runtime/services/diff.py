@@ -82,9 +82,11 @@ class DiffService:
         proposed_changes: Dict[str, Any],
         actor: Optional[ActorContext] = None,
         target_department_id: Optional[int] = None,
+        before_snapshot: Optional[Dict[str, Any]] = None,
     ) -> ProposalDiff:
         """
-        Compare proposed changes field-by-field against target ORM instance.
+        Compare proposed changes field-by-field against target ORM instance
+        (or historical before_snapshot if the proposal has already been executed).
         If target does not exist or target_id is empty, marks is_new_record=True.
         """
         model_class, type_str = cls._resolve_model_class(target_content_type)
@@ -96,7 +98,7 @@ class DiffService:
             except Exception:
                 instance = None
 
-        is_new_record = (instance is None)
+        is_new_record = (instance is None and before_snapshot is None)
         diff_fields: List[DiffField] = []
 
         is_admin = bool(actor and actor.is_superuser)
@@ -123,6 +125,9 @@ class DiffService:
             if is_new_record:
                 curr_val = None
                 is_changed = True
+            elif before_snapshot is not None and field_name in before_snapshot:
+                curr_val = before_snapshot.get(field_name)
+                is_changed = cls._values_differ(curr_val, proposed_val)
             else:
                 curr_val = cls._extract_field_value(instance, field_name)
                 is_changed = cls._values_differ(curr_val, proposed_val)
@@ -194,12 +199,24 @@ class DiffService:
         else:
             changes = {}
 
+        before_snapshot: Optional[Dict[str, Any]] = None
+        if proposal.status == "EXECUTED":
+            try:
+                inv = getattr(proposal, "tool_invocation", None)
+                if inv and inv.outbox_event and isinstance(inv.outbox_event.payload, dict):
+                    snap = inv.outbox_event.payload.get("before_snapshot")
+                    if isinstance(snap, dict):
+                        before_snapshot = snap
+            except (AttributeError, LookupError, TypeError):
+                before_snapshot = None
+
         return cls.compute_diff(
             target_content_type=target_ct,
             target_id=target_id,
             proposed_changes=changes,
             actor=actor,
             target_department_id=target_dept_id,
+            before_snapshot=before_snapshot,
         )
 
     @classmethod

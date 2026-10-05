@@ -58,19 +58,19 @@
           <span>{% translate "AI Brief (Tóm tắt trọng tâm)" %}</span>
         </div>
         <ul class="copilot-brief-list">
-          <li><strong>Yêu cầu cốt lõi:</strong> Tích hợp luồng quản lý khách hàng đa kênh với hệ thống ERP nội bộ.</li>
-          <li><strong>Quy mô triển khai:</strong> Khoảng 50 người dùng trong giai đoạn 1, mở rộng 200 người dùng trong năm tới.</li>
-          <li><strong>Người ra quyết định (DM):</strong> Giám đốc Kỹ thuật (CTO) đã xác nhận yêu cầu bảo mật dữ liệu tại chỗ (On-premise / Private Cloud).</li>
+          <li><strong>Đối tượng đang xem:</strong> {{ opts.verbose_name|capfirst }} — <code>{{ original|default:title }}</code> (ID: #{{ original.pk|default:"N/A" }})</li>
+          <li><strong>Trạng thái kiểm soát:</strong> Mọi đề xuất cập nhật từ AI Agent đều đi qua <em>Governance Control Plane (HITL)</em> trước khi ghi sổ.</li>
+          <li><strong>Hành động:</strong> <a href="{% if 'admin' in request.META.PATH_INFO %}{% url 'admin:agent_runtime_actionproposal_queue' %}{% else %}{% url 'site:agent_runtime_actionproposal_queue' %}{% endif %}?q={{ original.pk|default:'' }}" style="font-weight: 700; text-decoration: underline;">Mở Hàng đợi Duyệt Đề xuất AI (Governance Cockpit) &rarr;</a></li>
         </ul>
       </div>
 
       <div class="copilot-section-card warning-card">
         <div class="section-card-title warning-title">
-          <i class="material-icons">warning_amber</i>
-          <span>{% translate "Cảnh báo Rủi ro Tiềm ẩn" %}</span>
+          <i class="material-icons">verified_user</i>
+          <span>{% translate "Chính sách An toàn Phase 05 (HITL Gated)" %}</span>
         </div>
         <p class="warning-text">
-          Chưa có hoạt động liên lạc trong 5 ngày gần nhất. Khuyến nghị gửi email thăm dò tiến độ xem xét báo giá.
+          Trợ lý AI Copilot chỉ cung cấp thông tin tham khảo (Advisory-only). Không tự động ghi đè dữ liệu CRM khi chưa có phê duyệt tại Hàng đợi Đề xuất AI.
         </p>
       </div>
     </div>

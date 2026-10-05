@@ -238,9 +238,19 @@ class RejectionService:
             proposal.save(update_fields=['status', 'rejected_by', 'rejection_reason', 'revision', 'resolved_at'])
 
             if proposal.run:
-                proposal.run.status = RunStatus.CANCELLED
-                proposal.run.completed_at = now
-                proposal.run.save(update_fields=['status', 'completed_at', 'updated_at'])
+                has_pending_siblings = (
+                    proposal.run.proposals.exclude(id=proposal.id)
+                    .filter(status=ProposalStatus.PROPOSED)
+                    .exists()
+                )
+                if has_pending_siblings:
+                    if proposal.run.status not in (RunStatus.WAITING_HUMAN, RunStatus.NEEDS_ATTENTION):
+                        proposal.run.status = RunStatus.WAITING_HUMAN
+                        proposal.run.save(update_fields=['status', 'updated_at'])
+                else:
+                    proposal.run.status = RunStatus.CANCELLED
+                    proposal.run.completed_at = now
+                    proposal.run.save(update_fields=['status', 'completed_at', 'updated_at'])
 
             # Step 7: Create OutboxEvent in same transaction
             outbox_payload = {
