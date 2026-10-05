@@ -60,6 +60,8 @@ __all__ = [
     "ProjectedDeal",
     "ProjectedRequest",
     "ProjectedTask",
+    "ShadowEvaluationService",
+    "HandoffIsolationService",
 ]
 
 from agent_runtime.services.workspace_projection import (
@@ -68,6 +70,9 @@ from agent_runtime.services.workspace_projection import (
     ProjectedTask,
     WorkspaceProjectionService,
 )
+from agent_runtime.services.shadow_eval import ShadowEvaluationService
+from agent_runtime.services.handoff_isolation import HandoffIsolationService
+
 
 try:
     from agent_runtime.services.reconciliation import (

@@ -21,6 +21,7 @@ from agent_runtime.api.internal import SidecarProposalIngressView
 from agent_runtime.api.workspace import (
     WorkspaceBootstrapView,
     WorkspaceDealsView,
+    WorkspaceDetailView,
     WorkspaceRequestsView,
 )
 
@@ -38,6 +39,10 @@ urlpatterns = [
     # Phase 06 Workspace BFF Requests boundary (WP2/WP3)
     path('workspace/requests', WorkspaceRequestsView.as_view(), name='workspace_requests'),
     path('api/v1/workspace/requests', WorkspaceRequestsView.as_view(), name='api_workspace_requests'),
+
+    # Phase 06 Workspace BFF Detail & Deep Link boundary (WP3)
+    path('workspace/<str:record_type>/<str:record_id>', WorkspaceDetailView.as_view(), name='workspace_detail'),
+    path('api/v1/workspace/<str:record_type>/<str:record_id>', WorkspaceDetailView.as_view(), name='api_workspace_detail'),
 
     # Ingress boundary (Client / Webhook)
     path('api/v1/agent-runs', csrf_exempt(AgentRunIngressView.as_view()), name='agent_run_create'),
