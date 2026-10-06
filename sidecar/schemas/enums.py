@@ -10,6 +10,7 @@ class SidecarAgentType(str, Enum):
     KNOWLEDGE_RETRIEVAL = "KNOWLEDGE_RETRIEVAL"
     OPERATIONS = "OPERATIONS"
     SALES_OUTREACH = "SALES_OUTREACH"
+    SALES_GUIDANCE = "SALES_GUIDANCE"
 
 
 class SidecarActionType(str, Enum):
@@ -19,6 +20,7 @@ class SidecarActionType(str, Enum):
     CRM_CREATE_LEAD = "crm.create_lead"
     CRM_LOG_NOTE = "crm.log_note"
     ESCALATE_HUMAN = "governance.escalate_human"
+    SALES_PRODUCT_FIT_DRAFT = "sales.product_fit_draft"
 
 
 class ExecutionState(str, Enum):

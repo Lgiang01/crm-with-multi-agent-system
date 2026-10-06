@@ -31,7 +31,7 @@ def route_decision(state: AgentGraphState) -> str:
     agent_type = state.get("agent_type", "KNOWLEDGE_RETRIEVAL")
     if agent_type == "OPERATIONS":
         return "operations_agent"
-    elif agent_type == "SALES_OUTREACH":
+    elif agent_type in ("SALES_OUTREACH", "SALES_GUIDANCE"):
         return "sales_agent"
     return "knowledge_agent"
 
