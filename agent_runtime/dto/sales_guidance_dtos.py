@@ -51,6 +51,8 @@ _SECRET_PATTERNS = [
     (re.compile(r'password\s*=\s*[^\s,;]+', re.IGNORECASE), '[REDACTED_CREDENTIAL]'),
     (re.compile(r'secret_key\s*=\s*[^\s,;]+', re.IGNORECASE), '[REDACTED_SECRET]'),
     (re.compile(r'client_secret\s*=\s*[^\s,;]+', re.IGNORECASE), '[REDACTED_SECRET]'),
+    (re.compile(r'sk-[a-zA-Z0-9_\-]+', re.IGNORECASE), '[REDACTED_SECRET]'),
+    (re.compile(r'secret:\s*[^\s,;]+', re.IGNORECASE), '[REDACTED_SECRET]'),
 ]
 
 _EMAIL_PATTERN = re.compile(r'[\w\.-]+@[\w\.-]+\.\w+')

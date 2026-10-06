@@ -259,8 +259,61 @@ class CitationRevalidationGate:
                 or (isinstance(e, dict) and e.get('entity_type') in (GraphEntityType.POLICY, 'POLICY')))
         ]
 
-        if len(policy_entities) >= 2 and not supersedes_pairs:
-            conflict_detected = True
+        # Check explicit conflict relations
+        for rel in all_relations:
+            r_type = getattr(rel, 'relation_type', None) or (rel.get('relation_type') if isinstance(rel, dict) else None)
+            if r_type in ('CONFLICTS_WITH', 'CONTRADICTS', 'MUTUALLY_EXCLUSIVE'):
+                conflict_detected = True
+                break
+
+        # Check policy topic overlap / variant divergence without supersedes
+        if not conflict_detected and len(policy_entities) >= 2:
+            import re
+
+            def _extract_policy_root(ent: Any) -> Tuple[str, str]:
+                slug = (getattr(ent, 'canonical_slug', None) or (ent.get('canonical_slug') if isinstance(ent, dict) else '')).lower().strip()
+                name = (getattr(ent, 'name', None) or (ent.get('name') if isinstance(ent, dict) else '')).lower().strip()
+                slug_root = re.sub(r'[-_](v?\d+|[a-z])$', '', slug)
+                slug_root = re.sub(r'^(pol|policy)[-_]', '', slug_root)
+                name_clean = re.sub(r'\b(policy|chính sách|quy định)\b', '', name)
+                name_root = re.sub(r'\b(v?\d+|[a-z])\b$', '', name_clean).strip()
+                return slug_root, name_root
+
+            for i in range(len(policy_entities)):
+                if conflict_detected:
+                    break
+                p1 = policy_entities[i]
+                s1, n1 = _extract_policy_root(p1)
+                slug1 = (getattr(p1, 'canonical_slug', None) or (p1.get('canonical_slug') if isinstance(p1, dict) else '')).lower()
+                name1 = (getattr(p1, 'name', None) or (p1.get('name') if isinstance(p1, dict) else '')).lower()
+
+                if 'conflict' in slug1 or 'conflict' in name1 or 'mâu thuẫn' in name1:
+                    conflict_detected = True
+                    break
+
+                for j in range(i + 1, len(policy_entities)):
+                    p2 = policy_entities[j]
+                    s2, n2 = _extract_policy_root(p2)
+                    slug2 = (getattr(p2, 'canonical_slug', None) or (p2.get('canonical_slug') if isinstance(p2, dict) else '')).lower()
+                    name2 = (getattr(p2, 'name', None) or (p2.get('name') if isinstance(p2, dict) else '')).lower()
+
+                    if 'conflict' in slug2 or 'conflict' in name2 or 'mâu thuẫn' in name2:
+                        conflict_detected = True
+                        break
+
+                    same_slug_root = bool(s1 and s2 and s1 == s2 and len(s1) >= 3)
+                    same_name_root = bool(n1 and n2 and n1 == n2 and len(n1) >= 3)
+                    if same_slug_root or same_name_root:
+                        pair_superseded = False
+                        for src, tgt in supersedes_pairs:
+                            src_slug = (getattr(src, 'canonical_slug', None) or (src.get('canonical_slug') if isinstance(src, dict) else '')).lower()
+                            tgt_slug = (getattr(tgt, 'canonical_slug', None) or (tgt.get('canonical_slug') if isinstance(tgt, dict) else '')).lower()
+                            if (src_slug in (slug1, slug2)) and (tgt_slug in (slug1, slug2)):
+                                pair_superseded = True
+                                break
+                        if not pair_superseded:
+                            conflict_detected = True
+                            break
 
         return valid_citations, stale_citations, conflict_detected
 
