@@ -1,6 +1,14 @@
 {% extends "admin/base_site.html" %}
 {% load i18n static %}
 
+{% block extrahead %}
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+{{ block.super }}
+{% endblock %}
+
+{% block content_title %}{% endblock %}
+
 {% block extrastyle %}
 {{ block.super }}
 <style>
@@ -11,16 +19,19 @@
     --text-primary: #0f172a;
     --text-muted: #64748b;
     --accent-blue: #2563eb;
+    --accent-blue-hover: #1d4ed8;
     --accent-green: #059669;
+    --accent-green-hover: #047857;
     --accent-amber: #d97706;
     --accent-purple: #7c3aed;
     --accent-red: #dc2626;
+    --accent-red-hover: #b91c1c;
   }
 
   .knowledge-cockpit {
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     color: var(--text-primary);
-    padding: 1.5rem;
+    padding: 1.25rem 0;
     max-width: 1400px;
     margin: 0 auto;
   }
@@ -32,6 +43,8 @@
     border-bottom: 1px solid var(--border-color);
     padding-bottom: 1.25rem;
     margin-bottom: 2rem;
+    flex-wrap: wrap;
+    gap: 1rem;
   }
 
   .cockpit-title {
@@ -39,6 +52,7 @@
     font-weight: 700;
     margin: 0;
     color: var(--text-primary);
+    letter-spacing: -0.02em;
   }
 
   .cockpit-subtitle {
@@ -66,22 +80,22 @@
     border-radius: 8px;
     padding: 1.5rem;
     position: relative;
-    box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
   }
 
   .slot-card.active-slot {
-    border-top: 4px solid var(--accent-green);
+    border-top: 3px solid var(--accent-green);
   }
 
   .slot-card.staging-slot {
-    border-top: 4px solid var(--accent-blue);
+    border-top: 3px solid var(--accent-blue);
   }
 
   .slot-badge-bar {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 1rem;
+    margin-bottom: 1.25rem;
   }
 
   .badge {
@@ -101,15 +115,28 @@
   .badge-building { background: #e0f2fe; color: #0369a1; }
   .badge-retired { background: #f1f5f9; color: #475569; }
   .badge-failed { background: #fee2e2; color: #b91c1c; }
+  .badge-blue { background: #eff6ff; color: #1d4ed8; }
+  .badge-green { background: #f0fdf4; color: #15803d; }
+
+  .status-dot {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    margin-right: 6px;
+  }
+  .dot-green { background-color: #16a34a; box-shadow: 0 0 0 2px rgba(22, 163, 74, 0.25); }
+  .dot-blue { background-color: #2563eb; box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.25); }
 
   .slot-metric-group {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 0.75rem;
     background: var(--bg-muted);
+    border: 1px solid var(--border-color);
     border-radius: 6px;
     padding: 1rem;
-    margin: 1rem 0;
+    margin: 1.25rem 0;
   }
 
   .metric-item {
@@ -117,7 +144,7 @@
   }
 
   .metric-value {
-    font-size: 1.25rem;
+    font-size: 1.375rem;
     font-weight: 700;
     color: var(--text-primary);
   }
@@ -134,12 +161,27 @@
     font-size: 0.875rem;
     margin: 1rem 0;
     line-height: 1.6;
+    color: #334155;
+  }
+
+  .slot-details div {
+    margin-bottom: 0.25rem;
+  }
+
+  .slot-details code {
+    background: #f1f5f9;
+    padding: 0.15rem 0.4rem;
+    border-radius: 4px;
+    font-size: 0.8125rem;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    border: 1px solid #e2e8f0;
   }
 
   .slot-actions {
     display: flex;
     gap: 0.75rem;
-    margin-top: 1.25rem;
+    margin-top: 1.5rem;
+    flex-wrap: wrap;
   }
 
   .btn {
@@ -154,33 +196,40 @@
     cursor: pointer;
     border: 1px solid transparent;
     transition: all 0.15s ease-in-out;
+    line-height: 1.25rem;
+  }
+
+  .btn-icon {
+    margin-right: 0.4rem;
+    display: inline-flex;
+    align-items: center;
   }
 
   .btn-primary {
     background: var(--accent-blue);
-    color: white;
+    color: #ffffff;
   }
-  .btn-primary:hover { background: #1d4ed8; }
+  .btn-primary:hover { background: var(--accent-blue-hover); color: #ffffff; }
 
   .btn-success {
     background: var(--accent-green);
-    color: white;
+    color: #ffffff;
   }
-  .btn-success:hover { background: #047857; }
+  .btn-success:hover { background: var(--accent-green-hover); color: #ffffff; }
 
   .btn-danger {
     background: #ffffff;
     border-color: #fca5a5;
     color: var(--accent-red);
   }
-  .btn-danger:hover { background: #fef2f2; }
+  .btn-danger:hover { background: #fef2f2; border-color: var(--accent-red); }
 
   .btn-secondary {
     background: #ffffff;
     border-color: var(--border-color);
     color: var(--text-primary);
   }
-  .btn-secondary:hover { background: var(--bg-muted); }
+  .btn-secondary:hover { background: var(--bg-muted); color: var(--text-primary); }
 
   .btn:disabled, .btn[disabled] {
     opacity: 0.5;
@@ -192,6 +241,7 @@
     border: 1px solid var(--border-color);
     border-radius: 8px;
     overflow: hidden;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
   }
 
   .history-table {
@@ -212,10 +262,15 @@
   .history-table td {
     padding: 0.75rem 1rem;
     border-bottom: 1px solid var(--border-color);
+    color: var(--text-primary);
   }
 
   .history-table tr:hover {
-    background: #fafafa;
+    background: #f8fafc;
+  }
+
+  .history-table tr:last-child td {
+    border-bottom: none;
   }
 </style>
 {% endblock %}
@@ -226,7 +281,7 @@
     <div>
       <h1 class="cockpit-title">{% trans "GraphRAG-lite Knowledge Cockpit" %}</h1>
       <div class="cockpit-subtitle">
-        {% trans "Zero-downtime Blue/Green Index Promotion · Staging Validation Gates · Sub-second Rollback" %}
+        {% trans "Zero-downtime Blue/Green Index Promotion &middot; Staging Validation Gates &middot; Sub-second Rollback" %}
       </div>
     </div>
     <div>
@@ -236,11 +291,17 @@
         {% if previous_run %}
           <input type="hidden" name="target_run_id" value="{{ previous_run.id }}">
           <button type="submit" class="btn btn-danger">
-            ⚡ {% trans "Emergency Rollback (< 100ms)" %}
+            <span class="btn-icon">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+            </span>
+            {% trans "Emergency Rollback (< 100ms)" %}
           </button>
         {% else %}
           <button type="button" class="btn btn-danger" disabled>
-            ⚡ {% trans "Rollback Unavailable" %}
+            <span class="btn-icon">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+            </span>
+            {% trans "Rollback Unavailable" %}
           </button>
         {% endif %}
       </form>
@@ -260,8 +321,11 @@
     <!-- Active Slot Card -->
     <div class="slot-card active-slot">
       <div class="slot-badge-bar">
-        <span class="badge badge-active">🟢 {% trans "ACTIVE SLOT" %} ({{ active_pointer.scope|default:"global" }})</span>
-        <span class="badge badge-{{ active_run.slot|lower|default:'blue' }}">{{ active_run.slot|default:"N/A" }}</span>
+        <span class="badge badge-active">
+          <span class="status-dot dot-green"></span>
+          {% trans "ACTIVE SLOT" %} ({{ active_pointer.scope|default:"global" }})
+        </span>
+        <span class="badge badge-{{ active_run.slot|lower|default:'green' }}">{{ active_run.slot|default:"N/A" }}</span>
       </div>
 
       {% if active_run %}
@@ -289,7 +353,10 @@
 
         <div class="slot-actions">
           <a href="{% url 'admin:agent_runtime_knowledge_validation_report' active_run.id %}" class="btn btn-secondary">
-            📋 {% trans "View Validation Report" %}
+            <span class="btn-icon">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
+            </span>
+            {% trans "View Validation Report" %}
           </a>
         </div>
       {% else %}
@@ -302,7 +369,10 @@
     <!-- Staging Slot Card -->
     <div class="slot-card staging-slot">
       <div class="slot-badge-bar">
-        <span class="badge badge-staging">🔵 {% trans "STAGING CANDIDATE SLOT" %}</span>
+        <span class="badge badge-staging">
+          <span class="status-dot dot-blue"></span>
+          {% trans "STAGING CANDIDATE SLOT" %}
+        </span>
         {% if staging_run %}
           <span class="badge badge-{{ staging_run.status|lower }}">{{ staging_run.status }}</span>
         {% else %}
@@ -348,17 +418,26 @@
             <input type="hidden" name="expected_version_token" value="{{ active_pointer.version_token }}">
             {% if staging_run.status == "VALIDATING" or staging_run.status == "BUILDING" %}
               <button type="submit" class="btn btn-primary">
-                🚀 {% trans "CAS Promote to Active" %}
+                <span class="btn-icon">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"></path><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"></path></svg>
+                </span>
+                {% trans "CAS Promote to Active" %}
               </button>
             {% else %}
               <button type="button" class="btn btn-primary" disabled title="Only Validated runs can be promoted">
-                🚀 {% trans "CAS Promote to Active" %}
+                <span class="btn-icon">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"></path><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"></path></svg>
+                </span>
+                {% trans "CAS Promote to Active" %}
               </button>
             {% endif %}
           </form>
 
           <a href="{% url 'admin:agent_runtime_knowledge_validation_report' staging_run.id %}" class="btn btn-secondary">
-            📋 {% trans "Audit Report" %}
+            <span class="btn-icon">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
+            </span>
+            {% trans "Audit Report" %}
           </a>
         </div>
       {% else %}
@@ -370,7 +449,7 @@
   </div>
 
   <!-- Recent Index Runs Table -->
-  <h2 style="font-size: 1.125rem; font-weight: 600; margin-bottom: 0.75rem;">{% trans "Index Generation History" %}</h2>
+  <h2 style="font-size: 1.125rem; font-weight: 600; margin-bottom: 0.75rem; color: var(--text-primary);">{% trans "Index Generation History" %}</h2>
   <div class="table-container">
     <table class="history-table">
       <thead>
@@ -415,4 +494,3 @@
   </div>
 </div>
 {% endblock %}
-
