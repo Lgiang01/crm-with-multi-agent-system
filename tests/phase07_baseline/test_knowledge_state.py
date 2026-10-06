@@ -86,7 +86,7 @@ class TestPhase07KnowledgeStateBaseline(TestCase):
         self.assertEqual(set(IndexSlot.values), {'BLUE', 'GREEN'})
         self.assertEqual(
             set(IndexRunStatus.values),
-            {'BUILDING', 'VALIDATING', 'ACTIVE', 'RETIRED', 'FAILED'}
+            {'BUILDING', 'VALIDATING', 'ACTIVE', 'RETIRED', 'FAILED', 'ROLLBACK'}
         )
 
         # Verify string representation

@@ -31,6 +31,17 @@ class KnowledgeIndexRun(models.Model):
         default=768,
         verbose_name=_('Dimensions')
     )
+    scope = models.CharField(
+        max_length=50,
+        default='global',
+        db_index=True,
+        verbose_name=_('Scope')
+    )
+    distance_metric = models.CharField(
+        max_length=20,
+        default='cosine',
+        verbose_name=_('Distance Metric')
+    )
     status = models.CharField(
         max_length=30,
         choices=IndexRunStatus.choices,

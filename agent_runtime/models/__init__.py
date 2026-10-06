@@ -3,6 +3,8 @@ from .agent_release import AgentRelease
 from .agent_run import AgentRun
 from .bff_session import BFFSessionBinding
 from .enums import (
+    GraphEntityType,
+    GraphRelationType,
     HandoffStatus,
     IndexRunStatus,
     IndexSlot,
@@ -12,6 +14,12 @@ from .enums import (
     ProposalStatus,
     RiskTier,
     RunStatus,
+)
+from .graphrag import (
+    GraphRAGChunk,
+    GraphRAGEntity,
+    GraphRAGRelation,
+    VectorCompatibleField,
 )
 from .handoff_case import HandoffCase
 from .knowledge_index import KnowledgeActivePointer, KnowledgeIndexRun
@@ -29,6 +37,8 @@ __all__ = [
     'HandoffStatus',
     'IndexSlot',
     'IndexRunStatus',
+    'GraphEntityType',
+    'GraphRelationType',
     'AgentRun',
     'ActionProposal',
     'PolicyDecision',
@@ -39,4 +49,9 @@ __all__ = [
     'KnowledgeIndexRun',
     'KnowledgeActivePointer',
     'BFFSessionBinding',
+    'GraphRAGChunk',
+    'GraphRAGEntity',
+    'GraphRAGRelation',
+    'VectorCompatibleField',
 ]
+
