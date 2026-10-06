@@ -1,0 +1,28 @@
+{% extends "admin/crm/change_form.html" %}
+{% load i18n static %}
+
+{% block extrastyle %}
+{{ block.super }}
+<link rel="stylesheet" href="{% static "common/css/axiom_sales_guidance.css" %}">
+{% endblock %}
+
+{% block content %}
+{{ block.super }}
+
+{# Injected Context for Axiom Cited Sales Guidance Controller #}
+<div 
+  id="axiom-copilot-context" 
+  data-entity-type="deal" 
+  data-entity-id="{{ original.pk|default:'' }}" 
+  data-department-id="{{ original.department_id|default:'' }}" 
+  data-stage="{{ original.stage.name|default:'' }}"
+  style="display: none;"
+  aria-hidden="true"
+></div>
+
+{# Dynamic Contextual AI Copilot Drawer #}
+{% include "admin/includes/ai_copilot_drawer.html" %}
+
+<script src="{% static "common/js/axiom_sales_guidance.js" %}" defer></script>
+{% endblock %}
+

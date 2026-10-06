@@ -1,195 +1,184 @@
 {% load i18n static %}
-{# --- CONTEXTUAL AI COPILOT DRAWER (SLIDE-OUT RIGHT PANEL) --- #}
-<div class="axiom-copilot-drawer" id="axiom-copilot-drawer">
+{# --- PHASE 09 WP5: DYNAMIC CONTEXTUAL AI COPILOT DRAWER (CITED SALES GUIDANCE) --- #}
+
+<div 
+  class="axiom-copilot-drawer" 
+  id="axiom-copilot-drawer" 
+  role="dialog" 
+  aria-modal="true" 
+  aria-labelledby="axiom-copilot-header-title" 
+  aria-describedby="axiom-copilot-live-region"
+  aria-hidden="true"
+  tabindex="-1"
+>
+  {# Focus trap sentinel start #}
+  <div tabindex="0" class="axiom-sr-only" aria-hidden="true" data-sentinel="start"></div>
+
+  {# --- DRAWER HEADER --- #}
   <div class="copilot-drawer-header">
     <div class="copilot-header-brand">
-      <span class="copilot-sparkle-icon">✨</span>
+      <span class="copilot-sparkle-icon" aria-hidden="true">✨</span>
       <div>
-        <h3 class="copilot-title">{% translate "Axiom AI Copilot" %}</h3>
-        <span class="copilot-status-sub">{% translate "Trợ lý đồng hành Multi-Agent" %}</span>
+        <h3 class="copilot-title" id="axiom-copilot-header-title">{% translate "Axiom Cited Sales Guidance" %}</h3>
+        <span class="copilot-status-sub">{% translate "Agent 4 Sales Intelligence · GraphRAG Grounded" %}</span>
       </div>
     </div>
-    <button type="button" class="copilot-close-btn" id="axiom-close-copilot-btn" title="{% translate 'Đóng ngăn trợ lý' %}">&times;</button>
+    <button 
+      type="button" 
+      class="copilot-close-btn" 
+      id="axiom-close-copilot-btn" 
+      aria-label="{% translate 'Đóng ngăn trợ lý AI Copilot' %}"
+      title="{% translate 'Đóng ngăn trợ lý' %}"
+    >&times;</button>
   </div>
 
-  <div class="copilot-drawer-tabs">
-    <button type="button" class="copilot-tab-btn active" data-tab="brief">
-      <i class="material-icons">insights</i>
-      <span>{% translate "Tóm tắt" %}</span>
+  {# --- CONTEXT & UNCERTAINTY BAR --- #}
+  <div class="copilot-context-bar" id="copilot-context-bar">
+    <div class="copilot-entity-tag" id="copilot-entity-tag">
+      <span aria-hidden="true">🎯</span>
+      <span id="copilot-current-entity-label">{% translate "Phạm vi: Toàn hệ thống (General)" %}</span>
+    </div>
+
+    {# WCAG Non-Color Uncertainty Indicator Badge #}
+    <div 
+      id="axiom-uncertainty-badge" 
+      class="uncertainty-badge tier-verified" 
+      role="status" 
+      aria-label="{% translate 'Bằng chứng trích dẫn đầy đủ, độ bất định thấp nhất' %}"
+    >
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+        <path d="m9 12 2 2 4-4"/>
+      </svg>
+      <span>{% translate "ĐÃ XÁC THỰC (VERIFIED)" %}</span>
+    </div>
+  </div>
+
+  {# --- SUGGESTION CHIPS --- #}
+  <div class="copilot-chips-container" id="axiom-copilot-chips" role="group" aria-label="{% translate 'Gợi ý câu hỏi nhanh' %}">
+    <button type="button" class="copilot-chip-btn" data-prompt="{% translate 'Chính sách cam kết SLA hỗ trợ 24/7' %}">
+      📋 {% translate "Chính sách SLA" %}
     </button>
-    <button type="button" class="copilot-tab-btn" data-tab="nextaction">
-      <i class="material-icons">offline_bolt</i>
-      <span>{% translate "Gợi ý" %}</span>
+    <button type="button" class="copilot-chip-btn" data-prompt="{% translate 'Sản phẩm đề xuất phù hợp với nhu cầu khách hàng' %}">
+      🎯 {% translate "Sản phẩm đề xuất" %}
     </button>
-    <button type="button" class="copilot-tab-btn" data-tab="smartreply">
-      <i class="material-icons">auto_fix_high</i>
-      <span>{% translate "Dự thảo" %}</span>
+    <button type="button" class="copilot-chip-btn" data-prompt="{% translate 'Chính sách chiết khấu và thanh toán' %}">
+      💰 {% translate "Chiết khấu & Giá" %}
     </button>
-    <button type="button" class="copilot-tab-btn" data-tab="citations">
-      <i class="material-icons">menu_book</i>
-      <span>{% translate "Tri thức" %}</span>
+    <button type="button" class="copilot-chip-btn" data-prompt="{% translate 'Quy định bảo mật và tích hợp hệ thống' %}">
+      🔒 {% translate "Bảo mật & Tích hợp" %}
     </button>
   </div>
 
-  <div class="copilot-drawer-body">
-    
-    {# --- TAB 1: BRIEF & SCORING --- #}
-    <div class="copilot-tab-pane active" id="pane-brief">
-      <div class="copilot-section-card">
-        <div class="section-card-title">
-          <i class="material-icons">fact_check</i>
-          <span>{% translate "Đánh giá Sức khỏe Đối tượng" %}</span>
-        </div>
-        <div class="copilot-health-meter">
-          <div class="meter-circle">
-            <span class="meter-score">88</span>
-            <span class="meter-total">/100</span>
-          </div>
-          <div class="meter-details">
-            <div class="meter-status status-good">{% translate "Tín hiệu Tích cực" %}</div>
-            <p class="meter-desc">{% translate "Khách hàng có tỷ lệ tương tác cao qua email, ngân sách phù hợp với gói giải pháp Enterprise." %}</p>
-          </div>
-        </div>
-      </div>
+  {# --- RESULTS BODY & STREAM --- #}
+  <div class="copilot-stream-body">
+    <div id="axiom-copilot-live-region" class="axiom-sr-only" role="status" aria-live="polite"></div>
 
-      <div class="copilot-section-card">
-        <div class="section-card-title">
-          <i class="material-icons">summarize</i>
-          <span>{% translate "AI Brief (Tóm tắt trọng tâm)" %}</span>
-        </div>
-        <ul class="copilot-brief-list">
-          <li><strong>Đối tượng đang xem:</strong> {{ opts.verbose_name|capfirst }} — <code>{{ original|default:title }}</code> (ID: #{{ original.pk|default:"N/A" }})</li>
-          <li><strong>Trạng thái kiểm soát:</strong> Mọi đề xuất cập nhật từ AI Agent đều đi qua <em>Governance Control Plane (HITL)</em> trước khi ghi sổ.</li>
-          <li><strong>Hành động:</strong> <a href="{% if 'admin' in request.META.PATH_INFO %}{% url 'admin:agent_runtime_actionproposal_queue' %}{% else %}{% url 'site:agent_runtime_actionproposal_queue' %}{% endif %}?q={{ original.pk|default:'' }}" style="font-weight: 700; text-decoration: underline;">Mở Hàng đợi Duyệt Đề xuất AI (Governance Cockpit) &rarr;</a></li>
-        </ul>
-      </div>
-
-      <div class="copilot-section-card warning-card">
-        <div class="section-card-title warning-title">
-          <i class="material-icons">verified_user</i>
-          <span>{% translate "Chính sách An toàn Phase 05 (HITL Gated)" %}</span>
-        </div>
-        <p class="warning-text">
-          Trợ lý AI Copilot chỉ cung cấp thông tin tham khảo (Advisory-only). Không tự động ghi đè dữ liệu CRM khi chưa có phê duyệt tại Hàng đợi Đề xuất AI.
-        </p>
-      </div>
+    {# Main Results Container #}
+    <div id="axiom-copilot-results">
+      {# Rendered dynamically via axiom_sales_guidance.js #}
     </div>
 
-    {# --- TAB 2: NEXT BEST ACTION --- #}
-    <div class="copilot-tab-pane" id="pane-nextaction">
-      <div class="copilot-section-card">
-        <div class="section-card-title">
-          <i class="material-icons">recommend</i>
-          <span>{% translate "Hành động Khuyến nghị (Next Best Action)" %}</span>
-        </div>
-        
-        <div class="next-action-item">
-          <div class="action-header">
-            <span class="action-num">1</span>
-            <div class="action-meta">
-              <strong>{% translate "Gửi Bản kế hoạch Triển khai Mẫu" %}</strong>
-              <span class="action-confidence">Độ phù hợp: 94%</span>
-            </div>
-          </div>
-          <p class="action-desc">Khách hàng quan tâm đến tiến độ bàn giao; gửi biểu đồ timeline mẫu sẽ giải tỏa băn khoăn.</p>
-          <button type="button" class="axiom-btn-pill axiom-btn-subtle btn-apply-action">
-            <i class="material-icons">send</i>
-            <span>{% translate "Tạo email gửi tài liệu này" %}</span>
-          </button>
-        </div>
+    {# Read-Only Product Fit Recommendations Draft Card (INVAR-P09-01) #}
+    <div 
+      id="axiom-copilot-product-fit-card" 
+      class="product-fit-draft-card" 
+      style="display: none;" 
+      role="region" 
+      aria-label="{% translate 'Dự thảo phù hợp sản phẩm' %}"
+    >
+      {# Injected dynamically #}
+    </div>
+  </div>
 
-        <div class="next-action-item">
-          <div class="action-header">
-            <span class="action-num">2</span>
-            <div class="action-meta">
-              <strong>{% translate "Đặt lịch Demo Kỹ thuật (30 phút)" %}</strong>
-              <span class="action-confidence">Độ phù hợp: 88%</span>
-            </div>
-          </div>
-          <p class="action-desc">Mời chuyên viên giải pháp trình bày về khả năng tương thích API với ERP.</p>
-          <button type="button" class="axiom-btn-pill axiom-btn-subtle btn-apply-action">
-            <i class="material-icons">event</i>
-            <span>{% translate "Lên lịch nhắc việc" %}</span>
-          </button>
-        </div>
+  {# --- INPUT & ACTIONS FOOTER --- #}
+  <div class="copilot-input-footer">
+    <div class="copilot-input-wrapper">
+      <textarea 
+        id="axiom-copilot-query-input" 
+        class="copilot-textarea" 
+        rows="2" 
+        placeholder="{% translate 'Nhập câu hỏi về chính sách, sản phẩm, SLA (Enter để gửi)...' %}"
+        aria-label="{% translate 'Câu hỏi cho Trợ lý Tri thức' %}"
+      ></textarea>
+      
+      <div class="copilot-button-row">
+        <button 
+          type="button" 
+          id="axiom-copilot-recommend-btn" 
+          class="copilot-btn-secondary"
+          title="{% translate 'Tạo dự thảo phân tích phù hợp sản phẩm chỉ đọc' %}"
+        >
+          <span>🎯 {% translate "Đề xuất Sản phẩm (Draft)" %}</span>
+        </button>
+
+        <button 
+          type="button" 
+          id="axiom-copilot-submit-btn" 
+          class="copilot-btn-primary"
+          aria-label="{% translate 'Gửi câu hỏi' %}"
+        >
+          <span>{% translate "Tra cứu" %} ↗</span>
+        </button>
       </div>
     </div>
+  </div>
 
-    {# --- TAB 3: SMART REPLY DRAFT --- #}
-    <div class="copilot-tab-pane" id="pane-smartreply">
-      <div class="copilot-section-card">
-        <div class="section-card-title">
-          <i class="material-icons">edit_note</i>
-          <span>{% translate "Dự thảo Phản hồi Thông minh" %}</span>
-        </div>
-        
-        <div class="smart-reply-tone-selector">
-          <label>{% translate "Giọng văn:" %}</label>
-          <div class="tone-pills">
-            <button type="button" class="tone-btn active" data-tone="formal">Trang trọng</button>
-            <button type="button" class="tone-btn" data-tone="friendly">Thân thiện</button>
-            <button type="button" class="tone-btn" data-tone="direct">Ngắn gọn</button>
-          </div>
-        </div>
+  {# Focus trap sentinel end #}
+  <div tabindex="0" class="axiom-sr-only" aria-hidden="true" data-sentinel="end"></div>
+</div>
 
-        <div class="smart-reply-preview-box">
-          <div class="reply-subject"><strong>Tiêu đề:</strong> V/v Kế hoạch triển khai & Demo kỹ thuật giải pháp Axiom CRM</div>
-          <div class="reply-body" id="copilot-reply-text">Kính gửi Anh/Chị,
-
-Cảm ơn Anh/Chị và Quý đối tác đã dành thời gian trao đổi về nhu cầu tích hợp hệ thống CRM với giải pháp ERP hiện tại. 
-
-Theo yêu cầu từ phía kỹ thuật về bảo mật dữ liệu và kiến trúc phân quyền, chúng tôi đã chuẩn bị sẵn tài liệu kiến trúc mẫu và kịch bản demo trực tiếp luồng đồng bộ API.
-
-Chúng tôi xin phép đề xuất một buổi làm việc kỹ thuật 30 phút vào thứ Năm tuần này (14:00 - 14:30) để cùng chuyên gia giải pháp trao đổi chi tiết. Anh/Chị xem lịch có phù hợp không ạ?
-
-Trân trọng,
-Đội ngũ Tư vấn Giải pháp Axiom CRM</div>
-        </div>
-
-        <div class="smart-reply-actions">
-          <button type="button" class="axiom-btn-pill axiom-btn-verdant" id="copilot-copy-reply-btn">
-            <i class="material-icons">content_copy</i>
-            <span>{% translate "Sao chép dự thảo" %}</span>
-          </button>
-          <span class="copy-success-hint" id="copy-hint" style="display: none;">Đã sao chép!</span>
-        </div>
-      </div>
+{# --- SAFE CITATION INSPECTOR MODAL (WAI-ARIA APG DIALOG) --- #}
+<div 
+  id="citation-inspector-drawer" 
+  class="citation-inspector-overlay" 
+  role="dialog" 
+  aria-modal="true" 
+  aria-labelledby="citation-drawer-title" 
+  aria-describedby="citation-snippet-text"
+  tabindex="-1"
+  hidden
+>
+  <div class="citation-inspector-panel">
+    <div class="citation-inspector-header">
+      <h4 id="citation-drawer-title" class="citation-inspector-title">
+        🛡️ {% translate "Căn cứ Xác minh:" %} <span id="citation-source-id">N/A</span>
+      </h4>
+      <button 
+        type="button" 
+        id="citation-drawer-close-btn" 
+        class="citation-inspector-close" 
+        aria-label="{% translate 'Đóng bảng chi tiết trích dẫn' %}"
+      >&times;</button>
     </div>
 
-    {# --- TAB 4: KNOWLEDGE CITATIONS --- #}
-    <div class="copilot-tab-pane" id="pane-citations">
-      <div class="copilot-section-card">
-        <div class="section-card-title">
-          <i class="material-icons">auto_stories</i>
-          <span>{% translate "Căn cứ Tri thức (GraphRAG Citations)" %}</span>
-        </div>
-        
-        <div class="citation-entry">
-          <div class="citation-head">
-            <span class="citation-badge">Tài liệu #KB-04</span>
-            <strong>Chính sách tích hợp & API Rate Limit</strong>
-          </div>
-          <p class="citation-quote">"Hệ thống hỗ trợ 10,000 requests/phút đối với gói Enterprise, tích hợp sẵn webhook HMAC-SHA256."</p>
-          <div class="citation-foot">Đã xác minh qua Knowledge Index Run #20260925-01</div>
-        </div>
+    <div class="citation-inspector-content">
+      <div class="citation-meta-row">
+        <span class="citation-meta-badge" id="citation-model-badge">Model</span>
+        <span class="citation-meta-badge" id="citation-id-badge">ID</span>
+        <span class="citation-meta-badge" id="citation-hash-badge">Hash Verified</span>
+      </div>
 
-        <div class="citation-entry">
-          <div class="citation-head">
-            <span class="citation-badge">Chính sách #KB-11</span>
-            <strong>Mô hình bảo vệ dữ liệu & Rollback</strong>
-          </div>
-          <p class="citation-quote">"Mọi dữ liệu thay đổi đều có nhật ký bất biến (Immutable Ledger), đảm bảo khả năng phục hồi và truy vết 100%."</p>
-          <div class="citation-foot">Đã xác minh qua Knowledge Index Run #20260925-01</div>
-        </div>
+      <div class="citation-snippet-box">
+        <p id="citation-snippet-text" style="margin: 0;">{% translate "Đang nạp trích đoạn an toàn..." %}</p>
+      </div>
+
+      <div style="margin-top: 14px; font-size: 11px; color: #64748b; line-height: 1.5;">
+        ℹ️ <em>{% translate "Trích dẫn được xác thực trực tiếp qua GraphRAG Index và kiểm tra đối chiếu mã băm SHA-256 live hash trước khi tổng hợp câu trả lời." %}</em>
       </div>
     </div>
-
   </div>
 </div>
 
-{# Nút nổi kích hoạt AI Copilot ở góc dưới màn hình #}
-<button type="button" class="axiom-copilot-floating-trigger" id="axiom-open-copilot-trigger" title="{% translate 'Mở trợ lý AI Copilot' %}">
-  <span class="floating-sparkle">✨</span>
-  <span class="floating-label">AI Copilot</span>
-  <span class="floating-badge">3</span>
+{# --- FLOATING TRIGGER BUTTON --- #}
+<button 
+  type="button" 
+  class="axiom-copilot-floating-trigger" 
+  id="axiom-open-copilot-trigger" 
+  aria-label="{% translate 'Mở Axiom AI Copilot' %}"
+  aria-expanded="false"
+  aria-controls="axiom-copilot-drawer"
+>
+  <span class="floating-sparkle" aria-hidden="true">✨</span>
+  <span class="floating-label">{% translate "AI Copilot" %}</span>
 </button>

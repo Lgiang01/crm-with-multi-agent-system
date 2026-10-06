@@ -25,6 +25,15 @@ from sidecar.schemas.operations import (
     RequestConversionPayloadDTO,
     ConversionProposalDTO as SidecarConversionProposalDTO,
 )
+from sidecar.schemas.sales import (
+    UncertaintyTier,
+    CompatibilityStatus,
+    ProductCompatibilityItemDTO,
+    ProductFitItemDTO,
+    ProductFitDraftDTO,
+    SalesGuidancePayloadDTO,
+    compute_context_hash,
+)
 
 __all__ = [
     "SidecarAgentType",
@@ -42,4 +51,11 @@ __all__ = [
     "DedupRankingDTO",
     "RequestConversionPayloadDTO",
     "SidecarConversionProposalDTO",
+    "UncertaintyTier",
+    "CompatibilityStatus",
+    "ProductCompatibilityItemDTO",
+    "ProductFitItemDTO",
+    "ProductFitDraftDTO",
+    "SalesGuidancePayloadDTO",
+    "compute_context_hash",
 ]

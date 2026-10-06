@@ -123,3 +123,14 @@ try:
     ])
 except ImportError:
     pass
+
+# Phase 09 WP3: Sales Guidance, Citation Revalidation & Scoped Cache
+from agent_runtime.services.citation_revalidation import CitationRevalidationGate
+from agent_runtime.services.scoped_cache import ScopedGuidanceCache
+from agent_runtime.services.sales_guidance import SalesGuidanceService
+
+__all__.extend([
+    "CitationRevalidationGate",
+    "ScopedGuidanceCache",
+    "SalesGuidanceService",
+])
