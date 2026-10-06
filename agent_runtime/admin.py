@@ -5,6 +5,7 @@ from django.utils.translation import gettext_lazy as _
 
 from agent_runtime.admin_base import ReadOnlyControlPlaneAdmin
 from agent_runtime.admin_governance import GovernanceControlPlaneAdmin
+from agent_runtime.admin_knowledge import KnowledgeGovernanceAdmin
 from crm.site.crmadminsite import crm_site
 from agent_runtime.models import (
     ActionProposal,
@@ -222,7 +223,7 @@ class HandoffCaseAdmin(ReadOnlyControlPlaneAdmin):
 
 
 @admin.register(KnowledgeIndexRun)
-class KnowledgeIndexRunAdmin(ReadOnlyControlPlaneAdmin):
+class KnowledgeIndexRunAdmin(KnowledgeGovernanceAdmin, ReadOnlyControlPlaneAdmin):
     list_display = (
         'id_short', 'slot_badge', 'scope', 'model_name',
         'dimensions', 'status_badge', 'chunks_count',
