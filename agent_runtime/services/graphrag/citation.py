@@ -215,6 +215,17 @@ class CitationSynthesizer:
                     content_text = f"Paragraph {para.id}"
                 snippet = self.redact_pii(content_text[:400])
 
+                # Discard chunks belonging exclusively to superseded entities
+                if retrieval_context.superseded_entities:
+                    is_superseded = False
+                    for se in retrieval_context.superseded_entities:
+                        if se.canonical_slug in snippet.lower() or se.name.lower() in snippet.lower():
+                            if not any(ae.canonical_slug in snippet.lower() or ae.name.lower() in snippet.lower() for ae in retrieval_context.entities):
+                                is_superseded = True
+                                break
+                    if is_superseded:
+                        continue
+
                 # Build graph path for this chunk
                 graph_path = [
                     f"{e.entity_type}:{e.canonical_slug}"

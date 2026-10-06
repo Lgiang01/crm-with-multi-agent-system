@@ -1,5 +1,7 @@
-from django.contrib import admin
+from django.contrib import admin, messages
+from django.urls import NoReverseMatch, reverse
 from django.utils.html import format_html
+from django.utils.translation import gettext_lazy as _
 
 from agent_runtime.admin_base import ReadOnlyControlPlaneAdmin
 from agent_runtime.admin_governance import GovernanceControlPlaneAdmin
@@ -8,6 +10,9 @@ from agent_runtime.models import (
     ActionProposal,
     AgentRelease,
     AgentRun,
+    GraphRAGChunk,
+    GraphRAGEntity,
+    GraphRAGRelation,
     HandoffCase,
     KnowledgeActivePointer,
     KnowledgeIndexRun,
@@ -218,14 +223,185 @@ class HandoffCaseAdmin(ReadOnlyControlPlaneAdmin):
 
 @admin.register(KnowledgeIndexRun)
 class KnowledgeIndexRunAdmin(ReadOnlyControlPlaneAdmin):
-    list_display = ('id', 'slot', 'model_name', 'dimensions', 'status', 'created_at')
-    list_filter = ('slot', 'status', 'created_at')
+    list_display = (
+        'id_short', 'slot_badge', 'scope', 'model_name',
+        'dimensions', 'status_badge', 'chunks_count',
+        'entities_count', 'relations_count', 'created_at'
+    )
+    list_filter = ('slot', 'status', 'scope', 'created_at')
+    search_fields = ('id', 'scope', 'model_name')
+    date_hierarchy = 'created_at'
+    actions = ['promote_to_active', 'run_validation_gate', 'rollback_to_run']
+
+    def id_short(self, obj):
+        return str(obj.id)[:8] + '...'
+    id_short.short_description = 'Run ID'
+
+    def slot_badge(self, obj):
+        colors = {
+            'BLUE': ('#1D4ED8', '#EFF6FF'),
+            'GREEN': ('#15803D', '#F0FDF4'),
+        }
+        fg, bg = colors.get(obj.slot, ('#374151', '#F9FAFB'))
+        return self.render_badge(obj.slot, fg, bg)
+    slot_badge.short_description = 'Slot'
+
+    def status_badge(self, obj):
+        colors = {
+            'BUILDING': ('#3B82F6', '#EFF6FF'),
+            'VALIDATING': ('#8B5CF6', '#F5F3FF'),
+            'ACTIVE': ('#16A34A', '#F0FDF4'),
+            'RETIRED': ('#6B7280', '#F3F4F6'),
+            'ROLLBACK': ('#D97706', '#FFFBEB'),
+            'FAILED': ('#DC2626', '#FEF2F2'),
+        }
+        fg, bg = colors.get(obj.status, ('#374151', '#F9FAFB'))
+        return self.render_badge(obj.status, fg, bg)
+    status_badge.short_description = 'Status'
+
+    def chunks_count(self, obj):
+        return obj.chunks.count()
+    chunks_count.short_description = 'Chunks'
+
+    def entities_count(self, obj):
+        return obj.entities.count()
+    entities_count.short_description = 'Entities'
+
+    def relations_count(self, obj):
+        return obj.relations.count()
+    relations_count.short_description = 'Relations'
+
+    @admin.action(description=_('Promote selected run to ACTIVE (CAS)'))
+    def promote_to_active(self, request, queryset):
+        from agent_runtime.services.graphrag import CASPromotionService, StagingValidationGate
+        from agent_runtime.models.enums import IndexRunStatus
+        for run in queryset:
+            try:
+                if run.status == IndexRunStatus.BUILDING:
+                    evidence = StagingValidationGate.evaluate_run(str(run.id))
+                    run.refresh_from_db()
+                    if not evidence.get("eligible_for_cas_promotion", False):
+                        self.message_user(
+                            request,
+                            f"Run {run.id} failed validation gate and cannot be promoted.",
+                            level=messages.ERROR
+                        )
+                        continue
+
+                result = CASPromotionService.promote_run(
+                    index_run_id=str(run.id),
+                    scope=run.scope,
+                    actor_username=request.user.username if request.user else 'admin',
+                )
+                self.message_user(
+                    request,
+                    f"Successfully promoted run {run.id} to ACTIVE (v{result['version']}) on scope '{run.scope}'.",
+                    level=messages.SUCCESS
+                )
+            except Exception as e:
+                self.message_user(
+                    request,
+                    f"Failed to promote run {run.id}: {e}",
+                    level=messages.ERROR
+                )
+
+    @admin.action(description=_('Run Staging Validation Gate'))
+    def run_validation_gate(self, request, queryset):
+        from agent_runtime.services.graphrag import StagingValidationGate
+        for run in queryset:
+            try:
+                evidence = StagingValidationGate.evaluate_run(str(run.id))
+                if evidence.get("overall_verdict") == "PASS":
+                    self.message_user(
+                        request,
+                        f"Staging Validation Gate PASSED for run {run.id}.",
+                        level=messages.SUCCESS
+                    )
+                else:
+                    self.message_user(
+                        request,
+                        f"Staging Validation Gate FAILED for run {run.id}.",
+                        level=messages.WARNING
+                    )
+            except Exception as e:
+                self.message_user(
+                    request,
+                    f"Validation error for run {run.id}: {e}",
+                    level=messages.ERROR
+                )
+
+    @admin.action(description=_('Rollback active pointer to this run'))
+    def rollback_to_run(self, request, queryset):
+        from agent_runtime.services.graphrag import CASPromotionService
+        for run in queryset:
+            try:
+                res = CASPromotionService.rollback_pointer(
+                    scope=run.scope,
+                    target_run_id=str(run.id),
+                    actor_username=request.user.username if request.user else 'admin',
+                )
+                self.message_user(
+                    request,
+                    f"Successfully rolled back pointer for scope '{run.scope}' to run {run.id} in {res.get('latency_ms', 0)}ms.",
+                    level=messages.SUCCESS
+                )
+            except Exception as e:
+                self.message_user(
+                    request,
+                    f"Rollback failed for run {run.id}: {e}",
+                    level=messages.ERROR
+                )
 
 
 @admin.register(KnowledgeActivePointer)
 class KnowledgeActivePointerAdmin(ReadOnlyControlPlaneAdmin):
-    list_display = ('scope', 'version', 'active_run', 'updated_at')
+    list_display = ('scope', 'version', 'active_run_link', 'version_token_short', 'updated_at')
     search_fields = ('scope', 'version_token')
+
+    def active_run_link(self, obj):
+        if not obj.active_run_id:
+            return '—'
+        try:
+            url = reverse('admin:agent_runtime_knowledgeindexrun_change', args=[obj.active_run_id])
+        except NoReverseMatch:
+            try:
+                url = reverse('crm_site:agent_runtime_knowledgeindexrun_change', args=[obj.active_run_id])
+            except NoReverseMatch:
+                url = f"/admin/agent_runtime/knowledgeindexrun/{obj.active_run_id}/change/"
+        return format_html('<a href="{}">{}</a>', url, str(obj.active_run_id)[:8] + '...')
+    active_run_link.short_description = 'Active Run'
+
+    def version_token_short(self, obj):
+        return str(obj.version_token)[:8] + '...' if obj.version_token else '—'
+    version_token_short.short_description = 'Version Token'
+
+
+@admin.register(GraphRAGChunk)
+class GraphRAGChunkAdmin(ReadOnlyControlPlaneAdmin):
+    list_display = (
+        'id_short', 'index_run', 'source_model', 'source_id',
+        'is_public', 'is_draft', 'is_unverified', 'token_count'
+    )
+    list_filter = ('is_public', 'is_draft', 'is_unverified', 'source_model')
+    search_fields = ('id', 'source_model', 'source_id', 'source_revision')
+
+    def id_short(self, obj):
+        return str(obj.id)[:8] + '...'
+    id_short.short_description = 'Chunk ID'
+
+
+@admin.register(GraphRAGEntity)
+class GraphRAGEntityAdmin(ReadOnlyControlPlaneAdmin):
+    list_display = ('name', 'canonical_slug', 'entity_type', 'index_run')
+    list_filter = ('entity_type', 'index_run')
+    search_fields = ('name', 'canonical_slug')
+
+
+@admin.register(GraphRAGRelation)
+class GraphRAGRelationAdmin(ReadOnlyControlPlaneAdmin):
+    list_display = ('source_entity', 'relation_type', 'target_entity', 'confidence', 'index_run')
+    list_filter = ('relation_type', 'index_run')
+    search_fields = ('source_entity__name', 'target_entity__name')
 
 
 for _model, _admin_class in [
@@ -235,6 +411,11 @@ for _model, _admin_class in [
     (ToolInvocation, ToolInvocationAdmin),
     (OutboxEvent, OutboxEventAdmin),
     (AgentRelease, AgentReleaseAdmin),
+    (KnowledgeIndexRun, KnowledgeIndexRunAdmin),
+    (KnowledgeActivePointer, KnowledgeActivePointerAdmin),
+    (GraphRAGChunk, GraphRAGChunkAdmin),
+    (GraphRAGEntity, GraphRAGEntityAdmin),
+    (GraphRAGRelation, GraphRAGRelationAdmin),
 ]:
     if _model not in crm_site._registry:
         crm_site.register(_model, _admin_class)
