@@ -180,3 +180,4 @@ class TestPhase08Invariants(TestCase):
         for key in forbidden_keys:
             self.assertIn(key, STATIC_DENY_MUTATIONS)
             self.assertTrue(is_static_denied(key), f"{key} must be statically denied")
+
