@@ -1,5 +1,5 @@
 """
-GraphRAG-lite Ingestion, Extraction, Validation, and CAS Promotion Services.
+GraphRAG-lite Ingestion, Extraction, Validation, Retrieval, Citation, and CAS Promotion Services.
 Phase 07: GraphRAG-lite Foundation.
 """
 
@@ -31,6 +31,19 @@ from .promotion import (
     StagingValidationNotPassedError,
     VersionTokenMismatchError,
 )
+from .retrieval import (
+    build_knowledge_acl_filter,
+    is_chunk_accessible_by_actor,
+    HybridRetrievalEngine,
+    RetrievalContext,
+    SubgraphNode,
+    SubgraphEdge,
+)
+from .citation import (
+    CitationDTO,
+    KnowledgeSynthesisResponseDTO,
+    CitationSynthesizer,
+)
 
 __all__ = [
     'SourceManifestAdapter',
@@ -53,4 +66,13 @@ __all__ = [
     'CASPromotionService',
     'StagingValidationNotPassedError',
     'VersionTokenMismatchError',
+    'build_knowledge_acl_filter',
+    'is_chunk_accessible_by_actor',
+    'HybridRetrievalEngine',
+    'RetrievalContext',
+    'SubgraphNode',
+    'SubgraphEdge',
+    'CitationDTO',
+    'KnowledgeSynthesisResponseDTO',
+    'CitationSynthesizer',
 ]

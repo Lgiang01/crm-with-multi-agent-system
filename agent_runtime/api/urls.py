@@ -17,6 +17,7 @@ from agent_runtime.api.ingress import (
     AgentRunDetailView,
     AgentRunIngressView,
 )
+from agent_runtime.api.graphrag import GraphRAGRetrieveView
 from agent_runtime.api.internal import SidecarProposalIngressView
 from agent_runtime.api.workspace import (
     WorkspaceBootstrapView,
@@ -61,6 +62,7 @@ urlpatterns = [
 
     # Internal Sidecar boundary (LangGraph sidecar - INVAR-02)
     path('internal/v1/agent-runs/<uuid:run_id>/proposal', csrf_exempt(SidecarProposalIngressView.as_view()), name='sidecar_proposal'),
+    path('internal/v1/graphrag/retrieve', csrf_exempt(GraphRAGRetrieveView.as_view()), name='graphrag_retrieve'),
 
     # Phase 05 Governance Cockpit REST boundary (WP2)
     path('api/v1/governance/proposals', GovernanceProposalListView.as_view(), name='governance_proposal_list'),

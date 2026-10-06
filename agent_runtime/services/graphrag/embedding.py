@@ -41,22 +41,39 @@ class MockEmbeddingProvider(BaseEmbeddingProvider):
     def dimensions(self) -> int:
         return self._dimensions
 
-    def embed_text(self, text: str) -> List[float]:
-        if text is None:
-            text = ""
-
-        base_hash = hashlib.sha256(text.encode('utf-8')).digest()
+    def _token_to_vector(self, token: str) -> List[float]:
+        token_hash = hashlib.sha256(token.encode('utf-8')).digest()
         raw_values: List[float] = []
-
-        current_hash = base_hash
+        current_hash = token_hash
         while len(raw_values) < self._dimensions:
             for i in range(0, len(current_hash), 4):
                 if len(raw_values) >= self._dimensions:
                     break
                 int_val = int.from_bytes(current_hash[i:i+4], byteorder='big', signed=True)
-                # Map to non-zero pseudo-random float
                 raw_values.append(float(int_val) / 2147483648.0)
             current_hash = hashlib.sha256(current_hash).digest()
+        return raw_values
+
+    def embed_text(self, text: str) -> List[float]:
+        if text is None:
+            text = ""
+
+        import re
+        words = [w for w in re.findall(r'\w+', text.lower()) if len(w) > 1]
+
+        if not words:
+            raw_values = self._token_to_vector(text)
+        else:
+            accum = [0.0] * self._dimensions
+            for w in words:
+                v = self._token_to_vector(w)
+                for i in range(self._dimensions):
+                    accum[i] += v[i]
+            # Blend overall text sequence representation
+            full_v = self._token_to_vector(text)
+            for i in range(self._dimensions):
+                accum[i] += full_v[i] * 0.3
+            raw_values = accum
 
         # Compute L2 norm
         sum_sq = sum(x * x for x in raw_values)
