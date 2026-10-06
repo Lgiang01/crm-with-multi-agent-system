@@ -13,9 +13,9 @@
 
 | Kịch bản | Persona / Tài khoản | Phân quyền & Vai trò | Đối tượng thao tác | Mục tiêu nghiệm thu | Kết quả | Minh chứng Screenshot |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Kịch bản 1** | `IamSALES` | Sales Manager (Group `Sales`, `Global sales`, `managers`) | Deal #1 (`Gói tích hợp Axiom CRM Cloud`) | Grounded Answer có trích dẫn nguồn, PII Redaction 100%, Product Fit Recommendation Draft Card (Zero Mutation) | **PASS (100%)** | [`p09_sales_copilot_success.png`](screenshots/p09_sales_copilot_success.png) |
-| **Kịch bản 2** | `test_operator` | Restricted Operator (Group `operators`, `Support`, `Local sales`) | Request #1 (`Tư vấn giải pháp Multi-AI Agent`) | Pre-retrieval ACL Boundary: chỉ đọc SLA (Chunk 305), chặn tuyệt đối Chiết khấu mật (Chunk 306), Fail-Closed `NO_RELEVANT_KNOWLEDGE`, WCAG uncertainty badge | **PASS (100%)** | [`p09_operator_boundary_guard.png`](screenshots/p09_operator_boundary_guard.png) |
-| **Kịch bản 3** | `IamSUPER` | Superuser / Admin Toàn quyền | Deal #1 / Request #1 | Toàn quyền tri thức, mở Citation Inspector Modal kiểm chứng mã băm SHA-256 live hash check và safe snippet | **PASS (100%)** | [`p09_admin_full_access.png`](screenshots/p09_admin_full_access.png) |
+| **Kịch bản 1** | `IamSALES` | Sales Manager (Group `Sales`, `Global sales`, `managers`) | Deal #1 (`Gói tích hợp Axiom CRM Cloud`) | Grounded Answer có trích dẫn nguồn, PII Redaction 100%, Product Fit Recommendation Draft Card (Zero Mutation) | **PASS (100%)** | `screenshots/p09_sales_copilot_success.png` |
+| **Kịch bản 2** | `test_operator` | Restricted Operator (Group `operators`, `Support`, `Local sales`) | Request #1 (`Tư vấn giải pháp Multi-AI Agent`) | Pre-retrieval ACL Boundary: chỉ đọc SLA (Chunk 305), chặn tuyệt đối Chiết khấu mật (Chunk 306), Fail-Closed `NO_RELEVANT_KNOWLEDGE`, WCAG uncertainty badge | **PASS (100%)** | `screenshots/p09_operator_boundary_guard.png` |
+| **Kịch bản 3** | `IamSUPER` | Superuser / Admin Toàn quyền | Deal #1 / Request #1 | Toàn quyền tri thức, mở Citation Inspector Modal kiểm chứng mã băm SHA-256 live hash check và safe snippet | **PASS (100%)** | `screenshots/p09_admin_full_access.png` |
 
 ---
 
@@ -40,7 +40,8 @@
      - Banner pháp lý: `⚠️ INVAR-P09-01 (Zero CRM Mutation): Đây là phân tích chỉ đọc phục vụ tham khảo. Hệ thống tuyệt đối không tự ý thêm hoặc chỉnh sửa sản phẩm trong Deal/Request.`
      - Truy vấn cơ sở dữ liệu xác nhận: **0 mutation** (không có INSERT/UPDATE trên bảng Deal/Product).
 3. **Ảnh minh chứng**:
-   - `docs/audit/screenshots/p09_sales_copilot_success.png` (129.6 KB)
+
+   ![Sales Copilot Success](screenshots/p09_sales_copilot_success.png)
 
 ---
 
@@ -61,7 +62,8 @@
        - Độ tin cậy: **`0.0 (Không suy đoán)`**.
        - Trích dẫn: 0 citations (không gọi LLM bịa đặt thông tin).
 3. **Ảnh minh chứng**:
-   - `docs/audit/screenshots/p09_operator_boundary_guard.png` (134.5 KB)
+
+   ![Operator Boundary Guard](screenshots/p09_operator_boundary_guard.png)
 
 ---
 
@@ -80,7 +82,8 @@
      - Safe Snippet: *"Confidential Sales Policy: Maximum executive discount is 25% for annual Enterprise deals over 100 seats."*
      - Thông báo chuẩn mực: *"Trích dẫn được xác thực trực tiếp qua GraphRAG Index và kiểm tra đối chiếu mã băm SHA-256 live hash trước khi tổng hợp câu trả lời."*
 3. **Ảnh minh chứng**:
-   - `docs/audit/screenshots/p09_admin_full_access.png` (214.4 KB)
+
+   ![Admin Full Access & Citation Inspector](screenshots/p09_admin_full_access.png)
 
 ---
 
@@ -147,3 +150,4 @@ Phase 09 — Cited Sales Guidance (Agent 4) đã hoàn thành toàn diện, th�
 3. **INVAR-P09-03 (Fail-Closed No-Answer)**: Khi thiếu căn cứ trích dẫn, hệ thống từ chối suy đoán với độ tin cậy `0.0`.
 4. **INVAR-P09-04 (Role Matrix & Redaction)**: Che giấu 100% PII, phân quyền tri thức chuẩn xác theo từng nhóm người dùng.
 5. **Steel-Browser E2E Verification**: Được kiểm chứng thực tế và ghi lại bằng ảnh chụp trên Steel-Browser Sandbox container.
+
