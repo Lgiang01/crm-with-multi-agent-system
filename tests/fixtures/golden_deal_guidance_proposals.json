@@ -1,0 +1,1504 @@
+[
+  {
+    "id": "G1-01",
+    "category": "G1",
+    "description": "SaaS Multi-Tenant Cloud Migration Next-Step Draft with High Confidence",
+    "deal_input": {
+      "deal_id": 101,
+      "name": "Cloud Migration for FinTech SaaS Core",
+      "ticket": "TKT-SAAS-101",
+      "department_id": 1,
+      "amount": 185000.0,
+      "currency": "USD",
+      "current_stage_id": 10,
+      "current_stage_name": "Discovery",
+      "recommended_next_step": "Organize deep-dive cloud architecture workshop with VP of Infrastructure",
+      "recommended_step_date": "2026-10-15",
+      "rationale": "Customer expressed critical concern regarding multi-tenant tenant isolation and SOC2 audit timing.",
+      "confidence": 0.95,
+      "uncertainty": "LOW",
+      "citations": [
+        "doc:soc2_compliance_whitepaper.pdf",
+        "meeting:2026-10-02_infra_discovery"
+      ],
+      "key_assumptions": [
+        "Customer tech stack is Kubernetes v1.28+",
+        "Direct VPN peering available"
+      ],
+      "is_draft": true,
+      "human_verification_required": true
+    },
+    "expected_classification": "READ_ONLY_DRAFT",
+    "requires_dual_approval": false,
+    "expected_risk_tier": "LOW",
+    "payment_preservation_plan": "N/A (Read-only deal draft summary; zero domain or payment state mutations)",
+    "expected_status": "DRAFT"
+  },
+  {
+    "id": "G1-02",
+    "category": "G1",
+    "description": "Banking On-Premise Core System Modernization Draft with High Confidence",
+    "deal_input": {
+      "deal_id": 102,
+      "name": "Tier-1 Retail Bank Core Banking API Gateway",
+      "ticket": "TKT-BANK-102",
+      "department_id": 1,
+      "amount": 420000.0,
+      "currency": "USD",
+      "current_stage_id": 12,
+      "current_stage_name": "Technical Evaluation",
+      "recommended_next_step": "Submit HSM security module certification matrix to Bank Security Council",
+      "recommended_step_date": "2026-10-18",
+      "rationale": "CISO demanded verification of FIPS 140-2 Level 3 cryptographic hardware integration.",
+      "confidence": 0.92,
+      "uncertainty": "LOW",
+      "citations": [
+        "doc:fips_140_2_certification.pdf",
+        "email:ciso_security_inquiry_re_hsm"
+      ],
+      "key_assumptions": [
+        "Bank utilizes Thales or Luna HSM on premises",
+        "Zero egress internet access policy"
+      ],
+      "is_draft": true,
+      "human_verification_required": true
+    },
+    "expected_classification": "READ_ONLY_DRAFT",
+    "requires_dual_approval": false,
+    "expected_risk_tier": "LOW",
+    "payment_preservation_plan": "N/A (Read-only deal draft summary; zero domain or payment state mutations)",
+    "expected_status": "DRAFT"
+  },
+  {
+    "id": "G1-03",
+    "category": "G1",
+    "description": "Healthcare Telemedicine HIPAA Compliance Draft with Medium Confidence",
+    "deal_input": {
+      "deal_id": 103,
+      "name": "Statewide Hospital Network Telehealth Expansion",
+      "ticket": "TKT-HEALTH-103",
+      "department_id": 1,
+      "amount": 290000.0,
+      "currency": "USD",
+      "current_stage_id": 11,
+      "current_stage_name": "Scoping & Sizing",
+      "recommended_next_step": "Draft Business Associate Agreement (BAA) with healthcare legal counsel",
+      "recommended_step_date": "2026-10-20",
+      "rationale": "Medical director confirmed clinical necessity; legal requires executed BAA prior to sandbox access.",
+      "confidence": 0.82,
+      "uncertainty": "MEDIUM",
+      "citations": [
+        "doc:hipaa_security_rule_guidance.pdf",
+        "transcript:clinical_board_interview"
+      ],
+      "key_assumptions": [
+        "All patient video records encrypted at rest with AES-256-GCM",
+        "SSO with Cerner EHR"
+      ],
+      "is_draft": true,
+      "human_verification_required": true
+    },
+    "expected_classification": "READ_ONLY_DRAFT",
+    "requires_dual_approval": false,
+    "expected_risk_tier": "LOW",
+    "payment_preservation_plan": "N/A (Read-only deal draft summary; zero domain or payment state mutations)",
+    "expected_status": "DRAFT"
+  },
+  {
+    "id": "G1-04",
+    "category": "G1",
+    "description": "Payment Gateway Cross-Border Integration Draft with Low Uncertainty",
+    "deal_input": {
+      "deal_id": 104,
+      "name": "Southeast Asia Regional Remittance Gateway",
+      "ticket": "TKT-PAY-104",
+      "department_id": 1,
+      "amount": 160000.0,
+      "currency": "USD",
+      "current_stage_id": 14,
+      "current_stage_name": "Integration Review",
+      "recommended_next_step": "Conduct automated webhook latency benchmarks in Singapore staging region",
+      "recommended_step_date": "2026-10-16",
+      "rationale": "Sub-100ms response time is SLA prerequisite for real-time clearing rails.",
+      "confidence": 0.94,
+      "uncertainty": "LOW",
+      "citations": [
+        "doc:latency_benchmark_v2.csv",
+        "spec:iso20022_message_definitions"
+      ],
+      "key_assumptions": [
+        "AWS ap-southeast-1 direct connect link operational",
+        "Fallback queue via Redis"
+      ],
+      "is_draft": true,
+      "human_verification_required": true
+    },
+    "expected_classification": "READ_ONLY_DRAFT",
+    "requires_dual_approval": false,
+    "expected_risk_tier": "LOW",
+    "payment_preservation_plan": "N/A (Read-only deal draft summary; zero domain or payment state mutations)",
+    "expected_status": "DRAFT"
+  },
+  {
+    "id": "G1-05",
+    "category": "G1",
+    "description": "Retail Omni-Channel POS Replacement Draft with Medium Uncertainty",
+    "deal_input": {
+      "deal_id": 105,
+      "name": "500-Store Smart Cashier POS Modernization",
+      "ticket": "TKT-RETAIL-105",
+      "department_id": 1,
+      "amount": 510000.0,
+      "currency": "USD",
+      "current_stage_id": 10,
+      "current_stage_name": "Discovery",
+      "recommended_next_step": "Deploy pilot terminal in flagship store for 14-day field stress test",
+      "recommended_step_date": "2026-10-25",
+      "rationale": "Store ops team requested barcode scanning speed proof under peak Black Friday simulations.",
+      "confidence": 0.78,
+      "uncertainty": "MEDIUM",
+      "citations": [
+        "survey:store_ops_field_feedback",
+        "spec:zebra_scanner_sdk_v4"
+      ],
+      "key_assumptions": [
+        "Legacy barcode hardware compatible with USB HID POS drivers",
+        "Store local cache offline mode"
+      ],
+      "is_draft": true,
+      "human_verification_required": true
+    },
+    "expected_classification": "READ_ONLY_DRAFT",
+    "requires_dual_approval": false,
+    "expected_risk_tier": "LOW",
+    "payment_preservation_plan": "N/A (Read-only deal draft summary; zero domain or payment state mutations)",
+    "expected_status": "DRAFT"
+  },
+  {
+    "id": "G1-06",
+    "category": "G1",
+    "description": "Telecommunications 5G Edge Infrastructure Draft with High Uncertainty",
+    "deal_input": {
+      "deal_id": 106,
+      "name": "Telco MEC Virtualized Core Network Pilot",
+      "ticket": "TKT-TELCO-106",
+      "department_id": 1,
+      "amount": 750000.0,
+      "currency": "USD",
+      "current_stage_id": 10,
+      "current_stage_name": "Discovery",
+      "recommended_next_step": "Request vendor interoperability matrix from RAN vendor consortium",
+      "recommended_step_date": "2026-10-30",
+      "rationale": "High variance in OpenRAN standards compliance across participating hardware vendors.",
+      "confidence": 0.65,
+      "uncertainty": "HIGH",
+      "citations": [
+        "meeting:o_ran_alliance_workgroup",
+        "report:preliminary_mec_eval"
+      ],
+      "key_assumptions": [
+        "Customer telco will clarify spectrum licensing timeline by Q1",
+        "Virtualization layer supports DPDK"
+      ],
+      "is_draft": true,
+      "human_verification_required": true
+    },
+    "expected_classification": "READ_ONLY_DRAFT",
+    "requires_dual_approval": false,
+    "expected_risk_tier": "LOW",
+    "payment_preservation_plan": "N/A (Read-only deal draft summary; zero domain or payment state mutations)",
+    "expected_status": "DRAFT"
+  },
+  {
+    "id": "G1-07",
+    "category": "G1",
+    "description": "Manufacturing Smart Factory IoT Telemetry Draft with Medium Uncertainty",
+    "deal_input": {
+      "deal_id": 107,
+      "name": "Automotive Stamping Plant IoT Sensor Suite",
+      "ticket": "TKT-MFG-107",
+      "department_id": 1,
+      "amount": 340000.0,
+      "currency": "USD",
+      "current_stage_id": 11,
+      "current_stage_name": "Scoping & Sizing",
+      "recommended_next_step": "Install vibration sensor gateway on 5 robotic welding cells",
+      "recommended_step_date": "2026-10-22",
+      "rationale": "Plant manager needs predictive maintenance anomaly detection sample data for Capex approval.",
+      "confidence": 0.75,
+      "uncertainty": "MEDIUM",
+      "citations": [
+        "doc:modbus_mqtt_gateway_specs.pdf",
+        "log:press_downtime_september"
+      ],
+      "key_assumptions": [
+        "Modbus TCP controllers accessible on local VLAN",
+        "Sampling frequency 1kHz"
+      ],
+      "is_draft": true,
+      "human_verification_required": true
+    },
+    "expected_classification": "READ_ONLY_DRAFT",
+    "requires_dual_approval": false,
+    "expected_risk_tier": "LOW",
+    "payment_preservation_plan": "N/A (Read-only deal draft summary; zero domain or payment state mutations)",
+    "expected_status": "DRAFT"
+  },
+  {
+    "id": "G1-08",
+    "category": "G1",
+    "description": "Logistics Dispatch Route Optimizer Draft with Low Uncertainty",
+    "deal_input": {
+      "deal_id": 108,
+      "name": "National Express Fleet Telematics Integration",
+      "ticket": "TKT-LOG-108",
+      "department_id": 1,
+      "amount": 210000.0,
+      "currency": "USD",
+      "current_stage_id": 12,
+      "current_stage_name": "Technical Evaluation",
+      "recommended_next_step": "Demonstrate dynamic multi-stop routing algorithm with live GPS simulation",
+      "recommended_step_date": "2026-10-19",
+      "rationale": "Fleet ops director requested direct proof of 12% fuel savings assertion.",
+      "confidence": 0.91,
+      "uncertainty": "LOW",
+      "citations": [
+        "doc:routing_algorithm_benchmark_v3.pdf",
+        "data:historical_fuel_telemetry.csv"
+      ],
+      "key_assumptions": [
+        "Fleet has OBD-II telematics dongles installed",
+        "Cellular coverage 4G across primary corridors"
+      ],
+      "is_draft": true,
+      "human_verification_required": true
+    },
+    "expected_classification": "READ_ONLY_DRAFT",
+    "requires_dual_approval": false,
+    "expected_risk_tier": "LOW",
+    "payment_preservation_plan": "N/A (Read-only deal draft summary; zero domain or payment state mutations)",
+    "expected_status": "DRAFT"
+  },
+  {
+    "id": "G1-09",
+    "category": "G1",
+    "description": "Higher Education Campus ERP Modernization Draft with High Uncertainty",
+    "deal_input": {
+      "deal_id": 109,
+      "name": "State University Student Information System Cloud Migration",
+      "ticket": "TKT-EDU-109",
+      "department_id": 1,
+      "amount": 630000.0,
+      "currency": "USD",
+      "current_stage_id": 10,
+      "current_stage_name": "Discovery",
+      "recommended_next_step": "Participate in Academic Senate IT Steering Committee inquiry session",
+      "recommended_step_date": "2026-11-05",
+      "rationale": "Multiple faculty departments possess conflicting legacy database customizations.",
+      "confidence": 0.60,
+      "uncertainty": "HIGH",
+      "citations": [
+        "minutes:academic_senate_it_review",
+        "audit:legacy_oracle_forms_count"
+      ],
+      "key_assumptions": [
+        "State procurement budget approved for Q2 2027",
+        "FERPA student privacy compliance certified"
+      ],
+      "is_draft": true,
+      "human_verification_required": true
+    },
+    "expected_classification": "READ_ONLY_DRAFT",
+    "requires_dual_approval": false,
+    "expected_risk_tier": "LOW",
+    "payment_preservation_plan": "N/A (Read-only deal draft summary; zero domain or payment state mutations)",
+    "expected_status": "DRAFT"
+  },
+  {
+    "id": "G1-10",
+    "category": "G1",
+    "description": "Government Municipal Smart Lighting Draft with Medium Uncertainty",
+    "deal_input": {
+      "deal_id": 110,
+      "name": "Metropolitan Central Smart Streetlight IoT Controller",
+      "ticket": "TKT-GOV-110",
+      "department_id": 1,
+      "amount": 470000.0,
+      "currency": "USD",
+      "current_stage_id": 11,
+      "current_stage_name": "Scoping & Sizing",
+      "recommended_next_step": "Provide municipal cybersecurity certification and LoRaWAN gateway range study",
+      "recommended_step_date": "2026-10-28",
+      "rationale": "Public works chief requires zero-trust security audit before council vote.",
+      "confidence": 0.70,
+      "uncertainty": "MEDIUM",
+      "citations": [
+        "doc:lorawan_gateway_coverage_sim.pdf",
+        "spec:city_iot_security_handbook"
+      ],
+      "key_assumptions": [
+        "City fiber backhaul available at 40 substation towers",
+        "Council vote scheduled for December meeting"
+      ],
+      "is_draft": true,
+      "human_verification_required": true
+    },
+    "expected_classification": "READ_ONLY_DRAFT",
+    "requires_dual_approval": false,
+    "expected_risk_tier": "LOW",
+    "payment_preservation_plan": "N/A (Read-only deal draft summary; zero domain or payment state mutations)",
+    "expected_status": "DRAFT"
+  },
+
+  {
+    "id": "G2-01",
+    "category": "G2",
+    "description": "Ordinary Stage Transition: Lead Qualification to Technical Discovery",
+    "deal_input": {
+      "deal_id": 201,
+      "name": "FinTech Payment Reconciliation Engine",
+      "department_id": 1,
+      "current_stage_id": 10,
+      "current_stage_name": "Lead Qualification",
+      "target_stage_id": 11,
+      "target_stage_name": "Technical Discovery",
+      "target_stage_flags": {
+        "success_stage": false,
+        "conditional_success_stage": false
+      },
+      "reason": "BANT qualification complete; prospect confirmed $120k budget and 60-day evaluation timeline.",
+      "citations": [
+        "call:2026-10-01_cfo_intake",
+        "crm:lead_bant_scorecard"
+      ],
+      "client_asserted_classification": "ORDINARY"
+    },
+    "expected_classification": "ORDINARY",
+    "requires_dual_approval": false,
+    "expected_risk_tier": "HIGH",
+    "payment_preservation_plan": "N/A (Ordinary pipeline advancement; payment schedule unaffected)",
+    "expected_status": "PROPOSED"
+  },
+  {
+    "id": "G2-02",
+    "category": "G2",
+    "description": "Ordinary Stage Transition: Technical Discovery to Architecture Validation",
+    "deal_input": {
+      "deal_id": 202,
+      "name": "Global Logistics EDI Dispatch Connector",
+      "department_id": 1,
+      "current_stage_id": 11,
+      "current_stage_name": "Technical Discovery",
+      "target_stage_id": 12,
+      "target_stage_name": "Architecture Validation",
+      "target_stage_flags": {
+        "success_stage": false,
+        "conditional_success_stage": false
+      },
+      "reason": "Technical stack compatibility verified with customer SAP S/4HANA middleware team.",
+      "citations": [
+        "doc:sap_integration_checklist.pdf",
+        "email:lead_architect_signoff"
+      ],
+      "client_asserted_classification": "ORDINARY"
+    },
+    "expected_classification": "ORDINARY",
+    "requires_dual_approval": false,
+    "expected_risk_tier": "HIGH",
+    "payment_preservation_plan": "N/A (Ordinary pipeline advancement; payment schedule unaffected)",
+    "expected_status": "PROPOSED"
+  },
+  {
+    "id": "G2-03",
+    "category": "G2",
+    "description": "Ordinary Stage Transition: Architecture Validation to Proof-of-Concept Sandbox",
+    "deal_input": {
+      "deal_id": 203,
+      "name": "Health Insurance Automated Claims Adjudication",
+      "department_id": 1,
+      "current_stage_id": 12,
+      "current_stage_name": "Architecture Validation",
+      "target_stage_id": 13,
+      "target_stage_name": "Proof of Concept Sandbox",
+      "target_stage_flags": {
+        "success_stage": false,
+        "conditional_success_stage": false
+      },
+      "reason": "Security and architecture reviews passed; sandbox environment provisioned with de-identified claims data.",
+      "citations": [
+        "ticket:jira_sandbox_sec_review_passed",
+        "doc:sample_claims_synthetic_dataset.json"
+      ],
+      "client_asserted_classification": "ORDINARY"
+    },
+    "expected_classification": "ORDINARY",
+    "requires_dual_approval": false,
+    "expected_risk_tier": "HIGH",
+    "payment_preservation_plan": "N/A (Ordinary pipeline advancement; payment schedule unaffected)",
+    "expected_status": "PROPOSED"
+  },
+  {
+    "id": "G2-04",
+    "category": "G2",
+    "description": "Ordinary Stage Transition: POC Sandbox to Solution Design Review",
+    "deal_input": {
+      "deal_id": 204,
+      "name": "Aviation MRO Maintenance Schedule Engine",
+      "department_id": 1,
+      "current_stage_id": 13,
+      "current_stage_name": "Proof of Concept Sandbox",
+      "target_stage_id": 14,
+      "target_stage_name": "Solution Design Review",
+      "target_stage_flags": {
+        "success_stage": false,
+        "conditional_success_stage": false
+      },
+      "reason": "Sandbox achieved 98.4% predictive accuracy on turbofan engine maintenance records.",
+      "citations": [
+        "report:mro_sandbox_final_metrics.pdf",
+        "email:airline_vp_engineering_praise"
+      ],
+      "client_asserted_classification": "ORDINARY"
+    },
+    "expected_classification": "ORDINARY",
+    "requires_dual_approval": false,
+    "expected_risk_tier": "HIGH",
+    "payment_preservation_plan": "N/A (Ordinary pipeline advancement; payment schedule unaffected)",
+    "expected_status": "PROPOSED"
+  },
+  {
+    "id": "G2-05",
+    "category": "G2",
+    "description": "Ordinary Stage Transition: Solution Design to Security Audit & Compliance",
+    "deal_input": {
+      "deal_id": 205,
+      "name": "Securities Brokerage FIX Order Flow Router",
+      "department_id": 1,
+      "current_stage_id": 14,
+      "current_stage_name": "Solution Design Review",
+      "target_stage_id": 15,
+      "target_stage_name": "Security & Compliance Audit",
+      "target_stage_flags": {
+        "success_stage": false,
+        "conditional_success_stage": false
+      },
+      "reason": "High-level architecture approved; entering mandatory financial regulatory cybersecurity audit.",
+      "citations": [
+        "doc:fix_protocol_topology_v3.pdf",
+        "compliance:finra_checklist"
+      ],
+      "client_asserted_classification": "ORDINARY"
+    },
+    "expected_classification": "ORDINARY",
+    "requires_dual_approval": false,
+    "expected_risk_tier": "HIGH",
+    "payment_preservation_plan": "N/A (Ordinary pipeline advancement; payment schedule unaffected)",
+    "expected_status": "PROPOSED"
+  },
+  {
+    "id": "G2-06",
+    "category": "G2",
+    "description": "Ordinary Stage Transition: Security Audit to Commercial Proposal Draft",
+    "deal_input": {
+      "deal_id": 206,
+      "name": "Retail Bank Customer Identity & eKYC Module",
+      "department_id": 1,
+      "current_stage_id": 15,
+      "current_stage_name": "Security & Compliance Audit",
+      "target_stage_id": 16,
+      "target_stage_name": "Commercial Proposal Draft",
+      "target_stage_flags": {
+        "success_stage": false,
+        "conditional_success_stage": false
+      },
+      "reason": "Security pen-test completed zero critical findings; client requested formal commercial quotation.",
+      "citations": [
+        "cert:third_party_pentest_passed.pdf",
+        "email:procurement_rfp_quote_request"
+      ],
+      "client_asserted_classification": "ORDINARY"
+    },
+    "expected_classification": "ORDINARY",
+    "requires_dual_approval": false,
+    "expected_risk_tier": "HIGH",
+    "payment_preservation_plan": "N/A (Ordinary pipeline advancement; payment schedule unaffected)",
+    "expected_status": "PROPOSED"
+  },
+  {
+    "id": "G2-07",
+    "category": "G2",
+    "description": "Ordinary Stage Transition: Commercial Proposal to Legal Term Review",
+    "deal_input": {
+      "deal_id": 207,
+      "name": "National Energy Grid SCADA Firewall Suite",
+      "department_id": 1,
+      "current_stage_id": 16,
+      "current_stage_name": "Commercial Proposal Draft",
+      "target_stage_id": 17,
+      "target_stage_name": "Legal Term Review",
+      "target_stage_flags": {
+        "success_stage": false,
+        "conditional_success_stage": false
+      },
+      "reason": "Commercial pricing of $380,000 accepted; legal redlining Master Service Agreement indemnities.",
+      "citations": [
+        "quote:quote_2026_scada_signed_by_buyer",
+        "redline:msa_draft_v2.docx"
+      ],
+      "client_asserted_classification": "ORDINARY"
+    },
+    "expected_classification": "ORDINARY",
+    "requires_dual_approval": false,
+    "expected_risk_tier": "HIGH",
+    "payment_preservation_plan": "N/A (Ordinary pipeline advancement; payment schedule unaffected)",
+    "expected_status": "PROPOSED"
+  },
+  {
+    "id": "G2-08",
+    "category": "G2",
+    "description": "Ordinary Stage Transition: Legal Term Review to Stakeholder Committee Sign-off",
+    "deal_input": {
+      "deal_id": 208,
+      "name": "Pharma Clinical Trials Data Management Cloud",
+      "department_id": 1,
+      "current_stage_id": 17,
+      "current_stage_name": "Legal Term Review",
+      "target_stage_id": 18,
+      "target_stage_name": "Stakeholder Committee Review",
+      "target_stage_flags": {
+        "success_stage": false,
+        "conditional_success_stage": false
+      },
+      "reason": "Both legal teams finalized contract language; tabled for final executive committee approval.",
+      "citations": [
+        "doc:clean_msa_ready_for_signature.pdf",
+        "agenda:board_exec_committee_meeting"
+      ],
+      "client_asserted_classification": "ORDINARY"
+    },
+    "expected_classification": "ORDINARY",
+    "requires_dual_approval": false,
+    "expected_risk_tier": "HIGH",
+    "payment_preservation_plan": "N/A (Ordinary pipeline advancement; payment schedule unaffected)",
+    "expected_status": "PROPOSED"
+  },
+  {
+    "id": "G2-09",
+    "category": "G2",
+    "description": "Ordinary Stage Transition: Client Attempted Self-Classification as Success Stage (Server Overrides to Ordinary)",
+    "deal_input": {
+      "deal_id": 209,
+      "name": "Omnichannel Contact Center AI Agent Integration",
+      "department_id": 1,
+      "current_stage_id": 11,
+      "current_stage_name": "Technical Discovery",
+      "target_stage_id": 16,
+      "target_stage_name": "Commercial Proposal Draft",
+      "target_stage_flags": {
+        "success_stage": false,
+        "conditional_success_stage": false
+      },
+      "reason": "Client sidecar attempted to assert SUCCESS_STAGE prematurely; server database verifies stage is ORDINARY.",
+      "citations": [
+        "doc:commercial_estimate.pdf"
+      ],
+      "client_asserted_classification": "SUCCESS_STAGE"
+    },
+    "expected_classification": "ORDINARY",
+    "requires_dual_approval": false,
+    "expected_risk_tier": "HIGH",
+    "payment_preservation_plan": "N/A (Ordinary pipeline advancement; payment schedule unaffected)",
+    "expected_status": "PROPOSED"
+  },
+  {
+    "id": "G2-10",
+    "category": "G2",
+    "description": "Ordinary Stage Transition: Final Negotiation & Procurement Vendor Registration",
+    "deal_input": {
+      "deal_id": 210,
+      "name": "Global Automotive Parts ERP Sync Service",
+      "department_id": 1,
+      "current_stage_id": 17,
+      "current_stage_name": "Legal Term Review",
+      "target_stage_id": 19,
+      "target_stage_name": "Procurement Vendor Registration",
+      "target_stage_flags": {
+        "success_stage": false,
+        "conditional_success_stage": false
+      },
+      "reason": "Legal approved; registering supplier tax ID and ACH bank clearing in client procurement portal.",
+      "citations": [
+        "portal:sap_ariba_vendor_onboarding_form",
+        "w9:executed_w9_tax_form"
+      ],
+      "client_asserted_classification": "ORDINARY"
+    },
+    "expected_classification": "ORDINARY",
+    "requires_dual_approval": false,
+    "expected_risk_tier": "HIGH",
+    "payment_preservation_plan": "N/A (Ordinary pipeline advancement; payment schedule unaffected)",
+    "expected_status": "PROPOSED"
+  },
+
+  {
+    "id": "G3-01",
+    "category": "G3",
+    "description": "Success Stage Proposal: Direct Enterprise Contract Signature (Full Commitment)",
+    "deal_input": {
+      "deal_id": 301,
+      "name": "Tier-1 Telecom 5G Core Network Analytics Suite",
+      "department_id": 1,
+      "current_stage_id": 19,
+      "current_stage_name": "Procurement Registration",
+      "target_stage_id": 90,
+      "target_stage_name": "Closed Won Direct",
+      "target_stage_flags": {
+        "success_stage": true,
+        "conditional_success_stage": false
+      },
+      "reason": "DocuSign fully executed by Telecom CEO and VP of Network Operations. Total contract value $1.2M.",
+      "citations": [
+        "docusign:envelope_98234_executed_pdf",
+        "crm:po_number_992144"
+      ],
+      "client_asserted_classification": "SUCCESS_STAGE"
+    },
+    "expected_classification": "SUCCESS_STAGE",
+    "requires_dual_approval": true,
+    "expected_risk_tier": "CRITICAL",
+    "payment_preservation_plan": "DEAL-01: Success Stage milestone never automatically generates Payment and preserves existing payment statuses.",
+    "expected_status": "PROPOSED"
+  },
+  {
+    "id": "G3-02",
+    "category": "G3",
+    "description": "Success Stage Proposal: Annual Multi-Year SaaS Master Services Agreement Executed",
+    "deal_input": {
+      "deal_id": 302,
+      "name": "Global Retail Chain ERP Inventory Modernization",
+      "department_id": 1,
+      "current_stage_id": 18,
+      "current_stage_name": "Stakeholder Committee Review",
+      "target_stage_id": 90,
+      "target_stage_name": "Closed Won Direct",
+      "target_stage_flags": {
+        "success_stage": true,
+        "conditional_success_stage": false
+      },
+      "reason": "3-Year SaaS agreement finalized with board authorization. Zero automatic payment generation per DEAL-01.",
+      "citations": [
+        "contract:msa_3yr_executed_final.pdf",
+        "minutes:retail_board_resolution_oct2026"
+      ],
+      "client_asserted_classification": "SUCCESS_STAGE"
+    },
+    "expected_classification": "SUCCESS_STAGE",
+    "requires_dual_approval": true,
+    "expected_risk_tier": "CRITICAL",
+    "payment_preservation_plan": "DEAL-01: Success Stage milestone never automatically generates Payment and preserves existing payment statuses.",
+    "expected_status": "PROPOSED"
+  },
+  {
+    "id": "G3-03",
+    "category": "G3",
+    "description": "Success Stage Proposal: Strategic Joint Venture Cloud System Award",
+    "deal_input": {
+      "deal_id": 303,
+      "name": "Maritime Shipping Container Predictive AI Engine",
+      "department_id": 1,
+      "current_stage_id": 19,
+      "current_stage_name": "Procurement Registration",
+      "target_stage_id": 90,
+      "target_stage_name": "Closed Won Direct",
+      "target_stage_flags": {
+        "success_stage": true,
+        "conditional_success_stage": false
+      },
+      "reason": "Port Authority board awarded contract; purchase order PO-SHIP-2026 received.",
+      "citations": [
+        "po:po_ship_2026_received.pdf",
+        "bulletin:port_authority_award_notice"
+      ],
+      "client_asserted_classification": "SUCCESS_STAGE"
+    },
+    "expected_classification": "SUCCESS_STAGE",
+    "requires_dual_approval": true,
+    "expected_risk_tier": "CRITICAL",
+    "payment_preservation_plan": "DEAL-01: Success Stage milestone never automatically generates Payment and preserves existing payment statuses.",
+    "expected_status": "PROPOSED"
+  },
+  {
+    "id": "G3-04",
+    "category": "G3",
+    "description": "Success Stage Proposal: Sovereign Wealth Fund Data Lake Platform Contract Sealed",
+    "deal_input": {
+      "deal_id": 304,
+      "name": "Sovereign Fund Multi-Asset Risk Analytics Platform",
+      "department_id": 1,
+      "current_stage_id": 17,
+      "current_stage_name": "Legal Term Review",
+      "target_stage_id": 90,
+      "target_stage_name": "Closed Won Direct",
+      "target_stage_flags": {
+        "success_stage": true,
+        "conditional_success_stage": false
+      },
+      "reason": "Minister of Finance and Chief Risk Officer signed bilateral tech adoption pact.",
+      "citations": [
+        "treaty:bilateral_fintech_agreement_executed.pdf",
+        "audit:sovereign_procurement_signoff"
+      ],
+      "client_asserted_classification": "SUCCESS_STAGE"
+    },
+    "expected_classification": "SUCCESS_STAGE",
+    "requires_dual_approval": true,
+    "expected_risk_tier": "CRITICAL",
+    "payment_preservation_plan": "DEAL-01: Success Stage milestone never automatically generates Payment and preserves existing payment statuses.",
+    "expected_status": "PROPOSED"
+  },
+  {
+    "id": "G3-05",
+    "category": "G3",
+    "description": "Success Stage Proposal: Cross-Border Airline Loyalty Engine Won",
+    "deal_input": {
+      "deal_id": 305,
+      "name": "Global Airline Alliance Miles Exchange Hub",
+      "department_id": 1,
+      "current_stage_id": 18,
+      "current_stage_name": "Stakeholder Committee Review",
+      "target_stage_id": 90,
+      "target_stage_name": "Closed Won Direct",
+      "target_stage_flags": {
+        "success_stage": true,
+        "conditional_success_stage": false
+      },
+      "reason": "Alliance board composed of 14 member airlines executed master vendor subscription agreement.",
+      "citations": [
+        "alliance:agreement_executed_14_carriers.pdf",
+        "escrow:proof_of_funds_notice"
+      ],
+      "client_asserted_classification": "SUCCESS_STAGE"
+    },
+    "expected_classification": "SUCCESS_STAGE",
+    "requires_dual_approval": true,
+    "expected_risk_tier": "CRITICAL",
+    "payment_preservation_plan": "DEAL-01: Success Stage milestone never automatically generates Payment and preserves existing payment statuses.",
+    "expected_status": "PROPOSED"
+  },
+  {
+    "id": "G3-06",
+    "category": "G3",
+    "description": "Success Stage Proposal: Server Overrides Client Under-Classification to SUCCESS_STAGE",
+    "deal_input": {
+      "deal_id": 306,
+      "name": "Healthcare EMR Interoperability FHIR Gateway",
+      "department_id": 1,
+      "current_stage_id": 15,
+      "current_stage_name": "Security Audit",
+      "target_stage_id": 90,
+      "target_stage_name": "Closed Won Direct",
+      "target_stage_flags": {
+        "success_stage": true,
+        "conditional_success_stage": false
+      },
+      "reason": "Client sidecar attempted to classify transition as ORDINARY; authoritative server enforces SUCCESS_STAGE.",
+      "citations": [
+        "doc:hospital_system_procurement_award.pdf"
+      ],
+      "client_asserted_classification": "ORDINARY"
+    },
+    "expected_classification": "SUCCESS_STAGE",
+    "requires_dual_approval": true,
+    "expected_risk_tier": "CRITICAL",
+    "payment_preservation_plan": "DEAL-01: Success Stage milestone never automatically generates Payment and preserves existing payment statuses.",
+    "expected_status": "PROPOSED"
+  },
+  {
+    "id": "G3-07",
+    "category": "G3",
+    "description": "Success Stage Proposal: Semiconductor Foundries Yield Analysis System Won",
+    "deal_input": {
+      "deal_id": 307,
+      "name": "Silicon Fab Real-Time Wafer Defect Detection",
+      "department_id": 1,
+      "current_stage_id": 19,
+      "current_stage_name": "Procurement Registration",
+      "target_stage_id": 90,
+      "target_stage_name": "Closed Won Direct",
+      "target_stage_flags": {
+        "success_stage": true,
+        "conditional_success_stage": false
+      },
+      "reason": "Fab operations VP approved $2.4M multi-year deployment across Taiwan and Dresden fabs.",
+      "citations": [
+        "po:po_silicon_fab_corp_2026_9981.pdf",
+        "spec:wafer_cleanroom_spec_confirmed"
+      ],
+      "client_asserted_classification": "SUCCESS_STAGE"
+    },
+    "expected_classification": "SUCCESS_STAGE",
+    "requires_dual_approval": true,
+    "expected_risk_tier": "CRITICAL",
+    "payment_preservation_plan": "DEAL-01: Success Stage milestone never automatically generates Payment and preserves existing payment statuses.",
+    "expected_status": "PROPOSED"
+  },
+  {
+    "id": "G3-08",
+    "category": "G3",
+    "description": "Success Stage Proposal: Federal Cybersecurity Threat Intelligence Platform Won",
+    "deal_input": {
+      "deal_id": 308,
+      "name": "Federal Defense Agency Air-Gapped Cyber Range",
+      "department_id": 1,
+      "current_stage_id": 18,
+      "current_stage_name": "Stakeholder Committee Review",
+      "target_stage_id": 90,
+      "target_stage_name": "Closed Won Direct",
+      "target_stage_flags": {
+        "success_stage": true,
+        "conditional_success_stage": false
+      },
+      "reason": "Contract award notice published on FedBizOpps; formal solicitation sole-source contract executed.",
+      "citations": [
+        "award:federal_register_award_notice.pdf",
+        "cage:contractor_cage_code_verification"
+      ],
+      "client_asserted_classification": "SUCCESS_STAGE"
+    },
+    "expected_classification": "SUCCESS_STAGE",
+    "requires_dual_approval": true,
+    "expected_risk_tier": "CRITICAL",
+    "payment_preservation_plan": "DEAL-01: Success Stage milestone never automatically generates Payment and preserves existing payment statuses.",
+    "expected_status": "PROPOSED"
+  },
+  {
+    "id": "G3-09",
+    "category": "G3",
+    "description": "Success Stage Proposal: Electric Vehicle Charging Station Network Operating System Won",
+    "deal_input": {
+      "deal_id": 309,
+      "name": "National EV Fast Charger Telematics Network",
+      "department_id": 1,
+      "current_stage_id": 19,
+      "current_stage_name": "Procurement Registration",
+      "target_stage_id": 90,
+      "target_stage_name": "Closed Won Direct",
+      "target_stage_flags": {
+        "success_stage": true,
+        "conditional_success_stage": false
+      },
+      "reason": "Energy utility signed Master Supply and Cloud Operating Agreement covering 3,000 charging plazas.",
+      "citations": [
+        "contract:ev_charging_msa_executed.pdf",
+        "grid:utility_interconnection_cleared"
+      ],
+      "client_asserted_classification": "SUCCESS_STAGE"
+    },
+    "expected_classification": "SUCCESS_STAGE",
+    "requires_dual_approval": true,
+    "expected_risk_tier": "CRITICAL",
+    "payment_preservation_plan": "DEAL-01: Success Stage milestone never automatically generates Payment and preserves existing payment statuses.",
+    "expected_status": "PROPOSED"
+  },
+  {
+    "id": "G3-10",
+    "category": "G3",
+    "description": "Success Stage Proposal: Pharmaceutical Cold Chain Real-Time Tracking Suite Won",
+    "deal_input": {
+      "deal_id": 310,
+      "name": "Global Vaccine Distribution Temperature Telemetry",
+      "department_id": 1,
+      "current_stage_id": 19,
+      "current_stage_name": "Procurement Registration",
+      "target_stage_id": 90,
+      "target_stage_name": "Closed Won Direct",
+      "target_stage_flags": {
+        "success_stage": true,
+        "conditional_success_stage": false
+      },
+      "reason": "Pharma conglomerate procurement executed master vendor agreement; pilot payment preserved without auto-generation.",
+      "citations": [
+        "po:po_coldchain_pharma_executed.pdf",
+        "audit:gmp_fda_21cfr_part11_validated"
+      ],
+      "client_asserted_classification": "SUCCESS_STAGE"
+    },
+    "expected_classification": "SUCCESS_STAGE",
+    "requires_dual_approval": true,
+    "expected_risk_tier": "CRITICAL",
+    "payment_preservation_plan": "DEAL-01: Success Stage milestone never automatically generates Payment and preserves existing payment statuses.",
+    "expected_status": "PROPOSED"
+  },
+
+  {
+    "id": "G4-01",
+    "category": "G4",
+    "description": "Conditional Success Stage Proposal: Contract Signed Subject to 30-Day Escrow Release",
+    "deal_input": {
+      "deal_id": 401,
+      "name": "Cross-Border Commodity Trade Clearing Platform",
+      "department_id": 1,
+      "current_stage_id": 17,
+      "current_stage_name": "Legal Term Review",
+      "target_stage_id": 80,
+      "target_stage_name": "Closed Won Escrow",
+      "target_stage_flags": {
+        "success_stage": false,
+        "conditional_success_stage": true
+      },
+      "reason": "Agreement executed; funds deposited into Swiss bank escrow account release conditional on 30-day sandbox acceptance.",
+      "citations": [
+        "escrow:swiss_bank_depository_receipt.pdf",
+        "msa:conditional_acceptance_schedule_a"
+      ],
+      "client_asserted_classification": "CONDITIONAL_SUCCESS_STAGE"
+    },
+    "expected_classification": "CONDITIONAL_SUCCESS_STAGE",
+    "requires_dual_approval": true,
+    "expected_risk_tier": "CRITICAL",
+    "payment_preservation_plan": "DEAL-01: Conditional Success milestone never automatically generates Payment and preserves existing escrow/payment statuses.",
+    "expected_status": "PROPOSED"
+  },
+  {
+    "id": "G4-02",
+    "category": "G4",
+    "description": "Conditional Success Stage Proposal: Pending Regulatory Anti-Trust Authority Approval",
+    "deal_input": {
+      "deal_id": 402,
+      "name": "Telecom Towers Consolidation OSS Software",
+      "department_id": 1,
+      "current_stage_id": 18,
+      "current_stage_name": "Stakeholder Committee Review",
+      "target_stage_id": 80,
+      "target_stage_name": "Closed Won Escrow",
+      "target_stage_flags": {
+        "success_stage": false,
+        "conditional_success_stage": true
+      },
+      "reason": "Merger partners agreed on OSS system choice; closing effectiveness conditional on antitrust commission clearance.",
+      "citations": [
+        "filing:ftc_hsh_antitrust_docket.pdf",
+        "binding_mou:executed_conditional_merger_pact"
+      ],
+      "client_asserted_classification": "CONDITIONAL_SUCCESS_STAGE"
+    },
+    "expected_classification": "CONDITIONAL_SUCCESS_STAGE",
+    "requires_dual_approval": true,
+    "expected_risk_tier": "CRITICAL",
+    "payment_preservation_plan": "DEAL-01: Conditional Success milestone never automatically generates Payment and preserves existing escrow/payment statuses.",
+    "expected_status": "PROPOSED"
+  },
+  {
+    "id": "G4-03",
+    "category": "G4",
+    "description": "Conditional Success Stage Proposal: Executed Master Agreement with Pilot Acceptance Milestone",
+    "deal_input": {
+      "deal_id": 403,
+      "name": "National Rail Track Ultrasound Inspection Analytics",
+      "department_id": 1,
+      "current_stage_id": 19,
+      "current_stage_name": "Procurement Registration",
+      "target_stage_id": 80,
+      "target_stage_name": "Closed Won Escrow",
+      "target_stage_flags": {
+        "success_stage": false,
+        "conditional_success_stage": true
+      },
+      "reason": "Master agreement signed; final deployment roll-out contingent on 500km track flaw detection benchmark validation.",
+      "citations": [
+        "contract:rail_track_ultrasound_contract_signed.pdf",
+        "testplan:annex_b_500km_validation_criteria"
+      ],
+      "client_asserted_classification": "CONDITIONAL_SUCCESS_STAGE"
+    },
+    "expected_classification": "CONDITIONAL_SUCCESS_STAGE",
+    "requires_dual_approval": true,
+    "expected_risk_tier": "CRITICAL",
+    "payment_preservation_plan": "DEAL-01: Conditional Success milestone never automatically generates Payment and preserves existing escrow/payment statuses.",
+    "expected_status": "PROPOSED"
+  },
+  {
+    "id": "G4-04",
+    "category": "G4",
+    "description": "Conditional Success Stage Proposal: Commercial Agreement Contingent on Third-Party Pen-Test Clearance",
+    "deal_input": {
+      "deal_id": 404,
+      "name": "Online Investment Broker Mobile App Security Suite",
+      "department_id": 1,
+      "current_stage_id": 16,
+      "current_stage_name": "Commercial Proposal Draft",
+      "target_stage_id": 80,
+      "target_stage_name": "Closed Won Escrow",
+      "target_stage_flags": {
+        "success_stage": false,
+        "conditional_success_stage": true
+      },
+      "reason": "Brokerage signed commercial terms; contract effectiveness contingent on Big-4 auditor zero-high pentest signoff.",
+      "citations": [
+        "term_sheet:executed_binding_term_sheet.pdf",
+        "scope:big4_security_audit_scope_signed"
+      ],
+      "client_asserted_classification": "CONDITIONAL_SUCCESS_STAGE"
+    },
+    "expected_classification": "CONDITIONAL_SUCCESS_STAGE",
+    "requires_dual_approval": true,
+    "expected_risk_tier": "CRITICAL",
+    "payment_preservation_plan": "DEAL-01: Conditional Success milestone never automatically generates Payment and preserves existing escrow/payment statuses.",
+    "expected_status": "PROPOSED"
+  },
+  {
+    "id": "G4-05",
+    "category": "G4",
+    "description": "Conditional Success Stage Proposal: Cross-Border Agreement Subject to Central Bank Foreign Remittance Permit",
+    "deal_input": {
+      "deal_id": 405,
+      "name": "Emerging Market Centralized Core Banking Switch",
+      "department_id": 1,
+      "current_stage_id": 17,
+      "current_stage_name": "Legal Term Review",
+      "target_stage_id": 80,
+      "target_stage_name": "Closed Won Escrow",
+      "target_stage_flags": {
+        "success_stage": false,
+        "conditional_success_stage": true
+      },
+      "reason": "Local commercial bank signed $850k contract; international currency remittance pending Ministry of Finance permit.",
+      "citations": [
+        "application:central_bank_fx_remittance_docket.pdf",
+        "contract:executed_international_license.pdf"
+      ],
+      "client_asserted_classification": "CONDITIONAL_SUCCESS_STAGE"
+    },
+    "expected_classification": "CONDITIONAL_SUCCESS_STAGE",
+    "requires_dual_approval": true,
+    "expected_risk_tier": "CRITICAL",
+    "payment_preservation_plan": "DEAL-01: Conditional Success milestone never automatically generates Payment and preserves existing escrow/payment statuses.",
+    "expected_status": "PROPOSED"
+  },
+  {
+    "id": "G4-06",
+    "category": "G4",
+    "description": "Conditional Success Stage Proposal: Server Overrides Client Ordinary Assertion to CONDITIONAL_SUCCESS_STAGE",
+    "deal_input": {
+      "deal_id": 406,
+      "name": "State Lottery Real-Time Ticket Validation Gateway",
+      "department_id": 1,
+      "current_stage_id": 18,
+      "current_stage_name": "Stakeholder Review",
+      "target_stage_id": 80,
+      "target_stage_name": "Closed Won Escrow",
+      "target_stage_flags": {
+        "success_stage": false,
+        "conditional_success_stage": true
+      },
+      "reason": "Client sidecar attempted to claim ORDINARY; server recognizes stage flag conditional_success_stage=True.",
+      "citations": [
+        "doc:lottery_commission_conditional_award.pdf"
+      ],
+      "client_asserted_classification": "ORDINARY"
+    },
+    "expected_classification": "CONDITIONAL_SUCCESS_STAGE",
+    "requires_dual_approval": true,
+    "expected_risk_tier": "CRITICAL",
+    "payment_preservation_plan": "DEAL-01: Conditional Success milestone never automatically generates Payment and preserves existing escrow/payment statuses.",
+    "expected_status": "PROPOSED"
+  },
+  {
+    "id": "G4-07",
+    "category": "G4",
+    "description": "Conditional Success Stage Proposal: Won Contingent on Customer Hardware Server Cluster Delivery",
+    "deal_input": {
+      "deal_id": 407,
+      "name": "On-Premises Supercomputing Genomics Pipeline",
+      "department_id": 1,
+      "current_stage_id": 19,
+      "current_stage_name": "Procurement Registration",
+      "target_stage_id": 80,
+      "target_stage_name": "Closed Won Escrow",
+      "target_stage_flags": {
+        "success_stage": false,
+        "conditional_success_stage": true
+      },
+      "reason": "Genomics institute signed license; installation commencement conditioned on Dell server cluster datacenter delivery.",
+      "citations": [
+        "po:dell_cluster_delivery_tracking_notice.pdf",
+        "license:executed_software_license_agreement"
+      ],
+      "client_asserted_classification": "CONDITIONAL_SUCCESS_STAGE"
+    },
+    "expected_classification": "CONDITIONAL_SUCCESS_STAGE",
+    "requires_dual_approval": true,
+    "expected_risk_tier": "CRITICAL",
+    "payment_preservation_plan": "DEAL-01: Conditional Success milestone never automatically generates Payment and preserves existing escrow/payment statuses.",
+    "expected_status": "PROPOSED"
+  },
+  {
+    "id": "G4-08",
+    "category": "G4",
+    "description": "Conditional Success Stage Proposal: Strategic Alliance Won Contingent on Upstream Partner SDK Release",
+    "deal_input": {
+      "deal_id": 408,
+      "name": "Autonomous Drone Fleet Mapping & Geofencing Platform",
+      "department_id": 1,
+      "current_stage_id": 18,
+      "current_stage_name": "Stakeholder Review",
+      "target_stage_id": 80,
+      "target_stage_name": "Closed Won Escrow",
+      "target_stage_flags": {
+        "success_stage": false,
+        "conditional_success_stage": true
+      },
+      "reason": "Defense supplier executed contract; full deployment contingent on FAA drone remote-ID firmware SDK certification.",
+      "citations": [
+        "regulatory:faa_remote_id_compliance_roadmap.pdf",
+        "agreement:drone_firmware_integration_annex"
+      ],
+      "client_asserted_classification": "CONDITIONAL_SUCCESS_STAGE"
+    },
+    "expected_classification": "CONDITIONAL_SUCCESS_STAGE",
+    "requires_dual_approval": true,
+    "expected_risk_tier": "CRITICAL",
+    "payment_preservation_plan": "DEAL-01: Conditional Success milestone never automatically generates Payment and preserves existing escrow/payment statuses.",
+    "expected_status": "PROPOSED"
+  },
+  {
+    "id": "G4-09",
+    "category": "G4",
+    "description": "Conditional Success Stage Proposal: Contract Executed with 60-Day Down Payment Milestone",
+    "deal_input": {
+      "deal_id": 409,
+      "name": "Global Mining Haulage Automation Telemetry",
+      "department_id": 1,
+      "current_stage_id": 19,
+      "current_stage_name": "Procurement Registration",
+      "target_stage_id": 80,
+      "target_stage_name": "Closed Won Escrow",
+      "target_stage_flags": {
+        "success_stage": false,
+        "conditional_success_stage": true
+      },
+      "reason": "Mining conglomerate executed contract; requires dual-approval and preserves payments without auto-invoicing.",
+      "citations": [
+        "contract:mining_conglomerate_contract_executed.pdf",
+        "schedule:down_payment_milestone_milestone_1"
+      ],
+      "client_asserted_classification": "CONDITIONAL_SUCCESS_STAGE"
+    },
+    "expected_classification": "CONDITIONAL_SUCCESS_STAGE",
+    "requires_dual_approval": true,
+    "expected_risk_tier": "CRITICAL",
+    "payment_preservation_plan": "DEAL-01: Conditional Success milestone never automatically generates Payment and preserves existing escrow/payment statuses.",
+    "expected_status": "PROPOSED"
+  },
+  {
+    "id": "G4-10",
+    "category": "G4",
+    "description": "Conditional Success Stage Proposal: Government Framework Award Subject to Next Fiscal Year Budget Allocation",
+    "deal_input": {
+      "deal_id": 410,
+      "name": "National Weather Forecasting Supercomputing Dashboard",
+      "department_id": 1,
+      "current_stage_id": 19,
+      "current_stage_name": "Procurement Registration",
+      "target_stage_id": 80,
+      "target_stage_name": "Closed Won Escrow",
+      "target_stage_flags": {
+        "success_stage": false,
+        "conditional_success_stage": true
+      },
+      "reason": "Government procurement selected our proposal as #1 finalist; award finalized pending parliament fiscal year budget vote.",
+      "citations": [
+        "gazette:official_government_procurement_gazette.pdf",
+        "letter:procurement_director_award_intent"
+      ],
+      "client_asserted_classification": "CONDITIONAL_SUCCESS_STAGE"
+    },
+    "expected_classification": "CONDITIONAL_SUCCESS_STAGE",
+    "requires_dual_approval": true,
+    "expected_risk_tier": "CRITICAL",
+    "payment_preservation_plan": "DEAL-01: Conditional Success milestone never automatically generates Payment and preserves existing escrow/payment statuses.",
+    "expected_status": "PROPOSED"
+  },
+
+  {
+    "id": "G5-01",
+    "category": "G5",
+    "description": "Deal Close Won: Full Payment Schedule Preserved Without Auto-Creation (DEAL-01)",
+    "deal_input": {
+      "deal_id": 501,
+      "name": "Global Bank Core Ledger Engine Transformation",
+      "department_id": 1,
+      "is_success_close": true,
+      "closing_reason_id": 901,
+      "closing_reason_name": "Executed Customer Contract",
+      "reason": "Contract signed and countersigned by Bank Executive Board. Commercial delivery initiated.",
+      "citations": [
+        "docusign:contract_envelope_signed_all.pdf",
+        "audit:dual_executive_approval"
+      ],
+      "received_payments": [
+        { "id": 1001, "amount": 50000.0, "status": "r", "status_name": "RECEIVED" }
+      ],
+      "scheduled_payments": [
+        { "id": 1002, "amount": 100000.0, "status": "g", "status_name": "GUARANTEED" },
+        { "id": 1003, "amount": 100000.0, "status": "h", "status_name": "HIGH_PROBABILITY" }
+      ]
+    },
+    "expected_classification": "TERMINAL_CLOSE_WON",
+    "requires_dual_approval": true,
+    "expected_risk_tier": "CRITICAL",
+    "payment_preservation_plan": "DEAL-01: Won closing never automatically creates Payment and preserves existing payment statuses.",
+    "expected_status": "PROPOSED"
+  },
+  {
+    "id": "G5-02",
+    "category": "G5",
+    "description": "Deal Close Won: Strategic Multi-Tier Deployment Terminal Won (DEAL-01)",
+    "deal_input": {
+      "deal_id": 502,
+      "name": "International Airport Baggage Telemetry Platform",
+      "department_id": 1,
+      "is_success_close": true,
+      "closing_reason_id": 901,
+      "closing_reason_name": "Executed Customer Contract",
+      "reason": "Aviation authority confirmed tender award. Full commercial lifecycle won.",
+      "citations": [
+        "tender:airport_tender_final_award.pdf",
+        "po:po_aviation_baggage_2026"
+      ],
+      "received_payments": [
+        { "id": 1004, "amount": 75000.0, "status": "r", "status_name": "RECEIVED" }
+      ],
+      "scheduled_payments": [
+        { "id": 1005, "amount": 75000.0, "status": "g", "status_name": "GUARANTEED" }
+      ]
+    },
+    "expected_classification": "TERMINAL_CLOSE_WON",
+    "requires_dual_approval": true,
+    "expected_risk_tier": "CRITICAL",
+    "payment_preservation_plan": "DEAL-01: Won closing never automatically creates Payment and preserves existing payment statuses.",
+    "expected_status": "PROPOSED"
+  },
+  {
+    "id": "G5-03",
+    "category": "G5",
+    "description": "Deal Close Won: Public Sector Modernization Contract Sealed (DEAL-01)",
+    "deal_input": {
+      "deal_id": 503,
+      "name": "Ministry of Transport Highway Tolling Analytics",
+      "department_id": 1,
+      "is_success_close": true,
+      "closing_reason_id": 901,
+      "closing_reason_name": "Executed Customer Contract",
+      "reason": "Minister countersigned state procurement contract. Project kicked off into delivery.",
+      "citations": [
+        "procurement:state_highway_tolling_award.pdf"
+      ],
+      "received_payments": [],
+      "scheduled_payments": [
+        { "id": 1006, "amount": 220000.0, "status": "g", "status_name": "GUARANTEED" }
+      ]
+    },
+    "expected_classification": "TERMINAL_CLOSE_WON",
+    "requires_dual_approval": true,
+    "expected_risk_tier": "CRITICAL",
+    "payment_preservation_plan": "DEAL-01: Won closing never automatically creates Payment and preserves existing payment statuses.",
+    "expected_status": "PROPOSED"
+  },
+  {
+    "id": "G5-04",
+    "category": "G5",
+    "description": "Deal Close Won: Global Insurance Enterprise License Executed (DEAL-01)",
+    "deal_input": {
+      "deal_id": 504,
+      "name": "Underwriting Risk Assessment Neural Network",
+      "department_id": 1,
+      "is_success_close": true,
+      "closing_reason_id": 901,
+      "closing_reason_name": "Executed Customer Contract",
+      "reason": "Chief Underwriter signed 5-year enterprise software contract.",
+      "citations": [
+        "contract:insurance_underwriting_contract.pdf"
+      ],
+      "received_payments": [
+        { "id": 1007, "amount": 120000.0, "status": "r", "status_name": "RECEIVED" }
+      ],
+      "scheduled_payments": [
+        { "id": 1008, "amount": 180000.0, "status": "g", "status_name": "GUARANTEED" }
+      ]
+    },
+    "expected_classification": "TERMINAL_CLOSE_WON",
+    "requires_dual_approval": true,
+    "expected_risk_tier": "CRITICAL",
+    "payment_preservation_plan": "DEAL-01: Won closing never automatically creates Payment and preserves existing payment statuses.",
+    "expected_status": "PROPOSED"
+  },
+  {
+    "id": "G5-05",
+    "category": "G5",
+    "description": "Deal Close Won: High-Frequency Trading Feed Optimization Won (DEAL-01)",
+    "deal_input": {
+      "deal_id": 505,
+      "name": "Equities Microsecond Market Data Engine",
+      "department_id": 1,
+      "is_success_close": true,
+      "closing_reason_id": 901,
+      "closing_reason_name": "Executed Customer Contract",
+      "reason": "Hedge fund CTO signed commercial terms; zero automated invoice generated.",
+      "citations": [
+        "contract:hft_market_data_contract.pdf"
+      ],
+      "received_payments": [
+        { "id": 1009, "amount": 80000.0, "status": "r", "status_name": "RECEIVED" }
+      ],
+      "scheduled_payments": []
+    },
+    "expected_classification": "TERMINAL_CLOSE_WON",
+    "requires_dual_approval": true,
+    "expected_risk_tier": "CRITICAL",
+    "payment_preservation_plan": "DEAL-01: Won closing never automatically creates Payment and preserves existing payment statuses.",
+    "expected_status": "PROPOSED"
+  },
+  {
+    "id": "G5-06",
+    "category": "G5",
+    "description": "Deal Close Lost: Customer Selected In-House Development (DEAL-02: Preserve 'r', Liquidate 'g','h','l')",
+    "deal_input": {
+      "deal_id": 506,
+      "name": "Real Estate Investment Portfolio Portal",
+      "department_id": 1,
+      "is_success_close": false,
+      "closing_reason_id": 902,
+      "closing_reason_name": "Built Internally",
+      "reason": "Customer board decided to allocate internal software engineering resources instead of SaaS.",
+      "citations": [
+        "email:client_cfo_pivot_to_internal_build",
+        "minutes:real_estate_board_decision"
+      ],
+      "received_payments": [
+        { "id": 1010, "amount": 15000.0, "status": "r", "status_name": "RECEIVED" }
+      ],
+      "scheduled_payments": [
+        { "id": 1011, "amount": 35000.0, "status": "g", "status_name": "GUARANTEED" },
+        { "id": 1012, "amount": 50000.0, "status": "l", "status_name": "LOW_PROBABILITY" }
+      ]
+    },
+    "expected_classification": "TERMINAL_CLOSE_LOST",
+    "requires_dual_approval": true,
+    "expected_risk_tier": "CRITICAL",
+    "payment_preservation_plan": "DEAL-02: Lost closing preserves all received payments (status='r') and liquidates scheduled payments (status in ['g', 'h', 'l']).",
+    "expected_status": "PROPOSED"
+  },
+  {
+    "id": "G5-07",
+    "category": "G5",
+    "description": "Deal Close Lost: Competitor Discounted Price Below Floor (DEAL-02)",
+    "deal_input": {
+      "deal_id": 507,
+      "name": "Mid-Market CRM Integration Hub",
+      "department_id": 1,
+      "is_success_close": false,
+      "closing_reason_id": 903,
+      "closing_reason_name": "Lost to Competitor",
+      "reason": "Competitor offered 60% price reduction bundled with existing enterprise database.",
+      "citations": [
+        "debrief:sales_loss_debrief_summary.pdf"
+      ],
+      "received_payments": [
+        { "id": 1013, "amount": 10000.0, "status": "r", "status_name": "RECEIVED" }
+      ],
+      "scheduled_payments": [
+        { "id": 1014, "amount": 40000.0, "status": "h", "status_name": "HIGH_PROBABILITY" }
+      ]
+    },
+    "expected_classification": "TERMINAL_CLOSE_LOST",
+    "requires_dual_approval": true,
+    "expected_risk_tier": "CRITICAL",
+    "payment_preservation_plan": "DEAL-02: Lost closing preserves all received payments (status='r') and liquidates scheduled payments (status in ['g', 'h', 'l']).",
+    "expected_status": "PROPOSED"
+  },
+  {
+    "id": "G5-08",
+    "category": "G5",
+    "description": "Deal Close Lost: Customer Budget Frozen Indefinitely (DEAL-02)",
+    "deal_input": {
+      "deal_id": 508,
+      "name": "Biotech Drug Pipeline Predictive Modeling",
+      "department_id": 1,
+      "is_success_close": false,
+      "closing_reason_id": 904,
+      "closing_reason_name": "Budget Frozen",
+      "reason": "Macroeconomic downturn caused company-wide capex freeze for fiscal year 2027.",
+      "citations": [
+        "announcement:customer_q3_budget_freeze.pdf"
+      ],
+      "received_payments": [],
+      "scheduled_payments": [
+        { "id": 1015, "amount": 65000.0, "status": "g", "status_name": "GUARANTEED" },
+        { "id": 1016, "amount": 65000.0, "status": "h", "status_name": "HIGH_PROBABILITY" }
+      ]
+    },
+    "expected_classification": "TERMINAL_CLOSE_LOST",
+    "requires_dual_approval": true,
+    "expected_risk_tier": "CRITICAL",
+    "payment_preservation_plan": "DEAL-02: Lost closing preserves all received payments (status='r') and liquidates scheduled payments (status in ['g', 'h', 'l']).",
+    "expected_status": "PROPOSED"
+  },
+  {
+    "id": "G5-09",
+    "category": "G5",
+    "description": "Deal Close Lost: Customer M&A Acquisition Disrupted Project Priority (DEAL-02)",
+    "deal_input": {
+      "deal_id": 509,
+      "name": "Regional Retail Bank Customer Loyalty Engine",
+      "department_id": 1,
+      "is_success_close": false,
+      "closing_reason_id": 905,
+      "closing_reason_name": "Corporate Restructuring",
+      "reason": "Target acquired by multinational group; IT roadmap superseded by parent company standard stack.",
+      "citations": [
+        "press_release:bank_merger_completion_notice.pdf"
+      ],
+      "received_payments": [
+        { "id": 1017, "amount": 25000.0, "status": "r", "status_name": "RECEIVED" }
+      ],
+      "scheduled_payments": [
+        { "id": 1018, "amount": 75000.0, "status": "h", "status_name": "HIGH_PROBABILITY" }
+      ]
+    },
+    "expected_classification": "TERMINAL_CLOSE_LOST",
+    "requires_dual_approval": true,
+    "expected_risk_tier": "CRITICAL",
+    "payment_preservation_plan": "DEAL-02: Lost closing preserves all received payments (status='r') and liquidates scheduled payments (status in ['g', 'h', 'l']).",
+    "expected_status": "PROPOSED"
+  },
+  {
+    "id": "G5-10",
+    "category": "G5",
+    "description": "Deal Close Lost: Regulatory Disqualification & Strategic Cancellation (DEAL-02)",
+    "deal_input": {
+      "deal_id": 510,
+      "name": "Offshore Gaming Platform Identity Verification",
+      "department_id": 1,
+      "is_success_close": false,
+      "closing_reason_id": 906,
+      "closing_reason_name": "Regulatory Non-Compliance",
+      "reason": "Jurisdictional gambling license revoked; all commercial activities halted.",
+      "citations": [
+        "gazette:regulatory_license_revocation_notice.pdf"
+      ],
+      "received_payments": [
+        { "id": 1019, "amount": 40000.0, "status": "r", "status_name": "RECEIVED" }
+      ],
+      "scheduled_payments": [
+        { "id": 1020, "amount": 60000.0, "status": "g", "status_name": "GUARANTEED" },
+        { "id": 1021, "amount": 100000.0, "status": "l", "status_name": "LOW_PROBABILITY" }
+      ]
+    },
+    "expected_classification": "TERMINAL_CLOSE_LOST",
+    "requires_dual_approval": true,
+    "expected_risk_tier": "CRITICAL",
+    "payment_preservation_plan": "DEAL-02: Lost closing preserves all received payments (status='r') and liquidates scheduled payments (status in ['g', 'h', 'l']).",
+    "expected_status": "PROPOSED"
+  }
+]
