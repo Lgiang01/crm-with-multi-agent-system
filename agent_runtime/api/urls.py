@@ -40,6 +40,12 @@ from agent_runtime.api.sales_guidance import (
     SalesGuidanceQueryView,
     SalesProductRecommendationsView,
 )
+from agent_runtime.api.deal_guidance import (
+    DealAiBriefView,
+    DealCloseProposalView,
+    DealNextStepDraftView,
+    DealStageProposalView,
+)
 
 app_name = 'agent_runtime'
 
@@ -107,4 +113,33 @@ urlpatterns = [
     path('api/v1/sales/guidance/recommendations', SalesProductRecommendationsView.as_view(), name='api_sales_guidance_recommendations'),
     path('sales/guidance/context', SalesGuidanceContextView.as_view(), name='sales_guidance_context'),
     path('api/v1/sales/guidance/context', SalesGuidanceContextView.as_view(), name='api_sales_guidance_context'),
+
+    # Phase 10 Deal Guidance REST & BFF boundary (WP4)
+    path('deals/<int:deal_id>/ai-brief', DealAiBriefView.as_view(), name='deal_ai_brief'),
+    path('deals/<int:deal_id>/ai-brief/', DealAiBriefView.as_view(), name='deal_ai_brief_slash'),
+    path('api/v1/deals/<int:deal_id>/ai-brief', DealAiBriefView.as_view(), name='api_deal_ai_brief'),
+    path('api/v1/deals/<int:deal_id>/ai-brief/', DealAiBriefView.as_view(), name='api_deal_ai_brief_slash'),
+
+    path('deals/<int:deal_id>/next-step-drafts', csrf_exempt(DealNextStepDraftView.as_view()), name='deal_next_step_drafts'),
+    path('deals/<int:deal_id>/next-step-drafts/', csrf_exempt(DealNextStepDraftView.as_view()), name='deal_next_step_drafts_slash'),
+    path('api/v1/deals/<int:deal_id>/next-step-drafts', csrf_exempt(DealNextStepDraftView.as_view()), name='api_deal_next_step_drafts'),
+    path('api/v1/deals/<int:deal_id>/next-step-drafts/', csrf_exempt(DealNextStepDraftView.as_view()), name='api_deal_next_step_drafts_slash'),
+
+    path('deals/<int:deal_id>/stage-proposals', csrf_exempt(DealStageProposalView.as_view()), name='deal_stage_proposals'),
+    path('deals/<int:deal_id>/stage-proposals/', csrf_exempt(DealStageProposalView.as_view()), name='deal_stage_proposals_slash'),
+    path('api/v1/deals/<int:deal_id>/stage-proposals', csrf_exempt(DealStageProposalView.as_view()), name='api_deal_stage_proposals'),
+    path('api/v1/deals/<int:deal_id>/stage-proposals/', csrf_exempt(DealStageProposalView.as_view()), name='api_deal_stage_proposals_slash'),
+
+    path('deals/<int:deal_id>/close-proposals', csrf_exempt(DealCloseProposalView.as_view()), name='deal_close_proposals'),
+    path('deals/<int:deal_id>/close-proposals/', csrf_exempt(DealCloseProposalView.as_view()), name='deal_close_proposals_slash'),
+    path('api/v1/deals/<int:deal_id>/close-proposals', csrf_exempt(DealCloseProposalView.as_view()), name='api_deal_close_proposals'),
+    path('api/v1/deals/<int:deal_id>/close-proposals/', csrf_exempt(DealCloseProposalView.as_view()), name='api_deal_close_proposals_slash'),
+
+    # Phase 10 Governance Dual-Approval & Rejection Aliases
+    path('proposals/<uuid:proposal_id>/approve', csrf_exempt(GovernanceProposalApproveView.as_view()), name='proposal_approve_alias'),
+    path('proposals/<uuid:proposal_id>/approve/', csrf_exempt(GovernanceProposalApproveView.as_view()), name='proposal_approve_alias_slash'),
+    path('proposals/<uuid:proposal_id>/reject', csrf_exempt(GovernanceProposalRejectView.as_view()), name='proposal_reject_alias'),
+    path('proposals/<uuid:proposal_id>/reject/', csrf_exempt(GovernanceProposalRejectView.as_view()), name='proposal_reject_alias_slash'),
+    path('api/v1/governance/proposals/<uuid:proposal_id>/approve/', csrf_exempt(GovernanceProposalApproveView.as_view()), name='governance_proposal_approve_slash'),
+    path('api/v1/governance/proposals/<uuid:proposal_id>/reject/', csrf_exempt(GovernanceProposalRejectView.as_view()), name='governance_proposal_reject_slash'),
 ]
