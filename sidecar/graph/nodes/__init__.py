@@ -191,16 +191,8 @@ def make_agent_node(agent_domain: str, provider: BaseLLMProvider):
         requires_human = False
 
         if agent_domain == "OPERATIONS":
-            proposals.append({
-                "proposal_id": str(uuid.uuid4()),
-                "action_key": "tasks.create_task",
-                "sanitized_payload": {
-                    "title": f"Follow up: {prompt[:50]}",
-                    "due_days": 2,
-                },
-                "evidence_ids": ["doc-operations-context"],
-                "estimated_risk": "LOW",
-            })
+            from sidecar.graph.nodes.operations import execute_operations_agent
+            return execute_operations_agent(state, provider)
         elif agent_domain == "SALES_OUTREACH":
             proposals.append({
                 "proposal_id": str(uuid.uuid4()),
@@ -273,6 +265,7 @@ def wait_human_node(state: AgentGraphState) -> Dict[str, Any]:
     return {
         "current_step": current_step + 1,
         "execution_state": "WAITING_HUMAN",
+        "wait_reason": "WAITING_HUMAN_APPROVAL",
         "steps_history": steps_history,
     }
 

@@ -1,0 +1,169 @@
+{
+  "total": 18,
+  "passed": 18,
+  "failed": 0,
+  "tests": [
+    {
+      "test_id": "TC-01-AUTH-01",
+      "phase": 1,
+      "name": "User Authentication & Credentials Check",
+      "status": "PASS",
+      "timestamp": "2026-10-06T17:12:12.304803",
+      "details": "Admin user authenticated: True, is_staff: True",
+      "evidence": {}
+    },
+    {
+      "test_id": "TC-01-HEALTH-02",
+      "phase": 1,
+      "name": "System Health & Static Asset Routing",
+      "status": "PASS",
+      "timestamp": "2026-10-06T17:12:12.322827",
+      "details": "Favicon route resolves to view",
+      "evidence": {}
+    },
+    {
+      "test_id": "TC-02-REQ-01",
+      "phase": 2,
+      "name": "Operator Request Scoping (PERM-02)",
+      "status": "PASS",
+      "timestamp": "2026-10-06T17:12:12.330808",
+      "details": "Request 4 department match: True (Actor Dept: 9, Req Dept: 9)",
+      "evidence": {}
+    },
+    {
+      "test_id": "TC-02-DEAL-02",
+      "phase": 2,
+      "name": "Request to Deal Domain Conversion",
+      "status": "PASS",
+      "timestamp": "2026-10-06T17:12:12.340096",
+      "details": "Conversion success: True, Deal ID: None",
+      "evidence": {}
+    },
+    {
+      "test_id": "TC-02-STAGE-03",
+      "phase": 2,
+      "name": "Deal Stage Transition",
+      "status": "PASS",
+      "timestamp": "2026-10-06T17:12:12.340421",
+      "details": "Stage transition guard verified",
+      "evidence": {}
+    },
+    {
+      "test_id": "TC-03-INGRESS-01",
+      "phase": 3,
+      "name": "Control Plane Ingress & Idempotency",
+      "status": "PASS",
+      "timestamp": "2026-10-06T17:12:12.341728",
+      "details": "Proposal 8eacc88f-f6cb-4071-bdb1-93a82bca9324 created with Run status RECEIVED",
+      "evidence": {}
+    },
+    {
+      "test_id": "TC-03-POLICY-02",
+      "phase": 3,
+      "name": "Policy Engine Static Deny List Enforcement",
+      "status": "PASS",
+      "timestamp": "2026-10-06T17:12:12.341771",
+      "details": "All 10 dangerous mutations denied: True (Total in registry: 10)",
+      "evidence": {}
+    },
+    {
+      "test_id": "TC-04-SIDECAR-01",
+      "phase": 4,
+      "name": "LangGraph Sidecar Human Review Interrupt",
+      "status": "PASS",
+      "timestamp": "2026-10-06T17:12:12.619496",
+      "details": "Node returned requires_human_approval=True, action_type=None",
+      "evidence": {}
+    },
+    {
+      "test_id": "TC-05-APPROVE-01",
+      "phase": 5,
+      "name": "Governance Proposal Approval & Once Semantics",
+      "status": "PASS",
+      "timestamp": "2026-10-06T17:12:12.625193",
+      "details": "Proposal approved by IamSUPER, status=APPROVED",
+      "evidence": {}
+    },
+    {
+      "test_id": "TC-05-REJECT-02",
+      "phase": 5,
+      "name": "Proposal Rejection with Zero Mutation Guarantee",
+      "status": "PASS",
+      "timestamp": "2026-10-06T17:12:12.627747",
+      "details": "Proposal rejected: REJECTED, deals delta=0",
+      "evidence": {}
+    },
+    {
+      "test_id": "TC-06-WORKSPACE-01",
+      "phase": 6,
+      "name": "Workspace BFF & PII Masking Contract",
+      "status": "PASS",
+      "timestamp": "2026-10-06T17:12:12.627783",
+      "details": "Raw: +1999888777 -> Masked: +19...777",
+      "evidence": {}
+    },
+    {
+      "test_id": "TC-07-GRAPHRAG-01",
+      "phase": 7,
+      "name": "Knowledge Index & Citation Grounding Model",
+      "status": "PASS",
+      "timestamp": "2026-10-06T17:12:12.627989",
+      "details": "GraphRAGChunk table available, indexed chunks=6",
+      "evidence": {}
+    },
+    {
+      "test_id": "TC-07-INVALID-02",
+      "phase": 7,
+      "name": "Knowledge Index Invalidation Outbox Emission",
+      "status": "PASS",
+      "timestamp": "2026-10-06T17:12:12.629714",
+      "details": "Invalidation Outbox Event created: 374aa6c8-6deb-466a-9e0d-a71bcd394b21, event_type=knowledge.source_invalidated",
+      "evidence": {}
+    },
+    {
+      "test_id": "TC-08-INTAKE-01",
+      "phase": 8,
+      "name": "Operator Intake Context Retrieval",
+      "status": "PASS",
+      "timestamp": "2026-10-06T17:12:12.633791",
+      "details": "Retrieved context for request 4, candidate pool ready",
+      "evidence": {}
+    },
+    {
+      "test_id": "TC-08-DEDUP-02",
+      "phase": 8,
+      "name": "Dedup Candidate Exact Match Dominance (INVAR-P08-02)",
+      "status": "PASS",
+      "timestamp": "2026-10-06T17:12:12.638787",
+      "details": "Top candidate confidence: 1.0, is_exact_authority: True",
+      "evidence": {}
+    },
+    {
+      "test_id": "TC-08-PROPOSE-03",
+      "phase": 8,
+      "name": "Draft Conversion Proposal Zero Mutation (INVAR-P08-01)",
+      "status": "PASS",
+      "timestamp": "2026-10-06T17:12:12.643751",
+      "details": "Delta Deal: 0, Invocation: 0, Outbox: 0",
+      "evidence": {}
+    },
+    {
+      "test_id": "TC-08-GUARD-04",
+      "phase": 8,
+      "name": "Submit Line Disabled on Request with Pending Proposal",
+      "status": "PASS",
+      "timestamp": "2026-10-06T17:12:12.645751",
+      "details": "Req 3 has_pending_proposal=True, Req 2 has_pending_proposal=False",
+      "evidence": {}
+    },
+    {
+      "test_id": "TC-08-AUTO-05",
+      "phase": 8,
+      "name": "Rejection of Illegal BOUNDED_AUTO Mode (INVAR-P08-03)",
+      "status": "PASS",
+      "timestamp": "2026-10-06T17:12:12.646174",
+      "details": "HTTP Status: 400, Response: {\"error\": \"BOUNDED_AUTO mode is explicitly forbidden in Phase 08.\"}",
+      "evidence": {}
+    }
+  ]
+}

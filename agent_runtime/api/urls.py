@@ -30,6 +30,12 @@ from agent_runtime.api.workspace import (
     WorkspaceSalesHtmlView,
 )
 
+from agent_runtime.api.operator_intake import (
+    OperatorIntakeContextView,
+    OperatorDedupEvaluateView,
+    OperatorConversionProposeView,
+)
+
 app_name = 'agent_runtime'
 
 urlpatterns = [
@@ -80,4 +86,12 @@ urlpatterns = [
 
     # Admin Cockpit Monitoring boundary (WP7)
     path('api/v1/cockpit/sidecar-health', SidecarHealthCheckView.as_view(), name='cockpit_sidecar_health'),
+
+    # Phase 08 Operator Intake, Dedup & Conversion boundary (WP3)
+    path('api/v1/operator/intake/context', OperatorIntakeContextView.as_view(), name='operator_intake_context'),
+    path('api/operator/intake/context/', OperatorIntakeContextView.as_view(), name='operator_intake_context_alias'),
+    path('api/v1/operator/dedup/evaluate', OperatorDedupEvaluateView.as_view(), name='operator_dedup_evaluate'),
+    path('api/operator/dedup/evaluate/', OperatorDedupEvaluateView.as_view(), name='operator_dedup_evaluate_alias'),
+    path('api/v1/operator/conversion/propose', OperatorConversionProposeView.as_view(), name='operator_conversion_propose'),
+    path('api/operator/conversion/propose/', OperatorConversionProposeView.as_view(), name='operator_conversion_propose_alias'),
 ]

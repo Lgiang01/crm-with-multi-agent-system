@@ -41,3 +41,4 @@ class AgentGraphState(TypedDict, total=False):
     result_payload: Optional[Dict[str, Any]]
     tool_result: Optional[Dict[str, Any]]
     rejection_reason: Optional[str]
+    wait_reason: Optional[str]

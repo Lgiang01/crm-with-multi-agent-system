@@ -82,6 +82,12 @@ class ActorContext:
             is_superuser=bool(user.is_superuser),
         )
 
+    @property
+    def username(self) -> str:
+        if self.user and hasattr(self.user, 'username'):
+            return self.user.username
+        return f"user_{self.user_id}"
+
 
 def check_actor_permission(actor: ActorContext, obj: Any) -> bool:
     """
@@ -221,3 +227,129 @@ class CompleteTaskPartDTO:
     spent_time: str = ''
     expected_parent_revision: str = ''
     idempotency_key: str = ''
+
+
+# =============================================================================
+# Phase 08: Agent 3 Operations (Intake, Dedup & Conversion) DTOs
+# =============================================================================
+
+@dataclass
+class DedupCandidateDTO:
+    """
+    Representation of a candidate match for an incoming Request.
+    Enforces INVAR-P08-02: EXACT match authority has confidence 1.0.
+    """
+    candidate_id: int
+    entity_type: str  # 'Contact', 'Lead', 'Company'
+    confidence_score: float  # 0.0 - 1.0
+    match_type: str  # 'EXACT', 'HEURISTIC', 'SEMANTIC'
+    matched_fields: List[str] = field(default_factory=list)
+    reasoning: str = ''
+    evidence_refs: List[str] = field(default_factory=list)
+    is_exact_match_authority: bool = False
+    department_id: Optional[int] = None
+    name: str = ''
+    email: str = ''
+    phone: str = ''
+    company_name: str = ''
+    safe_preview: Dict[str, Any] = field(default_factory=dict)
+    revision: str = ''
+
+    def __post_init__(self):
+        if self.match_type == 'EXACT':
+            self.confidence_score = 1.0
+            self.is_exact_match_authority = True
+        if not self.safe_preview:
+            self.safe_preview = {
+                'name': self.name,
+                'email': self.email,
+                'phone': self.phone,
+                'company_name': self.company_name,
+            }
+
+    @property
+    def candidate_type(self) -> str:
+        return self.entity_type
+
+    @property
+    def confidence(self) -> float:
+        return self.confidence_score
+
+    @property
+    def match_source(self) -> str:
+        return self.match_type
+
+    @property
+    def match_reason(self) -> str:
+        return self.reasoning
+
+    @property
+    def evidence_citations(self) -> List[str]:
+        return self.evidence_refs
+
+
+@dataclass
+class DedupProposalDTO:
+    """Output contract for evaluate_dedup_candidates service."""
+    request_id: int
+    rollout_mode: str
+    candidates: List[DedupCandidateDTO] = field(default_factory=list)
+    generated_at: str = ''
+    evaluation_metadata: Dict[str, Any] = field(default_factory=dict)
+
+
+@dataclass
+class CreateConversionProposalDTO:
+    """Input payload to propose converting a Request."""
+    request_id: int
+    expected_revision: str
+    target_entity_type: str = 'Deal'  # 'Deal', 'Lead', 'Contact'
+    target_entity_id: Optional[int] = None
+    target_stage_id: Optional[int] = None
+    justification: str = ''
+    idempotency_key: str = ''
+
+
+@dataclass
+class ConversionProposalDTO:
+    """Proposal contract for converting Request into CRM records."""
+    request_id: int
+    action_key: str = 'crm.convert_request'
+    risk_tier: str = 'HIGH'
+    proposed_deal: Dict[str, Any] = field(default_factory=dict)
+    proposed_contact: Dict[str, Any] = field(default_factory=dict)
+    proposed_company: Dict[str, Any] = field(default_factory=dict)
+    evidence_citations: List[str] = field(default_factory=list)
+    requires_human_approval: bool = True
+    estimated_risk_reason: str = ''
+    expected_revision: str = ''
+    rollout_mode: str = 'APPROVAL'
+
+
+@dataclass
+class OperatorIntakeContextDTO:
+    """Scoped intake context DTO for operator inbox triage."""
+    request_id: int
+    ticket: str
+    request_for: str
+    receipt_date: Optional[str]
+    source_type: str
+    pending: bool
+    subsequent: bool
+    duplicate: bool
+    case: bool
+    verification_required: bool
+    department_id: Optional[int]
+    department_name: Optional[str]
+    owner_id: Optional[int]
+    owner_username: Optional[str]
+    customer_data: Dict[str, Any]
+    product_ids: List[int]
+    revision: str
+    is_handoff_locked: bool
+    rollout_mode: str = 'DRAFT'
+    sanitized_content: Dict[str, Any] = field(default_factory=dict)
+
+    def __post_init__(self):
+        if not self.sanitized_content:
+            self.sanitized_content = dict(self.customer_data)

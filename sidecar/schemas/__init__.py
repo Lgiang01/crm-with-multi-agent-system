@@ -19,6 +19,12 @@ from sidecar.schemas.response import (
 )
 from sidecar.schemas.citation import CitationDTO
 from sidecar.schemas.resume import AgentRunResumeRequestDTO
+from sidecar.schemas.operations import (
+    CandidateMatchDTO,
+    DedupRankingDTO,
+    RequestConversionPayloadDTO,
+    ConversionProposalDTO as SidecarConversionProposalDTO,
+)
 
 __all__ = [
     "SidecarAgentType",
@@ -32,4 +38,8 @@ __all__ = [
     "AgentRunResponseDTO",
     "AgentRunResumeRequestDTO",
     "CitationDTO",
+    "CandidateMatchDTO",
+    "DedupRankingDTO",
+    "RequestConversionPayloadDTO",
+    "SidecarConversionProposalDTO",
 ]

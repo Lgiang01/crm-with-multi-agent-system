@@ -101,3 +101,17 @@ class GraphRelationType(models.TextChoices):
     SUPERSEDES = 'SUPERSEDES', _('Supersedes')
     PART_OF = 'PART_OF', _('Part Of')
 
+
+class RolloutMode(models.TextChoices):
+    """
+    3 Rollout Modes for Agent 3 Operations (INVAR-P08-01):
+    - SHADOW: 0 DB mutation, offline accuracy evaluation
+    - DRAFT: 0 DB mutation, UI visible read-only
+    - APPROVAL: Gated on Human-in-the-Loop approval once
+    BOUNDED_AUTO is explicitly forbidden in Phase 08.
+    """
+    SHADOW = 'SHADOW', _('Shadow')
+    DRAFT = 'DRAFT', _('Draft')
+    APPROVAL = 'APPROVAL', _('Approval')
+    BOUNDED_AUTO = 'BOUNDED_AUTO', _('Bounded Auto')
+
