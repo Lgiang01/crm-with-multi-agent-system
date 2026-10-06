@@ -325,3 +325,4 @@ Hệ thống Axiom Multi-Agent CRM phân quyền nghiêm ngặt theo **RBAC + De
     - [ ] Nút "Create deal" bị disable trên Request có proposal
     - [ ] Nút "Create deal" hoạt động bình thường trên Request không có proposal
     - [ ] Badge hiển thị responsive, tự động wrap trên mobile viewport 375px
+

@@ -83,3 +83,4 @@
 - **Mô tả chi tiết**:
   Trường `ticket` trên bảng `Deal` có ràng buộc duy nhất (`unique=True`). Khi chuyển đổi Request, dịch vụ lấy lại mã ticket của Request. Nếu dữ liệu test tạo nhiều Request trùng ticket hoặc gán lại ticket đã tồn tại, CSDL sẽ ném lỗi `IntegrityError: UNIQUE constraint failed: crm_deal.ticket`.
 - **Khuyến nghị**: Hàm chuyển đổi cần luôn đảm bảo tính duy nhất của ticket hoặc sinh mới qua helper `generate_unique_ticket()` khi ticket bị trùng lặp.
+

@@ -184,3 +184,4 @@
   - [ ] `desktop_1440.png`
   - [ ] `tablet_768.png`
   - [ ] `mobile_375.png`
+
