@@ -12,7 +12,7 @@
 
 | Gate ID | Release Gate Name | Requirements & Thresholds | Metric / Observed Evidence | Gate Verdict |
 | :--- | :--- | :--- | :--- | :---: |
-| **GATE 1** | **Zero Regression** | 100% pass on Phase 06, Phase 07 Baseline, Phase 07 Suite, Sidecar | 357 / 357 tests PASS (0 failures, 0 errors) | **PASS** |
+| **GATE 1** | **Zero Regression** | 100% pass on Phase 06, Phase 07 Baseline, Phase 07 Suite, Sidecar | 364 / 364 tests PASS (0 failures, 0 errors) | **PASS** |
 | **GATE 2** | **Model & Migration Integrity** | Django check 0 issues, pgvector/SQLite compatible, CASCADE delete, unique constraints | 0 issues, migration `0004` applied, constraints enforced | **PASS** |
 | **GATE 3** | **Ingestion Pipeline & Global Denylist** | Strict Whitelist, 100% Denylist rejection, SHA-256 hash, 0 dangling relations | 100% denylist blocked, 100% relations bound to evidence | **PASS** |
 | **GATE 4** | **Zero ACL Drift & Pre-Retrieval Filter** | Pre-retrieval SQL Q-filter, Edge-level ACL traversal, 0% cross-tenant leak | 0% data leak, private chunks blocked before vector search | **PASS** |
@@ -37,7 +37,7 @@ Comprehensive regression testing was conducted across all affected subsystems:
    - Status: OK (0 failures, 0 errors).
 3. **Phase 07 Feature Suite (`tests.phase07`)**:
    - Command: `.venv/bin/python manage.py test tests.phase07`
-   - Results: **119 tests passed** in 33.893s.
+   - Results: **126 tests passed** in 37.365s (covering Models, Ingestion, Retrieval, Sidecar/Signals, Benchmark 40 Fixtures, Cockpit UI, and Browser E2E).
    - Status: OK (0 failures, 0 errors).
 4. **Sidecar Reasoning Service Suite (`tests.sidecar`)**:
    - Command: `.venv/bin/pytest tests/sidecar`
@@ -45,8 +45,8 @@ Comprehensive regression testing was conducted across all affected subsystems:
    - Status: OK (0 failures, 0 errors).
 
 **Cumulative Test Metrics:**
-- **Total Test Cases Executed:** 357 tests
-- **Passed:** 357 (100.0%)
+- **Total Test Cases Executed:** 364 tests
+- **Passed:** 364 (100.0%)
 - **Failed / Errored:** 0 (0.0%)
 - **Regression Rate:** 0.0%
 
