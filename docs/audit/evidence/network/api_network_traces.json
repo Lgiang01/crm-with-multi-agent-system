@@ -1,0 +1,17 @@
+[
+  {
+    "endpoint": "/api/v1/operator/intake/context",
+    "status": 200,
+    "method": "GET"
+  },
+  {
+    "endpoint": "/api/v1/operator/dedup/evaluate",
+    "status": 200,
+    "method": "POST"
+  },
+  {
+    "endpoint": "/api/v1/operator/conversion/propose",
+    "status": 400,
+    "method": "POST"
+  }
+]
