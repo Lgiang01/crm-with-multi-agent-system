@@ -196,10 +196,16 @@ def make_agent_node(agent_domain: str, provider: BaseLLMProvider):
         elif agent_domain == "SALES_GUIDANCE":
             from sidecar.graph.nodes.sales_guidance import execute_sales_guidance_agent
             return execute_sales_guidance_agent(state, provider)
+        elif agent_domain == "SALES_DEAL_GUIDANCE":
+            from sidecar.graph.nodes.deal_guidance import execute_deal_guidance_agent
+            return execute_deal_guidance_agent(state, provider)
         elif agent_domain == "SALES_OUTREACH":
             if state.get("agent_type") == "SALES_GUIDANCE":
                 from sidecar.graph.nodes.sales_guidance import execute_sales_guidance_agent
                 return execute_sales_guidance_agent(state, provider)
+            elif state.get("agent_type") == "SALES_DEAL_GUIDANCE":
+                from sidecar.graph.nodes.deal_guidance import execute_deal_guidance_agent
+                return execute_deal_guidance_agent(state, provider)
             proposals.append({
                 "proposal_id": str(uuid.uuid4()),
                 "action_key": "crm.create_lead",
@@ -303,6 +309,11 @@ def render_response_node(state: AgentGraphState) -> Dict[str, Any]:
 
 
 from sidecar.graph.nodes.sales_guidance import execute_sales_guidance_agent
+from sidecar.graph.nodes.deal_guidance import (
+    execute_deal_guidance_agent,
+    deal_guidance_agent,
+    make_deal_guidance_node,
+)
 
 
 __all__ = [
@@ -315,4 +326,8 @@ __all__ = [
     "render_response_node",
     "handle_resume_node",
     "execute_sales_guidance_agent",
+    "execute_deal_guidance_agent",
+    "deal_guidance_agent",
+    "make_deal_guidance_node",
 ]
+

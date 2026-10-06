@@ -31,6 +31,8 @@ def route_decision(state: AgentGraphState) -> str:
     agent_type = state.get("agent_type", "KNOWLEDGE_RETRIEVAL")
     if agent_type == "OPERATIONS":
         return "operations_agent"
+    elif agent_type == "SALES_DEAL_GUIDANCE":
+        return "deal_guidance_agent"
     elif agent_type in ("SALES_OUTREACH", "SALES_GUIDANCE"):
         return "sales_agent"
     return "knowledge_agent"
@@ -63,6 +65,7 @@ def build_reasoning_graph(
     builder.add_node("knowledge_agent", make_agent_node("KNOWLEDGE_RETRIEVAL", llm_provider))
     builder.add_node("operations_agent", make_agent_node("OPERATIONS", llm_provider))
     builder.add_node("sales_agent", make_agent_node("SALES_OUTREACH", llm_provider))
+    builder.add_node("deal_guidance_agent", make_agent_node("SALES_DEAL_GUIDANCE", llm_provider))
     builder.add_node("submit_proposal", submit_proposal_node)
     builder.add_node("wait_human", wait_human_node)
     builder.add_node("handle_resume", handle_resume_node)
@@ -78,6 +81,7 @@ def build_reasoning_graph(
             "knowledge_agent": "knowledge_agent",
             "operations_agent": "operations_agent",
             "sales_agent": "sales_agent",
+            "deal_guidance_agent": "deal_guidance_agent",
             "handle_resume": "handle_resume",
             "render_response": "render_response",
         },
@@ -86,6 +90,7 @@ def build_reasoning_graph(
     builder.add_edge("knowledge_agent", "submit_proposal")
     builder.add_edge("operations_agent", "submit_proposal")
     builder.add_edge("sales_agent", "submit_proposal")
+    builder.add_edge("deal_guidance_agent", "submit_proposal")
 
     builder.add_conditional_edges(
         "submit_proposal",

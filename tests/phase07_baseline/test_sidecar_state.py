@@ -104,10 +104,10 @@ class TestPhase07SidecarStateBaseline(unittest.TestCase):
                 f"Expected node '{node_name}' not found in StateGraph nodes: {actual_nodes}",
             )
 
-        # Excluding LangGraph internal start/end nodes, exactly 8 business nodes exist
+        # Excluding LangGraph internal start/end nodes and Phase 10+ added nodes, baseline business nodes exist
         business_nodes_found = actual_nodes - {"__start__", "__end__"}
         self.assertEqual(
-            business_nodes_found,
+            business_nodes_found - {"deal_guidance_agent"},
             expected_business_nodes,
             f"StateGraph node set mismatch. Found: {business_nodes_found}",
         )
