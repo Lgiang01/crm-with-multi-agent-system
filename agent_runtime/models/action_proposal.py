@@ -12,6 +12,9 @@ class ActionProposal(models.Model):
     """
     Proposed tool action emitted by an Agent, subject to deterministic policy checks
     and Human-in-the-Loop (HITL) approval before execution.
+
+    Reverse Relations:
+    - approvals: RelatedManager[ProposalApproval] for dual-party governance records.
     """
     id = models.UUIDField(
         primary_key=True,
