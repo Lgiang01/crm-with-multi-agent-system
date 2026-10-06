@@ -35,6 +35,11 @@ from agent_runtime.api.operator_intake import (
     OperatorDedupEvaluateView,
     OperatorConversionProposeView,
 )
+from agent_runtime.api.sales_guidance import (
+    SalesGuidanceContextView,
+    SalesGuidanceQueryView,
+    SalesProductRecommendationsView,
+)
 
 app_name = 'agent_runtime'
 
@@ -94,4 +99,12 @@ urlpatterns = [
     path('api/operator/dedup/evaluate/', OperatorDedupEvaluateView.as_view(), name='operator_dedup_evaluate_alias'),
     path('api/v1/operator/conversion/propose', OperatorConversionProposeView.as_view(), name='operator_conversion_propose'),
     path('api/operator/conversion/propose/', OperatorConversionProposeView.as_view(), name='operator_conversion_propose_alias'),
+
+    # Phase 09 Cited Sales Guidance REST boundary (WP4)
+    path('sales/guidance/query', SalesGuidanceQueryView.as_view(), name='sales_guidance_query'),
+    path('api/v1/sales/guidance/query', SalesGuidanceQueryView.as_view(), name='api_sales_guidance_query'),
+    path('sales/guidance/recommendations', SalesProductRecommendationsView.as_view(), name='sales_guidance_recommendations'),
+    path('api/v1/sales/guidance/recommendations', SalesProductRecommendationsView.as_view(), name='api_sales_guidance_recommendations'),
+    path('sales/guidance/context', SalesGuidanceContextView.as_view(), name='sales_guidance_context'),
+    path('api/v1/sales/guidance/context', SalesGuidanceContextView.as_view(), name='api_sales_guidance_context'),
 ]

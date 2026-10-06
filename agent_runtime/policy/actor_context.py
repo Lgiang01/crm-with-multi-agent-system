@@ -116,6 +116,14 @@ class ActorContext:
             username=getattr(user, 'username', ''),
         )
 
+    @classmethod
+    def from_request(cls, request: Any) -> 'ActorContext':
+        """
+        Convenience factory resolving ActorContext directly from an HTTP request.
+        Raises PermissionDeniedError if request.user is unauthenticated.
+        """
+        return cls.from_user(request)
+
     def check_permission(self, obj: Any) -> bool:
         """Convenience method delegating to check_actor_permission."""
         return check_actor_permission(self, obj)
