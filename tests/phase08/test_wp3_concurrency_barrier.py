@@ -89,6 +89,9 @@ class TestConcurrencyBarrierConversionRace(TransactionTestCase):
         N threads hit convert_request concurrently at the exact same millisecond via threading.Barrier.
         INVAR-P08-03: Exactly 1 thread wins. N-1 threads fail cleanly.
         """
+        if connection.vendor == 'sqlite':
+            self.skipTest("PostgreSQL required for concurrent row lock verification.")
+
         num_threads = 10
         barrier = threading.Barrier(num_threads)
 
