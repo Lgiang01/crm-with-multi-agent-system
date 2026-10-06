@@ -272,6 +272,5 @@ def set_currency_initial(request, initial, **kwargs) -> None:
             id=request.user.department_id
         ).default_currency_id
     else:
-        initial = Currency.objects.get(
-            is_state_currency=True
-        ).id
+        state_curr = Currency.objects.filter(is_state_currency=True).first()
+        initial = state_curr.id if state_curr else None
