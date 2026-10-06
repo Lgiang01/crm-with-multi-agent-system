@@ -60,10 +60,26 @@ STATIC_ACTION_REGISTRY: Dict[str, ActionDefinition] = {
 # Aliases for canonical service keys
 STATIC_ACTION_REGISTRY['crm.convert_request'] = STATIC_ACTION_REGISTRY['request.convert']
 STATIC_ACTION_REGISTRY['crm.update_deal_stage'] = STATIC_ACTION_REGISTRY['deal.update_stage']
-STATIC_ACTION_REGISTRY['crm.close_deal'] = STATIC_ACTION_REGISTRY['deal.close']
+STATIC_ACTION_REGISTRY['CRM_UPDATE_DEAL_STAGE'] = STATIC_ACTION_REGISTRY['deal.update_stage']
+
+# Deal Close Action Definition with CRITICAL risk tier (INVAR-P10-03 & INVAR-P10-06)
+DEAL_CLOSE_DEF = ActionDefinition(
+    action_key='CRM_CLOSE_DEAL',
+    risk_tier=RiskTier.CRITICAL,
+    target_model_name='crm.Deal',
+    required_permissions=('crm.change_deal',),
+    requires_evidence=True,
+    description='Close Deal with won or lost reason code (Mandatory Dual-Approval)',
+)
+STATIC_ACTION_REGISTRY['deal.close'] = DEAL_CLOSE_DEF
+STATIC_ACTION_REGISTRY['crm.close_deal'] = DEAL_CLOSE_DEF
+STATIC_ACTION_REGISTRY['CRM_CLOSE_DEAL'] = DEAL_CLOSE_DEF
+
 STATIC_ACTION_REGISTRY['tasks.create_task'] = STATIC_ACTION_REGISTRY['task.create']
 
 # Public reference
+STATIC_ACTION_REGISTRY: Dict[str, ActionDefinition] = STATIC_ACTION_REGISTRY
+
 static_action_registry: Dict[str, ActionDefinition] = STATIC_ACTION_REGISTRY
 
 

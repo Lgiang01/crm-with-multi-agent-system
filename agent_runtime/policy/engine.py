@@ -222,7 +222,16 @@ class PolicyEvaluator:
                 if raise_on_blocked:
                     raise TargetNotFoundError(details['message'], details=details)
                 return decision
-            elif action_key in ('request.convert', 'deal.update_stage', 'deal.close', 'crm.convert_request', 'crm.update_deal_stage', 'crm.close_deal'):
+            elif action_key in (
+                'request.convert',
+                'deal.update_stage',
+                'deal.close',
+                'crm.convert_request',
+                'crm.update_deal_stage',
+                'crm.close_deal',
+                'CRM_UPDATE_DEAL_STAGE',
+                'CRM_CLOSE_DEAL',
+            ):
                 details = {
                     'action_key': action_key,
                     'message': f"Action '{action_key}' requires an existing target entity.",
@@ -408,8 +417,47 @@ class PolicyEvaluator:
 
         # ---------------------------------------------------------
         # Step 8: Evaluate Risk Tier (LOW -> ALLOW_BOUNDED, MEDIUM/HIGH -> REQUIRE_APPROVAL)
+        # INVAR-P10-06: Strictly block BOUNDED_AUTO for terminal stage / close deal / dual approval proposals.
+        # Requires 100% Human-in-the-Loop approval (requires_human_approval=True).
         # ---------------------------------------------------------
-        if action_def.risk_tier == RiskTier.LOW:
+        is_deal_close = action_key in (
+            'CRM_CLOSE_DEAL',
+            'crm.close_deal',
+            'deal.close',
+        )
+        is_deal_stage = action_key in (
+            'CRM_UPDATE_DEAL_STAGE',
+            'crm.update_deal_stage',
+            'deal.update_stage',
+        )
+        requires_dual = (
+            payload.get('requires_dual_approval') is True
+            or (proposal is not None and getattr(proposal, 'requires_dual_approval', False))
+        )
+        if is_deal_stage and not requires_dual:
+            target_stage_id = payload.get('target_stage_id')
+            if target_stage_id:
+                try:
+                    from agent_runtime.services.deal_stage_classification import (
+                        classify_deal_stage,
+                        requires_dual_approval as check_requires_dual,
+                    )
+                    st_cls = classify_deal_stage(target_stage_id)
+                    requires_dual = check_requires_dual(st_cls)
+                except Exception:
+                    pass
+
+        if is_deal_close or (is_deal_stage and requires_dual):
+            # INVAR-P10-06: 100% Human-in-the-loop required; BOUNDED_AUTO strictly prohibited
+            verdict = PolicyVerdict.REQUIRE_APPROVAL
+            reason_code = 'TERMINAL_DEAL_REQUIRES_HUMAN_APPROVAL'
+            details = {
+                'risk_tier': RiskTier.CRITICAL,
+                'execution_mode': 'HITL_APPROVAL',
+                'requires_human_approval': True,
+                'requires_dual_approval': True,
+            }
+        elif action_def.risk_tier == RiskTier.LOW:
             verdict = PolicyVerdict.ALLOW_BOUNDED
             reason_code = 'LOW_RISK_BOUNDED_AUTO'
             details = {'risk_tier': RiskTier.LOW, 'execution_mode': 'BOUNDED_AUTO'}
@@ -417,6 +465,7 @@ class PolicyEvaluator:
             verdict = PolicyVerdict.REQUIRE_APPROVAL
             reason_code = 'RISK_TIER_REQUIRES_APPROVAL'
             details = {'risk_tier': action_def.risk_tier, 'execution_mode': 'HITL_APPROVAL'}
+
 
         return cls._record_decision(
             run=run,

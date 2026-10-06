@@ -37,9 +37,12 @@ User = get_user_model()
 
 REJECTABLE_STATUSES = {
     ProposalStatus.PROPOSED,
+    ProposalStatus.PARTIALLY_APPROVED,
     'WAITING_HUMAN',
     'POLICY_CHECKED',
+    'ALLOW_BOUNDED',
 }
+
 
 
 def resolve_actor_context(actor: Union[Any, ActorContext]) -> ActorContext:

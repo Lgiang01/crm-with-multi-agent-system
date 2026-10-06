@@ -129,8 +129,29 @@ from agent_runtime.services.citation_revalidation import CitationRevalidationGat
 from agent_runtime.services.scoped_cache import ScopedGuidanceCache
 from agent_runtime.services.sales_guidance import SalesGuidanceService
 
+# Phase 10 WP3: Deal Guidance & Stage Classification
+from agent_runtime.services.deal_stage_classification import (
+    classify_deal_stage,
+    requires_dual_approval,
+    validate_stage_transition,
+)
+from agent_runtime.services.deal_guidance import (
+    create_deal_close_proposal,
+    create_deal_stage_proposal,
+    create_next_step_draft,
+    get_deal_summary,
+)
+
 __all__.extend([
     "CitationRevalidationGate",
     "ScopedGuidanceCache",
     "SalesGuidanceService",
+    "classify_deal_stage",
+    "requires_dual_approval",
+    "validate_stage_transition",
+    "get_deal_summary",
+    "create_next_step_draft",
+    "create_deal_stage_proposal",
+    "create_deal_close_proposal",
 ])
+
