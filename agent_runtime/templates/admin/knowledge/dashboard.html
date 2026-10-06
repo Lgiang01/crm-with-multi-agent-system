@@ -42,7 +42,7 @@
     align-items: center;
     border-bottom: 1px solid var(--border-color);
     padding-bottom: 1.25rem;
-    margin-bottom: 2rem;
+    margin-bottom: 1.25rem;
     flex-wrap: wrap;
     gap: 1rem;
   }
@@ -61,11 +61,52 @@
     margin-top: 0.25rem;
   }
 
+  .cockpit-quick-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 1.75rem;
+    padding: 0.75rem 1rem;
+    background: var(--bg-muted);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    align-items: center;
+  }
+
+  .quick-nav-label {
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text-muted);
+    margin-right: 0.5rem;
+  }
+
+  .quick-nav-link {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.35rem 0.75rem;
+    border-radius: 6px;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    color: var(--text-primary);
+    background: var(--bg-surface);
+    border: 1px solid var(--border-color);
+    text-decoration: none;
+    transition: all 0.15s ease;
+  }
+
+  .quick-nav-link:hover {
+    border-color: var(--accent-blue);
+    color: var(--accent-blue);
+    background: #eff6ff;
+  }
+
   .slot-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 1.5rem;
-    margin-bottom: 2.5rem;
+    margin-bottom: 2rem;
   }
 
   @media (max-width: 900px) {
@@ -114,6 +155,7 @@
   .badge-validating { background: #f3e8ff; color: #6b21a8; }
   .badge-building { background: #e0f2fe; color: #0369a1; }
   .badge-retired { background: #f1f5f9; color: #475569; }
+  .badge-rollback { background: #fef3c7; color: #b45309; }
   .badge-failed { background: #fee2e2; color: #b91c1c; }
   .badge-blue { background: #eff6ff; color: #1d4ed8; }
   .badge-green { background: #f0fdf4; color: #15803d; }
@@ -236,6 +278,74 @@
     cursor: not-allowed;
   }
 
+  /* Live Hybrid Retrieval Sandbox */
+  .sandbox-card {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 1.25rem 1.5rem;
+    margin-bottom: 2rem;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+  }
+
+  .sandbox-form {
+    display: flex;
+    gap: 0.75rem;
+    margin-top: 0.75rem;
+    flex-wrap: wrap;
+  }
+
+  .sandbox-input {
+    flex: 1;
+    min-width: 260px;
+    padding: 0.5rem 0.875rem;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    font-size: 0.875rem;
+    color: var(--text-primary);
+    background: var(--bg-surface);
+  }
+
+  .sandbox-input:focus {
+    outline: none;
+    border-color: var(--accent-blue);
+    box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.15);
+  }
+
+  .sandbox-result {
+    margin-top: 1rem;
+    padding: 1rem;
+    background: var(--bg-muted);
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    font-size: 0.875rem;
+  }
+
+  .citation-item {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    padding: 0.75rem;
+    margin-top: 0.5rem;
+  }
+
+  /* Filter Toolbar above History Table */
+  .history-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.75rem;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  .history-filter-form {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+
   .table-container {
     background: var(--bg-surface);
     border: 1px solid var(--border-color);
@@ -285,19 +395,19 @@
       </div>
     </div>
     <div>
-      <form method="post" action="{% url 'admin:agent_runtime_knowledge_rollback' %}" onsubmit="return confirm('{% trans "Bạn có chắc chắn muốn kích hoạt Emergency Rollback quay lui phiên bản con trỏ không?" %}');">
+      <form method="post" action="{% url 'admin:agent_runtime_knowledge_rollback' %}" id="cockpit-rollback-form">
         {% csrf_token %}
-        <input type="hidden" name="scope" value="global">
+        <input type="hidden" name="scope" value="{{ active_pointer.scope|default:'global' }}">
         {% if previous_run %}
           <input type="hidden" name="target_run_id" value="{{ previous_run.id }}">
-          <button type="submit" class="btn btn-danger">
+          <button type="submit" class="btn btn-danger" id="btn-emergency-rollback">
             <span class="btn-icon">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
             </span>
             {% trans "Emergency Rollback (< 100ms)" %}
           </button>
         {% else %}
-          <button type="button" class="btn btn-danger" disabled>
+          <button type="button" class="btn btn-danger" disabled id="btn-emergency-rollback-disabled">
             <span class="btn-icon">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
             </span>
@@ -308,13 +418,28 @@
     </div>
   </div>
 
-  {% if messages %}
-    <ul class="messagelist">
-      {% for message in messages %}
-        <li class="{{ message.tags }}">{{ message }}</li>
-      {% endfor %}
-    </ul>
-  {% endif %}
+  <!-- Quick Navigation Bar -->
+  <div class="cockpit-quick-nav" aria-label="GraphRAG Control Plane Navigation">
+    <span class="quick-nav-label">{% trans "GraphRAG Registry:" %}</span>
+    <a href="{% url 'admin:agent_runtime_knowledgeindexrun_changelist' %}" class="quick-nav-link" id="nav-index-runs">
+      {% trans "Index Runs" %}
+    </a>
+    <a href="{% url 'admin:agent_runtime_knowledgeactivepointer_changelist' %}" class="quick-nav-link" id="nav-active-pointers">
+      {% trans "Active Pointers" %}
+    </a>
+    <a href="{% url 'admin:agent_runtime_graphragchunk_changelist' %}" class="quick-nav-link" id="nav-graphrag-chunks">
+      {% trans "Knowledge Chunks" %}
+    </a>
+    <a href="{% url 'admin:agent_runtime_graphragentity_changelist' %}" class="quick-nav-link" id="nav-graphrag-entities">
+      {% trans "Ontology Entities" %}
+    </a>
+    <a href="{% url 'admin:agent_runtime_graphragrelation_changelist' %}" class="quick-nav-link" id="nav-graphrag-relations">
+      {% trans "Graph Relations" %}
+    </a>
+    <a href="{% url 'admin:agent_runtime_outboxevent_changelist' %}" class="quick-nav-link" id="nav-outbox-events">
+      {% trans "Outbox Invalidation Ledger" %}
+    </a>
+  </div>
 
   <!-- 2 Slots Blue / Green Grid -->
   <div class="slot-grid">
@@ -352,7 +477,7 @@
         </div>
 
         <div class="slot-actions">
-          <a href="{% url 'admin:agent_runtime_knowledge_validation_report' active_run.id %}" class="btn btn-secondary">
+          <a href="{% url 'admin:agent_runtime_knowledge_validation_report' active_run.id %}" class="btn btn-secondary" id="btn-active-validation-report">
             <span class="btn-icon">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
             </span>
@@ -412,19 +537,19 @@
         </div>
 
         <div class="slot-actions">
-          <form method="post" action="{% url 'admin:agent_runtime_knowledge_promote' staging_run.id %}" style="display:inline;">
+          <form method="post" action="{% url 'admin:agent_runtime_knowledge_promote' staging_run.id %}" style="display:inline;" id="cockpit-promote-form">
             {% csrf_token %}
             <input type="hidden" name="scope" value="{{ active_pointer.scope|default:'global' }}">
             <input type="hidden" name="expected_version_token" value="{{ active_pointer.version_token }}">
-            {% if staging_run.status == "VALIDATING" or staging_run.status == "BUILDING" %}
-              <button type="submit" class="btn btn-primary">
+            {% if staging_run.status == "VALIDATING" or staging_run.status == "BUILDING" or staging_run.status == "ROLLBACK" or staging_run.status == "RETIRED" %}
+              <button type="submit" class="btn btn-primary" id="btn-cas-promote">
                 <span class="btn-icon">
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"></path><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"></path></svg>
                 </span>
                 {% trans "CAS Promote to Active" %}
               </button>
             {% else %}
-              <button type="button" class="btn btn-primary" disabled title="Only Validated runs can be promoted">
+              <button type="button" class="btn btn-primary" disabled title="Only Validated runs can be promoted" id="btn-cas-promote-disabled">
                 <span class="btn-icon">
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"></path><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"></path></svg>
                 </span>
@@ -433,7 +558,7 @@
             {% endif %}
           </form>
 
-          <a href="{% url 'admin:agent_runtime_knowledge_validation_report' staging_run.id %}" class="btn btn-secondary">
+          <a href="{% url 'admin:agent_runtime_knowledge_validation_report' staging_run.id %}" class="btn btn-secondary" id="btn-staging-audit-report">
             <span class="btn-icon">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
             </span>
@@ -448,8 +573,115 @@
     </div>
   </div>
 
-  <!-- Recent Index Runs Table -->
-  <h2 style="font-size: 1.125rem; font-weight: 600; margin-bottom: 0.75rem; color: var(--text-primary);">{% trans "Index Generation History" %}</h2>
+  <!-- Live Hybrid Retrieval & Fail-Closed Sandbox -->
+  <div class="sandbox-card" id="live-retrieval-sandbox">
+    <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem;">
+      <div>
+        <h2 style="font-size: 1.0625rem; font-weight: 600; margin: 0; color: var(--text-primary);">
+          {% trans "Live Hybrid Retrieval & Zero-ACL Sandbox" %}
+        </h2>
+        <div style="font-size: 0.8125rem; color: var(--text-muted); margin-top: 0.15rem;">
+          {% trans "Test 4-step retrieval (Pre-retrieval ACL Filter &rarr; Vector Search &rarr; 1-2 Hop CTE &rarr; Canonical Hash Post-Verify) under current actor permissions." %}
+        </div>
+      </div>
+      <span class="badge badge-blue">{% trans "Actor:" %} {{ request.user.username|default:"anonymous" }}</span>
+    </div>
+
+    <form method="get" action="{{ request.path }}" class="sandbox-form" id="cockpit-retrieval-form">
+      <input type="hidden" name="scope" value="{{ active_pointer.scope|default:'global' }}">
+      <input
+        type="text"
+        name="test_query"
+        id="cockpit-test-query-input"
+        class="sandbox-input"
+        value="{{ test_query }}"
+        placeholder="{% trans 'Nhập câu hỏi kiểm thử truy xuất (VD: CloudCRM Pro, chiết khấu, SLA, hoặc câu hỏi ngoài phạm vi)...' %}"
+        aria-label="Test Knowledge Query"
+      >
+      <button type="submit" class="btn btn-primary" id="btn-execute-retrieval">
+        {% trans "Execute Hybrid Retrieval" %}
+      </button>
+      {% if test_query %}
+        <a href="{{ request.path }}" class="btn btn-secondary" id="btn-clear-retrieval">
+          {% trans "Clear" %}
+        </a>
+      {% endif %}
+    </form>
+
+    {% if retrieval_result %}
+      <div class="sandbox-result" id="cockpit-retrieval-output">
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.5rem;">
+          <div>
+            <strong>{% trans "Status:" %}</strong>
+            {% if retrieval_result.status == "GROUNDED_ANSWER" %}
+              <span class="badge badge-active" id="retrieval-status-badge">{{ retrieval_result.status }}</span>
+            {% else %}
+              <span class="badge badge-failed" id="retrieval-status-badge">{{ retrieval_result.status }}</span>
+            {% endif %}
+            {% if retrieval_result.reason_code %}
+            <span style="margin-left: 0.5rem; color: var(--text-muted); font-size: 0.8125rem;">
+              ({{ retrieval_result.reason_code }})
+            </span>
+            {% endif %}
+          </div>
+          <div style="font-size: 0.8125rem; color: var(--text-muted);">
+            {% trans "Latency:" %} <strong>{{ retrieval_result.execution_time_ms }} ms</strong> &middot;
+            {% trans "Subgraph:" %} <strong>{{ retrieval_result.nodes_count }} nodes / {{ retrieval_result.edges_count }} edges</strong> &middot;
+            {% trans "Citations:" %} <strong>{{ retrieval_result.citations|length }}</strong>
+          </div>
+        </div>
+
+        {% if retrieval_result.citations %}
+          {% for cit in retrieval_result.citations %}
+            <div class="citation-item">
+              <div style="display: flex; justify-content: space-between; font-size: 0.75rem; color: var(--text-muted); margin-bottom: 0.25rem;">
+                <span><strong><code>[{{ cit.citation_id }}]</code></strong> Source: <code>{{ cit.source_model }}#{{ cit.source_id }}</code></span>
+                <span>Rev: <code>{{ cit.source_revision|slice:":12" }}...</code></span>
+              </div>
+              <div style="font-size: 0.875rem; color: var(--text-primary);">{{ cit.safe_snippet }}</div>
+            </div>
+          {% endfor %}
+        {% else %}
+          <div style="color: var(--accent-red); font-weight: 500; margin-top: 0.25rem;">
+            {% trans "Fail-Closed Enforced: Zero verified citations matched under current actor ACL or canonical hash check. Hallucination blocked (0.0%)." %}
+          </div>
+        {% endif %}
+      </div>
+    {% endif %}
+  </div>
+
+  <!-- Recent Index Runs Table + Filter Toolbar -->
+  <div class="history-toolbar">
+    <h2 style="font-size: 1.125rem; font-weight: 600; margin: 0; color: var(--text-primary);">
+      {% trans "Index Generation History" %}
+    </h2>
+    <form method="get" action="{{ request.path }}" class="history-filter-form" id="cockpit-history-filter-form">
+      <input
+        type="text"
+        name="q"
+        id="cockpit-history-search-input"
+        class="sandbox-input"
+        style="min-width: 200px; height: 36px; padding: 0 0.75rem; box-sizing: border-box;"
+        value="{{ search_q }}"
+        placeholder="{% trans 'Tìm theo Model, Slot, Status...' %}"
+        aria-label="Filter Index Runs"
+      >
+      <select name="slot" id="cockpit-slot-select" class="sandbox-input" style="min-width: 120px; height: 36px; line-height: 1.2; padding: 0 1.75rem 0 0.625rem; box-sizing: border-box;">
+        <option value="">{% trans "All Slots" %}</option>
+        <option value="BLUE" {% if slot_filter == "BLUE" %}selected{% endif %}>BLUE</option>
+        <option value="GREEN" {% if slot_filter == "GREEN" %}selected{% endif %}>GREEN</option>
+      </select>
+      <button type="submit" class="btn btn-secondary" style="padding: 0.375rem 0.75rem;" id="btn-filter-history">
+        {% trans "Filter" %}
+      </button>
+      {% if search_q or slot_filter %}
+        <a href="{{ request.path }}" class="btn btn-secondary" style="padding: 0.375rem 0.75rem;" id="btn-reset-history">
+          {% trans "Reset" %}
+        </a>
+      {% endif %}
+    </form>
+  </div>
+
   <div class="table-container">
     <table class="history-table">
       <thead>
