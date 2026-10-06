@@ -18,10 +18,42 @@ from agent_runtime.api.ingress import (
     AgentRunIngressView,
 )
 from agent_runtime.api.internal import SidecarProposalIngressView
+from agent_runtime.api.workspace import (
+    WorkspaceBootstrapView,
+    WorkspaceDealsView,
+    WorkspaceDetailHtmlView,
+    WorkspaceDetailView,
+    WorkspaceLandingView,
+    WorkspaceOperatorHtmlView,
+    WorkspaceRequestsView,
+    WorkspaceSalesHtmlView,
+)
 
 app_name = 'agent_runtime'
 
 urlpatterns = [
+    # Phase 06 Workspace Landing & Read-Only HTML UI (WP4)
+    path('workspace', WorkspaceLandingView.as_view(), name='workspace_landing'),
+    path('workspace/sales', WorkspaceSalesHtmlView.as_view(), name='workspace_sales_html'),
+    path('workspace/operator', WorkspaceOperatorHtmlView.as_view(), name='workspace_operator_html'),
+    path('workspace/detail/<str:record_type>/<str:record_id>', WorkspaceDetailHtmlView.as_view(), name='workspace_detail_html'),
+
+    # Phase 06 Workspace BFF Bootstrap boundary (WP1)
+    path('workspace/bootstrap', WorkspaceBootstrapView.as_view(), name='workspace_bootstrap'),
+    path('api/v1/workspace/bootstrap', WorkspaceBootstrapView.as_view(), name='api_workspace_bootstrap'),
+
+    # Phase 06 Workspace BFF Deals boundary (WP2)
+    path('workspace/deals', WorkspaceDealsView.as_view(), name='workspace_deals'),
+    path('api/v1/workspace/deals', WorkspaceDealsView.as_view(), name='api_workspace_deals'),
+
+    # Phase 06 Workspace BFF Requests boundary (WP2/WP3)
+    path('workspace/requests', WorkspaceRequestsView.as_view(), name='workspace_requests'),
+    path('api/v1/workspace/requests', WorkspaceRequestsView.as_view(), name='api_workspace_requests'),
+
+    # Phase 06 Workspace BFF Detail & Deep Link boundary (WP3)
+    path('workspace/<str:record_type>/<str:record_id>', WorkspaceDetailView.as_view(), name='workspace_detail'),
+    path('api/v1/workspace/<str:record_type>/<str:record_id>', WorkspaceDetailView.as_view(), name='api_workspace_detail'),
+
     # Ingress boundary (Client / Webhook)
     path('api/v1/agent-runs', csrf_exempt(AgentRunIngressView.as_view()), name='agent_run_create'),
     path('api/v1/agent-runs/<uuid:run_id>', AgentRunDetailView.as_view(), name='agent_run_detail'),

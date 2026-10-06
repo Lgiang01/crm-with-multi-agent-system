@@ -25,15 +25,28 @@ class ActorContext:
     is_operator: bool = False
     is_manager: bool = False
     is_superuser: bool = False
+    is_task_operator: bool = False
+    is_department_head: bool = False
+    is_accountant: bool = False
     groups: FrozenSet[str] = field(default_factory=frozenset)
     username: str = ''
 
     @classmethod
-    def from_user(cls, user: Any) -> 'ActorContext':
+    def from_user(cls, user: Any, request: Optional[Any] = None, session: Optional[Any] = None) -> 'ActorContext':
         """
         Build ActorContext directly from DB query without relying on client claims.
         INVAR-01: Server-derived authority.
+        Synchronized with UserMiddleware:
+        - Resolves role flags (is_task_operator, is_department_head, is_accountant).
+        - Upgrades operator with >1 department group to is_superoperator=True, is_operator=False.
+        - Supports reading session['department_id'] for chief/superuser/superoperator/accountant
+          when switching departments.
         """
+        if hasattr(user, 'user') and hasattr(user, 'session'):
+            # A request object was passed as first argument
+            request = user
+            user = request.user
+
         if not user or not getattr(user, 'is_authenticated', False):
             raise PermissionDeniedError("Actor must be authenticated", reason_code='UNAUTHENTICATED_ACTOR')
 
@@ -43,17 +56,62 @@ class ActorContext:
         else:
             group_names = frozenset()
 
-        dept_id = get_department_id(user) if hasattr(user, 'groups') else None
+        is_superoperator = ('superoperators' in group_names)
+        is_operator = ('operators' in group_names)
+        is_chief = ('chiefs' in group_names)
+        is_manager = ('managers' in group_names)
+        is_accountant = ('accountants' in group_names)
+        is_task_operator = ('task_operators' in group_names)
+        is_department_head = ('department heads' in group_names)
+        is_superuser = bool(getattr(user, 'is_superuser', False))
+
+        if is_operator and hasattr(user, 'groups'):
+            departments_count = user.groups.filter(department__isnull=False).count()
+            if departments_count > 1:
+                is_superoperator = True
+                is_operator = False
+
+        # Session department resolution for global roles (or any authenticated actor)
+        if session is None and request is not None:
+            session = getattr(request, 'session', None)
+        if session is None:
+            session = getattr(user, 'session', None) or getattr(getattr(user, '_request', None), 'session', None)
+
+        session_dept_id = None
+        has_session_override = False
+        if session:
+            s_val = session.get('department_id')
+            if s_val == 'all':
+                session_dept_id = None
+                has_session_override = True
+            elif s_val:
+                try:
+                    session_dept_id = int(s_val)
+                    has_session_override = True
+                except (ValueError, TypeError):
+                    pass
+
+        if has_session_override:
+            dept_id = session_dept_id
+        elif getattr(user, 'department_id', None) is not None:
+            dept_id = user.department_id
+        elif hasattr(user, 'groups') and not is_superuser:
+            dept_id = get_department_id(user)
+        else:
+            dept_id = None
 
         return cls(
             user=user,
             user_id=getattr(user, 'id', None) or getattr(user, 'pk', 0),
             department_id=dept_id,
-            is_chief=('chiefs' in group_names),
-            is_superoperator=('superoperators' in group_names),
-            is_operator=('operators' in group_names),
-            is_manager=('managers' in group_names),
-            is_superuser=bool(getattr(user, 'is_superuser', False)),
+            is_chief=is_chief,
+            is_superoperator=is_superoperator,
+            is_operator=is_operator,
+            is_manager=is_manager,
+            is_superuser=is_superuser,
+            is_task_operator=is_task_operator,
+            is_department_head=is_department_head,
+            is_accountant=is_accountant,
             groups=group_names,
             username=getattr(user, 'username', ''),
         )

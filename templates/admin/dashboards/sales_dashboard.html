@@ -96,7 +96,7 @@
               {% for deal in pipeline.next_steps %}
                 <tr>
                   <td class="col-deal-name">
-                    <a href="{% url 'admin:crm_deal_change' deal.pk %}" class="table-record-link">{{ deal.name }}</a>
+                    <a href="{% url 'site:crm_deal_change' deal.pk %}" class="table-record-link">{{ deal.name }}</a>
                   </td>
                   <td>{{ deal.next_step|default:"—" }}</td>
                   <td class="col-deadline">{{ deal.next_step_date|date:"d-m-Y" }}</td>

@@ -32,11 +32,6 @@
       <span class="record-type-badge">{{ opts.verbose_name }}</span>
       <h2 class="record-title">{{ original|default:title }}</h2>
     </div>
-    <div class="record-quick-actions">
-      <button type="button" class="axiom-btn-pill axiom-btn-verdant axiom-open-copilot-trigger-btn">
-        <span>✨ AI Copilot Insights</span>
-      </button>
-    </div>
   </div>
 
   {% if opts.model_name == 'deal' %}
@@ -109,7 +104,5 @@
 </div>
 </form>
   {% include "admin/crm/inline_emails.html" %}
-  {% include "admin/includes/ai_copilot_drawer.html" %}
-  {% include "admin/includes/ai_proposals_modal.html" %}
 </div>
 {% endblock %}

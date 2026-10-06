@@ -144,3 +144,6 @@ pytest.ini
 # Phase 04 Sidecar isolation & secrets
 sidecar/.env
 sidecar/keys/*.pem
+
+# Evaluation & Refinement reports (local only, do not push to github)
+docs/PHASE_06_BROWSER_EVALUATION_AND_REFINEMENT_REPORT.md

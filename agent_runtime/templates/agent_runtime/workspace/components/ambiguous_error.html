@@ -1,0 +1,16 @@
+{# agent_runtime/templates/agent_runtime/workspace/components/ambiguous_error.html #}
+<div class="gov-state-box gov-state-error" role="alert" aria-label="Lỗi xử lý yêu cầu">
+  <div class="gov-state-icon" aria-hidden="true">
+    <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+      <path d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+    </svg>
+  </div>
+  <h3 class="gov-state-title">Đã xảy ra sự cố không xác định</h3>
+  <p class="gov-state-desc">
+    Yêu cầu đọc dữ liệu không thể hoàn tất vào lúc này. Không có thao tác ghi hoặc biến đổi dữ liệu nào được thực hiện trên hệ thống CRM.
+  </p>
+  <div class="gov-state-actions">
+    <button type="button" class="gov-btn gov-btn-secondary" onclick="window.location.reload();">Tải lại an toàn (Safe GET Retry)</button>
+    <a href="/workspace" class="gov-btn gov-btn-outline" style="margin-left: 8px;">Về Trang chủ Workspace</a>
+  </div>
+</div>

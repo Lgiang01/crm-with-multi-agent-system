@@ -1,0 +1,15 @@
+{# agent_runtime/templates/agent_runtime/workspace/components/degraded.html #}
+<div class="gov-state-box gov-state-degraded" role="region" aria-label="Hệ thống đang hoạt động ở chế độ suy giảm">
+  <div class="gov-state-icon" aria-hidden="true">
+    <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+      <path d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+    </svg>
+  </div>
+  <h3 class="gov-state-title">Chế độ vận hành suy giảm (Degraded Mode)</h3>
+  <p class="gov-state-desc">
+    Một số dịch vụ phân tích thứ cấp tạm thời không phản hồi. Các bản ghi cốt lõi từ cơ sở dữ liệu CRM vẫn được đảm bảo tính toàn vẹn và nhất quán.
+  </p>
+  <div class="gov-state-actions">
+    <button type="button" class="gov-btn gov-btn-secondary" onclick="window.location.reload();">Thử tải lại an toàn (GET)</button>
+  </div>
+</div>

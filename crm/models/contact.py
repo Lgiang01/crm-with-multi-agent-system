@@ -27,4 +27,4 @@ class Contact(BaseCounterparty, BaseContact, Base1):
         return f"{self.first_name} {self.last_name}, {self.company}, {self.country}"
     
     def get_absolute_url(self):  
-        return reverse('admin:crm_contact_change', args=(self.id,))
+        return reverse('site:crm_contact_change', args=(self.id,))

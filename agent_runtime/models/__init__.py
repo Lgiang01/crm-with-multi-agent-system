@@ -1,6 +1,7 @@
 from .action_proposal import ActionProposal
 from .agent_release import AgentRelease
 from .agent_run import AgentRun
+from .bff_session import BFFSessionBinding
 from .enums import (
     HandoffStatus,
     IndexRunStatus,
@@ -37,4 +38,5 @@ __all__ = [
     'HandoffCase',
     'KnowledgeIndexRun',
     'KnowledgeActivePointer',
+    'BFFSessionBinding',
 ]

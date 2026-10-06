@@ -41,7 +41,7 @@
               {% for req in intake.requests %}
                 <tr>
                   <td class="col-deal-name">
-                    <a href="{% url 'admin:crm_request_change' req.pk %}" class="table-record-link">{{ req.name }}</a>
+                    <a href="{% url 'site:crm_request_change' req.pk %}" class="table-record-link">{{ req.name }}</a>
                   </td>
                   <td class="col-deadline">{{ req.creation_date|date:"d-m-Y H:i" }}</td>
                 </tr>

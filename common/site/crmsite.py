@@ -55,10 +55,12 @@ def get_url(name: str):
 def index(self, request, extra_context=None):
     LogEntry.get_admin_url = get_url('admin:%s_%s_change')
     app_list = self.get_app_list(request)
+    dashboard_ctx = get_dashboard_context(request, extra_context)
     context = {
         **self.each_context(request),
         'title': self.index_title,
         'app_list': app_list,
+        'dashboard': dashboard_ctx,
         **(extra_context or {}),
     }
     request.current_app = self.name

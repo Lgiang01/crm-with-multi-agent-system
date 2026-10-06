@@ -13,12 +13,15 @@ def get_task_scoped_queryset(qs, user, model_class=None, request=None):
     Scope Task queryset according to user roles, ownership, responsible, subscribers.
     Matches TasksBaseModelAdmin.get_queryset() behavior exactly.
     """
+    if not user or not getattr(user, 'is_authenticated', False):
+        return qs.none()
+
     if any((
         getattr(user, 'is_superuser', False),
         getattr(user, 'is_chief', False),
         getattr(user, 'is_task_operator', False),
     )):
-        return qs
+        return qs.distinct()
 
     q_params = Q(co_owner=user) | Q(owner=user) | Q(responsible=user) | Q(subscribers=user)
     if model_class is not None and getattr(model_class, '__name__', '') == 'Task':

@@ -1,0 +1,71 @@
+admin
+ [X] 0001_initial
+ [X] 0002_logentry_remove_auto_add
+ [X] 0003_logentry_add_action_flag_choices
+agent_runtime
+ [X] 0001_initial
+ [X] 0002_phase05_governance_cockpit
+analytics
+ [X] 0001_initial
+ [X] 0002_initial
+auth
+ [X] 0001_initial
+ [X] 0002_alter_permission_name_max_length
+ [X] 0003_alter_user_email_max_length
+ [X] 0004_alter_user_username_opts
+ [X] 0005_alter_user_last_login_null
+ [X] 0006_require_contenttypes_0002
+ [X] 0007_alter_validators_add_error_messages
+ [X] 0008_alter_user_username_max_length
+ [X] 0009_alter_user_last_name_max_length
+ [X] 0010_alter_group_name_max_length
+ [X] 0011_update_proxy_permissions
+ [X] 0012_alter_user_first_name_max_length
+chat
+ [X] 0001_initial
+common
+ [X] 0001_initial
+ [X] 0002_initial
+ [X] 0003_alter_userprofile_pbx_number
+ [X] 0004_alter_reminder_subject
+ [X] 0005_userprofile_avatar
+ [X] 0006_userprofile_crm_email_notifications
+contenttypes
+ [X] 0001_initial
+ [X] 0002_remove_content_type_name
+crm
+ [X] 0001_initial
+ [X] 0002_initial
+ [X] 0003_company_disqualified_company_massmail_and_more
+ [X] 0004_alter_company_massmail_alter_contact_massmail_and_more
+ [X] 0005_alter_company_owner_alter_contact_owner_and_more
+ [X] 0006_currency_auto_update
+ [X] 0007_remove_contact_skype_remove_lead_skype
+ [X] 0008_company_district_company_region_contact_district_and_more
+ [X] 0009_request_case
+ [X] 0010_company_logo
+ [X] 0011_contact_avatar_lead_avatar
+ [X] 0012_product_main_image
+ [X] 0013_add_pgvector_extension
+help
+ [X] 0001_initial
+ [X] 0002_alter_page_language_code_and_more
+massmail
+ [X] 0001_initial
+ [X] 0002_alter_emlmessage_content_alter_signature_content
+ [X] 0003_alter_emlmessage_content_alter_signature_content
+quality
+ [X] 0001_initial
+sessions
+ [X] 0001_initial
+settings
+ [X] 0001_initial
+ [X] 0002_reminders
+ [X] 0003_massmailsettings
+sites
+ [X] 0001_initial
+ [X] 0002_alter_domain_unique
+tasks
+ [X] 0001_initial
+voip
+ [X] 0001_initial

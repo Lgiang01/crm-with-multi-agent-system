@@ -99,7 +99,7 @@ class Company(BaseCounterparty, Base1):
         super().delete(*args, **kwargs)
 
     def get_absolute_url(self):
-        return reverse('admin:crm_company_change', args=(self.id,))
+        return reverse('site:crm_company_change', args=(self.id,))
 
     @property
     def thumbnail_full_name(self):
