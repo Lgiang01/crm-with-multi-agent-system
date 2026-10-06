@@ -13,7 +13,7 @@
 {% elif not original.deal and has_change_deal_perm and not original.duplicate and not original.case %}
     {% if original.has_pending_proposal %}
         <input type="submit" value="{% translate 'Create deal' %}" name="_create-deal" disabled title="{% translate 'Request đang chờ AI proposal approval. Vui lòng xử lý trong Governance Cockpit.' %}" style="opacity: 0.6; cursor: not-allowed;">
-        <a href="/admin/agent_runtime/actionproposal/" target="_blank" class="button" style="margin-left: 8px; font-size: 11px; text-decoration: none; padding: 6px 10px; background: #0284C7; color: #FFF; border-radius: 4px;">
+        <a href="/admin/agent_runtime/actionproposal/" target="_blank" class="button" style="margin: 4px 0 4px 8px; display: inline-block; font-size: 11px; text-decoration: none; padding: 6px 10px; background: #0284C7; color: #FFF; border-radius: 4px; max-width: 100%; white-space: normal; text-align: center; vertical-align: middle;">
             {% translate 'Conversion proposal pending HITL review &nearr;' %}
         </a>
     {% else %}
