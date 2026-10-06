@@ -275,6 +275,7 @@ class ApprovalService:
         rejection_reason: str = '',
         role: Optional[Union[ApprovalRole, str]] = None,
         note: str = '',
+        expected_revision: Optional[int] = None,
         sidecar_client: Optional[SidecarClient] = None,
     ) -> Dict[str, Any]:
         """Classmethod helper to reject a proposal directly."""
@@ -285,6 +286,7 @@ class ApprovalService:
             rejection_reason=rejection_reason,
             role=role,
             note=note,
+            expected_revision=expected_revision,
         )
 
     def approve(
@@ -635,6 +637,7 @@ class ApprovalService:
         rejection_reason: str = '',
         role: Optional[Union[ApprovalRole, str]] = None,
         note: str = '',
+        expected_revision: Optional[int] = None,
     ) -> Dict[str, Any]:
         """
         Fast-fail rejection handler for ActionProposals (INVAR-P10-02).
@@ -654,6 +657,15 @@ class ApprovalService:
                 )
             except ActionProposal.DoesNotExist:
                 raise ProposalNotClaimable(f"ActionProposal {proposal_id} does not exist.")
+
+            # Optimistic locking check (INVAR-P10-06)
+            if expected_revision is not None and proposal.revision != expected_revision:
+                raise RevisionConflict(
+                    f"Stale revision on proposal {proposal.id}: expected {expected_revision}, "
+                    f"current {proposal.revision}.",
+                    expected_revision=expected_revision,
+                    current_revision=proposal.revision,
+                )
 
             if proposal.status == ProposalStatus.REJECTED:
                 return {

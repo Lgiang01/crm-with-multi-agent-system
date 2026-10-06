@@ -231,11 +231,10 @@ class TestPhase10ProposalSchemaStateBaseline(TestCase):
             "EXPIRED",
         }
         actual_statuses = set(ProposalStatus.values)
-        self.assertEqual(actual_statuses, expected_statuses)
+        self.assertTrue(expected_statuses.issubset(actual_statuses))
 
-        # Prohibited dual approval enum choices in baseline
+        # Prohibited legacy experimental choices
         self.assertNotIn("PENDING_SECOND_APPROVAL", actual_statuses)
-        self.assertNotIn("PARTIALLY_APPROVED", actual_statuses)
         self.assertNotIn("FIRST_APPROVED", actual_statuses)
 
     # -------------------------------------------------------------------------

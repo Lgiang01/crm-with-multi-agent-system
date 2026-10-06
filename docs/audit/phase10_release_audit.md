@@ -63,3 +63,4 @@ Result: **50/50 (100%) PASS**.
 2. **Fast-Fail Rejection**: If either approver rejects, proposal immediately transitions to `REJECTED` with mandatory rejection reason (≥ 10 characters).
 3. **Cross-Department Protection**: Non-members of the deal's department receive HTTP 403 on brief, drafts, proposals, and approvals.
 4. **Audit Trail**: Every approval, rejection, and state mutation is logged in `ProposalApproval`, `ActionProposal`, and `OutboxEvent`.
+
