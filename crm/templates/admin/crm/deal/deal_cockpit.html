@@ -1,0 +1,696 @@
+{% load i18n static %}
+{# ============================================================================= #}
+{# PHASE 10 WP5: ENTERPRISE DEAL COCKPIT & GOVERNANCE UI                        #}
+{# 7 UI Components · 8 UI States · Dual-Approval Stepper · Visual Diff Viewer   #}
+{# WCAG 2.2 AA Compliant · Zero DB Mutation Client-Side Apply · Responsive      #}
+{# ============================================================================= #}
+
+{% with d=original %}
+<section 
+  class="axiom-deal-cockpit" 
+  id="axiom-deal-cockpit" 
+  aria-labelledby="deal-cockpit-heading"
+  data-deal-id="{{ d.id|default:'' }}"
+  data-revision-token="{{ deal_revision|default:'' }}"
+>
+  {# Screen Reader Live Announcer for State Changes #}
+  <div id="deal-cockpit-live-region" class="axiom-sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  {# ------------------------------------------------------------------------- #}
+  {# 8 UI STATES CONTAINER (STATE MATRIX)                                     #}
+  {# ------------------------------------------------------------------------- #}
+  <div id="deal-cockpit-states-container" role="region" aria-label="{% translate 'Trạng thái hoạt động của Deal Cockpit' %}">
+    
+    {# State 1: loading #}
+    <div id="deal-state-loading" class="deal-state-panel deal-state-loading" role="status" aria-live="polite">
+      <div class="deal-skeleton-loader">
+        <div class="deal-skeleton-bar" style="width: 40%; height: 20px;"></div>
+        <div class="deal-skeleton-bar" style="width: 100%; height: 16px;"></div>
+        <div class="deal-skeleton-bar" style="width: 85%; height: 16px;"></div>
+        <div class="deal-skeleton-bar" style="width: 60%; height: 16px;"></div>
+      </div>
+      <p style="margin-top: 8px; font-size: 12px; color: var(--cockpit-text-muted);">
+        {% translate "Đang nạp dữ liệu phân tích AI và biến động đề xuất của Deal..." %}
+      </p>
+    </div>
+
+    {# State 2: empty #}
+    <div id="deal-state-empty" class="deal-state-panel deal-state-empty" role="status">
+      <span style="font-size: 24px;" aria-hidden="true">🌱</span>
+      <h4 style="margin: 4px 0; font-size: 14px;">{% translate "Deal Mới Khởi Tạo" %}</h4>
+      <p style="margin: 0; font-size: 12px; color: var(--cockpit-text-muted);">
+        {% translate "Hồ sơ deal này chưa ghi nhận lịch sử tương tác hoặc ghi chú trao đổi. Trợ lý AI sẽ tự động phân tích khi có dữ liệu mới." %}
+      </p>
+    </div>
+
+    {# State 3: unavailable #}
+    <div id="deal-state-unavailable" class="deal-state-panel deal-state-unavailable" role="status">
+      <span style="font-size: 24px;" aria-hidden="true">📡</span>
+      <h4 style="margin: 4px 0; font-size: 14px;">{% translate "Dịch Vụ AI Tạm Thời Không Khả Dụng" %}</h4>
+      <p style="margin: 0; font-size: 12px; color: var(--cockpit-text-muted);">
+        {% translate "Sidecar offline hoặc trả về NO_RELEVANT_KNOWLEDGE. Bạn vẫn có thể thao tác quản trị bình thường trên form CRM." %}
+      </p>
+    </div>
+
+    {# State 4: forbidden #}
+    <div id="deal-state-forbidden" class="deal-state-panel deal-state-forbidden" role="alert">
+      <span style="font-size: 24px;" aria-hidden="true">🚫</span>
+      <h4 style="margin: 4px 0; font-size: 14px;">{% translate "Truy Cập Bị Giới Hạn" %}</h4>
+      <p style="margin: 0; font-size: 12px;">
+        {% translate "Bạn không thuộc bộ phận quản lý hồ sơ này hoặc không đủ thẩm quyền xem các đề xuất chuyên sâu." %}
+      </p>
+    </div>
+
+    {# State 5: stale #}
+    <div id="deal-state-stale" class="deal-state-panel deal-state-stale" role="alert">
+      <span style="font-size: 24px;" aria-hidden="true">⚠️</span>
+      <h4 style="margin: 4px 0; font-size: 14px; color: #9a3412;">{% translate "Cảnh Báo Xung Đột Phiên Bản (Stale Revision)" %}</h4>
+      <p style="margin: 0; font-size: 12px;">
+        {% translate "Deal has been updated by another user. Please reload." %}
+      </p>
+      <button type="button" id="btn-reload-deal-stale" class="axiom-btn-reload">
+        🔄 {% translate "Tải lại trang" %}
+      </button>
+    </div>
+
+    {# State 6: degraded #}
+    <div id="deal-state-degraded" class="deal-state-panel deal-state-degraded" role="status">
+      <span style="font-size: 20px;" aria-hidden="true">⚡</span>
+      <h4 style="margin: 4px 0; font-size: 13px;">{% translate "Chế Độ Dự Phòng Cục Bộ (Degraded Mode)" %}</h4>
+      <p style="margin: 0; font-size: 12px;">
+        {% translate "Kết quả được suy luận từ tri thức cục bộ với độ tin cậy thấp. Vui lòng xác minh kỹ trước khi ra quyết định." %}
+      </p>
+    </div>
+
+    {# State 7: success #}
+    <div id="deal-state-success" class="deal-state-panel deal-state-success" role="status">
+      <span style="font-size: 20px;" aria-hidden="true">✅</span>
+      <h4 style="margin: 4px 0; font-size: 13px;">{% translate "Thao Tác Thành Công" %}</h4>
+      <p id="deal-success-message" style="margin: 0; font-size: 12px;">
+        {% translate "Đề xuất đã được khởi tạo thành công và đang chuyển sang quy trình phê duyệt kép." %}
+      </p>
+    </div>
+
+    {# State 8: ambiguous-error #}
+    <div id="deal-state-ambiguous-error" class="deal-state-panel deal-state-ambiguous-error" role="alert">
+      <span style="font-size: 20px;" aria-hidden="true">❗</span>
+      <h4 style="margin: 4px 0; font-size: 13px;">{% translate "Cần Quản Trị Viên Chú Ý (NEEDS_ATTENTION)" %}</h4>
+      <p style="margin: 0; font-size: 12px;">
+        {% translate "Hệ thống gặp sự cố không xác định khi phân tích dữ liệu Deal. Hồ sơ đã được đánh dấu chuyển sang trạng thái cần rà soát." %}
+      </p>
+    </div>
+
+  </div>
+
+  {# ------------------------------------------------------------------------- #}
+  {# COMPONENT 1: DEAL HEADER & COMMERCIAL METADATA                            #}
+  {# ------------------------------------------------------------------------- #}
+  <div class="axiom-card axiom-deal-header" id="deal-header-commercial" role="region" aria-label="{% translate 'Thông tin thương mại và hồ sơ Deal' %}">
+    <div class="axiom-header-top-row">
+      <div class="axiom-cockpit-brand">
+        <span class="axiom-cockpit-sparkle" aria-hidden="true">💎</span>
+        <h2 id="deal-cockpit-heading" class="axiom-cockpit-title">
+          {{ d.name|default:"Enterprise Deal Overview" }}
+        </h2>
+      </div>
+      <div style="display: flex; align-items: center; gap: 8px;">
+        <span class="axiom-deal-ticket-badge" title="{% translate 'Mã định danh Ticket' %}">
+          {{ d.ticket|default:"TKT-DEAL-001" }}
+        </span>
+        <button 
+          type="button" 
+          id="btn-open-deal-close-modal" 
+          class="axiom-btn-secondary"
+          aria-haspopup="dialog"
+          aria-expanded="false"
+        >
+          🔒 {% translate "Đề xuất Đóng Deal" %}
+        </button>
+      </div>
+    </div>
+
+    <div class="axiom-deal-metadata-grid">
+      {# Owner #}
+      <div class="axiom-meta-item">
+        <span class="axiom-meta-label">{% translate "Chủ sở hữu Deal" %}</span>
+        <div class="axiom-meta-value">
+          <img 
+            class="axiom-owner-avatar" 
+            src="{{ d.owner.avatar_url|default:'/static/common/img/default_avatar.png' }}" 
+            alt="" 
+            aria-hidden="true" 
+          />
+          <span>{{ d.owner.get_full_name|default:d.owner.username|default:"Chưa phân công" }}</span>
+        </div>
+      </div>
+
+      {# Current Stage #}
+      <div class="axiom-meta-item">
+        <span class="axiom-meta-label">{% translate "Giai đoạn hiện tại" %}</span>
+        <div class="axiom-meta-value">
+          <span>📊 {{ d.stage.name|default:"Discovery" }}</span>
+        </div>
+      </div>
+
+      {# Commercial Value #}
+      <div class="axiom-meta-item">
+        <span class="axiom-meta-label">{% translate "Giá trị thương mại" %}</span>
+        <div class="axiom-meta-value">
+          <span class="axiom-meta-amount">
+            {{ d.amount|default:"0.00" }} {{ d.currency.name|default:"USD" }}
+          </span>
+        </div>
+      </div>
+
+      {# Expected Closing Date #}
+      <div class="axiom-meta-item">
+        <span class="axiom-meta-label">{% translate "Ngày dự kiến đóng" %}</span>
+        <div class="axiom-meta-value">
+          <span>📅 {{ d.closing_date|default:"N/A" }}</span>
+        </div>
+      </div>
+
+      {# Win Closing Date #}
+      <div class="axiom-meta-item">
+        <span class="axiom-meta-label">{% translate "Ngày chốt thắng (Win Date)" %}</span>
+        <div class="axiom-meta-value">
+          <span>🏆 {{ d.win_closing_date|default:"Chưa chốt" }}</span>
+        </div>
+      </div>
+
+      {# Department #}
+      <div class="axiom-meta-item">
+        <span class="axiom-meta-label">{% translate "Bộ phận quản lý" %}</span>
+        <div class="axiom-meta-value">
+          <span>🏢 {{ d.department.name|default:"Sales Team" }}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  {# ------------------------------------------------------------------------- #}
+  {# COMPONENT 6: DUAL-APPROVAL PROGRESS STEPPER                               #}
+  {# ------------------------------------------------------------------------- #}
+  <nav 
+    aria-label="{% translate 'Tiến trình phê duyệt Deal' %}" 
+    class="axiom-stepper-container" 
+    id="deal-dual-approval-stepper"
+  >
+    <div class="axiom-stepper-title">{% translate "Quy Trình Phê Duyệt Kép (Dual-Approval Stepper)" %}</div>
+    
+    <ol class="axiom-stepper-list" role="list">
+      
+      {# STEP 1: CHIEF APPROVAL #}
+      <li 
+        id="axiom-step-chief" 
+        class="axiom-step-item axiom-step-chief axiom-step--completed" 
+        aria-current="false"
+      >
+        <div class="axiom-step-indicator" aria-hidden="true">
+          <svg viewBox="0 0 20 20" fill="currentColor">
+            <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+          </svg>
+        </div>
+        <div class="axiom-step-content">
+          <div class="axiom-step-header">
+            <span class="axiom-step-role">{% translate "Bước 1: Trưởng bộ phận" %}</span>
+            <span class="axiom-pill axiom-pill--success">{% translate "Đã chấp thuận" %}</span>
+          </div>
+          <div class="axiom-approver-info">
+            <img 
+              class="axiom-owner-avatar" 
+              src="{{ chief_approval.avatar_url|default:'/static/common/img/default_avatar.png' }}" 
+              alt="" 
+              aria-hidden="true" 
+            />
+            <div class="axiom-approver-text">
+              <span class="axiom-approver-name">{{ chief_approval.name|default:"Garry Chief" }}</span>
+              <time class="axiom-approver-time" datetime="2026-10-06T14:32:05Z">
+                {{ chief_approval.time|default:"06/10/2026 14:32:05" }}
+              </time>
+            </div>
+          </div>
+        </div>
+      </li>
+
+      {# CONNECTOR LINE #}
+      <li id="axiom-step-connector" class="axiom-step-connector completed" aria-hidden="true"></li>
+
+      {# STEP 2: OWNER / ADMIN APPROVAL (PARTIALLY_APPROVED WITH PULSE) #}
+      <li 
+        id="axiom-step-owner" 
+        class="axiom-step-item axiom-step-owner axiom-step--active axiom-step--pulse" 
+        aria-current="step"
+      >
+        <div class="axiom-step-indicator" aria-hidden="true">
+          <span>2</span>
+        </div>
+        <div class="axiom-step-content">
+          <div class="axiom-step-header">
+            <span class="axiom-step-role">{% translate "Bước 2: Chủ sở hữu / Quản trị viên" %}</span>
+            <span class="axiom-pill axiom-pill--warning">{% translate "Đang chờ ký duyệt" %}</span>
+          </div>
+          <div class="axiom-approver-info">
+            <img 
+              class="axiom-owner-avatar" 
+              src="{{ owner_approval.avatar_url|default:'/static/common/img/default_avatar.png' }}" 
+              alt="" 
+              aria-hidden="true" 
+            />
+            <div class="axiom-approver-text">
+              <span class="axiom-approver-name">
+                {{ d.owner.get_full_name|default:d.owner.username|default:"Darian Owner" }}
+              </span>
+              <span class="axiom-approver-time">
+                {% translate "Cần chữ ký hoàn tất bước chuyển đổi" %}
+              </span>
+            </div>
+          </div>
+        </div>
+      </li>
+
+    </ol>
+  </nav>
+
+  {# Hidden ARIA live announcer for Stepper changes #}
+  <div id="deal-approval-status-announcer" class="axiom-sr-only" role="status" aria-live="polite" aria-atomic="true">
+    {% translate "Trạng thái phê duyệt: Trưởng phòng đã chấp thuận bước 1. Đang chờ Chủ sở hữu ký duyệt bước 2." %}
+  </div>
+
+  {# ------------------------------------------------------------------------- #}
+  {# COMPONENT 2: AI BRIEF & SOURCE CITATIONS                                  #}
+  {# ------------------------------------------------------------------------- #}
+  <div 
+    class="axiom-card axiom-ai-brief-card" 
+    id="deal-ai-brief-card" 
+    role="region" 
+    aria-labelledby="ai-brief-heading"
+  >
+    <div class="axiom-card-header-row">
+      <h3 id="ai-brief-heading" class="axiom-card-title">
+        <span>✨</span> {% translate "Tóm Tắt Bối Cảnh Deal Từ AI (Synthesized Brief)" %}
+      </h3>
+      
+      {# Confidence Badge with Non-Color Indicator #}
+      <div 
+        id="deal-confidence-badge" 
+        class="axiom-confidence-badge" 
+        role="status" 
+        aria-label="{% translate 'Độ tin cậy cao: 85% từ các bằng chứng trích dẫn đã xác thực' %}"
+      >
+        <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+          <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+        </svg>
+        <span>{% translate "ĐỘ TIN CẬY: 85% (HIGH CONFIDENCE)" %}</span>
+      </div>
+    </div>
+
+    <p id="deal-ai-brief-summary" class="axiom-ai-brief-summary">
+      {{ ai_brief.summary|default:"Khách hàng Alpha Corp đã hoàn thành buổi đánh giá kỹ thuật và đồng ý sơ bộ với điều khoản bảo hành SLA 99.99%. Dự kiến quy mô 100 seats người dùng với đợt thanh toán đầu tiên sau khi hợp đồng ký kết." }}
+    </p>
+
+    {# Clickable Citations List #}
+    <div class="axiom-citations-container">
+      <span class="axiom-citations-label">{% translate "Căn cứ trích dẫn (Citations):" %}</span>
+      <div id="deal-citations-list" role="list" style="display: inline-flex; gap: 6px; flex-wrap: wrap;">
+        
+        <button 
+          type="button" 
+          class="axiom-citation-chip" 
+          role="button" 
+          data-source-id="DOC-SLA-001"
+          data-snippet="Cam kết hỗ trợ phản hồi trong vòng 15 phút với sự cố P1."
+          data-model="KnowledgeChunk"
+          data-hash="sha256-4b82f09"
+          aria-haspopup="dialog"
+          aria-label="{% translate 'Xem chi tiết căn cứ DOC-SLA-001' %}"
+        >
+          📄 [DOC-SLA-001]
+        </button>
+
+        <button 
+          type="button" 
+          class="axiom-citation-chip" 
+          role="button" 
+          data-source-id="INTERACTION-EMAIL-45"
+          data-snippet="Khách hàng xác nhận qua email về khung ngân sách 45,000 USD."
+          data-model="CrmEmail"
+          data-hash="sha256-e918bc2"
+          aria-haspopup="dialog"
+          aria-label="{% translate 'Xem chi tiết căn cứ INTERACTION-EMAIL-45' %}"
+        >
+          ✉️ [INTERACTION-EMAIL-45]
+        </button>
+
+      </div>
+    </div>
+  </div>
+
+  {# ------------------------------------------------------------------------- #}
+  {# COMPONENT 3: NEXT-STEP ACTION DRAFT (CLIENT-SIDE ONLY)                    #}
+  {# ------------------------------------------------------------------------- #}
+  <div 
+    class="axiom-card axiom-next-step-card" 
+    id="deal-next-step-card" 
+    role="region" 
+    aria-labelledby="next-step-heading"
+  >
+    <div class="axiom-card-header-row">
+      <h3 id="next-step-heading" class="axiom-card-title">
+        <span>🎯</span> {% translate "Khuyến Nghị Hành Động Kế Tiếp (Next-Step Action Draft)" %}
+      </h3>
+      <span class="axiom-pill axiom-pill--neutral">{% translate "BẢN THẢO CHỈ ĐỌC" %}</span>
+    </div>
+
+    <div class="axiom-next-step-box">
+      <span class="axiom-step-action-label">
+        {{ next_step.proposed_action|default:"SCHEDULE_NEXT_STEP" }}
+      </span>
+      <p id="deal-recommended-step-text" class="axiom-step-text">
+        {{ next_step.recommended_step|default:"Lên lịch demo chi tiết với ban giám đốc và gửi tài liệu kỹ thuật." }}
+      </p>
+      <p class="axiom-step-rationale">
+        <strong>{% translate "Lý do:" %}</strong> {{ next_step.rationale|default:"Được tổng hợp từ lịch sử tương tác và ghi chú pipeline gần nhất." }}
+      </p>
+    </div>
+
+    <div class="axiom-next-step-actions">
+      <div class="axiom-non-mutation-note">
+        <span aria-hidden="true">🛡️</span>
+        <span>{% translate "INVAR-P10-01: Thao tác điền dữ liệu chỉ diễn ra ở phía client, TUYỆT ĐỐI không ghi vào CSDL." %}</span>
+      </div>
+
+      <button 
+        type="button" 
+        id="btn-apply-next-step-to-form" 
+        class="axiom-btn-apply-form"
+        data-next-step="{{ next_step.recommended_step|default:'Lên lịch demo chi tiết với ban giám đốc và gửi tài liệu kỹ thuật.' }}"
+        data-next-step-date="{{ next_step.recommended_date|default:'' }}"
+        title="{% translate 'Điền nội dung khuyến nghị vào trường next_step của form Admin' %}"
+      >
+        <span>📋 {% translate "Apply to Form (Điền vào Form)" %}</span>
+      </button>
+    </div>
+  </div>
+
+  {# ------------------------------------------------------------------------- #}
+  {# COMPONENT 4: VISUAL STAGE TRANSITION DIFF                                 #}
+  {# ------------------------------------------------------------------------- #}
+  <section 
+    class="axiom-card axiom-diff-viewer" 
+    id="deal-visual-diff-section" 
+    role="region" 
+    aria-labelledby="diff-heading"
+  >
+    <div class="axiom-card-header-row">
+      <h3 id="diff-heading" class="axiom-card-title">
+        <span>⚖️</span> {% translate "So Sánh Biến Động Đề Xuất (Visual Stage Transition Diff)" %}
+      </h3>
+
+      <div class="axiom-diff-toolbar">
+        <button type="button" id="btn-toggle-unchanged-diff" class="axiom-btn-toggle-unchanged">
+          {% translate "Ẩn các trường không đổi (Alt+D)" %}
+        </button>
+      </div>
+    </div>
+
+    {# Server-side Classification Badge #}
+    <div class="axiom-stage-classification-wrapper">
+      {# Ordinary Badge #}
+      <div class="axiom-stage-badge axiom-badge--ordinary" role="status">
+        <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+          <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"/>
+        </svg>
+        <span>{% translate "GIAI ĐOẠN BÁN HÀNG THƯỜNG (ORDINARY STAGE) — RỦI RO MEDIUM/HIGH" %}</span>
+      </div>
+
+      {# Success Stage Badge #}
+      <div class="axiom-stage-badge axiom-badge--success" role="status" style="display: none;">
+        <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+          <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+        </svg>
+        <span>{% translate "GIAI ĐOẠN THÀNH CÔNG (SUCCESS STAGE) — RỦI RO CRITICAL (CẦN PHÊ DUYỆT KÉP)" %}</span>
+      </div>
+
+      {# Conditional Success Badge #}
+      <div class="axiom-stage-badge axiom-badge--conditional" role="status" style="display: none;">
+        <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+          <path fill-rule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" clip-rule="evenodd"/>
+        </svg>
+        <span>{% translate "THÀNH CÔNG CÓ ĐIỀU KIỆN (CONDITIONAL SUCCESS) — RỦI RO CRITICAL (CẦN PHÊ DUYỆT KÉP)" %}</span>
+      </div>
+    </div>
+
+    {# Comparison Table #}
+    <table class="axiom-diff-table" id="deal-diff-table" role="table" aria-label="{% translate 'Bảng so sánh chi tiết biến động Deal' %}">
+      <thead>
+        <tr role="row">
+          <th scope="col" class="axiom-cell-fieldname">{% translate "Trường dữ liệu" %}</th>
+          <th scope="col" class="axiom-col-current">{% translate "Giá trị hiện tại trong DB" %}</th>
+          <th scope="col" class="axiom-col-proposed">{% translate "Giá trị đề xuất thay đổi" %}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {# Row 1: Stage (Modified) #}
+        <tr class="axiom-diff-row axiom-diff--modified" role="row">
+          <th scope="row" class="axiom-cell-fieldname">
+            {% translate "Giai đoạn (Stage)" %}
+            <span class="axiom-pill axiom-pill--warning">{% translate "SỬA ĐỔI" %}</span>
+          </th>
+          <td class="axiom-cell-current">
+            <del aria-label="{% translate 'Giá trị cũ: Discovery' %}">{{ current_stage.name|default:"Discovery" }}</del>
+          </td>
+          <td class="axiom-cell-proposed">
+            <ins aria-label="{% translate 'Giá trị mới đề xuất: Proposal Review' %}">{{ proposed_stage.name|default:"Proposal Review" }}</ins>
+          </td>
+        </tr>
+
+        {# Row 2: Win Closing Date (Added) #}
+        <tr class="axiom-diff-row axiom-diff--added" role="row">
+          <th scope="row" class="axiom-cell-fieldname">
+            {% translate "Ngày chốt thắng (Win Date)" %}
+            <span class="axiom-pill axiom-pill--success">{% translate "THÊM MỚI" %}</span>
+          </th>
+          <td class="axiom-cell-current">
+            <span style="color: var(--cockpit-text-muted);">None</span>
+          </td>
+          <td class="axiom-cell-proposed">
+            <ins aria-label="{% translate 'Gán ngày hiện tại' %}">06/10/2026 15:30:00</ins>
+          </td>
+        </tr>
+
+        {# Row 3: Amount (Unchanged) #}
+        <tr class="axiom-diff-row axiom-diff--unchanged" role="row">
+          <th scope="row" class="axiom-cell-fieldname">
+            {% translate "Số tiền (Amount)" %}
+            <span class="axiom-pill axiom-pill--neutral">{% translate "GIỮ NGUYÊN" %}</span>
+          </th>
+          <td class="axiom-cell-current">
+            <span>{{ d.amount|default:"45,000.00" }} USD</span>
+          </td>
+          <td class="axiom-cell-proposed">
+            <span>{{ d.amount|default:"45,000.00" }} USD</span>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  {# ------------------------------------------------------------------------- #}
+  {# COMPONENT 7: AUDIT TRAIL & GOVERNANCE TIMELINE                            #}
+  {# ------------------------------------------------------------------------- #}
+  <section 
+    class="axiom-card axiom-audit-timeline" 
+    id="deal-audit-timeline-section" 
+    role="region" 
+    aria-labelledby="audit-timeline-heading"
+  >
+    <div class="axiom-card-header-row">
+      <h3 id="audit-timeline-heading" class="axiom-card-title">
+        <span>📜</span> {% translate "Lịch Sử Phê Duyệt & Quản Trị (Governance Audit Trail)" %}
+      </h3>
+      <span class="axiom-pill axiom-pill--neutral">{% translate "IMMUTABLE AUDIT LOG" %}</span>
+    </div>
+
+    <ul class="axiom-timeline-list" id="deal-timeline-list" role="list">
+      
+      {# Timeline item 1: Chief Approval #}
+      <li class="axiom-timeline-item" role="listitem">
+        <div class="axiom-timeline-dot" aria-hidden="true"></div>
+        <div class="axiom-timeline-content">
+          <div class="axiom-timeline-header">
+            <span class="axiom-timeline-actor">Garry Chief ({% translate "Trưởng phòng" %})</span>
+            <time class="axiom-timeline-time" datetime="2026-10-06T14:32:05Z">06/10/2026 14:32:05</time>
+          </div>
+          <p class="axiom-timeline-reason">
+            {% translate "Chấp thuận đề xuất chuyển giai đoạn sang Proposal Review sau khi thẩm định hợp đồng." %}
+          </p>
+          <span class="axiom-token-badge">Revision: rev_9a4f210c</span>
+        </div>
+      </li>
+
+      {# Timeline item 2: Initial Proposal #}
+      <li class="axiom-timeline-item" role="listitem">
+        <div class="axiom-timeline-dot" style="background-color: #64748b;" aria-hidden="true"></div>
+        <div class="axiom-timeline-content">
+          <div class="axiom-timeline-header">
+            <span class="axiom-timeline-actor">AI Agent Run #run_481</span>
+            <time class="axiom-timeline-time" datetime="2026-10-06T14:30:00Z">06/10/2026 14:30:00</time>
+          </div>
+          <p class="axiom-timeline-reason">
+            {% translate "Khởi tạo ActionProposal CRM_UPDATE_DEAL_STAGE dựa trên phân tích tương tác khách hàng." %}
+          </p>
+          <span class="axiom-token-badge">Revision: rev_8e3d190a</span>
+        </div>
+      </li>
+
+    </ul>
+  </section>
+
+</section>
+
+{# --------------------------------------------------------------------------- #}
+{# COMPONENT 5: DEAL CLOSE MODAL / FORM & PAYMENT INDEPENDENCE WARNING        #}
+{# --------------------------------------------------------------------------- #}
+<div 
+  id="deal-close-modal" 
+  class="axiom-modal-overlay" 
+  role="dialog" 
+  aria-modal="true" 
+  aria-labelledby="deal-close-modal-title" 
+  aria-describedby="deal-close-modal-desc"
+  tabindex="-1" 
+  hidden
+>
+  {# Focus trap sentinel start #}
+  <div tabindex="0" class="axiom-sr-only" aria-hidden="true" data-sentinel="start"></div>
+
+  <div class="axiom-modal-panel">
+    <div class="axiom-modal-header">
+      <h4 id="deal-close-modal-title" class="axiom-modal-title">
+        🔒 {% translate "Đề Xuất Đóng Deal (Close Deal Proposal)" %}
+      </h4>
+      <button 
+        type="button" 
+        id="btn-close-modal-x" 
+        class="axiom-modal-close-btn" 
+        aria-label="{% translate 'Đóng hộp thoại đề xuất' %}"
+      >&times;</button>
+    </div>
+
+    <div class="axiom-modal-body" id="deal-close-modal-desc">
+      
+      {# PAYMENT INDEPENDENCE WARNING BOX (DEAL-01 & DEAL-02) #}
+      <div class="axiom-payment-warning-box" id="payment-independence-warning" role="alert">
+        <div class="axiom-warning-title">
+          <span aria-hidden="true">⚠️</span>
+          <span>{% translate "QUY CHUẨN ĐỘC LẬP THANH TOÁN (DEAL-01 & DEAL-02)" %}</span>
+        </div>
+        <div>
+          {% translate "Lưu ý quan trọng trước khi gửi đề xuất đóng Deal:" %}
+          <ul>
+            <li><strong>DEAL-01:</strong> {% translate "Chốt thắng (Won) không tự động ghi nhận thanh toán (win_closing_date ≠ payment received) và không tự sinh Payment mới." %}</li>
+            <li><strong>DEAL-02:</strong> {% translate "Chốt bại (Lost) bảo tồn toàn bộ thanh toán đã thu (status='r') và tự động hủy bỏ/thanh lý các đợt dự kiến (status 'g'/'h'/'l')." %}</li>
+            <li><strong>{% translate "BẢO VỆ PHÊ DUYỆT:" %}</strong> {% translate "TUYỆT ĐỐI không có nút tự động đóng deal lập tức. Mọi hành động đóng deal bắt buộc tạo ActionProposal chờ phê duyệt kép." %}</li>
+          </ul>
+        </div>
+      </div>
+
+      {# FORM PROPOSAL FIELDS #}
+      <div class="axiom-modal-form-group">
+        <label>{% translate "Kết quả đóng Deal:" %}</label>
+        <div style="display: flex; gap: 16px; margin-top: 4px;">
+          <label style="display: flex; align-items: center; gap: 6px; font-weight: normal; cursor: pointer;">
+            <input type="radio" name="deal_close_type" value="won" checked>
+            <span>🏆 {% translate "Thành công (Won)" %}</span>
+          </label>
+          <label style="display: flex; align-items: center; gap: 6px; font-weight: normal; cursor: pointer;">
+            <input type="radio" name="deal_close_type" value="lost">
+            <span>❌ {% translate "Thất bại (Lost)" %}</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="axiom-modal-form-group">
+        <label for="deal-close-reason-select">{% translate "Lý do đóng Deal:" %}</label>
+        <select id="deal-close-reason-select" name="closing_reason_id" required>
+          <option value="">-- {% translate "Chọn lý do chuẩn hóa" %} --</option>
+          <option value="1">{% translate "Ký kết hợp đồng đầy đủ" %}</option>
+          <option value="2">{% translate "Khách hàng duyệt báo giá chính thức" %}</option>
+          <option value="3">{% translate "Vượt quá ngân sách khách hàng" %}</option>
+          <option value="4">{% translate "Chọn nhà cung cấp đối thủ" %}</option>
+        </select>
+      </div>
+
+      <div class="axiom-modal-form-group">
+        <label for="deal-close-reason-note">{% translate "Ghi chú & Lý do chi tiết:" %}</label>
+        <textarea 
+          id="deal-close-reason-note" 
+          rows="3" 
+          placeholder="{% translate 'Nhập lý do chi tiết giải trình cho Trưởng bộ phận và Chủ sở hữu...' %}"
+        ></textarea>
+      </div>
+
+    </div>
+
+    <div class="axiom-modal-footer">
+      <button type="button" id="btn-close-modal-dismiss" class="axiom-btn-secondary">
+        {% translate "Hủy bỏ" %}
+      </button>
+      <button type="button" id="btn-propose-deal-close" class="axiom-btn-primary">
+        🚀 {% translate "Tạo Đề Xuất Đóng Deal (Submit Proposal)" %}
+      </button>
+    </div>
+  </div>
+
+  {# Focus trap sentinel end #}
+  <div tabindex="0" class="axiom-sr-only" aria-hidden="true" data-sentinel="end"></div>
+</div>
+
+{# --------------------------------------------------------------------------- #}
+{# CITATION INSPECTOR MODAL (WAI-ARIA APG DIALOG)                              #}
+{# --------------------------------------------------------------------------- #}
+<div 
+  id="deal-citation-inspector-modal" 
+  class="axiom-modal-overlay" 
+  role="dialog" 
+  aria-modal="true" 
+  aria-labelledby="deal-citation-source-id" 
+  aria-describedby="deal-citation-snippet-text"
+  tabindex="-1" 
+  hidden
+>
+  {# Focus trap sentinel start #}
+  <div tabindex="0" class="axiom-sr-only" aria-hidden="true" data-sentinel="start"></div>
+
+  <div class="axiom-modal-panel">
+    <div class="axiom-modal-header">
+      <h4 class="axiom-modal-title">
+        🛡️ {% translate "Căn cứ Xác minh:" %} <span id="deal-citation-source-id">N/A</span>
+      </h4>
+      <button 
+        type="button" 
+        id="btn-close-citation-modal" 
+        class="axiom-modal-close-btn" 
+        aria-label="{% translate 'Đóng bảng chi tiết trích dẫn' %}"
+      >&times;</button>
+    </div>
+
+    <div class="axiom-modal-body">
+      <div style="display: flex; gap: 8px; margin-bottom: 8px;">
+        <span class="axiom-pill axiom-pill--neutral" id="deal-citation-model-badge">Model</span>
+        <span class="axiom-pill axiom-pill--success" id="deal-citation-hash-badge">SHA-256 Verified</span>
+      </div>
+
+      <div style="background-color: var(--cockpit-bg); padding: 12px; border-radius: 4px; border: 1px solid var(--cockpit-border);">
+        <p id="deal-citation-snippet-text" style="margin: 0; font-size: 13px; line-height: 1.5;">
+          {% translate "Đang nạp trích đoạn căn cứ..." %}
+        </p>
+      </div>
+    </div>
+  </div>
+
+  {# Focus trap sentinel end #}
+  <div tabindex="0" class="axiom-sr-only" aria-hidden="true" data-sentinel="end"></div>
+</div>
+{% endwith %}

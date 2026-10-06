@@ -4,10 +4,14 @@
 {% block extrastyle %}
 {{ block.super }}
 <link rel="stylesheet" href="{% static "common/css/axiom_sales_guidance.css" %}">
+<link rel="stylesheet" href="{% static "crm/css/deal_cockpit.css" %}">
 {% endblock %}
 
 {% block content %}
 {{ block.super }}
+
+{# Phase 10 Deal Cockpit: 7 Components, 8 States, Dual-Approval Governance #}
+{% include "admin/crm/deal/deal_cockpit.html" %}
 
 {# Injected Context for Axiom Cited Sales Guidance Controller #}
 <div 
@@ -24,5 +28,6 @@
 {% include "admin/includes/ai_copilot_drawer.html" %}
 
 <script src="{% static "common/js/axiom_sales_guidance.js" %}" defer></script>
+<script src="{% static "crm/js/axiom_deal_guidance.js" %}" defer></script>
 {% endblock %}
 
