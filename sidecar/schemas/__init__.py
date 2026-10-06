@@ -17,6 +17,7 @@ from sidecar.schemas.response import (
     StepExecutionDTO,
     AgentRunResponseDTO,
 )
+from sidecar.schemas.citation import CitationDTO
 from sidecar.schemas.resume import AgentRunResumeRequestDTO
 
 __all__ = [
@@ -30,4 +31,5 @@ __all__ = [
     "StepExecutionDTO",
     "AgentRunResponseDTO",
     "AgentRunResumeRequestDTO",
+    "CitationDTO",
 ]

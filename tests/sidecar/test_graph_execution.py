@@ -32,7 +32,19 @@ def test_knowledge_retrieval_agent_execution(graph):
         "run_id": run_id,
         "agent_type": "KNOWLEDGE_RETRIEVAL",
         "prompt": "Find knowledge about product A",
-        "context": {"category": "hardware"},
+        "context": {
+            "category": "hardware",
+            "citations": [
+                {
+                    "citation_id": "cite_prod_a",
+                    "source_model": "crm.product",
+                    "source_id": "1",
+                    "source_revision": "0" * 64,
+                    "safe_snippet": "Product A is hardware category",
+                    "verified_at": "2026-10-06T00:00:00Z",
+                }
+            ],
+        },
         "budget_max_steps": 10,
         "budget_tool_limit": 5,
         "budget_token_ceiling": 15000,

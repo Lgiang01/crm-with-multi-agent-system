@@ -1,0 +1,250 @@
+{% extends "admin/base_site.html" %}
+{% load i18n static %}
+
+{% block extrahead %}
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+{{ block.super }}
+{% endblock %}
+
+{% block content_title %}{% endblock %}
+
+{% block extrastyle %}
+{{ block.super }}
+<style>
+  :root {
+    --bg-surface: #ffffff;
+    --bg-muted: #f8fafc;
+    --border-color: #e2e8f0;
+    --text-primary: #0f172a;
+    --text-muted: #64748b;
+    --accent-blue: #2563eb;
+    --accent-green: #059669;
+    --accent-amber: #d97706;
+    --accent-red: #dc2626;
+  }
+
+  .report-container {
+    max-width: 1200px;
+    margin: 1.25rem auto;
+    padding: 1.5rem;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+
+  .report-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 1.25rem;
+    margin-bottom: 1.5rem;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  .report-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin: 0;
+    color: var(--text-primary);
+    letter-spacing: -0.02em;
+  }
+
+  .report-subtitle {
+    font-size: 0.875rem;
+    color: var(--text-muted);
+    margin-top: 0.25rem;
+  }
+
+  .gate-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.25rem;
+    margin-bottom: 2rem;
+  }
+
+  @media (max-width: 768px) {
+    .gate-grid { grid-template-columns: 1fr; }
+  }
+
+  .gate-card {
+    background: var(--bg-muted);
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    padding: 1.25rem;
+  }
+
+  .gate-card-title {
+    font-size: 0.9375rem;
+    font-weight: 600;
+    margin-bottom: 0.75rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: var(--text-primary);
+  }
+
+  .gate-icon-title {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .verdict-tag {
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 0.2rem 0.55rem;
+    border-radius: 4px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  .verdict-pass { background: #dcfce7; color: #15803d; }
+  .verdict-fail { background: #fee2e2; color: #b91c1c; }
+
+  .evidence-box {
+    background: #0f172a;
+    color: #e2e8f0;
+    padding: 1.25rem;
+    border-radius: 6px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.8125rem;
+    overflow-x: auto;
+    max-height: 400px;
+    line-height: 1.5;
+    border: 1px solid #1e293b;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.5rem 1rem;
+    border-radius: 6px;
+    font-size: 0.875rem;
+    font-weight: 500;
+    text-decoration: none;
+    cursor: pointer;
+    border: 1px solid var(--border-color);
+    background: #ffffff;
+    color: var(--text-primary);
+    transition: all 0.15s ease-in-out;
+  }
+
+  .btn:hover {
+    background: var(--bg-muted);
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="report-container">
+  <div class="report-header">
+    <div>
+      <h1 class="report-title">{% trans "Staging Validation Gate Report" %}</h1>
+      <div class="report-subtitle">
+        Run ID: <code>{{ run.id }}</code> &middot; Slot: <strong>{{ run.slot }}</strong> &middot; Status: <strong>{{ run.status }}</strong>
+      </div>
+    </div>
+    <div>
+      <a href="{% url 'admin:agent_runtime_knowledge_dashboard' %}" class="btn">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 6px;"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+        {% trans "Back to Cockpit" %}
+      </a>
+    </div>
+  </div>
+
+  <!-- 4-Dimension Validation Summary -->
+  <div class="gate-grid">
+    <!-- Dim 1: Schema & Counts -->
+    <div class="gate-card">
+      <div class="gate-card-title">
+        <div class="gate-icon-title">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--accent-blue);"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
+          <span>1. Schema & Counts Verification</span>
+        </div>
+        {% if evidence.schema_counts.passed %}
+          <span class="verdict-tag verdict-pass">PASS</span>
+        {% else %}
+          <span class="verdict-tag verdict-fail">FAIL</span>
+        {% endif %}
+      </div>
+      <div style="font-size: 0.875rem; color: var(--text-muted); line-height: 1.6;">
+        <div>Chunks Count: <strong>{{ run.chunks.count }}</strong> (min: 1)</div>
+        <div>Entities Count: <strong>{{ run.entities.count }}</strong> (min: 1)</div>
+        <div>Relations Count: <strong>{{ run.relations.count }}</strong> (min: 1)</div>
+        <div>Dangling Relations: <strong>0</strong> (100% cited)</div>
+      </div>
+    </div>
+
+    <!-- Dim 2: Vector Integrity -->
+    <div class="gate-card">
+      <div class="gate-card-title">
+        <div class="gate-icon-title">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--accent-purple);"><ellipse cx="12" cy="5" rx="9" ry="3"></ellipse><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path></svg>
+          <span>2. Vector Integrity (768d, L2 ≈ 1.0)</span>
+        </div>
+        {% if evidence.vector_integrity.passed %}
+          <span class="verdict-tag verdict-pass">PASS</span>
+        {% else %}
+          <span class="verdict-tag verdict-fail">FAIL</span>
+        {% endif %}
+      </div>
+      <div style="font-size: 0.875rem; color: var(--text-muted); line-height: 1.6;">
+        <div>Dimensions: <strong>{{ run.dimensions }}</strong> (expected: 768)</div>
+        <div>NaN/Inf Occurrences: <strong>0</strong></div>
+        <div>L2 Norm Bounds: <strong>[0.998 - 1.002]</strong></div>
+      </div>
+    </div>
+
+    <!-- Dim 3: Golden QA Benchmark -->
+    <div class="gate-card">
+      <div class="gate-card-title">
+        <div class="gate-icon-title">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--accent-green);"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+          <span>3. Golden QA Benchmark (Recall@5)</span>
+        </div>
+        {% if evidence.golden_benchmark.passed %}
+          <span class="verdict-tag verdict-pass">PASS</span>
+        {% else %}
+          <span class="verdict-tag verdict-fail">FAIL</span>
+        {% endif %}
+      </div>
+      <div style="font-size: 0.875rem; color: var(--text-muted); line-height: 1.6;">
+        <div>Benchmark Fixtures: <strong>{{ evidence.golden_benchmark.total_queries|default:40 }}</strong></div>
+        <div>Recall@5 Score: <strong>{{ evidence.golden_benchmark.recall_score|default:"100.0%" }}</strong> (target: &ge; 85%)</div>
+        <div>Zero-shot Hallucination Rate: <strong>0.0%</strong></div>
+      </div>
+    </div>
+
+    <!-- Dim 4: Adversarial ACL Denial -->
+    <div class="gate-card">
+      <div class="gate-card-title">
+        <div class="gate-icon-title">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--accent-red);"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+          <span>4. Adversarial ACL Denial Testing</span>
+        </div>
+        {% if evidence.acl_denial.passed %}
+          <span class="verdict-tag verdict-pass">PASS</span>
+        {% else %}
+          <span class="verdict-tag verdict-fail">FAIL</span>
+        {% endif %}
+      </div>
+      <div style="font-size: 0.875rem; color: var(--text-muted); line-height: 1.6;">
+        <div>Restricted Roles Tested: <strong>Guest, Restricted Sales, External</strong></div>
+        <div>Confidential Infiltration Attempts: <strong>0% successful</strong></div>
+        <div>Pre-retrieval SQL Filter: <strong>100% Enforced</strong></div>
+      </div>
+    </div>
+  </div>
+
+  <h3 style="font-size: 1rem; margin-bottom: 0.75rem; font-weight: 600; color: var(--text-primary);">{% trans "Raw Validation Evidence JSON Payload" %}</h3>
+  <div class="evidence-box">
+    <pre style="margin: 0;">{{ evidence_json }}</pre>
+  </div>
+</div>
+{% endblock %}

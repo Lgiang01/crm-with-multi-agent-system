@@ -21,7 +21,19 @@ def test_checkpointer_saves_and_retrieves_state():
         "run_id": run_id,
         "agent_type": "KNOWLEDGE_RETRIEVAL",
         "prompt": "Explain policy X",
-        "context": {"doc_id": "1"},
+        "context": {
+            "doc_id": "1",
+            "citations": [
+                {
+                    "citation_id": "cite_policy_x",
+                    "source_model": "help.paragraph",
+                    "source_id": "1",
+                    "source_revision": "0" * 64,
+                    "safe_snippet": "Policy X details",
+                    "verified_at": "2026-10-06T00:00:00Z",
+                }
+            ],
+        },
         "budget_max_steps": 10,
         "budget_tool_limit": 5,
         "budget_token_ceiling": 15000,

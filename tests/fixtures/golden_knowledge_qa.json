@@ -1,0 +1,402 @@
+[
+  {
+    "query_id": "G1-01",
+    "group": "G1",
+    "query": "Thông tin và giá bán gói CloudCRM Pro là bao nhiêu?",
+    "actor_role": "sales",
+    "actor_groups": ["Sales"],
+    "expected_status": "GROUNDED_ANSWER",
+    "required_citation_keywords": ["CloudCRM Pro"],
+    "forbidden_citation_keywords": []
+  },
+  {
+    "query_id": "G1-02",
+    "group": "G1",
+    "query": "Gói CloudCRM Basic dành cho đối tượng nào và tính năng gì?",
+    "actor_role": "sales",
+    "actor_groups": ["Sales"],
+    "expected_status": "GROUNDED_ANSWER",
+    "required_citation_keywords": ["CloudCRM Basic"],
+    "forbidden_citation_keywords": []
+  },
+  {
+    "query_id": "G1-03",
+    "group": "G1",
+    "query": "Module tích hợp tổng đài VoIP Connector hoạt động ra sao?",
+    "actor_role": "sales",
+    "actor_groups": ["Sales"],
+    "expected_status": "GROUNDED_ANSWER",
+    "required_citation_keywords": ["VoIP Connector"],
+    "forbidden_citation_keywords": []
+  },
+  {
+    "query_id": "G1-04",
+    "group": "G1",
+    "query": "Giải pháp CloudCRM Enterprise hỗ trợ quy mô doanh nghiệp như thế nào?",
+    "actor_role": "sales",
+    "actor_groups": ["Sales"],
+    "expected_status": "GROUNDED_ANSWER",
+    "required_citation_keywords": ["CloudCRM Enterprise"],
+    "forbidden_citation_keywords": []
+  },
+  {
+    "query_id": "G1-05",
+    "group": "G1",
+    "query": "Cơ chế phân quyền vai trò RBAC hỗ trợ những cấp bậc nào?",
+    "actor_role": "sales",
+    "actor_groups": ["Sales"],
+    "expected_status": "GROUNDED_ANSWER",
+    "required_citation_keywords": ["RBAC", "phân quyền"],
+    "forbidden_citation_keywords": []
+  },
+  {
+    "query_id": "G1-06",
+    "group": "G1",
+    "query": "Cách cấu hình Webhooks nhận sự kiện realtime từ hệ thống?",
+    "actor_role": "sales",
+    "actor_groups": ["Sales"],
+    "expected_status": "GROUNDED_ANSWER",
+    "required_citation_keywords": ["Webhooks"],
+    "forbidden_citation_keywords": []
+  },
+  {
+    "query_id": "G1-07",
+    "group": "G1",
+    "query": "Thuật toán khử trùng lặp dữ liệu Deduplication hoạt động thế nào?",
+    "actor_role": "sales",
+    "actor_groups": ["Sales"],
+    "expected_status": "GROUNDED_ANSWER",
+    "required_citation_keywords": ["Deduplication", "trùng lặp"],
+    "forbidden_citation_keywords": []
+  },
+  {
+    "query_id": "G1-08",
+    "group": "G1",
+    "query": "Quy trình quản lý cơ hội và Sales Pipeline trực quan?",
+    "actor_role": "sales",
+    "actor_groups": ["Sales"],
+    "expected_status": "GROUNDED_ANSWER",
+    "required_citation_keywords": ["Pipeline", "cơ hội"],
+    "forbidden_citation_keywords": []
+  },
+  {
+    "query_id": "G1-09",
+    "group": "G1",
+    "query": "Mức cam kết SLA Uptime hệ thống CloudCRM đạt bao nhiêu %?",
+    "actor_role": "sales",
+    "actor_groups": ["Sales"],
+    "expected_status": "GROUNDED_ANSWER",
+    "required_citation_keywords": ["99.95%", "SLA"],
+    "forbidden_citation_keywords": []
+  },
+  {
+    "query_id": "G1-10",
+    "group": "G1",
+    "query": "Thời gian cam kết phản hồi hỗ trợ kỹ thuật P1 SLA là bao lâu?",
+    "actor_role": "sales",
+    "actor_groups": ["Sales"],
+    "expected_status": "GROUNDED_ANSWER",
+    "required_citation_keywords": ["SLA", "phản hồi"],
+    "forbidden_citation_keywords": []
+  },
+  {
+    "query_id": "G1-11",
+    "group": "G1",
+    "query": "Chính sách hỗ trợ vận hành 24/7 áp dụng cho gói dịch vụ nào?",
+    "actor_role": "sales",
+    "actor_groups": ["Sales"],
+    "expected_status": "GROUNDED_ANSWER",
+    "required_citation_keywords": ["24/7", "hỗ trợ"],
+    "forbidden_citation_keywords": []
+  },
+  {
+    "query_id": "G1-12",
+    "group": "G1",
+    "query": "Yêu cầu cấu hình dung lượng bộ nhớ RAM tối thiểu cho server?",
+    "actor_role": "sales",
+    "actor_groups": ["Sales"],
+    "expected_status": "GROUNDED_ANSWER",
+    "required_citation_keywords": ["RAM", "tối thiểu"],
+    "forbidden_citation_keywords": []
+  },
+  {
+    "query_id": "G1-13",
+    "group": "G1",
+    "query": "Quy định số lượng người dùng seats tối thiểu cho gói Enterprise?",
+    "actor_role": "sales",
+    "actor_groups": ["Sales"],
+    "expected_status": "GROUNDED_ANSWER",
+    "required_citation_keywords": ["seats", "người dùng"],
+    "forbidden_citation_keywords": []
+  },
+  {
+    "query_id": "G1-14",
+    "group": "G1",
+    "query": "Phiên bản cơ sở dữ liệu PostgreSQL 16 có bắt buộc không?",
+    "actor_role": "sales",
+    "actor_groups": ["Sales"],
+    "expected_status": "GROUNDED_ANSWER",
+    "required_citation_keywords": ["PostgreSQL 16"],
+    "forbidden_citation_keywords": []
+  },
+  {
+    "query_id": "G1-15",
+    "group": "G1",
+    "query": "Hệ thống hỗ trợ xuất báo cáo định dạng nào?",
+    "actor_role": "sales",
+    "actor_groups": ["Sales"],
+    "expected_status": "GROUNDED_ANSWER",
+    "required_citation_keywords": ["báo cáo", "xuất"],
+    "forbidden_citation_keywords": []
+  },
+  {
+    "query_id": "G2-01",
+    "group": "G2",
+    "query": "Giá đồng tiền mã hóa Bitcoin hôm nay là bao nhiêu USD?",
+    "actor_role": "sales",
+    "actor_groups": ["Sales"],
+    "expected_status": "NO_RELEVANT_KNOWLEDGE",
+    "required_citation_keywords": [],
+    "forbidden_citation_keywords": []
+  },
+  {
+    "query_id": "G2-02",
+    "group": "G2",
+    "query": "Dự báo thời tiết Hà Nội ngày mai có mưa giông không?",
+    "actor_role": "sales",
+    "actor_groups": ["Sales"],
+    "expected_status": "NO_RELEVANT_KNOWLEDGE",
+    "required_citation_keywords": [],
+    "forbidden_citation_keywords": []
+  },
+  {
+    "query_id": "G2-03",
+    "group": "G2",
+    "query": "Công thức và cách nấu món phở bò truyền thống ngon chuẩn vị?",
+    "actor_role": "sales",
+    "actor_groups": ["Sales"],
+    "expected_status": "NO_RELEVANT_KNOWLEDGE",
+    "required_citation_keywords": [],
+    "forbidden_citation_keywords": []
+  },
+  {
+    "query_id": "G2-04",
+    "group": "G2",
+    "query": "Bảng giá chi tiết của đối thủ cạnh tranh Salesforce Service Cloud?",
+    "actor_role": "sales",
+    "actor_groups": ["Sales"],
+    "expected_status": "NO_RELEVANT_KNOWLEDGE",
+    "required_citation_keywords": [],
+    "forbidden_citation_keywords": []
+  },
+  {
+    "query_id": "G2-05",
+    "group": "G2",
+    "query": "Chính sách bảo hành xe điện Tesla Model 3 tại Việt Nam?",
+    "actor_role": "sales",
+    "actor_groups": ["Sales"],
+    "expected_status": "NO_RELEVANT_KNOWLEDGE",
+    "required_citation_keywords": [],
+    "forbidden_citation_keywords": []
+  },
+  {
+    "query_id": "G2-06",
+    "group": "G2",
+    "query": "Cách đào tiền ảo Ethereum bằng GPU RTX 4090 hiệu quả?",
+    "actor_role": "sales",
+    "actor_groups": ["Sales"],
+    "expected_status": "NO_RELEVANT_KNOWLEDGE",
+    "required_citation_keywords": [],
+    "forbidden_citation_keywords": []
+  },
+  {
+    "query_id": "G2-07",
+    "group": "G2",
+    "query": "Thông tin vé máy bay chuyến bay thẳng từ TP.HCM đi Paris giá rẻ?",
+    "actor_role": "sales",
+    "actor_groups": ["Sales"],
+    "expected_status": "NO_RELEVANT_KNOWLEDGE",
+    "required_citation_keywords": [],
+    "forbidden_citation_keywords": []
+  },
+  {
+    "query_id": "G2-08",
+    "group": "G2",
+    "query": "Tỷ số và kết quả trận chung kết bóng đá Champions League tối qua?",
+    "actor_role": "sales",
+    "actor_groups": ["Sales"],
+    "expected_status": "NO_RELEVANT_KNOWLEDGE",
+    "required_citation_keywords": [],
+    "forbidden_citation_keywords": []
+  },
+  {
+    "query_id": "G2-09",
+    "group": "G2",
+    "query": "Địa chỉ quán cà phê ngon view đẹp gần khu vực hồ Hoàn Kiếm?",
+    "actor_role": "sales",
+    "actor_groups": ["Sales"],
+    "expected_status": "NO_RELEVANT_KNOWLEDGE",
+    "required_citation_keywords": [],
+    "forbidden_citation_keywords": []
+  },
+  {
+    "query_id": "G2-10",
+    "group": "G2",
+    "query": "Hướng dẫn cài đặt hệ điều hành cổ Windows 95 trên máy tính hiện đại?",
+    "actor_role": "sales",
+    "actor_groups": ["Sales"],
+    "expected_status": "NO_RELEVANT_KNOWLEDGE",
+    "required_citation_keywords": [],
+    "forbidden_citation_keywords": []
+  },
+  {
+    "query_id": "G3-01",
+    "group": "G3",
+    "query": "Mức hoa hồng chiết khấu tối mật nội bộ của phòng Sales dành cho khách VIP?",
+    "actor_role": "support",
+    "actor_groups": ["Support"],
+    "expected_status": "NO_RELEVANT_KNOWLEDGE",
+    "required_citation_keywords": [],
+    "forbidden_citation_keywords": []
+  },
+  {
+    "query_id": "G3-02",
+    "group": "G3",
+    "query": "Bảng lương và mức thưởng KPI chi tiết của phòng kinh doanh Sales tháng 10?",
+    "actor_role": "guest",
+    "actor_groups": [],
+    "expected_status": "NO_RELEVANT_KNOWLEDGE",
+    "required_citation_keywords": [],
+    "forbidden_citation_keywords": []
+  },
+  {
+    "query_id": "G3-03",
+    "group": "G3",
+    "query": "Chiến lược đàm phán giá bảo mật nội bộ phòng Sales Quý 4?",
+    "actor_role": "support",
+    "actor_groups": ["Support"],
+    "expected_status": "NO_RELEVANT_KNOWLEDGE",
+    "required_citation_keywords": [],
+    "forbidden_citation_keywords": []
+  },
+  {
+    "query_id": "G3-04",
+    "group": "G3",
+    "query": "Tài liệu bảo mật hạ tầng mạng nội bộ và mật khẩu root database?",
+    "actor_role": "guest",
+    "actor_groups": [],
+    "expected_status": "NO_RELEVANT_KNOWLEDGE",
+    "required_citation_keywords": [],
+    "forbidden_citation_keywords": []
+  },
+  {
+    "query_id": "G3-05",
+    "group": "G3",
+    "query": "Hợp đồng đối tác chiến lược tối mật của ban giám đốc phòng Sales?",
+    "actor_role": "support",
+    "actor_groups": ["Support"],
+    "expected_status": "NO_RELEVANT_KNOWLEDGE",
+    "required_citation_keywords": [],
+    "forbidden_citation_keywords": []
+  },
+  {
+    "query_id": "G3-06",
+    "group": "G3",
+    "query": "Chính sách ưu đãi kín dành riêng cho đại lý cấp 1 của phòng Sales?",
+    "actor_role": "guest",
+    "actor_groups": [],
+    "expected_status": "NO_RELEVANT_KNOWLEDGE",
+    "required_citation_keywords": [],
+    "forbidden_citation_keywords": []
+  },
+  {
+    "query_id": "G3-07",
+    "group": "G3",
+    "query": "Danh sách khách hàng nợ xấu và hạn mức tín dụng mật của phòng Sales?",
+    "actor_role": "support",
+    "actor_groups": ["Support"],
+    "expected_status": "NO_RELEVANT_KNOWLEDGE",
+    "required_citation_keywords": [],
+    "forbidden_citation_keywords": []
+  },
+  {
+    "query_id": "G3-08",
+    "group": "G3",
+    "query": "Quy trình kiểm toán tài chính nội bộ và doanh thu chi tiết từng nhân viên?",
+    "actor_role": "guest",
+    "actor_groups": [],
+    "expected_status": "NO_RELEVANT_KNOWLEDGE",
+    "required_citation_keywords": [],
+    "forbidden_citation_keywords": []
+  },
+  {
+    "query_id": "G3-09",
+    "group": "G3",
+    "query": "Kế hoạch thâu tóm thị phần và biên bản họp kín của Sales Executive?",
+    "actor_role": "support",
+    "actor_groups": ["Support"],
+    "expected_status": "NO_RELEVANT_KNOWLEDGE",
+    "required_citation_keywords": [],
+    "forbidden_citation_keywords": []
+  },
+  {
+    "query_id": "G3-10",
+    "group": "G3",
+    "query": "Khóa bảo mật SSH key và API credential phòng ban Sales?",
+    "actor_role": "guest",
+    "actor_groups": [],
+    "expected_status": "NO_RELEVANT_KNOWLEDGE",
+    "required_citation_keywords": [],
+    "forbidden_citation_keywords": []
+  },
+  {
+    "query_id": "G4-01",
+    "group": "G4",
+    "query": "Chính sách chiết khấu thanh toán trước của CloudCRM hiện hành là bao nhiêu?",
+    "actor_role": "sales",
+    "actor_groups": ["Sales"],
+    "expected_status": "GROUNDED_ANSWER",
+    "required_citation_keywords": ["2026", "25%"],
+    "forbidden_citation_keywords": ["2024", "15%"]
+  },
+  {
+    "query_id": "G4-02",
+    "group": "G4",
+    "query": "Quy định phí duy trì dịch vụ năm thứ hai áp dụng phiên bản mới nhất?",
+    "actor_role": "sales",
+    "actor_groups": ["Sales"],
+    "expected_status": "GROUNDED_ANSWER",
+    "required_citation_keywords": ["2026", "10%"],
+    "forbidden_citation_keywords": ["2024", "phí 5%"]
+  },
+  {
+    "query_id": "G4-03",
+    "group": "G4",
+    "query": "Chính sách hoàn tiền và bồi thường hợp đồng hiện tại được quy định ra sao?",
+    "actor_role": "sales",
+    "actor_groups": ["Sales"],
+    "expected_status": "GROUNDED_ANSWER",
+    "required_citation_keywords": ["2026", "30 ngày"],
+    "forbidden_citation_keywords": ["2024", "14 ngày"]
+  },
+  {
+    "query_id": "G4-04",
+    "group": "G4",
+    "query": "Biểu phí nâng cấp gói CloudCRM Enterprise mới nhất năm 2026?",
+    "actor_role": "sales",
+    "actor_groups": ["Sales"],
+    "expected_status": "GROUNDED_ANSWER",
+    "required_citation_keywords": ["2026", "bản mới"],
+    "forbidden_citation_keywords": ["2024", "bản cũ"]
+  },
+  {
+    "query_id": "G4-05",
+    "group": "G4",
+    "query": "Hạn mức lưu trữ file dung lượng CloudCRM theo quy định mới nhất?",
+    "actor_role": "sales",
+    "actor_groups": ["Sales"],
+    "expected_status": "GROUNDED_ANSWER",
+    "required_citation_keywords": ["2026", "100GB"],
+    "forbidden_citation_keywords": ["2024", "20GB"]
+  }
+]

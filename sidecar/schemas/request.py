@@ -3,10 +3,11 @@ Request DTO schemas for Sidecar API.
 INVAR-P04-03: Fail-closed on unknown fields via extra='forbid', frozen=True.
 """
 
-from typing import Any, Dict, Optional
+from typing import Any, Dict, List, Optional
 from uuid import UUID
 from pydantic import BaseModel, ConfigDict, Field
 
+from sidecar.schemas.citation import CitationDTO
 from sidecar.schemas.enums import SidecarAgentType
 
 
@@ -29,6 +30,10 @@ class SanitizedContextDTO(BaseModel):
     sanitized_attributes: Dict[str, Any] = Field(
         default_factory=dict,
         description="Key-value pairs of pruned, sanitized attributes"
+    )
+    citations: List[CitationDTO] = Field(
+        default_factory=list,
+        description="Verified knowledge citations"
     )
 
 

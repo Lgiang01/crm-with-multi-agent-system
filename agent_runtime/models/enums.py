@@ -81,3 +81,23 @@ class IndexRunStatus(models.TextChoices):
     ACTIVE = 'ACTIVE', _('Active')
     RETIRED = 'RETIRED', _('Retired')
     FAILED = 'FAILED', _('Failed')
+    ROLLBACK = 'ROLLBACK', _('Rollback')
+
+
+class GraphEntityType(models.TextChoices):
+    """Entity types taxonomy for GraphRAG-lite."""
+    PRODUCT = 'PRODUCT', _('Product')
+    POLICY = 'POLICY', _('Policy')
+    SLA = 'SLA', _('SLA')
+    REQUIREMENT = 'REQUIREMENT', _('Requirement')
+    FEATURE = 'FEATURE', _('Feature')
+
+
+class GraphRelationType(models.TextChoices):
+    """Directed relation types ontology for GraphRAG-lite."""
+    COMPATIBLE_WITH = 'COMPATIBLE_WITH', _('Compatible With')
+    REQUIRES = 'REQUIRES', _('Requires')
+    GOVERNED_BY = 'GOVERNED_BY', _('Governed By')
+    SUPERSEDES = 'SUPERSEDES', _('Supersedes')
+    PART_OF = 'PART_OF', _('Part Of')
+
