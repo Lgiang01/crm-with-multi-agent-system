@@ -610,6 +610,10 @@
   padding: 16px;
 }
 
+.axiom-modal-overlay[hidden] {
+  display: none !important;
+}
+
 .axiom-modal-panel {
   background-color: var(--cockpit-card-bg);
   border: 1px solid var(--cockpit-border);
@@ -1192,5 +1196,16 @@
 
   .axiom-diff-table {
     display: table;
+  }
+}
+
+@media (max-width: 480px) {
+  #user-tools {
+    max-width: 100vw;
+    overflow-x: auto;
+    flex-wrap: wrap;
+  }
+  body, html {
+    overflow-x: hidden;
   }
 }
