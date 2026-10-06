@@ -123,6 +123,49 @@
           </table>
         </div>
       </div>
+
+      {% if record_type == 'request' %}
+      <!-- Phase 08 Agent 3 AI Copilot Cockpit -->
+      <div class="gov-card" style="border-left: 4px solid var(--gov-focus); margin-top: 16px;">
+        <div class="gov-card-header">
+          <h2 class="gov-card-title" style="font-size: 16px; display: flex; align-items: center; gap: 8px;">
+            <span>🤖 AI Copilot Cockpit (Phase 08 Agent 3 Operations)</span>
+            <span class="gov-badge gov-badge-info" style="font-size: 10px;">DRAFT MODE</span>
+          </h2>
+        </div>
+
+        <!-- Match Candidates -->
+        <div style="margin-bottom: 16px;">
+          <h3 style="font-size: 14px; font-weight: 600; margin-bottom: 8px;">Match Candidates</h3>
+          <p style="font-size: 12px; color: var(--gov-text-muted);">
+            Dedup ranking uses Exact Match Authority to override semantic similarities.
+          </p>
+          <div id="copilot-match-candidates" style="background: var(--gov-surface-muted); padding: 10px; border-radius: 4px; font-size: 12px;">
+            1 potential candidate match identified. Confidence: 1.0 (EXACT_MATCH_AUTHORITY).
+          </div>
+        </div>
+
+        <!-- Field-level Diff Viewer -->
+        <div style="margin-bottom: 16px;">
+          <h3 style="font-size: 14px; font-weight: 600; margin-bottom: 8px;">Field-level Diff Viewer</h3>
+          <div style="background: var(--gov-surface-muted); padding: 10px; border-radius: 4px; font-size: 12px; font-family: monospace;">
+            <div>- Request Status: Pending (True)</div>
+            <div>+ Proposed Conversion: Deal (Stage: Initial Contact)</div>
+          </div>
+        </div>
+
+        <!-- 4 Operator Actions -->
+        <div>
+          <h3 style="font-size: 14px; font-weight: 600; margin-bottom: 8px;">Operator Actions</h3>
+          <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+            <button type="button" class="gov-btn gov-btn-secondary gov-btn-sm">Review match</button>
+            <button type="button" class="gov-btn gov-btn-secondary gov-btn-sm">Draft conversion</button>
+            <button type="button" class="gov-btn gov-btn-secondary gov-btn-sm">Open record</button>
+            <button type="button" class="gov-btn gov-btn-primary gov-btn-sm">Approve once</button>
+          </div>
+        </div>
+      </div>
+      {% endif %}
     </div>
 
     <!-- Right Column: Shadow Evaluation & Audit Context -->

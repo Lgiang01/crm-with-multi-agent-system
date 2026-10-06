@@ -254,6 +254,23 @@ class Request(Base1):
             self.lead = contact
         self.verification_required = True
 
+    @property
+    def has_pending_proposal(self) -> bool:
+        """Checks if there is an active/pending ActionProposal for this Request (INVAR-P08-03)."""
+        try:
+            from agent_runtime.models import ActionProposal, ProposalStatus
+            return ActionProposal.objects.filter(
+                target_type="request",
+                target_id=str(self.id),
+                status__in=[
+                    ProposalStatus.PROPOSED,
+                    "WAITING_HUMAN",
+                    "PENDING_APPROVAL",
+                ]
+            ).exists()
+        except Exception:
+            return False
+
     def parseweb(self) -> str:
         """Parse the website address..
 
