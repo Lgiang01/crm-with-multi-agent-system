@@ -258,15 +258,14 @@ class Request(Base1):
     def has_pending_proposal(self) -> bool:
         """Checks if there is an active/pending ActionProposal for this Request (INVAR-P08-03)."""
         try:
-            from agent_runtime.models import ActionProposal, ProposalStatus
+            from django.contrib.contenttypes.models import ContentType
+            from agent_runtime.models import ActionProposal
+            from agent_runtime.models.enums import ProposalStatus
+            ct = ContentType.objects.get_for_model(self)
             return ActionProposal.objects.filter(
-                target_type="request",
-                target_id=str(self.id),
-                status__in=[
-                    ProposalStatus.PROPOSED,
-                    "WAITING_HUMAN",
-                    "PENDING_APPROVAL",
-                ]
+                target_content_type=ct,
+                target_object_id=str(self.id),
+                status=ProposalStatus.PROPOSED,
             ).exists()
         except Exception:
             return False
