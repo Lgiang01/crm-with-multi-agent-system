@@ -86,6 +86,92 @@ def make_agent_node(agent_domain: str, provider: BaseLLMProvider):
         prompt = state.get("prompt", "")
         context = state.get("context", {})
 
+        if agent_domain == "KNOWLEDGE_RETRIEVAL":
+            citations = []
+            if isinstance(context, dict):
+                citations = context.get("citations", [])
+
+            # INVAR-P07-02 Fail-Closed on Evidence Gap:
+            # If citations is empty or absent, return NO_RELEVANT_KNOWLEDGE with zero hallucination.
+            if not citations:
+                duration_ms = (time.perf_counter() - start_time) * 1000
+                steps_history = list(state.get("steps_history", []))
+                steps_history.append({
+                    "step_index": current_step,
+                    "node_name": f"{agent_domain.lower()}_agent",
+                    "tokens_consumed": 0,
+                    "duration_ms": duration_ms,
+                    "citation_ids": [],
+                })
+                return {
+                    "current_step": current_step + 1,
+                    "tools_invoked_count": state.get("tools_invoked_count", 0),
+                    "total_tokens_used": state.get("total_tokens_used", 0),
+                    "output_text": "NO_RELEVANT_KNOWLEDGE: Không tìm thấy căn cứ tri thức được kiểm chứng trong hệ thống để trả lời câu hỏi này.",
+                    "proposals": [],
+                    "requires_human_approval": False,
+                    "execution_state": "COMPLETED",
+                    "steps_history": steps_history,
+                    "citation_ids": [],
+                }
+
+            # Citations are present: strictly ground reasoning in safe_snippet
+            citation_ids = []
+            citation_snippets = []
+            for c in citations:
+                if hasattr(c, "citation_id"):
+                    c_id = c.citation_id
+                    snippet = c.safe_snippet
+                elif isinstance(c, dict):
+                    c_id = c.get("citation_id", "")
+                    snippet = c.get("safe_snippet", "")
+                else:
+                    continue
+                citation_ids.append(c_id)
+                citation_snippets.append(f"[{c_id}]: {snippet}")
+
+            snippets_formatted = "\n\n".join(citation_snippets)
+
+            sys_inst = (
+                "You are a specialized enterprise AI Agent for domain: KNOWLEDGE_RETRIEVAL.\n"
+                "CRITICAL INSTRUCTIONS (INVAR-P07-02 Evidence-Bound Reasoning):\n"
+                "1. Answer strictly and solely based on the verified citations safe_snippet text provided below.\n"
+                "2. You MUST cite the source using the exact format [citation_id] immediately after every fact or assertion.\n"
+                "3. STRICTLY PROHIBITED: Do NOT introduce external knowledge, extrapolate, or hallucinate any facts not explicitly present in safe_snippet.\n"
+                "4. If the safe_snippet does not contain sufficient facts to answer the question, clearly state that evidence is insufficient."
+            )
+
+            full_prompt = (
+                f"Verified Citations:\n{snippets_formatted}\n\n"
+                f"User Question: {prompt}\n\n"
+                "Provide an accurate answer strictly grounded in the citations above, citing [citation_id] for each claim."
+            )
+
+            resp = provider.generate(full_prompt, system_instruction=sys_inst)
+            tokens_consumed = resp.usage.total_tokens
+
+            duration_ms = (time.perf_counter() - start_time) * 1000
+            steps_history = list(state.get("steps_history", []))
+            steps_history.append({
+                "step_index": current_step,
+                "node_name": f"{agent_domain.lower()}_agent",
+                "tokens_consumed": tokens_consumed,
+                "duration_ms": duration_ms,
+                "citation_ids": citation_ids,
+            })
+
+            return {
+                "current_step": current_step + 1,
+                "tools_invoked_count": state.get("tools_invoked_count", 0),
+                "total_tokens_used": state.get("total_tokens_used", 0) + tokens_consumed,
+                "output_text": resp.content,
+                "proposals": [],
+                "requires_human_approval": False,
+                "execution_state": "COMPLETED",
+                "steps_history": steps_history,
+                "citation_ids": citation_ids,
+            }
+
         sys_inst = (
             f"You are a specialized enterprise AI Agent for domain: {agent_domain}. "
             "Analyze the sanitized context and instruction, then propose appropriate actions."

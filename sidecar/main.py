@@ -100,11 +100,15 @@ async def execute_agent_run(
             detail=f"Path run_id '{run_id}' does not match body run_id '{request_dto.run_id}'",
         )
 
+    context_data = dict(request_dto.context.sanitized_attributes)
+    if hasattr(request_dto.context, "citations") and request_dto.context.citations and "citations" not in context_data:
+        context_data["citations"] = [c.model_dump() for c in request_dto.context.citations]
+
     initial_state: AgentGraphState = {
         "run_id": str(run_id),
         "agent_type": request_dto.agent_type.value,
         "prompt": request_dto.prompt,
-        "context": request_dto.context.sanitized_attributes,
+        "context": context_data,
         "budget_max_steps": request_dto.budget.max_steps,
         "budget_tool_limit": request_dto.budget.tool_budget,
         "budget_token_ceiling": request_dto.budget.token_ceiling,
