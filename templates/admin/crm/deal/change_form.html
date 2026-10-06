@@ -7,11 +7,14 @@
 <link rel="stylesheet" href="{% static "crm/css/deal_cockpit.css" %}">
 {% endblock %}
 
-{% block content %}
+{% block form_top %}
 {{ block.super }}
-
 {# Phase 10 Deal Cockpit: 7 Components, 8 States, Dual-Approval Governance #}
 {% include "admin/crm/deal/deal_cockpit.html" %}
+{% endblock %}
+
+{% block content %}
+{{ block.super }}
 
 {# Injected Context for Axiom Cited Sales Guidance Controller #}
 <div 
