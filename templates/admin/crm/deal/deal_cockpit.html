@@ -140,7 +140,7 @@
             alt="" 
             aria-hidden="true" 
           />
-          <span>{{ d.owner.get_full_name|default:d.owner.username|default:"Chưa phân công" }}</span>
+          <span>{% if d.owner %}{{ d.owner.get_full_name|default:d.owner.username }}{% else %}{% translate "Chưa phân công" %}{% endif %}</span>
         </div>
       </div>
 
@@ -259,7 +259,7 @@
             />
             <div class="axiom-approver-text">
               <span class="axiom-approver-name">
-                {{ d.owner.get_full_name|default:d.owner.username|default:"Darian Owner" }}
+                {% if d.owner %}{{ d.owner.get_full_name|default:d.owner.username }}{% else %}Darian Owner{% endif %}
               </span>
               <span class="axiom-approver-time">
                 {% translate "Cần chữ ký hoàn tất bước chuyển đổi" %}

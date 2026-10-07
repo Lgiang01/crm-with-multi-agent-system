@@ -23,6 +23,8 @@ def seed_demo_data():
     print("--- Seeding Phase 10 Demo Data ---")
     coworkers_group, _ = Group.objects.get_or_create(name='co-workers')
     chiefs_group, _ = Group.objects.get_or_create(name='chiefs')
+    managers_group, _ = Group.objects.get_or_create(name='managers')
+    operators_group, _ = Group.objects.get_or_create(name='operators')
 
     dept_sales, _ = Department.objects.get_or_create(name="Enterprise Sales Dept")
     dept_other, _ = Department.objects.get_or_create(name="Support Dept")
@@ -56,7 +58,7 @@ def seed_demo_data():
     chief_user.set_password("chiefpassword123")
     chief_user.is_staff = True
     chief_user.save()
-    chief_user.groups.add(coworkers_group, chiefs_group, dept_sales)
+    chief_user.groups.add(coworkers_group, chiefs_group, managers_group, dept_sales)
 
     sales_user, created = User.objects.get_or_create(
         username="alice_sales",
@@ -70,7 +72,7 @@ def seed_demo_data():
     sales_user.set_password("salespassword123")
     sales_user.is_staff = True
     sales_user.save()
-    sales_user.groups.add(coworkers_group, dept_sales)
+    sales_user.groups.add(coworkers_group, managers_group, dept_sales)
 
     # 2. Currency
     currency, _ = Currency.objects.get_or_create(

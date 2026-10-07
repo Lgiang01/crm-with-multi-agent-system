@@ -225,6 +225,7 @@ X_FRAME_OPTIONS = "SAMEORIGIN"
 SECRET_CRM_PREFIX = '123/'
 SECRET_ADMIN_PREFIX = '456-admin/'
 SECRET_LOGIN_PREFIX = '789-login/'
+LOGIN_REDIRECT_URL = f'/{SECRET_CRM_PREFIX}'
 
 # Please specify the IP address and hostname of your CRM
 # to avoid importing emails sent from your CRM.
