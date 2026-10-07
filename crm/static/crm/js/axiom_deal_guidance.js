@@ -250,31 +250,31 @@
       }
 
       // Update ARIA Live Announcer
-      let announcement = `Trạng thái Deal Cockpit: ${stateName}`;
+      let announcement = `Trạng thái Khoang thương vụ: ${stateName}`;
       switch (stateName) {
         case STATES.LOADING:
-          announcement = 'Đang tải dữ liệu tóm tắt và biến động đề xuất của Deal...';
+          announcement = 'Đang tải dữ liệu tóm tắt và biến động đề xuất của Thương vụ...';
           break;
         case STATES.EMPTY:
-          announcement = 'Deal chưa có lịch sử tương tác hoặc ghi chú ghi nhận.';
+          announcement = 'Thương vụ chưa có lịch sử tương tác hoặc ghi chú ghi nhận.';
           break;
         case STATES.UNAVAILABLE:
           announcement = 'Dịch vụ phân tích AI tạm thời không khả dụng hoặc không có tri thức liên quan.';
           break;
         case STATES.FORBIDDEN:
-          announcement = 'Bạn không có quyền truy cập hoặc không thuộc bộ phận quản lý Deal này.';
+          announcement = 'Bạn không có quyền truy cập hoặc không thuộc bộ phận quản lý Thương vụ này.';
           break;
         case STATES.STALE:
-          announcement = 'Cảnh báo: Deal đã bị cập nhật bởi người dùng khác. Vui lòng tải lại trang.';
+          announcement = 'Cảnh báo: Dữ liệu Thương vụ đã bị cập nhật bởi người dùng khác. Vui lòng tải lại trang.';
           break;
         case STATES.DEGRADED:
           announcement = 'Chế độ dự phòng cục bộ đang được áp dụng với độ tin cậy thấp.';
           break;
         case STATES.SUCCESS:
-          announcement = payload.message || 'Đề xuất thay đổi Deal đã được tạo hoặc phê duyệt thành công.';
+          announcement = payload.message || 'Đề xuất thay đổi Thương vụ đã được tạo hoặc phê duyệt thành công.';
           break;
         case STATES.AMBIGUOUS_ERROR:
-          announcement = 'Đã xảy ra lỗi không xác định. Hồ sơ Deal cần được quản trị viên chú ý.';
+          announcement = 'Đã xảy ra lỗi không xác định. Hồ sơ Thương vụ cần được quản trị viên chú ý.';
           break;
       }
 
@@ -368,7 +368,7 @@
       const firstInput = this.closeModal.querySelector('select, textarea, input, button');
       if (firstInput) firstInput.focus();
 
-      this.announce('Đã mở hộp thoại đề xuất đóng Deal. Chú ý cảnh báo bảo tồn thanh toán.');
+      this.announce('Đã mở hộp thoại đề xuất đóng Thương vụ. Chú ý cảnh báo bảo tồn thanh toán.');
     }
 
     closeDealCloseModal() {
@@ -379,7 +379,7 @@
         this.lastFocusedElement.focus();
         this.lastFocusedElement = null;
       }
-      this.announce('Đã đóng hộp thoại đề xuất đóng Deal.');
+      this.announce('Đã đóng hộp thoại đề xuất đóng Thương vụ.');
     }
 
     handleProposeDealClose() {
@@ -393,7 +393,7 @@
       const note = noteInput ? noteInput.value.trim() : '';
 
       if (!reasonId) {
-        alert('Vui lòng chọn lý do đóng Deal.');
+        alert('Vui lòng chọn lý do đóng Thương vụ.');
         if (reasonSelect) reasonSelect.focus();
         return;
       }
@@ -401,7 +401,7 @@
       // Show success state feedback
       this.closeDealCloseModal();
       this.setState(STATES.SUCCESS, {
-        message: `Đã tạo đề xuất đóng Deal (${isWon ? 'Thành công - Won' : 'Thất bại - Lost'}). Yêu cầu phê duyệt kép từ Trưởng phòng và Chủ sở hữu.`
+        message: `Đã tạo đề xuất đóng Thương vụ (${isWon ? 'Thành công - Won' : 'Thất bại - Lost'}). Yêu cầu phê duyệt kép từ Trưởng phòng và Người phụ trách.`
       });
     }
 

@@ -66,7 +66,7 @@
       <span style="font-size: 24px;" aria-hidden="true">⚠️</span>
       <h4 style="margin: 4px 0; font-size: 14px; color: #9a3412;">{% translate "Cảnh Báo Xung Đột Phiên Bản (Stale Revision)" %}</h4>
       <p style="margin: 0; font-size: 12px;">
-        {% translate "Deal has been updated by another user. Please reload." %}
+        {% translate "Hồ sơ thương vụ đã được cập nhật bởi người dùng khác. Vui lòng tải lại trang." %}
       </p>
       <button type="button" id="btn-reload-deal-stale" class="axiom-btn-reload">
         🔄 {% translate "Tải lại trang" %}
@@ -110,7 +110,7 @@
       <div class="axiom-cockpit-brand">
         <span class="axiom-cockpit-sparkle" aria-hidden="true">💎</span>
         <h2 id="deal-cockpit-heading" class="axiom-cockpit-title">
-          {{ d.name|default:"Enterprise Deal Overview" }}
+          {{ d.name|default:"Tổng quan Thương vụ Doanh nghiệp" }}
         </h2>
       </div>
       <div style="display: flex; align-items: center; gap: 8px;">
@@ -124,7 +124,7 @@
           aria-haspopup="dialog"
           aria-expanded="false"
         >
-          🔒 {% translate "Đề xuất Đóng Deal" %}
+          🔒 {% translate "Đề xuất Đóng Thương Vụ" %}
         </button>
       </div>
     </div>
@@ -568,7 +568,7 @@
   <div class="axiom-modal-panel">
     <div class="axiom-modal-header">
       <h4 id="deal-close-modal-title" class="axiom-modal-title">
-        🔒 {% translate "Đề Xuất Đóng Deal (Close Deal Proposal)" %}
+        🔒 {% translate "Đề Xuất Đóng Thương Vụ (Close Deal Proposal)" %}
       </h4>
       <button 
         type="button" 
@@ -587,18 +587,18 @@
           <span>{% translate "QUY CHUẨN ĐỘC LẬP THANH TOÁN (DEAL-01 & DEAL-02)" %}</span>
         </div>
         <div>
-          {% translate "Lưu ý quan trọng trước khi gửi đề xuất đóng Deal:" %}
+          {% translate "Lưu ý quan trọng trước khi gửi đề xuất đóng Thương vụ:" %}
           <ul>
             <li><strong>DEAL-01:</strong> {% translate "Chốt thắng (Won) không tự động ghi nhận thanh toán (win_closing_date ≠ payment received) và không tự sinh Payment mới." %}</li>
             <li><strong>DEAL-02:</strong> {% translate "Chốt bại (Lost) bảo tồn toàn bộ thanh toán đã thu (status='r') và tự động hủy bỏ/thanh lý các đợt dự kiến (status 'g'/'h'/'l')." %}</li>
-            <li><strong>{% translate "BẢO VỆ PHÊ DUYỆT:" %}</strong> {% translate "TUYỆT ĐỐI không có nút tự động đóng deal lập tức. Mọi hành động đóng deal bắt buộc tạo ActionProposal chờ phê duyệt kép." %}</li>
+            <li><strong>{% translate "BẢO VỆ PHÊ DUYỆT:" %}</strong> {% translate "TUYỆT ĐỐI không có nút tự động đóng thương vụ lập tức. Mọi hành động đóng thương vụ bắt buộc tạo ActionProposal chờ phê duyệt kép." %}</li>
           </ul>
         </div>
       </div>
 
       {# FORM PROPOSAL FIELDS #}
       <div class="axiom-modal-form-group">
-        <label>{% translate "Kết quả đóng Deal:" %}</label>
+        <label>{% translate "Kết quả đóng Thương vụ:" %}</label>
         <div style="display: flex; gap: 16px; margin-top: 4px;">
           <label style="display: flex; align-items: center; gap: 6px; font-weight: normal; cursor: pointer;">
             <input type="radio" name="deal_close_type" value="won" checked>
@@ -612,7 +612,7 @@
       </div>
 
       <div class="axiom-modal-form-group">
-        <label for="deal-close-reason-select">{% translate "Lý do đóng Deal:" %}</label>
+        <label for="deal-close-reason-select">{% translate "Lý do đóng Thương vụ:" %}</label>
         <select id="deal-close-reason-select" name="closing_reason_id" required>
           <option value="">-- {% translate "Chọn lý do chuẩn hóa" %} --</option>
           <option value="1">{% translate "Ký kết hợp đồng đầy đủ" %}</option>
@@ -638,7 +638,7 @@
         {% translate "Hủy bỏ" %}
       </button>
       <button type="button" id="btn-propose-deal-close" class="axiom-btn-primary">
-        🚀 {% translate "Tạo Đề Xuất Đóng Deal (Submit Proposal)" %}
+        🚀 {% translate "Tạo Đề Xuất Đóng Thương Vụ (Submit Proposal)" %}
       </button>
     </div>
   </div>

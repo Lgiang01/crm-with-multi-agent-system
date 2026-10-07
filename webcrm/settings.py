@@ -340,8 +340,8 @@ PROJECT_SITE = "https://github.com/NotJimmy97/crm-with-multi-agent-system"
 TESTING = sys.argv[1:2] == ['test'] or any('pytest' in arg for arg in sys.argv) or 'pytest' in sys.modules
 if TESTING:
     SECURE_SSL_REDIRECT = False
-    LANGUAGE_CODE = 'en'
-    LANGUAGES = [('en', ''), ('uk', '')]
+    LANGUAGE_CODE = 'vi'
+    LANGUAGES = [('vi', ''), ('en', ''), ('uk', '')]
 
 # Phase 02: Service Parity Feature Flag (1-second rollback)
 CRM_DOMAIN_SERVICES_ENABLED = False

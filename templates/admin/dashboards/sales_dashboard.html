@@ -4,7 +4,7 @@
   {# Header #}
   <div class="workspace-header">
     <div class="workspace-title-group">
-      <h2 class="workspace-title">{% translate "Bàn làm việc Kinh doanh (Sales Workspace)" %}</h2>
+      <h2 class="workspace-title">{% translate "Không gian làm việc Kinh doanh (Sales Workspace)" %}</h2>
       <span class="workspace-scope-badge">{{ dashboard.scope }}</span>
     </div>
     <div class="workspace-actions">
@@ -12,9 +12,9 @@
         {% if app.app_label == 'crm' %}
           {% for model in app.models %}
             {% if model.object_name == 'Deal' and model.add_url %}
-              <a href="{{ model.add_url }}" class="action-btn-primary">+ {% translate "Tạo Giao dịch" %}</a>
+              <a href="{{ model.add_url }}" class="action-btn-primary">+ {% translate "Tạo Thương vụ" %}</a>
             {% elif model.object_name == 'Lead' and model.add_url %}
-              <a href="{{ model.add_url }}" class="action-btn-secondary">+ {% translate "Thêm Lead" %}</a>
+              <a href="{{ model.add_url }}" class="action-btn-secondary">+ {% translate "Thêm Khách hàng tiềm năng" %}</a>
             {% endif %}
           {% endfor %}
         {% endif %}
@@ -27,10 +27,10 @@
     {% if pipeline and pipeline.state != 'error' %}
       <div class="workspace-stats-row">
         <div class="stat-tile">
-          <span class="stat-tile-label">{% translate "Giao dịch đang phụ trách" %}</span>
+          <span class="stat-tile-label">{% translate "Thương vụ đang phụ trách" %}</span>
           <div class="stat-tile-val-row">
             <strong class="stat-tile-value">{{ pipeline.total_deals }}</strong>
-            <span class="stat-tile-unit">{% translate "deals" %}</span>
+            <span class="stat-tile-unit">{% translate "thương vụ" %}</span>
           </div>
           <span class="stat-tile-hint">{% translate "Thuộc sở hữu hoặc đồng sở hữu" %}</span>
         </div>
@@ -39,7 +39,7 @@
           <span class="stat-tile-label">{% translate "Khách hàng tiềm năng" %}</span>
           <div class="stat-tile-val-row">
             <strong class="stat-tile-value">{{ pipeline.total_leads }}</strong>
-            <span class="stat-tile-unit">{% translate "leads" %}</span>
+            <span class="stat-tile-unit">{% translate "tiềm năng" %}</span>
           </div>
           <span class="stat-tile-hint">{% translate "Trong phạm vi phân quyền" %}</span>
         </div>
@@ -79,13 +79,13 @@
       {% if pipeline.next_steps %}
         <div class="workspace-card-panel">
           <div class="panel-header">
-            <h3 class="panel-title">{% translate "Giao dịch cần thực hiện bước kế tiếp" %}</h3>
+            <h3 class="panel-title">{% translate "Thương vụ cần thực hiện bước kế tiếp" %}</h3>
             <span class="panel-meta">{% translate "Sắp xếp theo hạn chót" %}</span>
           </div>
           <table class="workspace-table">
             <thead>
               <tr>
-                <th>{% translate "Giao dịch" %}</th>
+                <th>{% translate "Thương vụ" %}</th>
                 <th>{% translate "Hành động kế tiếp" %}</th>
                 <th>{% translate "Hạn chót" %}</th>
                 <th>{% translate "Giai đoạn" %}</th>

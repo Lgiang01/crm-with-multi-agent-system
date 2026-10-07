@@ -524,13 +524,13 @@
         <div class="slot-details">
           <div><strong>{% trans "Run ID:" %}</strong> <code>{{ staging_run.id }}</code></div>
           <div><strong>{% trans "Slot:" %}</strong> {{ staging_run.slot }} ({{ staging_run.model_name }}, {{ staging_run.dimensions }}d)</div>
-          <div><strong>{% trans "Validation Gate:" %}</strong> 
+          <div><strong>{% trans "Cổng Xác thực:" %}</strong> 
             {% if staging_run.validation_evidence.overall_verdict == "PASS" %}
-              <span style="color: var(--accent-green); font-weight: 600;">PASS (Ready for CAS)</span>
+              <span style="color: var(--accent-green); font-weight: 600;">{% trans "ĐẠT (Sẵn sàng cho CAS)" %}</span>
             {% elif staging_run.status == "VALIDATING" %}
-              <span style="color: var(--accent-purple); font-weight: 600;">In Progress...</span>
+              <span style="color: var(--accent-purple); font-weight: 600;">{% trans "Đang xử lý..." %}</span>
             {% else %}
-              <span style="color: var(--text-muted);">Pending Verification</span>
+              <span style="color: var(--text-muted);">{% trans "Chờ xác minh" %}</span>
             {% endif %}
           </div>
           <div><strong>{% trans "Created At:" %}</strong> {{ staging_run.created_at|date:"Y-m-d H:i:s" }}</div>
@@ -549,7 +549,7 @@
                 {% trans "CAS Promote to Active" %}
               </button>
             {% else %}
-              <button type="button" class="btn btn-primary" disabled title="Only Validated runs can be promoted" id="btn-cas-promote-disabled">
+              <button type="button" class="btn btn-primary" disabled title="{% trans 'Chỉ các lượt chạy đã xác thực mới có thể thăng cấp' %}" id="btn-cas-promote-disabled">
                 <span class="btn-icon">
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"></path><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"></path></svg>
                 </span>
@@ -635,8 +635,8 @@
           {% for cit in retrieval_result.citations %}
             <div class="citation-item">
               <div style="display: flex; justify-content: space-between; font-size: 0.75rem; color: var(--text-muted); margin-bottom: 0.25rem;">
-                <span><strong><code>[{{ cit.citation_id }}]</code></strong> Source: <code>{{ cit.source_model }}#{{ cit.source_id }}</code></span>
-                <span>Rev: <code>{{ cit.source_revision|slice:":12" }}...</code></span>
+                <span><strong><code>[{{ cit.citation_id }}]</code></strong> Nguồn: <code>{{ cit.source_model }}#{{ cit.source_id }}</code></span>
+                <span>Phiên bản: <code>{{ cit.source_revision|slice:":12" }}...</code></span>
               </div>
               <div style="font-size: 0.875rem; color: var(--text-primary);">{{ cit.safe_snippet }}</div>
             </div>

@@ -5,16 +5,18 @@
  */
 
 /* --- 1. CSS VARIABLES & THEME TOKENS --- */
-:root {
-  --cockpit-bg: #f8fafc;
+:root,
+[data-theme="dark"],
+.theme-dark {
+  --cockpit-bg: #faf9f6;
   --cockpit-card-bg: #ffffff;
   --cockpit-text-primary: #0f172a;
   --cockpit-text-secondary: #475569;
   --cockpit-text-muted: #64748b;
-  --cockpit-border: #e2e8f0;
+  --cockpit-border: #e5e7eb;
   --cockpit-border-strong: #cbd5e1;
   --cockpit-shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
-  --cockpit-radius: 8px;
+  --cockpit-radius: 6px;
   --cockpit-radius-sm: 4px;
 
   /* Primary Accent & Focus */
@@ -25,93 +27,81 @@
   /* Classification & Badges */
   --badge-ordinary-bg: #eff6ff;
   --badge-ordinary-text: #1e40af;
-  --badge-ordinary-border: #3b82f6;
+  --badge-ordinary-border: #bfdbfe;
 
   --badge-success-bg: #ecfdf5;
   --badge-success-text: #065f46;
-  --badge-success-border: #10b981;
+  --badge-success-border: #a7f3d0;
 
   --badge-conditional-bg: #fffbeb;
   --badge-conditional-text: #92400e;
-  --badge-conditional-border: #f59e0b;
+  --badge-conditional-border: #fde68a;
 
   --badge-danger-bg: #fef2f2;
   --badge-danger-text: #991b1b;
-  --badge-danger-border: #ef4444;
+  --badge-danger-border: #fecaca;
 
   /* Stepper States */
-  --step-completed-bg: #dcfce7;
-  --step-completed-border: #16a34a;
-  --step-completed-text: #14532d;
+  --step-completed-bg: #ecfdf5;
+  --step-completed-border: #10b981;
+  --step-completed-text: #065f46;
 
-  --step-active-bg: #fef3c7;
-  --step-active-border: #d97706;
-  --step-active-text: #78350f;
+  --step-active-bg: #fffbeb;
+  --step-active-border: #f59e0b;
+  --step-active-text: #92400e;
 
-  --step-rejected-bg: #fee2e2;
-  --step-rejected-border: #dc2626;
-  --step-rejected-text: #7f1d1d;
+  --step-rejected-bg: #fef2f2;
+  --step-rejected-border: #ef4444;
+  --step-rejected-text: #991b1b;
 
-  --step-upcoming-bg: #f1f5f9;
-  --step-upcoming-border: #cbd5e1;
+  --step-upcoming-bg: #f8fafc;
+  --step-upcoming-border: #e2e8f0;
   --step-upcoming-text: #64748b;
 }
 
-/* Dark Theme Support */
 @media (prefers-color-scheme: dark) {
   :root {
-    --cockpit-bg: #0f172a;
-    --cockpit-card-bg: #1e293b;
-    --cockpit-text-primary: #f8fafc;
-    --cockpit-text-secondary: #cbd5e1;
-    --cockpit-text-muted: #94a3b8;
-    --cockpit-border: #334155;
-    --cockpit-border-strong: #475569;
-    --cockpit-shadow-sm: 0 1px 3px 0 rgba(0, 0, 0, 0.3);
+    --cockpit-bg: #faf9f6;
+    --cockpit-card-bg: #ffffff;
+    --cockpit-text-primary: #0f172a;
+    --cockpit-text-secondary: #475569;
+    --cockpit-text-muted: #64748b;
+    --cockpit-border: #e5e7eb;
+    --cockpit-border-strong: #cbd5e1;
+    --cockpit-shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
 
-    --badge-ordinary-bg: #172554;
-    --badge-ordinary-text: #93c5fd;
-    --badge-ordinary-border: #3b82f6;
+    --badge-ordinary-bg: #eff6ff;
+    --badge-ordinary-text: #1e40af;
+    --badge-ordinary-border: #bfdbfe;
 
-    --badge-success-bg: #064e3b;
-    --badge-success-text: #a7f3d0;
-    --badge-success-border: #10b981;
+    --badge-success-bg: #ecfdf5;
+    --badge-success-text: #065f46;
+    --badge-success-border: #a7f3d0;
 
-    --badge-conditional-bg: #451a03;
-    --badge-conditional-text: #fde68a;
-    --badge-conditional-border: #f59e0b;
+    --badge-conditional-bg: #fffbeb;
+    --badge-conditional-text: #92400e;
+    --badge-conditional-border: #fde68a;
 
-    --badge-danger-bg: #450a0a;
-    --badge-danger-text: #fecaca;
-    --badge-danger-border: #ef4444;
+    --badge-danger-bg: #fef2f2;
+    --badge-danger-text: #991b1b;
+    --badge-danger-border: #fecaca;
 
-    --step-completed-bg: #064e3b;
+    --step-completed-bg: #ecfdf5;
     --step-completed-border: #10b981;
-    --step-completed-text: #dcfce7;
+    --step-completed-text: #065f46;
 
-    --step-active-bg: #451a03;
+    --step-active-bg: #fffbeb;
     --step-active-border: #f59e0b;
-    --step-active-text: #fef3c7;
+    --step-active-text: #92400e;
 
-    --step-rejected-bg: #450a0a;
+    --step-rejected-bg: #fef2f2;
     --step-rejected-border: #ef4444;
-    --step-rejected-text: #fee2e2;
+    --step-rejected-text: #991b1b;
 
-    --step-upcoming-bg: #1e293b;
-    --step-upcoming-border: #475569;
-    --step-upcoming-text: #94a3b8;
+    --step-upcoming-bg: #f8fafc;
+    --step-upcoming-border: #e2e8f0;
+    --step-upcoming-text: #64748b;
   }
-}
-
-[data-theme="dark"],
-.theme-dark {
-  --cockpit-bg: #0f172a;
-  --cockpit-card-bg: #1e293b;
-  --cockpit-text-primary: #f8fafc;
-  --cockpit-text-secondary: #cbd5e1;
-  --cockpit-text-muted: #94a3b8;
-  --cockpit-border: #334155;
-  --cockpit-border-strong: #475569;
 }
 
 /* --- 2. ACCESSIBILITY UTILITIES --- */

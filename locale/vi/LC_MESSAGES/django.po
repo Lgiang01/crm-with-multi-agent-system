@@ -49,11 +49,11 @@ msgstr "Tổng hợp nguồn khách hàng tiềm năng"
 
 #: analytics/models.py:52 analytics/models.py:53
 msgid "Closing reason Summary"
-msgstr "Tổng hợp lý do đóng giao dịch"
+msgstr "Tổng hợp lý do đóng thương vụ"
 
 #: analytics/models.py:60 analytics/models.py:61
 msgid "Deal Summary"
-msgstr "Tóm tắt Giao dịch"
+msgstr "Tóm tắt Thương vụ"
 
 #: analytics/models.py:68 analytics/models.py:69
 #: analytics/site/incomestatadmin.py:48
@@ -80,12 +80,12 @@ msgstr "Sản phẩm"
 
 #: analytics/site/closingreasonstatadmin.py:63
 msgid "Closing reason over month"
-msgstr "Lý do đóng giao dịch theo tháng"
+msgstr "Lý do đóng thương vụ theo tháng"
 
 #: analytics/site/conversionadmin.py:11
 msgid "Conversion of requests into successful deals (for the last 365 days)"
 msgstr ""
-"Tỷ lệ chuyển đổi yêu cầu thành giao dịch thành công (trong 365 ngày qua)"
+"Tỷ lệ chuyển đổi yêu cầu thành thương vụ thành công (trong 365 ngày qua)"
 
 #: analytics/site/conversionadmin.py:39
 msgid "Conversion of primary requests"
@@ -107,11 +107,11 @@ msgstr "Tổng yêu cầu chính"
 
 #: analytics/site/dealstatadmin.py:17
 msgid "Deal Summary for last 365 days"
-msgstr "Tóm tắt giao dịch trong 365 ngày qua"
+msgstr "Tóm tắt thương vụ trong 365 ngày qua"
 
 #: analytics/site/dealstatadmin.py:44 analytics/site/dealstatadmin.py:49
 msgid "Total deals"
-msgstr "Tổng số giao dịch"
+msgstr "Tổng số thương vụ"
 
 #: analytics/site/dealstatadmin.py:45 analytics/site/dealstatadmin.py:69
 msgid "Relevant deals"
@@ -181,7 +181,7 @@ msgstr "Tổng cơ hội thành công (Won)"
 
 #: analytics/site/incomestatadmin.py:308
 msgid "Average won deals a month"
-msgstr "Trung bình số lượng giao dịch thành công trong một tháng"
+msgstr "Trung bình số lượng thương vụ thành công trong một tháng"
 
 #: analytics/site/incomestatadmin.py:309
 msgid "Average income amount a month"
@@ -289,7 +289,7 @@ msgstr "Tóm tắt Yêu cầu trong 365 ngày qua"
 
 #: analytics/site/requeststatadmin.py:91
 msgid "Conversion of primary requests into successful deals"
-msgstr "Chuyển đổi yêu cầu chính thành các giao dịch thành công"
+msgstr "Chuyển đổi yêu cầu chính thành các thương vụ thành công"
 
 #: analytics/site/requeststatadmin.py:95
 msgid "Primary requests"
@@ -317,11 +317,11 @@ msgstr "Yêu cầu liên quan"
 
 #: analytics/site/salesfunnelsadmin.py:38
 msgid "Total closed deals"
-msgstr "Tổng số giao dịch đã đóng"
+msgstr "Tổng số thương vụ đã đóng"
 
 #: analytics/templates/admin/analytics/closingreasonstat/closingreasons_summary_change_list.html:4
 msgid "Statistics on the Closing reason of deals for all the time"
-msgstr "Thống kê lý do đóng giao dịch trong toàn bộ thời gian"
+msgstr "Thống kê lý do đóng thương vụ trong toàn bộ thời gian"
 
 #: analytics/templates/admin/analytics/closingreasonstat/closingreasons_summary_change_list.html:12
 msgid "total requests"
@@ -343,7 +343,7 @@ msgstr "Đường ống bán hàng trong 365 ngày qua"
 #: analytics/templates/admin/analytics/salesfunnel/sales_funnel_change_list.html:49
 #| msgid "The number of closed deals in stages"
 msgid "Number of deals closed/lost at each stage."
-msgstr "Số lượng giao dịch đã chốt/mất ở mỗi giai đoạn."
+msgstr "Số lượng thương vụ đã chốt/mất ở mỗi giai đoạn."
 
 #: analytics/templates/analytics/bar_chart.html:58
 #: analytics/templates/analytics/bar_chart_.html:51
@@ -665,7 +665,7 @@ msgstr "Tệp đính kèm"
 
 #: common/models.py:206
 msgid "Attach to the deal"
-msgstr "Đính kèm vào giao dịch"
+msgstr "Đính kèm vào thương vụ"
 
 #: common/models.py:228
 #: common/templates/common/notice_participants_email.html:12
@@ -676,7 +676,7 @@ msgstr "Giai đoạn"
 
 #: common/models.py:229
 msgid "Stages"
-msgstr "Các Giai đoạn"
+msgstr "Giai đoạn"
 
 #: common/models.py:233 tasks/models/stagebase.py:14
 msgid "Default"
@@ -722,7 +722,7 @@ msgstr "Trường dành cho lưu trữ tạm thời tin nhắn đến người d
 #: crm/models/deal.py:169 crm/models/tag.py:10 tasks/models/memo.py:87
 #: tasks/models/tag.py:9 tasks/models/taskbase.py:100
 msgid "Tags"
-msgstr "Nhãn"
+msgstr "Thẻ nhãn"
 
 #: common/site/basemodeladmin.py:20 crm/admin.py:99 crm/admin.py:172
 #: crm/admin.py:218 crm/admin.py:268 tasks/site/tasksbasemodeladmin.py:216
@@ -748,7 +748,7 @@ msgstr "Hành động"
 #: common/site/basemodeladmin.py:172 crm/models/deal.py:40
 #: tasks/models/taskbase.py:73
 msgid "Workflow"
-msgstr "Luồng công việc"
+msgstr "Quy trình"
 
 #: common/site/userprofileadmin.py:120 help/models.py:62 help/models.py:121
 msgid "Language"
@@ -902,7 +902,7 @@ msgstr "Ưu tiên"
 #: crm/models/deal.py:183 crm/models/request.py:139
 #: massmail/models/email_account.py:110 tasks/models/taskbase.py:97
 msgid "Co-owner"
-msgstr "Đồng chủ sở hữu"
+msgstr "Người đồng phụ trách"
 
 #: common/templates/common/notice_participants_email.html:16
 #: crm/templates/crm/print_request.html:57 tasks/models/taskbase.py:49
@@ -1075,7 +1075,7 @@ msgstr "Thông tin liên hệ"
 #: crm/admin.py:176 crm/admin.py:334 crm/site/crmemailadmin.py:220
 #: crm/site/dealadmin.py:319 crm/site/requestadmin.py:117
 msgid "Relations"
-msgstr "Mối quan hệ"
+msgstr "Quan hệ"
 
 #: crm/forms/admin_forms.py:24
 msgid "A country must be specified."
@@ -1120,7 +1120,7 @@ msgstr "Để chuyển đổi, vui lòng điền vào các trường dưới đ�
 
 #: crm/forms/admin_forms.py:219 crm/forms/admin_forms.py:220
 msgid "Specify the deal amount"
-msgstr "Chọn số tiền giao dịch"
+msgstr "Chọn số tiền thương vụ"
 
 #: crm/forms/admin_forms.py:248
 msgid "Contact does not match the company"
@@ -1237,7 +1237,7 @@ msgstr "Sử dụng dấu phẩy để phân tách các địa chỉ Email."
 #: crm/models/base_contact.py:134 crm/models/others.py:63
 #: crm/models/request.py:51
 msgid "Lead Source"
-msgstr "Nguồn Dẫn"
+msgstr "Nguồn khách hàng tiềm năng"
 
 #: crm/models/base_contact.py:138
 msgid "Mass mailing"
@@ -1259,11 +1259,11 @@ msgstr "Được giao cho"
 #: crm/templates/admin/crm/contact/change_form_object_tools.html:7
 #: crm/templates/crm/print_request.html:49
 msgid "Company"
-msgstr "Công ty"
+msgstr "Doanh nghiệp"
 
 #: crm/models/company.py:14
 msgid "Companies"
-msgstr "Công ty"
+msgstr "Doanh nghiệp"
 
 #: crm/models/company.py:27 crm/models/country.py:21
 msgid "Alternative names"
@@ -1365,7 +1365,7 @@ msgstr "Không được hỗ trợ bởi tất cả các dịch vụ email."
 #: crm/templates/admin/crm/request/change_form_object_tools.html:7
 #: tasks/models/memo.py:65
 msgid "Deal"
-msgstr "Giao dịch"
+msgstr "Thương vụ"
 
 #: crm/models/crmemail.py:49 crm/models/deal.py:117 crm/models/lead.py:12
 #: crm/models/request.py:64
@@ -1391,11 +1391,11 @@ msgstr "Yêu cầu"
 #: crm/templates/admin/crm/deal/change_form_object_tools.html:31
 #: crm/templates/admin/crm/lead/change_form_object_tools.html:6
 msgid "Deals"
-msgstr "Giao dịch"
+msgstr "Thương vụ"
 
 #: crm/models/deal.py:19
 msgid "Deal name"
-msgstr "Tên giao dịch"
+msgstr "Tên thương vụ"
 
 #: crm/models/deal.py:23 crm/models/deal.py:203 tasks/models/taskbase.py:77
 msgid "Next step"
@@ -1403,15 +1403,15 @@ msgstr "Bước tiếp theo"
 
 #: crm/models/deal.py:25 tasks/models/taskbase.py:78
 msgid "Describe briefly what needs to be done in the next step."
-msgstr "Mô tả ngắn gọn những gì cần làm trong bước tiếp theo."
+msgstr "Mô tả ngắn gọn công việc cần làm ở bước tiếp theo."
 
 #: crm/models/deal.py:29 tasks/models/taskbase.py:81
 msgid "Step date"
-msgstr "Ngày bước"
+msgstr "Ngày thực hiện bước tiếp theo"
 
 #: crm/models/deal.py:30 tasks/models/taskbase.py:82
 msgid "Date to which the next step should be taken."
-msgstr "Ngày mà bước tiếp theo cần được thực hiện."
+msgstr "Ngày cần hoàn thành bước tiếp theo."
 
 #: crm/models/deal.py:51
 msgid "Dates of the stages"
@@ -1423,24 +1423,24 @@ msgstr "Ngày hoàn thành các giai đoạn"
 
 #: crm/models/deal.py:57
 msgid "Date of deal closing"
-msgstr "Ngày kết thúc giao dịch"
+msgstr "Ngày kết thúc thương vụ"
 
 #: crm/models/deal.py:62
 msgid "Date of won deal closing"
-msgstr "Ngày đóng gói giao dịch thành công"
+msgstr "Ngày đóng gói thương vụ thành công"
 
 #: crm/models/deal.py:71
 msgid "Total deal amount without VAT"
-msgstr "Tổng số tiền giao dịch không bao gồm VAT"
+msgstr "Tổng số tiền thương vụ không bao gồm VAT"
 
 #: crm/models/deal.py:78 crm/models/payment.py:16 crm/models/payment.py:77
 #: crm/models/product.py:49
 msgid "Currency"
-msgstr "Tiền tệ"
+msgstr "Loại tiền tệ"
 
 #: crm/models/deal.py:85 crm/models/others.py:101
 msgid "Closing reason"
-msgstr "Lý do đóng giao dịch"
+msgstr "Lý do đóng thương vụ"
 
 #: crm/models/deal.py:90
 msgid "Probability (%)"
@@ -1456,7 +1456,7 @@ msgstr "Người liên hệ của đại lý hoặc công ty phân phối"
 
 #: crm/models/deal.py:156
 msgid "Relevant"
-msgstr "Liên quan"
+msgstr "Phù hợp"
 
 #: crm/models/deal.py:164 crm/utils/admfilters.py:487
 msgid "Important"
@@ -1464,7 +1464,7 @@ msgstr "Quan trọng"
 
 #: crm/models/deal.py:176 tasks/models/taskbase.py:90
 msgid "Remind me."
-msgstr "Nhắc tôi."
+msgstr "Nhắc nhở tôi."
 
 #: crm/models/lead.py:13
 msgid "Leads"
@@ -1484,19 +1484,19 @@ msgstr "Email của công ty"
 
 #: crm/models/others.py:27
 msgid "Type of Clients"
-msgstr "Loại Khách Hàng"
+msgstr "Loại khách hàng"
 
 #: crm/models/others.py:28
 msgid "Types of Clients"
-msgstr "Loại Khách Hàng"
+msgstr "Loại khách hàng"
 
 #: crm/models/others.py:33
 msgid "Industry of Clients"
-msgstr "Ngành nghề của Khách hàng"
+msgstr "Ngành nghề khách hàng"
 
 #: crm/models/others.py:34
 msgid "Industries of Clients"
-msgstr "Các Ngành Công Nghiệp của Khách Hàng"
+msgstr "Ngành nghề khách hàng"
 
 #: crm/models/others.py:42
 msgid "Second default"
@@ -1528,7 +1528,7 @@ msgstr "Hàng hóa đã được vận chuyển ở giai đoạn này chưa?"
 
 #: crm/models/others.py:64
 msgid "Lead Sources"
-msgstr "Nguồn Dẫn Đầu"
+msgstr "Nguồn khách hàng tiềm năng"
 
 #: crm/models/others.py:76
 msgid "form template name"
@@ -1555,15 +1555,15 @@ msgstr "lý do thành công"
 
 #: crm/models/others.py:102
 msgid "Closing reasons"
-msgstr "Lý do đóng giao dịch"
+msgstr "Lý do đóng thương vụ"
 
 #: crm/models/output.py:10
 msgid "Output"
-msgstr "Kết quả đầu ra"
+msgstr "Đơn hàng xuất"
 
 #: crm/models/output.py:11
 msgid "Outputs"
-msgstr "Kết quả đầu ra"
+msgstr "Đơn hàng xuất"
 
 #: crm/models/output.py:24
 msgid "Quantity"
@@ -1607,15 +1607,15 @@ msgstr "Số lượng là bắt buộc."
 
 #: crm/models/output.py:69
 msgid "Shipment"
-msgstr "Vận chuyển"
+msgstr "Giao hàng"
 
 #: crm/models/output.py:70
 msgid "Shipments"
-msgstr "Vận chuyển"
+msgstr "Giao hàng"
 
 #: crm/models/payment.py:17
 msgid "Currencies"
-msgstr "Tiền tệ"
+msgstr "Loại tiền tệ"
 
 #: crm/models/payment.py:21
 msgid "Alphabetic Code for the Representation of Currencies."
@@ -1656,11 +1656,11 @@ msgstr "Vui lòng chỉ định một loại tiền tệ."
 
 #: crm/models/payment.py:92
 msgid "Payment"
-msgstr "Thanh toán"
+msgstr "Đợt thanh toán"
 
 #: crm/models/payment.py:93
 msgid "Payments"
-msgstr "Thanh toán"
+msgstr "Đợt thanh toán"
 
 #: crm/models/payment.py:100
 msgid "received"
@@ -1704,11 +1704,11 @@ msgstr "Phần thanh toán"
 
 #: crm/models/payment.py:177
 msgid "Currency rate"
-msgstr "Tỷ giá ngoại tệ"
+msgstr "Tỷ giá tiền tệ"
 
 #: crm/models/payment.py:178
 msgid "Currency rates"
-msgstr "Tỷ giá ngoại tệ"
+msgstr "Tỷ giá tiền tệ"
 
 #: crm/models/payment.py:183
 msgid "approximate currency rate"
@@ -1728,7 +1728,7 @@ msgstr "Loại tỷ giá hối đoái"
 
 #: crm/models/product.py:9 crm/models/product.py:69
 msgid "Product category"
-msgstr "Thể loại sản phẩm"
+msgstr "Danh mục sản phẩm"
 
 #: crm/models/product.py:10
 msgid "Product categories"
@@ -1800,7 +1800,7 @@ msgstr "Bản sao"
 
 #: crm/models/request.py:127
 msgid "Duplicate request. The deal will not be created."
-msgstr "Yêu cầu trùng lặp. Giao dịch sẽ không được tạo."
+msgstr "Yêu cầu trùng lặp. Thương vụ sẽ không được tạo."
 
 #: crm/models/request.py:131 help/models.py:130
 msgid "Verification required"
@@ -1821,7 +1821,7 @@ msgstr ""
 
 #: crm/models/tag.py:9 crm/utils/admfilters.py:232 tasks/models/tag.py:8
 msgid "Tag"
-msgstr "Nhãn"
+msgstr "Thẻ nhãn"
 
 #: crm/models/tag.py:14 tasks/models/tag.py:12
 msgid "Tag name"
@@ -1957,7 +1957,7 @@ msgstr "Thông số kỹ thuật không phù hợp"
 
 #: crm/models/to_translate.txt:34
 msgid "The deal was closed successfully"
-msgstr "Giao dịch đã được hoàn tất thành công"
+msgstr "Thương vụ đã được hoàn tất thành công"
 
 #: crm/models/to_translate.txt:35
 msgid "Purchase postponed"
@@ -2099,7 +2099,7 @@ msgstr "Xem Công ty trong tab mới"
 
 #: crm/site/dealadmin.py:63
 msgid "Deal counter"
-msgstr "Bộ đếm giao dịch"
+msgstr "Bộ đếm thương vụ"
 
 #: crm/site/dealadmin.py:64
 msgid "View Lead in new tab"
@@ -2131,11 +2131,11 @@ msgstr "Ngày vận chuyển đã hết hạn"
 
 #: crm/site/dealadmin.py:88
 msgid "Relevant deal"
-msgstr "Giao dịch liên quan"
+msgstr "Thương vụ liên quan"
 
 #: crm/site/dealadmin.py:160
 msgid "Deal with ID '{}' does not exist. Perhaps it was deleted?"
-msgstr "Giao dịch có ID '{}' không tồn tại. Có lẽ nó đã bị xóa?"
+msgstr "Thương vụ có ID '{}' không tồn tại. Có lẽ nó đã bị xóa?"
 
 #: crm/site/dealadmin.py:272
 msgid "View the Request"
@@ -2151,7 +2151,7 @@ msgstr "Tạo Email cho Dẫn đầu"
 
 #: crm/site/dealadmin.py:583
 msgid "Important deal"
-msgstr "Giao dịch quan trọng"
+msgstr "Thương vụ quan trọng"
 
 #: crm/site/dealadmin.py:607
 #, python-format
@@ -2201,11 +2201,11 @@ msgstr "Quốc gia không được chỉ định trong yêu cầu"
 
 #: crm/site/requestadmin.py:75
 msgid "You received the deal"
-msgstr "Bạn đã nhận được giao dịch"
+msgstr "Bạn đã nhận được thương vụ"
 
 #: crm/site/requestadmin.py:76
 msgid "You are the co-owner of the deal"
-msgstr "Bạn là đồng chủ sở hữu của giao dịch này"
+msgstr "Bạn là đồng chủ sở hữu của thương vụ này"
 
 #: crm/site/requestadmin.py:82
 msgid "Primary request"
@@ -2256,7 +2256,7 @@ msgstr "Ngày vận chuyển thực tế"
 
 #: crm/site/shipmentadmin.py:32
 msgid "Deal is paid."
-msgstr "Giao dịch đã được thanh toán."
+msgstr "Thương vụ đã được thanh toán."
 
 #: crm/site/shipmentadmin.py:33
 msgid "Next<br>payment"
@@ -2292,7 +2292,7 @@ msgstr "Ngày vận chuyển theo hợp đồng."
 #: crm/templates/admin/crm/shipment/change_form_object_tools.html:6
 #: tasks/templates/admin/tasks/memo/change_form_object_tools.html:8
 msgid "View the deal"
-msgstr "Xem giao dịch"
+msgstr "Xem thương vụ"
 
 #: crm/site/shipmentadmin.py:260
 msgid "paid"
@@ -2326,7 +2326,7 @@ msgstr "Lưu dưới dạng mới"
 #: crm/templates/admin/crm/city/submit_line.html:6
 #: crm/templates/admin/crm/company/submit_line.html:6
 msgid "Save and add another"
-msgstr "Lưu và thêm một mục khác"
+msgstr "Lưu và thêm mới"
 
 #: crm/templates/admin/crm/company/change_form_object_tools.html:9
 #: crm/templates/admin/crm/contact/change_form_object_tools.html:18
@@ -2459,19 +2459,19 @@ msgstr "Công văn nội bộ"
 
 #: crm/templates/admin/crm/deal/change_form_object_tools.html:14
 msgid "View the correspondence on this Deal"
-msgstr "Xem thư từ liên quan đến Giao dịch này"
+msgstr "Xem thư từ liên quan đến Thương vụ này"
 
 #: crm/templates/admin/crm/deal/change_form_object_tools.html:22
 msgid "Import Email regarding this Deal"
-msgstr "Nhập Email liên quan đến Giao dịch này"
+msgstr "Nhập Email liên quan đến Thương vụ này"
 
 #: crm/templates/admin/crm/deal/change_form_object_tools.html:29
 msgid "View Deals with this Company"
-msgstr "Xem các Giao dịch với Công ty này"
+msgstr "Xem các Thương vụ với Công ty này"
 
 #: crm/templates/admin/crm/deal/change_form_object_tools.html:38
 msgid "View the history of changes for this Deal"
-msgstr "Xem lịch sử thay đổi của Giao dịch này"
+msgstr "Xem lịch sử thay đổi của Thương vụ này"
 
 #: crm/templates/admin/crm/deal/change_list_object_tools.html:13
 msgid "A deal is created based on a request"
@@ -2519,7 +2519,7 @@ msgstr "Nhập yêu cầu từ"
 
 #: crm/templates/admin/crm/request/submit_line.html:8
 msgid "Create deal"
-msgstr "Tạo giao dịch"
+msgstr "Tạo thương vụ"
 
 #: crm/templates/crm/addfiles.html:20
 msgid "Please select files to attach to the letter."
@@ -2641,7 +2641,7 @@ msgstr "thùng rác"
 
 #: crm/utils/helpers.py:30
 msgid "No deal amount"
-msgstr "Không có số tiền giao dịch"
+msgstr "Không có số tiền thương vụ"
 
 #: crm/utils/helpers.py:31
 msgid "Unacceptable phone number value"
@@ -3059,7 +3059,7 @@ msgstr "Tên chữ ký."
 
 #: massmail/models/to_translate.txt:3
 msgid "price proposal"
-msgstr "đề xuất giá"
+msgstr "Đề xuất giá"
 
 #: massmail/site/emlmessageadmin.py:66 massmail/site/signatureadmin.py:48
 #: massmail/templates/admin/massmail/mailingout/change_form_object_tools.html:6
@@ -3910,10 +3910,10 @@ msgid "Irrelevant"
 msgstr "Không phù hợp"
 
 msgid "Irrelevant deal"
-msgstr "Giao dịch không phù hợp"
+msgstr "Thương vụ không phù hợp"
 
 msgid "Successful deals"
-msgstr "Giao dịch thành công"
+msgstr "Thương vụ thành công"
 
 msgid "View correspondence"
 msgstr "Xem lịch sử trao đổi"
@@ -4105,14 +4105,614 @@ msgstr "Quản trị CRM"
 msgid "ADMIN"
 msgstr "QUẢN TRỊ"
 
+#: glossary_approved:1
+msgid "Commercial proposal"
+msgstr "Đề xuất thương mại"
+
+#: glossary_approved:1
+msgid "Commercial proposals"
+msgstr "Đề xuất thương mại"
+
+#: glossary_approved:1
+msgid "Price Offer"
+msgstr "Báo giá"
+
+#: glossary_approved:1
+msgid "Workspace"
+msgstr "Không gian làm việc"
+
+#: glossary_approved:1
+msgid "Workspaces"
+msgstr "Không gian làm việc"
+
+#: glossary_approved:1
+msgid "Control Plane"
+msgstr "Mặt phẳng điều khiển"
+
+#: glossary_approved:1
+msgid "Governance Cockpit"
+msgstr "Khoang quản trị"
+
+#: glossary_approved:1
+msgid "Knowledge Cockpit"
+msgstr "Khoang tri thức"
+
+#: glossary_approved:1
+msgid "Deal Cockpit"
+msgstr "Khoang thương vụ"
+
+#: glossary_approved:1
+msgid "Dashboard"
+msgstr "Bảng điều khiển"
+
+#: glossary_approved:1
+msgid "Dashboards"
+msgstr "Bảng điều khiển"
+
+#: glossary_approved:1
+msgid "Agent Runtime"
+msgstr "Môi trường thực thi Agent"
+
+#: glossary_approved:1
+msgid "Action Proposal"
+msgstr "Đề xuất hành động"
+
+#: glossary_approved:1
+msgid "Action Proposals"
+msgstr "Đề xuất hành động"
+
+#: glossary_approved:1
+msgid "Agent Release"
+msgstr "Bản phát hành Agent"
+
+#: glossary_approved:1
+msgid "Agent Releases"
+msgstr "Bản phát hành Agent"
+
+#: glossary_approved:1
+msgid "Agent Run"
+msgstr "Lượt chạy Agent"
+
+#: glossary_approved:1
+msgid "Agent Runs"
+msgstr "Lượt chạy Agent"
+
+#: glossary_approved:1
+msgid "BFF Session Binding"
+msgstr "Liên kết phiên BFF"
+
+#: glossary_approved:1
+msgid "BFF Session Bindings"
+msgstr "Liên kết phiên BFF"
+
+#: glossary_approved:1
+msgid "GraphRAG Chunk"
+msgstr "Phân đoạn GraphRAG"
+
+#: glossary_approved:1
+msgid "GraphRAG Chunks"
+msgstr "Phân đoạn GraphRAG"
+
+#: glossary_approved:1
+msgid "GraphRAG Entity"
+msgstr "Thực thể GraphRAG"
+
+#: glossary_approved:1
+msgid "GraphRAG Entities"
+msgstr "Thực thể GraphRAG"
+
+#: glossary_approved:1
+msgid "GraphRAG Relation"
+msgstr "Quan hệ GraphRAG"
+
+#: glossary_approved:1
+msgid "GraphRAG Relations"
+msgstr "Quan hệ GraphRAG"
+
+#: glossary_approved:1
+msgid "Handoff Case"
+msgstr "Hồ sơ bàn giao"
+
+#: glossary_approved:1
+msgid "Handoff Cases"
+msgstr "Hồ sơ bàn giao"
+
+#: glossary_approved:1
+msgid "Knowledge Index Run"
+msgstr "Lượt chạy chỉ mục tri thức"
+
+#: glossary_approved:1
+msgid "Knowledge Index Runs"
+msgstr "Lượt chạy chỉ mục tri thức"
+
+#: glossary_approved:1
+msgid "Knowledge Active Pointer"
+msgstr "Con trỏ tri thức hiệu lực"
+
+#: glossary_approved:1
+msgid "Knowledge Active Pointers"
+msgstr "Con trỏ tri thức hiệu lực"
+
+#: glossary_approved:1
+msgid "Outbox Event"
+msgstr "Sự kiện Outbox"
+
+#: glossary_approved:1
+msgid "Outbox Events"
+msgstr "Sự kiện Outbox"
+
+#: glossary_approved:1
+msgid "Policy Decision"
+msgstr "Quyết định chính sách"
+
+#: glossary_approved:1
+msgid "Policy Decisions"
+msgstr "Quyết định chính sách"
+
+#: glossary_approved:1
+msgid "Proposal Approval"
+msgstr "Phê duyệt đề xuất"
+
+#: glossary_approved:1
+msgid "Proposal Approvals"
+msgstr "Phê duyệt đề xuất"
+
+#: glossary_approved:1
+msgid "Tool Invocation"
+msgstr "Lời gọi công cụ"
+
+#: glossary_approved:1
+msgid "Tool Invocations"
+msgstr "Lời gọi công cụ"
+
+#: glossary_approved:1
+msgid "Proposal ID"
+msgstr "Mã Đề xuất"
+
+#: glossary_approved:1
+msgid "Run ID"
+msgstr "Mã Lượt chạy"
+
+#: glossary_approved:1
+msgid "Decision ID"
+msgstr "Mã Quyết định"
+
+#: glossary_approved:1
+msgid "Invocation ID"
+msgstr "Mã Lời gọi"
+
+#: glossary_approved:1
+msgid "Event ID"
+msgstr "Mã Sự kiện"
+
+#: glossary_approved:1
+msgid "Release ID"
+msgstr "Mã Bản phát hành"
+
+#: glossary_approved:1
+msgid "Case ID"
+msgstr "Mã Hồ sơ"
+
+#: glossary_approved:1
+msgid "Case Number"
+msgstr "Số hồ sơ"
+
+#: glossary_approved:1
+msgid "Index Run ID"
+msgstr "Mã Lượt chỉ mục"
+
+#: glossary_approved:1
+msgid "Binding ID"
+msgstr "Mã Liên kết"
+
+#: glossary_approved:1
+msgid "Entity ID"
+msgstr "Mã Thực thể"
+
+#: glossary_approved:1
+msgid "Relation ID"
+msgstr "Mã Quan hệ"
+
+#: glossary_approved:1
+msgid "Reason Code"
+msgstr "Mã lý do"
+
+#: glossary_approved:1
+msgid "Verdict"
+msgstr "Phán quyết"
+
+#: glossary_approved:1
+msgid "Risk Tier"
+msgstr "Mức độ rủi ro"
+
+#: glossary_approved:1
+msgid "Actor"
+msgstr "Tác tử / Người thực hiện"
+
+#: glossary_approved:1
+msgid "Revision"
+msgstr "Phiên bản sửa đổi"
+
+#: glossary_approved:1
+msgid "Proposals"
+msgstr "Đề xuất"
+
+#: glossary_approved:1
+msgid "Command Name"
+msgstr "Tên lệnh"
+
+#: glossary_approved:1
+msgid "Result Hash"
+msgstr "Mã băm kết quả"
+
+#: glossary_approved:1
+msgid "Payload Hash"
+msgstr "Mã băm dữ liệu"
+
+#: glossary_approved:1
+msgid "Business Key"
+msgstr "Khóa nghiệp vụ"
+
+#: glossary_approved:1
+msgid "Event Type"
+msgstr "Loại sự kiện"
+
+#: glossary_approved:1
+msgid "Schema Version"
+msgstr "Phiên bản cấu trúc"
+
+#: glossary_approved:1
+msgid "Producer"
+msgstr "Nguồn phát sinh"
+
+#: glossary_approved:1
+msgid "Payload"
+msgstr "Dữ liệu tải tin"
+
+#: glossary_approved:1
+msgid "Redaction Class"
+msgstr "Phân loại che giấu dữ liệu"
+
+#: glossary_approved:1
+msgid "Lease Token"
+msgstr "Mã giữ chỗ (Lease)"
+
+#: glossary_approved:1
+msgid "Lease Expires At"
+msgstr "Thời hạn giữ chỗ"
+
+#: glossary_approved:1
+msgid "Retry Count"
+msgstr "Số lần thử lại"
+
+#: glossary_approved:1
+msgid "Available At"
+msgstr "Thời điểm khả dụng"
+
+#: glossary_approved:1
+msgid "Processed At"
+msgstr "Thời điểm xử lý"
+
+#: glossary_approved:1
+msgid "Error Log"
+msgstr "Nhật ký lỗi"
+
+#: glossary_approved:1
+msgid "Slot"
+msgstr "Ngăn Blue/Green"
+
+#: glossary_approved:1
+msgid "Scope"
+msgstr "Phạm vi"
+
+#: glossary_approved:1
+msgid "Distance Metric"
+msgstr "Độ đo khoảng cách"
+
+#: glossary_approved:1
+msgid "Source Manifest"
+msgstr "Bản kê khai nguồn"
+
+#: glossary_approved:1
+msgid "Validation Evidence"
+msgstr "Bằng chứng kiểm định"
+
+#: glossary_approved:1
+msgid "Completed At"
+msgstr "Thời điểm hoàn tất"
+
+#: glossary_approved:1
+msgid "Created At"
+msgstr "Thời điểm tạo"
+
+#: glossary_approved:1
+msgid "Resolved At"
+msgstr "Thời điểm giải quyết"
+
+#: glossary_approved:1
+msgid "Activated At"
+msgstr "Thời điểm kích hoạt"
+
+#: glossary_approved:1
+msgid "Updated At"
+msgstr "Thời điểm cập nhật"
+
+#: glossary_approved:1
+msgid "Version Token"
+msgstr "Mã phiên bản"
+
+#: glossary_approved:1
+msgid "Sequential Version"
+msgstr "Số thứ tự phiên bản"
+
+#: glossary_approved:1
+msgid "Token Hash (SHA-256)"
+msgstr "Mã băm Token (SHA-256)"
+
+#: glossary_approved:1
+msgid "Issuer"
+msgstr "Đơn vị phát hành"
+
+#: glossary_approved:1
+msgid "Audience"
+msgstr "Đối tượng nhận"
+
+#: glossary_approved:1
+msgid "Authorized Party"
+msgstr "Bên được ủy quyền"
+
+#: glossary_approved:1
+msgid "Session Version"
+msgstr "Phiên bản phiên làm việc"
+
+#: glossary_approved:1
+msgid "Anti-Replay Nonce"
+msgstr "Mã chống phát lại (Nonce)"
+
+#: glossary_approved:1
+msgid "Revocation Generation"
+msgstr "Thế hệ thu hồi"
+
+#: glossary_approved:1
+msgid "Expires At"
+msgstr "Thời hạn hết hiệu lực"
+
+#: glossary_approved:1
+msgid "Is Revoked"
+msgstr "Đã bị thu hồi"
+
+#: glossary_approved:1
+msgid "Revoked At"
+msgstr "Thời điểm thu hồi"
+
+#: glossary_approved:1
+msgid "Canonical Slug"
+msgstr "Định danh chuẩn hóa"
+
+#: glossary_approved:1
+msgid "Entity Type"
+msgstr "Loại thực thể"
+
+#: glossary_approved:1
+msgid "Source Entity"
+msgstr "Thực thể nguồn"
+
+#: glossary_approved:1
+msgid "Target Entity"
+msgstr "Thực thể đích"
+
+#: glossary_approved:1
+msgid "Relation Type"
+msgstr "Loại quan hệ"
+
+#: glossary_approved:1
+msgid "Weight"
+msgstr "Trọng số"
+
+#: glossary_approved:1
+msgid "Confidence"
+msgstr "Độ tin cậy"
+
+#: glossary_approved:1
+msgid "Evidence Chunks"
+msgstr "Các phân đoạn bằng chứng"
+
+#: glossary_approved:1
+msgid "Is Public"
+msgstr "Công khai"
+
+#: glossary_approved:1
+msgid "Is Draft"
+msgstr "Bản nháp"
+
+#: glossary_approved:1
+msgid "Is Unverified"
+msgstr "Chưa kiểm định"
+
+#: glossary_approved:1
+msgid "Prompt Hash"
+msgstr "Mã băm lời nhắc"
+
+#: glossary_approved:1
+msgid "Provider Hash"
+msgstr "Mã băm nhà cung cấp"
+
+#: glossary_approved:1
+msgid "Tool Hash"
+msgstr "Mã băm công cụ"
+
+#: glossary_approved:1
+msgid "Policy Hash"
+msgstr "Mã băm chính sách"
+
+#: glossary_approved:1
+msgid "Allowed Capabilities"
+msgstr "Năng lực cho phép"
+
+#: glossary_approved:1
+msgid "Egress Allowlist"
+msgstr "Danh sách trắng kết nối ra ngoài"
+
+#: glossary_approved:1
+msgid "Release Name"
+msgstr "Tên bản phát hành"
+
+#: glossary_approved:1
+msgid "Version"
+msgstr "Phiên bản"
+
+#: glossary_approved:1
+msgid "Is Active"
+msgstr "Đang hoạt động"
+
+#: glossary_approved:1
+msgid "Stages dates"
+msgstr "Lịch sử giai đoạn"
+
+#: glossary_approved:1
+msgid "Summary"
+msgstr "Tóm tắt"
+
+#: glossary_approved:1
+msgid "Assigned Agent"
+msgstr "Agent phụ trách"
+
+#: glossary_approved:1
+msgid "Channel"
+msgstr "Kênh tiếp nhận"
+
+#: glossary_approved:1
+msgid "Reconciliation"
+msgstr "Đối soát"
+
+#: glossary_approved:1
+msgid "Evidence"
+msgstr "Bằng chứng"
+
+#: glossary_approved:1
+msgid "Audit Trail"
+msgstr "Nhật ký kiểm toán"
+
+#: glossary_approved:1
+msgid "Execution Ledger"
+msgstr "Sổ cái thực thi"
+
+#: glossary_approved:1
+msgid "Kill Switch"
+msgstr "Khóa ngắt khẩn cấp"
+
+#: glossary_approved:1
+msgid "Dual-Approval"
+msgstr "Phê duyệt kép"
+
+#: glossary_approved:1
+msgid "Human-in-the-Loop"
+msgstr "Con người giám sát và can thiệp"
+
+#: glossary_approved:1
+msgid "Visual Diff Viewer"
+msgstr "Khung so sánh biến động"
+
+#: glossary_approved:1
+msgid "Staging Validation Gate"
+msgstr "Cổng kiểm định tiền phát hành"
+
+#: glossary_approved:1
+msgid "Promote to Active"
+msgstr "Thăng cấp sang phân vùng hiệu lực"
+
+#: glossary_approved:1
+msgid "Run Validation Gate"
+msgstr "Chạy kiểm định tiền phát hành"
+
+#: glossary_approved:1
+msgid "Rollback to Run"
+msgstr "Hoàn nguyên về lượt chạy này"
+
+#: glossary_approved:1
+msgid "Stale Revision"
+msgstr "Dữ liệu đã bị thay đổi"
+
+#: glossary_approved:1
+msgid "Degraded Mode"
+msgstr "Chế độ vận hành suy giảm"
+
+#: glossary_approved:1
+msgid "Ambiguous State"
+msgstr "Trạng thái chưa xác định"
+
+#: glossary_approved:1
+msgid "Cancel"
+msgstr "Hủy bỏ"
+
+#: glossary_approved:1
+msgid "Search"
+msgstr "Tìm kiếm"
+
+#: glossary_approved:1
+msgid "Apply"
+msgstr "Áp dụng"
+
+#: glossary_approved:1
+msgid "Clear"
+msgstr "Xóa bộ lọc"
+
+#: glossary_approved:1
+msgid "Loading..."
+msgstr "Đang tải..."
+
+#: glossary_approved:1
+msgid "Select all"
+msgstr "Chọn tất cả"
+
+#: glossary_approved:1
+msgid "Actions"
+msgstr "Thao tác"
+
+#: glossary_approved:1
+msgid "Promote selected run to ACTIVE (CAS)"
+msgstr "Thăng cấp lượt chạy đã chọn sang ACTIVE (CAS)"
+
+#: glossary_approved:1
+msgid "Run Staging Validation Gate"
+msgstr "Chạy kiểm định tiền phát hành (Staging Gate)"
+
+#: glossary_approved:1
+msgid "Rollback active pointer to this run"
+msgstr "Hoàn nguyên con trỏ hiệu lực về lượt chạy này"
+
+#: glossary_approved:1
+msgid "Chunks"
+msgstr "Phân đoạn"
+
+#: glossary_approved:1
+msgid "Entities"
+msgstr "Thực thể"
+
+#: glossary_approved:1
+msgid "Active Run"
+msgstr "Lượt chạy hiệu lực"
+
+#: glossary_approved:1
+msgid "Chunk ID"
+msgstr "Mã Phân đoạn"
+
+#: glossary_approved:1
+msgid "Approve"
+msgstr "Phê duyệt"
+
+#: glossary_approved:1
+msgid "Reject"
+msgstr "Từ chối"
+
 #~ msgid "Chart"
 #~ msgstr "Biểu đồ"
 
 #~ msgid "The percentages show the number of \"lost\" deals at each stage."
-#~ msgstr "Các phần trăm thể hiện số lượng \"giao dịch bị mất\" ở mỗi giai đoạn."
+#~ msgstr "Các phần trăm thể hiện số lượng \"thương vụ bị mất\" ở mỗi giai đoạn."
 
 #~ msgid "Toggle default deal sorting"
-#~ msgstr "Chuyển đổi sắp xếp giao dịch mặc định"
+#~ msgstr "Chuyển đổi sắp xếp thương vụ mặc định"
 
 #~ msgid "Toggle default task sorting"
 #~ msgstr "Chuyển đổi sắp xếp nhiệm vụ mặc định"

@@ -24,7 +24,25 @@
               <th scope="row">
                 <a href="{% url 'admin:index' %}">
                   <i class="material-icons model-icon">home</i>
-                  <span>{% translate "Bàn làm việc" %}</span>
+                  <span>{% translate "Không gian làm việc CRM" %}</span>
+                </a>
+              </th>
+              <td></td>
+            </tr>
+            <tr class="model-workspace-sales{% if 'workspace/sales' in request.path %} current-model{% endif %}">
+              <th scope="row">
+                <a href="/workspace/sales">
+                  <i class="material-icons model-icon" style="color: var(--color-verdant-300);">storefront</i>
+                  <span>{% translate "Không gian AI Kinh doanh" %}</span>
+                </a>
+              </th>
+              <td></td>
+            </tr>
+            <tr class="model-workspace-operator{% if 'workspace/operator' in request.path %} current-model{% endif %}">
+              <th scope="row">
+                <a href="/workspace/operator">
+                  <i class="material-icons model-icon" style="color: var(--color-verdant-300);">support_agent</i>
+                  <span>{% translate "Không gian AI Trực ban" %}</span>
                 </a>
               </th>
               <td></td>
@@ -167,6 +185,24 @@
       <div class="axiom-workspace-models">
         <table>
           <tbody>
+            <tr class="model-workspace-sales{% if 'workspace/sales' in request.path %} current-model{% endif %}">
+              <th scope="row">
+                <a href="/workspace/sales">
+                  <i class="material-icons model-icon" style="color: var(--color-verdant-300);">storefront</i>
+                  <span>{% translate "Không gian AI Kinh doanh" %}</span>
+                </a>
+              </th>
+              <td></td>
+            </tr>
+            <tr class="model-workspace-operator{% if 'workspace/operator' in request.path %} current-model{% endif %}">
+              <th scope="row">
+                <a href="/workspace/operator">
+                  <i class="material-icons model-icon" style="color: var(--color-verdant-300);">support_agent</i>
+                  <span>{% translate "Không gian AI Trực ban" %}</span>
+                </a>
+              </th>
+              <td></td>
+            </tr>
             <tr class="model-ai-proposals{% if 'actionproposal' in request.path or 'ai-proposals' in request.path %} current-model{% endif %}">
               <th scope="row">
                 <a href="{% if governance_queue_url %}{{ governance_queue_url }}{% elif 'admin' in request.META.PATH_INFO %}{% url 'admin:agent_runtime_actionproposal_queue' %}{% else %}{% url 'site:agent_runtime_actionproposal_queue' %}{% endif %}" class="axiom-open-proposals-btn">

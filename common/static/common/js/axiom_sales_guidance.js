@@ -118,11 +118,11 @@
 
             // Bind Drawer Triggers
             if (this.openTrigger) {
-                this.openTrigger.addEventListener('click', () => this.openDrawer());
+                this.openTrigger.addEventListener('click', () => this.toggleDrawer());
             }
 
             const extraTriggers = document.querySelectorAll('.axiom-open-copilot-trigger-btn');
-            extraTriggers.forEach(btn => btn.addEventListener('click', () => this.openDrawer()));
+            extraTriggers.forEach(btn => btn.addEventListener('click', () => this.toggleDrawer()));
 
             if (this.closeBtn) {
                 this.closeBtn.addEventListener('click', () => this.closeDrawer());
@@ -179,6 +179,14 @@
 
             // Initial State Render
             this.renderState(STATES.IDLE);
+        }
+
+        toggleDrawer() {
+            if (this.drawer && this.drawer.classList.contains('open')) {
+                this.closeDrawer();
+            } else {
+                this.openDrawer();
+            }
         }
 
         openDrawer() {

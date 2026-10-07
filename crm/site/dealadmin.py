@@ -139,21 +139,24 @@ class DealAdmin(CrmModelAdmin):
 
     def _create_formsets(self, request, obj, change):
         formsets, inline_instances = super()._create_formsets(request, obj, change)
-        p = Payment.objects.filter(deal=obj).last()
-        if p:
-            # change initial data for an empty inline form of payment
-            d = formsets[1].empty_form.base_fields
-            d['amount'].initial = p.amount
-            d['contract_number'].initial = p.contract_number
-            d['invoice_number'].initial = p.invoice_number
-            d['order_number'].initial = p.order_number
-            if settings.MARK_PAYMENTS_THROUGH_REP:
-                d['through_representation'].initial = p.through_representation
-        signal_queryset = formsets[2].empty_form.base_fields['signal'].queryset
-        weights = signal_queryset.values_list('id', 'weight')
-        weight_str = ",".join([f'"{w[0]}":"{w[1]}"' for w in weights])
-        formsets[2].empty_form.base_fields[
-            'signal'].widget.attrs['initial_weights'] = f'{{{weight_str}}}'
+        for formset, inline in zip(formsets, inline_instances):
+            if isinstance(inline, PaymentInline):
+                p = Payment.objects.filter(deal=obj).last()
+                if p and hasattr(formset, 'empty_form') and 'amount' in formset.empty_form.base_fields:
+                    d = formset.empty_form.base_fields
+                    d['amount'].initial = p.amount
+                    d['contract_number'].initial = p.contract_number
+                    d['invoice_number'].initial = p.invoice_number
+                    d['order_number'].initial = p.order_number
+                    if getattr(settings, 'MARK_PAYMENTS_THROUGH_REP', False) and 'through_representation' in d:
+                        d['through_representation'].initial = p.through_representation
+            elif isinstance(inline, TransactionQualityEventInline):
+                if hasattr(formset, 'empty_form') and 'signal' in formset.empty_form.base_fields:
+                    signal_field = formset.empty_form.base_fields['signal']
+                    if hasattr(signal_field, 'queryset') and signal_field.queryset is not None:
+                        weights = signal_field.queryset.values_list('id', 'weight')
+                        weight_str = ",".join([f'"{w[0]}":"{w[1]}"' for w in weights])
+                        signal_field.widget.attrs['initial_weights'] = f'{{{weight_str}}}'
         return formsets, inline_instances
 
     def change_view(self, request, object_id, form_url='', extra_context=None):
@@ -204,14 +207,15 @@ class DealAdmin(CrmModelAdmin):
         success_deals_url = ''
         if request.user.department_id:
             deals_url = reverse("site:crm_deal_changelist")
-            success_reason_id = ClosingReason.objects.get(
+            success_reason = ClosingReason.objects.filter(
                 success_reason=True,
                 department=request.user.department_id
-            ).id
-            query_dict = request.GET.copy()
-            query_dict['active'] = 'no'
-            query_dict['closing_reason__id__exact'] = success_reason_id
-            success_deals_url = f"{deals_url}?{query_dict.urlencode()}"
+            ).first()
+            if success_reason:
+                query_dict = request.GET.copy()
+                query_dict['active'] = 'no'
+                query_dict['closing_reason__id__exact'] = success_reason.id
+                success_deals_url = f"{deals_url}?{query_dict.urlencode()}"
         extra_context['success_deals_url'] = success_deals_url
 
         func = getattr(self.__class__, 'dynamic_name')
@@ -388,7 +392,7 @@ class DealAdmin(CrmModelAdmin):
             'connections_to_mobile', 'closed',
             'paid', 'expected', 'attachment', 'deal_counter'
         ]
-        if request.user.is_chief:
+        if getattr(request.user, 'is_chief', False):
             readonly_fields.extend((
                 'name', 'relevant', 'active',
                 'closing_reason', 'stage',
@@ -448,16 +452,15 @@ class DealAdmin(CrmModelAdmin):
             obj.active = not bool(obj.closing_reason)
             if obj.closing_reason:
                 obj.closing_date = today
-                if obj.closing_reason == ClosingReason.objects.get(
-                        success_reason=True,
-                        department=obj.department
-                ):
-                    obj.stage = Stage.objects.get(
+                if getattr(obj.closing_reason, 'success_reason', False):
+                    success_stage = Stage.objects.filter(
                         success_stage=True,
                         department=obj.department
-                    )
-                    obj.change_stage_data(formatted_today)
-                    obj.win_closing_date = now
+                    ).first()
+                    if success_stage:
+                        obj.stage = success_stage
+                        obj.change_stage_data(formatted_today)
+                        obj.win_closing_date = now
             else:
                 obj.closing_date = None
         if 'stage' in form.changed_data:

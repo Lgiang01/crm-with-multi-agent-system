@@ -182,6 +182,9 @@ document.addEventListener('DOMContentLoaded', function () {
     const closeCopilotBtn = document.getElementById('axiom-close-copilot-btn');
 
     function toggleCopilot() {
+        if (document.getElementById('axiom-copilot-context')) {
+            return; // Managed exclusively by AxiomSalesGuidanceController
+        }
         if (copilotDrawer) {
             copilotDrawer.classList.toggle('open');
         }

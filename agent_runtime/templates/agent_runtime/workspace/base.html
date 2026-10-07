@@ -5,10 +5,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
-  <title>{% block title %}{{ title|default:"Axiom CRM — Workspace" }}{% endblock %}</title>
+  <title>{% block title %}{{ title|default:"Axiom CRM — Không gian làm việc" }}{% endblock %}</title>
 
   <style>
-    /* Warm Monochrome + Pastel Accents Design Tokens (Phase 06 WP4) */
+    /* Warm Monochrome + Pastel Accents Design Tokens */
     :root {
       --gov-bg: #FAF9F6;
       --gov-surface: #FFFFFF;
@@ -598,7 +598,7 @@
 </head>
 <body>
   <!-- Accessibility Skip Link -->
-  <a href="#main-content" class="gov-skip-link">Chuyển đến nội dung chính (Skip to content)</a>
+  <a href="#main-content" class="gov-skip-link">Chuyển đến nội dung chính</a>
 
   <!-- ARIA Live Regions for Accessibility -->
   <div id="aria-status" role="status" aria-live="polite" class="sr-only"></div>
@@ -609,42 +609,42 @@
     <header class="gov-header" role="banner">
       <div class="gov-header-inner">
         <div style="display: flex; align-items: center; gap: 12px;">
-          <a href="/workspace" class="gov-brand" aria-label="Axiom CRM Workspace">
+          <a href="/workspace" class="gov-brand" aria-label="Không gian làm việc Axiom CRM">
             <span>Axiom CRM</span>
-            <span class="gov-brand-badge">Read-Only Workspace</span>
+            <span class="gov-brand-badge">Không gian làm việc chỉ đọc</span>
           </a>
         </div>
 
         <nav class="gov-nav" role="navigation" aria-label="Điều hướng chính">
           <a href="/workspace/sales" class="gov-nav-link {% if active_nav == 'sales' %}active{% endif %}">
-            Sales My Work
+            Kinh doanh của tôi
           </a>
           <a href="/workspace/operator" class="gov-nav-link {% if active_nav == 'operator' %}active{% endif %}">
-            Operator Inbox
+            Hộp thư trực ban
           </a>
           {% if admin_site_url %}
             <a href="{{ admin_site_url }}" class="gov-nav-link" target="_blank" rel="noopener noreferrer">
-              Django Admin
+              Quản trị hệ thống
             </a>
           {% endif %}
         </nav>
 
         <div class="gov-user-meta">
           <span class="gov-role-pill">
-            {{ actor_role|default:"User" }}
+            {{ actor_role|default:"Người dùng" }}
             {% if actor_dept_name %} &bull; {{ actor_dept_name }}{% endif %}
           </span>
           <span style="font-weight: 600; color: var(--gov-text);">
-            {{ actor_username|default:"Authenticated" }}
+            {{ actor_username|default:"Đã xác thực" }}
           </span>
         </div>
       </div>
     </header>
 
     <!-- Breadcrumbs -->
-    <nav class="gov-breadcrumbs-bar" aria-label="Breadcrumb">
+    <nav class="gov-breadcrumbs-bar" aria-label="Đường dẫn điều hướng">
       <div class="gov-breadcrumbs-inner">
-        <a href="/workspace">Workspace</a>
+        <a href="/workspace">Không gian làm việc</a>
         {% block breadcrumbs %}{% endblock %}
       </div>
     </nav>
@@ -656,7 +656,7 @@
 
     <!-- Footer -->
     <footer class="gov-footer" role="contentinfo">
-      <div>Axiom CRM Control Plane &bull; Phase 06 Workspace UI (Read-Only BFF) &bull; Zero Token in HTML Invariant Verified</div>
+      <div>Trung tâm điều khiển Axiom CRM &bull; Không gian làm việc (Chỉ đọc) &bull; Bảo toàn bất biến dữ liệu</div>
     </footer>
   </div>
 
