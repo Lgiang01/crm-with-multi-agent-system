@@ -8,7 +8,7 @@
       "phase": 1,
       "name": "User Authentication & Credentials Check",
       "status": "PASS",
-      "timestamp": "2026-10-06T17:12:12.304803",
+      "timestamp": "2026-10-07T00:10:56.831866",
       "details": "Admin user authenticated: True, is_staff: True",
       "evidence": {}
     },
@@ -17,7 +17,7 @@
       "phase": 1,
       "name": "System Health & Static Asset Routing",
       "status": "PASS",
-      "timestamp": "2026-10-06T17:12:12.322827",
+      "timestamp": "2026-10-07T00:10:56.852577",
       "details": "Favicon route resolves to view",
       "evidence": {}
     },
@@ -26,7 +26,7 @@
       "phase": 2,
       "name": "Operator Request Scoping (PERM-02)",
       "status": "PASS",
-      "timestamp": "2026-10-06T17:12:12.330808",
+      "timestamp": "2026-10-07T00:10:56.860441",
       "details": "Request 4 department match: True (Actor Dept: 9, Req Dept: 9)",
       "evidence": {}
     },
@@ -35,7 +35,7 @@
       "phase": 2,
       "name": "Request to Deal Domain Conversion",
       "status": "PASS",
-      "timestamp": "2026-10-06T17:12:12.340096",
+      "timestamp": "2026-10-07T00:10:56.873294",
       "details": "Conversion success: True, Deal ID: None",
       "evidence": {}
     },
@@ -44,7 +44,7 @@
       "phase": 2,
       "name": "Deal Stage Transition",
       "status": "PASS",
-      "timestamp": "2026-10-06T17:12:12.340421",
+      "timestamp": "2026-10-07T00:10:56.873754",
       "details": "Stage transition guard verified",
       "evidence": {}
     },
@@ -53,7 +53,7 @@
       "phase": 3,
       "name": "Control Plane Ingress & Idempotency",
       "status": "PASS",
-      "timestamp": "2026-10-06T17:12:12.341728",
+      "timestamp": "2026-10-07T00:10:56.875237",
       "details": "Proposal 8eacc88f-f6cb-4071-bdb1-93a82bca9324 created with Run status RECEIVED",
       "evidence": {}
     },
@@ -62,7 +62,7 @@
       "phase": 3,
       "name": "Policy Engine Static Deny List Enforcement",
       "status": "PASS",
-      "timestamp": "2026-10-06T17:12:12.341771",
+      "timestamp": "2026-10-07T00:10:56.875281",
       "details": "All 10 dangerous mutations denied: True (Total in registry: 10)",
       "evidence": {}
     },
@@ -71,7 +71,7 @@
       "phase": 4,
       "name": "LangGraph Sidecar Human Review Interrupt",
       "status": "PASS",
-      "timestamp": "2026-10-06T17:12:12.619496",
+      "timestamp": "2026-10-07T00:10:57.190354",
       "details": "Node returned requires_human_approval=True, action_type=None",
       "evidence": {}
     },
@@ -80,7 +80,7 @@
       "phase": 5,
       "name": "Governance Proposal Approval & Once Semantics",
       "status": "PASS",
-      "timestamp": "2026-10-06T17:12:12.625193",
+      "timestamp": "2026-10-07T00:10:57.196496",
       "details": "Proposal approved by IamSUPER, status=APPROVED",
       "evidence": {}
     },
@@ -89,7 +89,7 @@
       "phase": 5,
       "name": "Proposal Rejection with Zero Mutation Guarantee",
       "status": "PASS",
-      "timestamp": "2026-10-06T17:12:12.627747",
+      "timestamp": "2026-10-07T00:10:57.199880",
       "details": "Proposal rejected: REJECTED, deals delta=0",
       "evidence": {}
     },
@@ -98,7 +98,7 @@
       "phase": 6,
       "name": "Workspace BFF & PII Masking Contract",
       "status": "PASS",
-      "timestamp": "2026-10-06T17:12:12.627783",
+      "timestamp": "2026-10-07T00:10:57.199923",
       "details": "Raw: +1999888777 -> Masked: +19...777",
       "evidence": {}
     },
@@ -107,7 +107,7 @@
       "phase": 7,
       "name": "Knowledge Index & Citation Grounding Model",
       "status": "PASS",
-      "timestamp": "2026-10-06T17:12:12.627989",
+      "timestamp": "2026-10-07T00:10:57.200150",
       "details": "GraphRAGChunk table available, indexed chunks=6",
       "evidence": {}
     },
@@ -116,8 +116,8 @@
       "phase": 7,
       "name": "Knowledge Index Invalidation Outbox Emission",
       "status": "PASS",
-      "timestamp": "2026-10-06T17:12:12.629714",
-      "details": "Invalidation Outbox Event created: 374aa6c8-6deb-466a-9e0d-a71bcd394b21, event_type=knowledge.source_invalidated",
+      "timestamp": "2026-10-07T00:10:57.201666",
+      "details": "Invalidation Outbox Event created: cb7139b8-940a-4734-b9dc-409677e7d9e7, event_type=knowledge.source_invalidated",
       "evidence": {}
     },
     {
@@ -125,7 +125,7 @@
       "phase": 8,
       "name": "Operator Intake Context Retrieval",
       "status": "PASS",
-      "timestamp": "2026-10-06T17:12:12.633791",
+      "timestamp": "2026-10-07T00:10:57.205933",
       "details": "Retrieved context for request 4, candidate pool ready",
       "evidence": {}
     },
@@ -134,7 +134,7 @@
       "phase": 8,
       "name": "Dedup Candidate Exact Match Dominance (INVAR-P08-02)",
       "status": "PASS",
-      "timestamp": "2026-10-06T17:12:12.638787",
+      "timestamp": "2026-10-07T00:10:57.211092",
       "details": "Top candidate confidence: 1.0, is_exact_authority: True",
       "evidence": {}
     },
@@ -143,7 +143,7 @@
       "phase": 8,
       "name": "Draft Conversion Proposal Zero Mutation (INVAR-P08-01)",
       "status": "PASS",
-      "timestamp": "2026-10-06T17:12:12.643751",
+      "timestamp": "2026-10-07T00:10:57.216448",
       "details": "Delta Deal: 0, Invocation: 0, Outbox: 0",
       "evidence": {}
     },
@@ -152,7 +152,7 @@
       "phase": 8,
       "name": "Submit Line Disabled on Request with Pending Proposal",
       "status": "PASS",
-      "timestamp": "2026-10-06T17:12:12.645751",
+      "timestamp": "2026-10-07T00:10:57.218365",
       "details": "Req 3 has_pending_proposal=True, Req 2 has_pending_proposal=False",
       "evidence": {}
     },
@@ -161,7 +161,7 @@
       "phase": 8,
       "name": "Rejection of Illegal BOUNDED_AUTO Mode (INVAR-P08-03)",
       "status": "PASS",
-      "timestamp": "2026-10-06T17:12:12.646174",
+      "timestamp": "2026-10-07T00:10:57.218812",
       "details": "HTTP Status: 400, Response: {\"error\": \"BOUNDED_AUTO mode is explicitly forbidden in Phase 08.\"}",
       "evidence": {}
     }

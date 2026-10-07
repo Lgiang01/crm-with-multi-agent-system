@@ -1,0 +1,252 @@
+{
+  "execution_date": "2026-10-07T00:43:45.881930",
+  "total_tests": 27,
+  "passed": 27,
+  "failed": 0,
+  "pass_rate": "100.0%",
+  "tests": [
+    {
+      "test_id": "TC-P01-01",
+      "phase": 1,
+      "name": "Health / Favicon Endpoint",
+      "status": "PASS",
+      "timestamp": "2026-10-07T00:43:43.333382",
+      "details": "HTTP 200",
+      "evidence": {}
+    },
+    {
+      "test_id": "TC-P01-02",
+      "phase": 1,
+      "name": "Sidecar Healthz Endpoint",
+      "status": "PASS",
+      "timestamp": "2026-10-07T00:43:43.335058",
+      "details": "Sidecar active on port 8001",
+      "evidence": {}
+    },
+    {
+      "test_id": "TC-P01-03",
+      "phase": 1,
+      "name": "Admin Persona Auth & Dashboard",
+      "status": "PASS",
+      "timestamp": "2026-10-07T00:43:44.782028",
+      "details": "Admin dashboard accessed cleanly",
+      "evidence": {}
+    },
+    {
+      "test_id": "TC-P02-01",
+      "phase": 2,
+      "name": "Sales Persona Deal List Access",
+      "status": "PASS",
+      "timestamp": "2026-10-07T00:43:44.827274",
+      "details": "HTTP 200 OK",
+      "evidence": {}
+    },
+    {
+      "test_id": "TC-P02-02",
+      "phase": 2,
+      "name": "Deal 101 Change Form & Metadata",
+      "status": "PASS",
+      "timestamp": "2026-10-07T00:43:44.919709",
+      "details": "Deal 101 rendered with full metadata",
+      "evidence": {}
+    },
+    {
+      "test_id": "TC-P02-03",
+      "phase": 2,
+      "name": "Request 1 Operator Detail Form",
+      "status": "PASS",
+      "timestamp": "2026-10-07T00:43:44.985569",
+      "details": "Request 1 rendered successfully",
+      "evidence": {}
+    },
+    {
+      "test_id": "TC-P03-01",
+      "phase": 3,
+      "name": "Cockpit Sidecar Health API",
+      "status": "PASS",
+      "timestamp": "2026-10-07T00:43:45.011582",
+      "details": "HTTP 200 - {\"success\": true, \"data\": {\"sidecar_enabled\": true",
+      "evidence": {}
+    },
+    {
+      "test_id": "TC-P03-02",
+      "phase": 3,
+      "name": "AgentRun Ingress Creation API",
+      "status": "PASS",
+      "timestamp": "2026-10-07T00:43:45.063185",
+      "details": "HTTP 201",
+      "evidence": {}
+    },
+    {
+      "test_id": "TC-P05-01",
+      "phase": 5,
+      "name": "Governance Proposal List API",
+      "status": "PASS",
+      "timestamp": "2026-10-07T00:43:45.127336",
+      "details": "Fetched 5 proposals",
+      "evidence": {}
+    },
+    {
+      "test_id": "TC-P06-01",
+      "phase": 6,
+      "name": "Workspace Bootstrap API",
+      "status": "PASS",
+      "timestamp": "2026-10-07T00:43:45.186176",
+      "details": "Username: None, Roles: None",
+      "evidence": {}
+    },
+    {
+      "test_id": "TC-P06-02",
+      "phase": 6,
+      "name": "Workspace Deals BFF API",
+      "status": "PASS",
+      "timestamp": "2026-10-07T00:43:45.240120",
+      "details": "Deals returned: 0",
+      "evidence": {}
+    },
+    {
+      "test_id": "TC-P06-03",
+      "phase": 6,
+      "name": "Workspace Requests BFF API",
+      "status": "PASS",
+      "timestamp": "2026-10-07T00:43:45.249314",
+      "details": "Requests returned: 0",
+      "evidence": {}
+    },
+    {
+      "test_id": "TC-P06-04",
+      "phase": 6,
+      "name": "Workspace Deal 101 Detail API",
+      "status": "PASS",
+      "timestamp": "2026-10-07T00:43:45.305074",
+      "details": "Detail payload retrieved cleanly",
+      "evidence": {}
+    },
+    {
+      "test_id": "TC-P07-01",
+      "phase": 7,
+      "name": "GraphRAG Internal Retrieve API",
+      "status": "PASS",
+      "timestamp": "2026-10-07T00:43:45.319227",
+      "details": "Chunks retrieved successfully",
+      "evidence": {}
+    },
+    {
+      "test_id": "TC-P08-01",
+      "phase": 8,
+      "name": "Operator Intake Context API",
+      "status": "PASS",
+      "timestamp": "2026-10-07T00:43:45.332785",
+      "details": "Context retrieved for Request #1",
+      "evidence": {}
+    },
+    {
+      "test_id": "TC-P08-02",
+      "phase": 8,
+      "name": "Operator Dedup Evaluate API",
+      "status": "PASS",
+      "timestamp": "2026-10-07T00:43:45.383295",
+      "details": "Dedup candidates evaluated cleanly",
+      "evidence": {}
+    },
+    {
+      "test_id": "TC-P09-01",
+      "phase": 9,
+      "name": "Sales Guidance Context API",
+      "status": "PASS",
+      "timestamp": "2026-10-07T00:43:45.391328",
+      "details": "Context resolved for Deal 101",
+      "evidence": {}
+    },
+    {
+      "test_id": "TC-P09-02",
+      "phase": 9,
+      "name": "Grounded Answer & PII Redaction",
+      "status": "PASS",
+      "timestamp": "2026-10-07T00:43:45.443926",
+      "details": "Citations: 0, Redacted: False",
+      "evidence": {}
+    },
+    {
+      "test_id": "TC-P09-03",
+      "phase": 9,
+      "name": "Product Fit Recommendations (Draft)",
+      "status": "PASS",
+      "timestamp": "2026-10-07T00:43:45.493052",
+      "details": "is_draft: True, Zero Mutation Verified",
+      "evidence": {}
+    },
+    {
+      "test_id": "TC-P10-01",
+      "phase": 10,
+      "name": "Deal AI Brief API (INVAR-P10-01)",
+      "status": "PASS",
+      "timestamp": "2026-10-07T00:43:45.542167",
+      "details": "Deal: Fortune 500 Cloud Migration, Stage: None",
+      "evidence": {}
+    },
+    {
+      "test_id": "TC-P10-02",
+      "phase": 10,
+      "name": "Next-Step Drafts API (Client-Only)",
+      "status": "PASS",
+      "timestamp": "2026-10-07T00:43:45.592997",
+      "details": "Action: SCHEDULE_NEXT_STEP, Step: Review opportunity terms and follow...",
+      "evidence": {}
+    },
+    {
+      "test_id": "TC-P10-03",
+      "phase": 10,
+      "name": "Ordinary Stage Proposal API (Single Approval)",
+      "status": "PASS",
+      "timestamp": "2026-10-07T00:43:45.644965",
+      "details": "Proposal ID: ffa02571-7516-4f85-8521-e985738df51f",
+      "evidence": {}
+    },
+    {
+      "test_id": "TC-P10-04",
+      "phase": 10,
+      "name": "Close Deal Proposal API (Dual Approval FSM)",
+      "status": "PASS",
+      "timestamp": "2026-10-07T00:43:45.695171",
+      "details": "requires_dual_approval: True, Proposal: b3002983-4740-4615-8669-0293aec50b57",
+      "evidence": {}
+    },
+    {
+      "test_id": "TC-P10-05",
+      "phase": 10,
+      "name": "Dual-Approval Step 1: Chief Approval",
+      "status": "PASS",
+      "timestamp": "2026-10-07T00:43:45.711065",
+      "details": "Status: PARTIALLY_APPROVED (Waiting Owner)",
+      "evidence": {}
+    },
+    {
+      "test_id": "TC-P10-06",
+      "phase": 10,
+      "name": "Anti-Self-Approval Guard (INVAR-P10-03)",
+      "status": "PASS",
+      "timestamp": "2026-10-07T00:43:45.766059",
+      "details": "Blocked self-approval with HTTP 403",
+      "evidence": {}
+    },
+    {
+      "test_id": "TC-P10-07",
+      "phase": 10,
+      "name": "Dual-Approval Step 2: Owner Approval",
+      "status": "PASS",
+      "timestamp": "2026-10-07T00:43:45.803975",
+      "details": "Final Status: APPROVED (Executed)",
+      "evidence": {}
+    },
+    {
+      "test_id": "TC-P10-08",
+      "phase": 10,
+      "name": "Fast-Fail Rejection API (Mandatory Reason)",
+      "status": "PASS",
+      "timestamp": "2026-10-07T00:43:45.881562",
+      "details": "Proposal transitioned to REJECTED",
+      "evidence": {}
+    }
+  ]
+}
