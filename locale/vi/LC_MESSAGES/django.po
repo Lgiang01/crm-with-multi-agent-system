@@ -4697,6 +4697,14 @@ msgstr "Lượt chạy hiệu lực"
 msgid "Chunk ID"
 msgstr "Mã Phân đoạn"
 
+#: glossary_approved:1
+msgid "Approve"
+msgstr "Phê duyệt"
+
+#: glossary_approved:1
+msgid "Reject"
+msgstr "Từ chối"
+
 #~ msgid "Chart"
 #~ msgstr "Biểu đồ"
 
