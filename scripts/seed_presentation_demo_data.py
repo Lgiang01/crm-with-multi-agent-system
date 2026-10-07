@@ -104,8 +104,20 @@ def seed_presentation_demo():
     # -------------------------------------------------------------------------
     # 1. PHÒNG BAN & TIỀN TỆ & ĐỊA DANH
     # -------------------------------------------------------------------------
-    dept_sales, _ = Department.objects.get_or_create(name="Enterprise Sales Dept")
-    dept_support, _ = Department.objects.get_or_create(name="Support Dept")
+    dept_sales = Department.objects.filter(name="Global sales").first() or Department.objects.get_or_create(name="Global sales")[0]
+    dept_support = Department.objects.filter(name="Support Dept").first() or Department.objects.get_or_create(name="Support Dept")[0]
+
+    # Đồng bộ các bản ghi cũ từ 'Enterprise Sales Dept' sang 'Global sales'
+    dept_enterprise = Department.objects.filter(name="Enterprise Sales Dept").first()
+    if dept_enterprise and dept_enterprise.id != dept_sales.id:
+        Company.objects.filter(department=dept_enterprise).update(department=dept_sales)
+        Contact.objects.filter(department=dept_enterprise).update(department=dept_sales)
+        Deal.objects.filter(department=dept_enterprise).update(department=dept_sales)
+        Request.objects.filter(department=dept_enterprise).update(department=dept_sales)
+        AgentRun.objects.filter(department=dept_enterprise).update(department=dept_sales)
+        LeadSource.objects.filter(department=dept_enterprise).update(department=dept_sales)
+        ClosingReason.objects.filter(department=dept_enterprise).update(department=dept_sales)
+        Stage.objects.filter(department=dept_enterprise).update(department=dept_sales)
 
     vnd, _ = Currency.objects.get_or_create(
         name="VND",
@@ -476,6 +488,21 @@ def seed_presentation_demo():
         }
     )
 
+    # Đảm bảo run_alpha và req_alpha luôn gắn đúng phòng ban Global sales
+    if run_alpha.department_id != dept_sales.id:
+        run_alpha.department = dept_sales
+        run_alpha.save()
+    if req_alpha.department_id != dept_sales.id:
+        req_alpha.department = dept_sales
+        req_alpha.save()
+
+    # Cập nhật nếu prop_alpha đã tồn tại từ trước
+    prop_alpha.status = ProposalStatus.PROPOSED
+    prop_alpha.target_content_type = ContentType.objects.get_for_model(Request)
+    prop_alpha.target_object_id = str(req_alpha.id)
+    prop_alpha.evidence_revision_ids = ["KB-PRICING-2026-P01", "POLICY-DISCOUNT-V2"]
+    prop_alpha.save()
+
     # Agent 0 Policy Decision (Append-only)
     if not PolicyDecision.objects.filter(proposal=prop_alpha).exists():
         PolicyDecision.objects.create(
@@ -487,7 +514,74 @@ def seed_presentation_demo():
             policy_version="v1.0.0-deterministic-guard",
         )
 
-    print(" ✓ [3/6] Đã khởi tạo Kịch bản 1: Yêu cầu Alpha Tech (Chờ Human duyệt giá 50M)")
+    # Bổ sung dữ liệu chi tiết cho đề xuất 456907af (Alice Smith / Pending Tech) mà người dùng đang mở
+    prop_alice = ActionProposal.objects.filter(id__startswith="456907af").first()
+    if prop_alice:
+        req3 = Request.objects.filter(id=3).first()
+        if req3:
+            req3.request_for = "Tư vấn Gói CRM Cloud Standard & Chuyển đổi dữ liệu (20 Users)"
+            req3.company_name = "Công ty TNHH Công nghệ Pending Tech Việt Nam"
+            req3.description = (
+                "Doanh nghiệp dịch vụ phần mềm quy mô 20 nhân sự, cần nâng cấp lên bản quyền CRM Cloud Standard "
+                "và chuyển giao dữ liệu từ hệ thống cũ. Đã đối chiếu chính sách giá [KB-PRICING-2026-P01]."
+            )
+            req3.department = dept_sales
+            req3.owner = sales_user
+            req3.save()
+
+        if prop_alice.run:
+            prop_alice.run.department = dept_sales
+            prop_alice.run.actor = sales_user
+            prop_alice.run.save()
+
+        prop_alice.risk_tier = RiskTier.MEDIUM
+        prop_alice.status = ProposalStatus.PROPOSED
+        prop_alice.evidence_revision_ids = ["KB-PRICING-2026-P01", "POLICY-DISCOUNT-V2"]
+        prop_alice.sanitized_input = {
+            "request_id": 3,
+            "deal_name": "Thương vụ: Gói CRM Cloud Standard 20 Seats - Pending Tech",
+            "proposed_amount": 24000000.0,
+            "currency": "VND",
+            "company_name": "Công ty TNHH Công nghệ Pending Tech Việt Nam",
+            "contact_name": "Alice Smith",
+            "lead_score": 78,
+            "lead_score_rationale": "Doanh nghiệp 20 nhân sự, nhu cầu chuyển đổi rõ ràng, ngân sách phù hợp gói Standard.",
+            "recommended_next_step": "Gửi báo giá tiêu chuẩn và hẹn lịch demo trực tuyến",
+            "next_step_date": (timezone.now() + timedelta(days=2)).strftime("%Y-%m-%d"),
+            "evidence_citations": ["[KB-PRICING-2026-P01]"],
+            "rollout_mode": "APPROVAL",
+            "notes": (
+                "Khách hàng: Pending Tech Inc. Nhu cầu: 20 Users CRM Cloud Standard. "
+                "Trích dẫn tài liệu: CS-GIA-2026-CLOUD-01. Điểm tiềm năng: 78/100."
+            )
+        }
+        prop_alice.save()
+
+        if not PolicyDecision.objects.filter(proposal=prop_alice).exists():
+            PolicyDecision.objects.create(
+                run=prop_alice.run,
+                proposal=prop_alice,
+                verdict=PolicyVerdict.REQUIRE_APPROVAL,
+                reason_code="REQUIRE_HUMAN_APPROVAL_CRM_CONVERT",
+                evaluator_version="Agent0PolicyEngine-1.0",
+                policy_version="v1.0.0-deterministic-guard",
+            )
+
+        if prop_alice.run and not hasattr(prop_alice, 'tool_invocation'):
+            ToolInvocation.objects.get_or_create(
+                proposal=prop_alice,
+                defaults={
+                    "run": prop_alice.run,
+                    "tool_call_id": prop_alice.tool_call_id or "call_alice_convert_001",
+                    "claim_token": "token_alice_lease_001",
+                    "command_name": "crm.convert_request",
+                    "status": LedgerStatus.CLAIMED,
+                    "result_payload": prop_alice.sanitized_input,
+                    "result_payload_hash": "hash_sha256_alice_proposal",
+                }
+            )
+
+    print(" ✓ [3/6] Đã khởi tạo Kịch bản 1: Yêu cầu Alpha Tech (Chờ Human duyệt giá 50M) & Cập nhật Alice Smith")
 
     # -------------------------------------------------------------------------
     # 4. KỊCH BẢN 2 [THỰC THI NGUYÊN TỬ 15s]: ĐÃ DUYỆT 45M & GHI SỔ CÁI (BETA CORP)
@@ -810,14 +904,14 @@ def seed_presentation_demo():
         }
     )
 
-    # ActionProposal 4: NEEDS_ATTENTION / REJECTED
+    # ActionProposal 4: NEEDS_ATTENTION
     prop_gamma, _ = ActionProposal.objects.get_or_create(
         run=run_gamma,
         tool_call_id="call_gamma_handoff_001",
         defaults={
             "action_key": "crm.consult_custom_solution",
             "risk_tier": RiskTier.HIGH,
-            "status": ProposalStatus.REJECTED,
+            "status": ProposalStatus.PROPOSED,
             "target_content_type": ContentType.objects.get_for_model(Request),
             "target_object_id": str(req_gamma.id),
             "rejection_reason": (
@@ -834,6 +928,8 @@ def seed_presentation_demo():
             }
         }
     )
+    prop_gamma.status = ProposalStatus.PROPOSED
+    prop_gamma.save()
 
     if not PolicyDecision.objects.filter(proposal=prop_gamma).exists():
         PolicyDecision.objects.create(

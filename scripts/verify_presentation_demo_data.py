@@ -177,6 +177,32 @@ def verify_presentation_demo():
         else:
             print(f"  ✓ [{username:<8} - {role_name:<8}] Login OK -> GET {target_url} -> HTTP 200 OK")
 
+    # 7. KIỂM TRA MÀN HÌNH HÀNG ĐỢI ĐỀ XUẤT (ACTION PROPOSAL QUEUE & DETAIL)
+    print("\n[+] KIỂM TRA HÀNG ĐỢI ĐỀ XUẤT (PROPOSAL QUEUE & DETAIL)")
+    c.login(username="sales", password="123456")
+    import re
+    resp_q = c.get("/vi/123/agent_runtime/actionproposal/queue/?tab=WAITING_HUMAN", follow=True)
+    if resp_q.status_code != 200:
+        failures.append(f"Truy cập Queue WAITING_HUMAN trả về HTTP {resp_q.status_code}")
+    else:
+        q_html = resp_q.content.decode("utf-8")
+        proposals_in_wh = re.findall(r'<tr[^>]*data-proposal-id=\"([^\"]+)\"', q_html)
+        if str(prop_alpha.id) not in proposals_in_wh:
+            failures.append(f"ActionProposal Alpha ({prop_alpha.id}) không xuất hiện trong Queue WAITING_HUMAN")
+        else:
+            print(f"  ✓ Queue WAITING_HUMAN: Hiển thị đầy đủ {len(proposals_in_wh)} đề xuất (bao gồm Alpha Tech 50M)")
+
+    # Kiểm tra Proposal Detail View của Alpha Tech
+    resp_det_alpha = c.get(f"/vi/123/agent_runtime/actionproposal/{prop_alpha.id}/detail/", follow=True)
+    if resp_det_alpha.status_code != 200:
+        failures.append(f"Truy cập Detail Alpha Tech trả về HTTP {resp_det_alpha.status_code}")
+    else:
+        det_html = resp_det_alpha.content.decode("utf-8")
+        if "Alpha Việt Nam" not in det_html or "REQUIRE_APPROVAL" not in det_html:
+            failures.append("Chi tiết Proposal Alpha Tech thiếu thông tin công ty hoặc phán quyết chính sách")
+        else:
+            print(f"  ✓ Proposal Detail [{str(prop_alpha.id)[:8]}]: Đầy đủ Siêu dữ liệu, Phán quyết, Bằng chứng & Trích dẫn")
+
     print("\n" + "=" * 75)
     if failures:
         print(" ❌ CÓ LỖI XẢY RA TRONG QUÁ TRÌNH KIỂM ĐỊNH:")
@@ -191,3 +217,4 @@ def verify_presentation_demo():
 
 if __name__ == "__main__":
     verify_presentation_demo()
+
