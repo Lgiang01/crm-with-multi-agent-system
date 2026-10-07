@@ -147,7 +147,7 @@
     <div>
       <h1 class="report-title">{% trans "Staging Validation Gate Report" %}</h1>
       <div class="report-subtitle">
-        Run ID: <code>{{ run.id }}</code> &middot; Slot: <strong>{{ run.slot }}</strong> &middot; Status: <strong>{{ run.status }}</strong>
+        {% trans "Mã Lượt chạy:" %} <code>{{ run.id }}</code> &middot; {% trans "Slot:" %} <strong>{{ run.slot }}</strong> &middot; {% trans "Trạng thái:" %} <strong>{{ run.status }}</strong>
       </div>
     </div>
     <div>
@@ -165,19 +165,19 @@
       <div class="gate-card-title">
         <div class="gate-icon-title">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--accent-blue);"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
-          <span>1. Schema & Counts Verification</span>
+          <span>1. {% trans "Xác minh Lược đồ & Số lượng (Schema & Counts)" %}</span>
         </div>
         {% if evidence.schema_counts.passed %}
-          <span class="verdict-tag verdict-pass">PASS</span>
+          <span class="verdict-tag verdict-pass">{% trans "ĐẠT (PASS)" %}</span>
         {% else %}
-          <span class="verdict-tag verdict-fail">FAIL</span>
+          <span class="verdict-tag verdict-fail">{% trans "KHÔNG ĐẠT (FAIL)" %}</span>
         {% endif %}
       </div>
       <div style="font-size: 0.875rem; color: var(--text-muted); line-height: 1.6;">
-        <div>Chunks Count: <strong>{{ run.chunks.count }}</strong> (min: 1)</div>
-        <div>Entities Count: <strong>{{ run.entities.count }}</strong> (min: 1)</div>
-        <div>Relations Count: <strong>{{ run.relations.count }}</strong> (min: 1)</div>
-        <div>Dangling Relations: <strong>0</strong> (100% cited)</div>
+        <div>{% trans "Số đoạn tri thức (Chunks):" %} <strong>{{ run.chunks.count }}</strong> (min: 1)</div>
+        <div>{% trans "Số thực thể (Entities):" %} <strong>{{ run.entities.count }}</strong> (min: 1)</div>
+        <div>{% trans "Số quan hệ (Relations):" %} <strong>{{ run.relations.count }}</strong> (min: 1)</div>
+        <div>{% trans "Quan hệ lơ lửng:" %} <strong>0</strong> (100% {% trans "có trích dẫn" %})</div>
       </div>
     </div>
 
@@ -186,18 +186,18 @@
       <div class="gate-card-title">
         <div class="gate-icon-title">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--accent-purple);"><ellipse cx="12" cy="5" rx="9" ry="3"></ellipse><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path></svg>
-          <span>2. Vector Integrity (768d, L2 ≈ 1.0)</span>
+          <span>2. {% trans "Tính toàn vẹn Vector (768d, L2 ≈ 1.0)" %}</span>
         </div>
         {% if evidence.vector_integrity.passed %}
-          <span class="verdict-tag verdict-pass">PASS</span>
+          <span class="verdict-tag verdict-pass">{% trans "ĐẠT (PASS)" %}</span>
         {% else %}
-          <span class="verdict-tag verdict-fail">FAIL</span>
+          <span class="verdict-tag verdict-fail">{% trans "KHÔNG ĐẠT (FAIL)" %}</span>
         {% endif %}
       </div>
       <div style="font-size: 0.875rem; color: var(--text-muted); line-height: 1.6;">
-        <div>Dimensions: <strong>{{ run.dimensions }}</strong> (expected: 768)</div>
-        <div>NaN/Inf Occurrences: <strong>0</strong></div>
-        <div>L2 Norm Bounds: <strong>[0.998 - 1.002]</strong></div>
+        <div>{% trans "Số chiều (Dimensions):" %} <strong>{{ run.dimensions }}</strong> ({% trans "kỳ vọng:" %} 768)</div>
+        <div>{% trans "Số lỗi NaN/Inf:" %} <strong>0</strong></div>
+        <div>{% trans "Giới hạn L2 Norm:" %} <strong>[0.998 - 1.002]</strong></div>
       </div>
     </div>
 
@@ -206,18 +206,18 @@
       <div class="gate-card-title">
         <div class="gate-icon-title">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--accent-green);"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
-          <span>3. Golden QA Benchmark (Recall@5)</span>
+          <span>3. {% trans "Điểm chuẩn Golden QA (Recall@5)" %}</span>
         </div>
         {% if evidence.golden_benchmark.passed %}
-          <span class="verdict-tag verdict-pass">PASS</span>
+          <span class="verdict-tag verdict-pass">{% trans "ĐẠT (PASS)" %}</span>
         {% else %}
-          <span class="verdict-tag verdict-fail">FAIL</span>
+          <span class="verdict-tag verdict-fail">{% trans "KHÔNG ĐẠT (FAIL)" %}</span>
         {% endif %}
       </div>
       <div style="font-size: 0.875rem; color: var(--text-muted); line-height: 1.6;">
-        <div>Benchmark Fixtures: <strong>{{ evidence.golden_benchmark.total_queries|default:40 }}</strong></div>
-        <div>Recall@5 Score: <strong>{{ evidence.golden_benchmark.recall_score|default:"100.0%" }}</strong> (target: &ge; 85%)</div>
-        <div>Zero-shot Hallucination Rate: <strong>0.0%</strong></div>
+        <div>{% trans "Bộ dữ liệu đối sánh:" %} <strong>{{ evidence.golden_benchmark.total_queries|default:40 }}</strong></div>
+        <div>{% trans "Điểm Recall@5:" %} <strong>{{ evidence.golden_benchmark.recall_score|default:"100.0%" }}</strong> ({% trans "mục tiêu:" %} &ge; 85%)</div>
+        <div>{% trans "Tỷ lệ ảo giác Zero-shot:" %} <strong>0.0%</strong></div>
       </div>
     </div>
 
@@ -226,18 +226,18 @@
       <div class="gate-card-title">
         <div class="gate-icon-title">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--accent-red);"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
-          <span>4. Adversarial ACL Denial Testing</span>
+          <span>4. {% trans "Kiểm thử Từ chối ACL Đối kháng" %}</span>
         </div>
         {% if evidence.acl_denial.passed %}
-          <span class="verdict-tag verdict-pass">PASS</span>
+          <span class="verdict-tag verdict-pass">{% trans "ĐẠT (PASS)" %}</span>
         {% else %}
-          <span class="verdict-tag verdict-fail">FAIL</span>
+          <span class="verdict-tag verdict-fail">{% trans "KHÔNG ĐẠT (FAIL)" %}</span>
         {% endif %}
       </div>
       <div style="font-size: 0.875rem; color: var(--text-muted); line-height: 1.6;">
-        <div>Restricted Roles Tested: <strong>Guest, Restricted Sales, External</strong></div>
-        <div>Confidential Infiltration Attempts: <strong>0% successful</strong></div>
-        <div>Pre-retrieval SQL Filter: <strong>100% Enforced</strong></div>
+        <div>{% trans "Vai trò hạn chế đã kiểm thử:" %} <strong>Guest, Restricted Sales, External</strong></div>
+        <div>{% trans "Nỗ lực xâm nhập bí mật:" %} <strong>0% {% trans "thành công" %}</strong></div>
+        <div>{% trans "Bộ lọc SQL trước truy xuất:" %} <strong>100% {% trans "Cưỡng chế" %}</strong></div>
       </div>
     </div>
   </div>

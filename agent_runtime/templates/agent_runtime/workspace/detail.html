@@ -1,14 +1,14 @@
 {% extends "agent_runtime/workspace/base.html" %}
 {% load i18n static %}
 
-{% block title %}Chi tiết {{ record_type|upper }} #{{ record_id }} — Axiom CRM Workspace{% endblock %}
+{% block title %}Chi tiết {{ record_type|upper }} #{{ record_id }} — Không gian làm việc Axiom CRM{% endblock %}
 
 {% block breadcrumbs %}
   <span class="gov-breadcrumbs-sep">/</span>
   {% if record_type == 'request' %}
-    <a href="/workspace/operator">Operator Inbox</a>
+    <a href="/workspace/operator">Hộp thư trực ban</a>
   {% else %}
-    <a href="/workspace/sales">Sales My Work</a>
+    <a href="/workspace/sales">Kinh doanh của tôi</a>
   {% endif %}
   <span class="gov-breadcrumbs-sep">/</span>
   <span aria-current="page" style="font-weight: 600; color: var(--gov-text);">Chi tiết {{ record_type|upper }} #{{ record_id }}</span>
@@ -29,7 +29,7 @@
           </span>
           {% if target_revision %}
             <span class="gov-badge gov-badge-unlocked" style="font-size: 10px;">
-              Rev: {{ target_revision }}
+              Phiên bản: {{ target_revision }}
             </span>
           {% endif %}
         </div>
@@ -42,17 +42,17 @@
       <div style="display: flex; gap: 8px; flex-wrap: wrap;">
         {% if record_type == 'request' %}
           <a href="/workspace/operator" class="gov-btn gov-btn-secondary">
-            &larr; Về Hộp thư Operator
+            &larr; Về Hộp thư trực ban
           </a>
         {% else %}
           <a href="/workspace/sales" class="gov-btn gov-btn-secondary">
-            &larr; Về Bàn làm việc Sales
+            &larr; Về Kinh doanh của tôi
           </a>
         {% endif %}
 
         {% if admin_url %}
           <a href="{{ admin_url }}" class="gov-btn gov-btn-primary" target="_blank" rel="noopener noreferrer">
-            Mở trong Django Admin &nearr;
+            Mở trong trang Quản trị &nearr;
           </a>
         {% endif %}
       </div>
@@ -64,10 +64,10 @@
         <div style="display: flex; align-items: center; gap: 10px;">
           <span style="font-size: 20px;" aria-hidden="true">🔒</span>
           <div>
-            <strong style="font-size: 14px;">Bản ghi đang bị khóa bàn giao (Handoff Lock Active)</strong>
+            <strong style="font-size: 14px;">Bản ghi đang bị khóa bàn giao</strong>
             <p style="margin: 2px 0 0; font-size: 12px;">
-              Bản ghi này đang thuộc phiên bàn giao xử lý thủ công (Case ID: {% firstof handoff_lock.case_number handoff_lock.case_id "Active" %}).
-              Mọi đề xuất hoặc hành động tự động từ Agent đều bị chặn theo bất biến INVAR-P06-05.
+              Bản ghi này đang thuộc phiên bàn giao xử lý thủ công (Mã vụ việc: {% firstof handoff_lock.case_number handoff_lock.case_id "Đang hoạt động" %}).
+              Mọi đề xuất hoặc hành động tự động từ Agent đều bị chặn theo bất biến bảo vệ.
             </p>
           </div>
         </div>
@@ -75,7 +75,7 @@
     {% else %}
       <div style="display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--gov-pastel-green-text); margin-top: 8px;">
         <span class="gov-badge gov-badge-unlocked" style="font-size: 10px;">
-          🔓 Không có khóa bàn giao (Unlocked)
+          🔓 Không có khóa bàn giao
         </span>
         <span>Bản ghi ở trạng thái vận hành chuẩn.</span>
       </div>
@@ -88,7 +88,7 @@
     <div>
       <div class="gov-card">
         <h2 class="gov-card-title" style="font-size: 16px; margin-bottom: 16px;">
-          Thông Tin Bản Ghi (Read-Only Data)
+          Thông Tin Bản Ghi (Dữ liệu chỉ đọc)
         </h2>
 
         <div class="gov-table-container" style="margin-bottom: 0;">
@@ -104,9 +104,9 @@
                     {% if field_val is None %}
                       <span style="color: var(--gov-text-muted);">—</span>
                     {% elif field_val == True %}
-                      <span class="gov-badge gov-badge-unlocked">Có (True)</span>
+                      <span class="gov-badge gov-badge-unlocked">Có</span>
                     {% elif field_val == False %}
-                      <span class="gov-badge gov-badge-unavailable">Không (False)</span>
+                      <span class="gov-badge gov-badge-unavailable">Không</span>
                     {% else %}
                       {{ field_val }}
                     {% endif %}
@@ -129,39 +129,39 @@
       <div class="gov-card" style="border-left: 4px solid var(--gov-focus); margin-top: 16px;">
         <div class="gov-card-header">
           <h2 class="gov-card-title" style="font-size: 16px; display: flex; align-items: center; gap: 8px;">
-            <span>🤖 AI Copilot Cockpit (Phase 08 Agent 3 Operations)</span>
-            <span class="gov-badge gov-badge-info" style="font-size: 10px;">DRAFT MODE</span>
+            <span>🤖 Khoang điều khiển AI Copilot (Tác nghiệp Agent 3)</span>
+            <span class="gov-badge gov-badge-info" style="font-size: 10px;">BẢN THẢO</span>
           </h2>
         </div>
 
         <!-- Match Candidates -->
         <div style="margin-bottom: 16px;">
-          <h3 style="font-size: 14px; font-weight: 600; margin-bottom: 8px;">Match Candidates</h3>
+          <h3 style="font-size: 14px; font-weight: 600; margin-bottom: 8px;">Ứng viên trùng khớp</h3>
           <p style="font-size: 12px; color: var(--gov-text-muted);">
-            Dedup ranking uses Exact Match Authority to override semantic similarities.
+            Xếp hạng lọc trùng ưu tiên Khớp chính xác tuyệt đối để ghi đè độ tương đồng ngữ nghĩa.
           </p>
           <div id="copilot-match-candidates" style="background: var(--gov-surface-muted); padding: 10px; border-radius: 4px; font-size: 12px;">
-            1 potential candidate match identified. Confidence: 1.0 (EXACT_MATCH_AUTHORITY).
+            Phát hiện 1 ứng viên trùng khớp tiềm năng. Độ tin cậy: 1.0 (Khớp chính xác tuyệt đối).
           </div>
         </div>
 
         <!-- Field-level Diff Viewer -->
         <div style="margin-bottom: 16px;">
-          <h3 style="font-size: 14px; font-weight: 600; margin-bottom: 8px;">Field-level Diff Viewer</h3>
+          <h3 style="font-size: 14px; font-weight: 600; margin-bottom: 8px;">Khung so sánh biến động trường dữ liệu</h3>
           <div style="background: var(--gov-surface-muted); padding: 10px; border-radius: 4px; font-size: 12px; font-family: monospace;">
-            <div>- Request Status: Pending (True)</div>
-            <div>+ Proposed Conversion: Deal (Stage: Initial Contact)</div>
+            <div>- Trạng thái yêu cầu: Đang chờ xử lý</div>
+            <div>+ Đề xuất chuyển đổi: Thương vụ (Giai đoạn: Tiếp cận ban đầu)</div>
           </div>
         </div>
 
         <!-- 4 Operator Actions -->
         <div>
-          <h3 style="font-size: 14px; font-weight: 600; margin-bottom: 8px;">Operator Actions</h3>
+          <h3 style="font-size: 14px; font-weight: 600; margin-bottom: 8px;">Thao tác trực ban</h3>
           <div style="display: flex; gap: 8px; flex-wrap: wrap;">
-            <button type="button" class="gov-btn gov-btn-secondary gov-btn-sm">Review match</button>
-            <button type="button" class="gov-btn gov-btn-secondary gov-btn-sm">Draft conversion</button>
-            <button type="button" class="gov-btn gov-btn-secondary gov-btn-sm">Open record</button>
-            <button type="button" class="gov-btn gov-btn-primary gov-btn-sm">Approve once</button>
+            <button type="button" class="gov-btn gov-btn-secondary gov-btn-sm">Xem xét trùng khớp</button>
+            <button type="button" class="gov-btn gov-btn-secondary gov-btn-sm">Bản thảo chuyển đổi</button>
+            <button type="button" class="gov-btn gov-btn-secondary gov-btn-sm">Mở bản ghi</button>
+            <button type="button" class="gov-btn gov-btn-primary gov-btn-sm">Duyệt một lần</button>
           </div>
         </div>
       </div>
@@ -173,13 +173,13 @@
       <!-- Shadow Evaluation (INVAR-P06-02: Zero DB Mutation) -->
       <div class="gov-card">
         <h2 class="gov-card-title" style="font-size: 15px; margin-bottom: 12px;">
-          Đánh Giá Bóng (Shadow Evaluation)
+          Đánh Giá Bóng (Đánh giá ngầm)
         </h2>
         {% if shadow_evaluation %}
           <div style="font-size: 12px; line-height: 1.6;">
             <div><strong>Trạng thái:</strong>
               {% if shadow_evaluation.eligible %}
-                <span class="gov-badge gov-badge-unlocked">Đủ điều kiện (Eligible)</span>
+                <span class="gov-badge gov-badge-unlocked">Đủ điều kiện</span>
               {% else %}
                 <span class="gov-badge gov-badge-unavailable">Không áp dụng</span>
               {% endif %}
@@ -191,7 +191,7 @@
               <div style="margin-top: 4px; color: var(--gov-text-muted);">{{ shadow_evaluation.reason }}</div>
             {% endif %}
             <div style="margin-top: 8px; padding: 6px 10px; background: var(--gov-pastel-slate-bg); border-radius: 4px; font-size: 11px;">
-              Bất biến INVAR-P06-02: Đánh giá bóng không thực hiện bất kỳ thao tác ghi hay biến đổi nào vào cơ sở dữ liệu CRM.
+              Bất biến an toàn: Đánh giá bóng không thực hiện bất kỳ thao tác ghi hay biến đổi nào vào cơ sở dữ liệu CRM.
             </div>
           </div>
         {% else %}
@@ -204,7 +204,7 @@
       <!-- Audit Context & Integrity -->
       <div class="gov-card">
         <h2 class="gov-card-title" style="font-size: 15px; margin-bottom: 12px;">
-          Ngữ Cảnh Kiểm Toán (Audit Context)
+          Ngữ Cảnh Kiểm Toán
         </h2>
         {% if audit_context %}
           <ul style="list-style: none; padding: 0; margin: 0; font-size: 12px; line-height: 1.8;">

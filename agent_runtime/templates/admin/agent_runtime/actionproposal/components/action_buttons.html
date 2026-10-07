@@ -1,21 +1,21 @@
 {# Action Controls Component — Enforces Kill Switch, Optimistic Revision Locking, Rejection >=10 chars, and No Blind Retry on NEEDS_ATTENTION #}
 <section class="gov-section gov-actions-section" aria-labelledby="governance-actions-heading" id="governance-status-region" aria-live="polite">
   <div class="gov-section-header">
-    <h2 id="governance-actions-heading" class="gov-section-title">Governance Decision Controls</h2>
-    <span class="gov-badge gov-badge-neutral">Revision v{{ proposal.revision }}</span>
+    <h2 id="governance-actions-heading" class="gov-section-title">Kiểm soát Quyết định Quản trị</h2>
+    <span class="gov-badge gov-badge-neutral">Phiên bản v{{ proposal.revision }}</span>
   </div>
 
   {% if not cockpit_enabled %}
     <div class="gov-kill-switch-banner" role="alert" data-testid="kill-switch-banner">
-      <strong>Kill Switch Active (FEATURE_FLAG_GOVERNANCE_COCKPIT=False):</strong>
-      Governance mutation controls are currently disabled. All proposal, policy, and ledger records remain strictly read-only.
+      <strong>Khóa Dừng Khẩn cấp Đang Bật (FEATURE_FLAG_GOVERNANCE_COCKPIT=False):</strong>
+      Các kiểm soát biến đổi quản trị hiện đang bị vô hiệu hóa. Toàn bộ bản ghi đề xuất, chính sách và sổ cái giữ trạng thái chỉ đọc.
     </div>
   {% elif is_needs_attention %}
     {# INVAR-P05-05: NEEDS_ATTENTION shows ONLY Reconcile form (no blind retry button) #}
     <div class="gov-reconcile-panel" data-testid="reconcile-panel">
       <div class="gov-alert-warning" role="status">
-        <strong>Ambiguous State (NEEDS_ATTENTION):</strong>
-        Automatic or blind retry is strictly prohibited (INVAR-P05-05). Verify CRM state and provide an audit evidence note (&ge; 10 characters) to reconcile.
+        <strong>Trạng thái Không rõ ràng (NEEDS_ATTENTION):</strong>
+        Thử lại tự động hoặc thử lại mù bị nghiêm cấm (INVAR-P05-05). Hãy xác minh trạng thái CRM và cung cấp ghi chú bằng chứng kiểm toán (&ge; 10 ký tự) để đối soát.
       </div>
 
       {% if proposal.can_reconcile %}
@@ -24,48 +24,48 @@
           <input type="hidden" name="expected_revision" value="{{ proposal.revision }}">
 
           <div class="gov-form-group">
-            <label for="id_resolution" class="gov-form-label">Reconciliation Resolution (Required)</label>
+            <label for="id_resolution" class="gov-form-label">Phương án Đối soát (Bắt buộc)</label>
             <select id="id_resolution" name="resolution" class="gov-select" required>
-              <option value="OVERRIDE_APPROVE">OVERRIDE_APPROVE — Force approve &amp; record override decision</option>
-              <option value="OVERRIDE_REJECT">OVERRIDE_REJECT — Force reject (Zero CRM mutation)</option>
-              <option value="FORCE_CANCEL">FORCE_CANCEL — Cancel orphaned run and preserve audit</option>
+              <option value="OVERRIDE_APPROVE">OVERRIDE_APPROVE — Cưỡng chế phê duyệt &amp; ghi nhận quyết định ghi đè</option>
+              <option value="OVERRIDE_REJECT">OVERRIDE_REJECT — Cưỡng chế từ chối (Không biến đổi CRM)</option>
+              <option value="FORCE_CANCEL">FORCE_CANCEL — Hủy lượt chạy mồ côi và lưu vết kiểm toán</option>
             </select>
           </div>
 
           <div class="gov-form-group">
-            <label for="id_evidence_note" class="gov-form-label">Audit Evidence Note (Minimum 10 characters required)</label>
+            <label for="id_evidence_note" class="gov-form-label">Ghi chú Bằng chứng Kiểm toán (Tối thiểu 10 ký tự)</label>
             <textarea id="id_evidence_note"
                       name="evidence_note"
                       class="gov-textarea"
                       rows="3"
                       minlength="10"
                       required
-                      placeholder="Document CRM verification, correlation IDs, and justification (min 10 chars)..."></textarea>
+                      placeholder="Ghi nhận xác minh CRM, correlation ID và lý do giải trình (tối thiểu 10 ký tự)..."></textarea>
           </div>
 
           <div class="gov-form-actions">
             <button type="submit" class="gov-btn gov-btn-reconcile" data-testid="submit-reconcile-btn">
-              Confirm Evidence &amp; Reconcile
+              Xác nhận Bằng chứng &amp; Đối soát
             </button>
           </div>
         </form>
       {% else %}
-        <p class="gov-permission-note">Only authorized Administrators or Managers in scope can reconcile proposals in NEEDS_ATTENTION.</p>
+        <p class="gov-permission-note">Chỉ Quản trị viên hoặc Quản lý được ủy quyền trong phạm vi mới có thể đối soát đề xuất ở trạng thái NEEDS_ATTENTION.</p>
       {% endif %}
     </div>
   {% elif proposal.can_approve or proposal.can_reject %}
     <div class="gov-decision-grid">
       {% if proposal.can_approve %}
         <div class="gov-decision-card gov-decision-card--approve">
-          <h3 class="gov-card-subtitle">Approve &amp; Execute Proposal</h3>
+          <h3 class="gov-card-subtitle">Phê duyệt &amp; Thực thi Đề xuất</h3>
           <p class="gov-card-desc">
-            Atomically claims proposal at revision <strong>v{{ proposal.revision }}</strong>, executes one bounded domain mutation via the Execution Ledger, and resumes the HITL run.
+            Tiếp nhận đề xuất nguyên tử tại phiên bản <strong>v{{ proposal.revision }}</strong>, thực thi một biến đổi nghiệp vụ có giới hạn qua Sổ cái Thực thi (Execution Ledger) và tiếp tục lượt chạy HITL.
           </p>
           <form method="post" action="{{ approve_url }}" class="gov-form gov-approve-form" data-testid="approve-form">
             {% csrf_token %}
             <input type="hidden" name="expected_revision" value="{{ proposal.revision }}">
             <button type="submit" class="gov-btn gov-btn-approve" data-testid="submit-approve-btn">
-              Approve Proposal (v{{ proposal.revision }})
+              Phê duyệt Đề xuất (v{{ proposal.revision }})
             </button>
           </form>
         </div>
@@ -73,25 +73,25 @@
 
       {% if proposal.can_reject %}
         <div class="gov-decision-card gov-decision-card--reject">
-          <h3 class="gov-card-subtitle">Reject Proposal (Zero Domain Mutation)</h3>
+          <h3 class="gov-card-subtitle">Từ chối Đề xuất (Không biến đổi Nghiệp vụ)</h3>
           <p class="gov-card-desc">
-            Marks proposal as <code>REJECTED</code> and cancels the run without touching any CRM domain record (INVAR-P05-04).
+            Đánh dấu đề xuất là <code>REJECTED</code> và hủy lượt chạy mà không can thiệp vào bất kỳ bản ghi CRM nào (INVAR-P05-04).
           </p>
           <form method="post" action="{{ reject_url }}" class="gov-form gov-reject-form" data-testid="reject-form">
             {% csrf_token %}
             <input type="hidden" name="expected_revision" value="{{ proposal.revision }}">
             <div class="gov-form-group">
-              <label for="id_rejection_reason" class="gov-form-label">Rejection Reason (Minimum 10 characters required)</label>
+              <label for="id_rejection_reason" class="gov-form-label">Lý do Từ chối (Tối thiểu 10 ký tự)</label>
               <textarea id="id_rejection_reason"
                         name="rejection_reason"
                         class="gov-textarea"
                         rows="3"
                         minlength="10"
                         required
-                        placeholder="Provide explicit audit reason for rejecting this proposal (min 10 chars)..."></textarea>
+                        placeholder="Cung cấp lý do kiểm toán rõ ràng cho việc từ chối đề xuất này (tối thiểu 10 ký tự)..."></textarea>
             </div>
             <button type="submit" class="gov-btn gov-btn-reject" data-testid="submit-reject-btn">
-              Reject Proposal
+              Từ chối Đề xuất
             </button>
           </form>
         </div>
@@ -99,7 +99,7 @@
     </div>
   {% else %}
     <div class="gov-resolved-banner" role="status" data-testid="resolved-status-banner">
-      Proposal is currently in terminal or non-claimable state (<strong>{{ proposal.status }}</strong>) or requires higher role authority for risk tier <strong>{{ proposal.risk_tier }}</strong>.
+      Đề xuất hiện ở trạng thái cuối hoặc không thể tiếp nhận (<strong>{{ proposal.status }}</strong>) hoặc yêu cầu quyền hạn cao hơn cho mức rủi ro <strong>{{ proposal.risk_tier }}</strong>.
     </div>
   {% endif %}
   <script>

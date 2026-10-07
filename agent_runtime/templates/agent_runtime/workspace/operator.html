@@ -1,11 +1,11 @@
 {% extends "agent_runtime/workspace/base.html" %}
 {% load i18n static %}
 
-{% block title %}Operator Inbox — Axiom CRM Workspace{% endblock %}
+{% block title %}Hộp thư trực ban — Không gian làm việc Axiom CRM{% endblock %}
 
 {% block breadcrumbs %}
   <span class="gov-breadcrumbs-sep">/</span>
-  <span aria-current="page" style="font-weight: 600; color: var(--gov-text);">Operator Inbox</span>
+  <span aria-current="page" style="font-weight: 600; color: var(--gov-text);">Hộp thư trực ban</span>
 {% endblock %}
 
 {% block content %}
@@ -15,20 +15,20 @@
     <div class="gov-card-header" style="border-bottom: none; margin-bottom: 0; padding-bottom: 0;">
       <div>
         <h1 class="gov-card-title" style="font-size: 22px; display: flex; align-items: center; gap: 10px;">
-          <span>Operator Inbox</span>
+          <span>Hộp thư trực ban</span>
           <span class="gov-badge gov-badge-info" style="font-size: 11px;">
-            Scope: {{ scope_label|default:"Department Scope" }}
+            Phạm vi: {{ scope_label|default:"Phạm vi phòng ban" }}
           </span>
         </h1>
         <p style="margin: 4px 0 0; color: var(--gov-text-muted); font-size: 13px;">
-          Hàng đợi tiếp nhận yêu cầu khách hàng (Requests Queue). Chế độ chỉ đọc nghiêm ngặt — không có thao tác tự động gộp hoặc chuyển đổi ngầm.
+          Hàng đợi tiếp nhận yêu cầu khách hàng. Chế độ chỉ đọc nghiêm ngặt — không có thao tác tự động gộp hoặc chuyển đổi ngầm.
         </p>
       </div>
 
       <!-- Quick Metrics Counters -->
       <div style="display: flex; gap: 16px; align-items: center;">
         <div style="text-align: right;">
-          <div style="font-size: 11px; text-transform: uppercase; color: var(--gov-text-muted); font-weight: 600;">Yêu cầu Đang chờ (Pending)</div>
+          <div style="font-size: 11px; text-transform: uppercase; color: var(--gov-text-muted); font-weight: 600;">Yêu cầu đang chờ xử lý</div>
           <div style="font-size: 20px; font-weight: 700; color: var(--gov-text);">{{ total_pending|default:"0" }}</div>
         </div>
         <div style="height: 32px; width: 1px; background: var(--gov-border);"></div>
@@ -43,20 +43,20 @@
   <!-- AI Features Roadmap Notice (Unavailable in Phase 06) -->
   <div class="gov-card" style="padding: 14px 18px; margin-bottom: 16px; background: var(--gov-surface-muted);">
     <div style="font-size: 12px; font-weight: 700; text-transform: uppercase; color: var(--gov-text-muted); margin-bottom: 8px;">
-      Trạng thái tính năng AI Operator (Phase 06 Read-Only Boundary)
+      Trạng thái tính năng AI Trực ban (Phạm vi chỉ đọc)
     </div>
     <div style="display: flex; flex-wrap: wrap; gap: 8px;">
       <span class="gov-badge gov-badge-unavailable" title="Dự kiến phát hành Phase 08">
         <span class="gov-badge-dot" aria-hidden="true"></span>
-        <span>Request AI Dedup &amp; Conversion (Chưa phát hành — Phase 08)</span>
+        <span>Lọc trùng &amp; Chuyển đổi yêu cầu AI (Dự kiến Phase 08)</span>
       </span>
       <span class="gov-badge gov-badge-unavailable" title="Dự kiến phát hành Phase 09">
         <span class="gov-badge-dot" aria-hidden="true"></span>
-        <span>Smart Reply Draft &amp; Omnichannel Handoff (Chưa phát hành — Phase 09)</span>
+        <span>Bản thảo phản hồi &amp; Bàn giao đa kênh (Dự kiến Phase 09)</span>
       </span>
       <span class="gov-badge gov-badge-unavailable" title="Dự kiến phát hành Phase 10">
         <span class="gov-badge-dot" aria-hidden="true"></span>
-        <span>AI Auto-Triage &amp; Routing (Chưa phát hành — Phase 10)</span>
+        <span>Phân loại &amp; Định tuyến AI tự động (Dự kiến Phase 10)</span>
       </span>
     </div>
   </div>
@@ -67,22 +67,22 @@
       <!-- Filter preset: Pending vs All -->
       <div style="display: flex; border: 1px solid var(--gov-border-strong); border-radius: 4px; overflow: hidden;">
         <a href="?filter=pending{% if query_q %}&q={{ query_q }}{% endif %}" class="gov-touch-target" style="padding: 8px 16px; font-size: 13px; font-weight: 600; text-decoration: none; background: {% if filter_mode != 'all' %}var(--gov-primary){% else %}var(--gov-surface){% endif %}; color: {% if filter_mode != 'all' %}#FFFFFF{% else %}var(--gov-text){% endif %};">
-          Chờ xử lý (Pending)
+          Chờ xử lý
         </a>
         <a href="?filter=all{% if query_q %}&q={{ query_q }}{% endif %}" class="gov-touch-target" style="padding: 8px 16px; font-size: 13px; font-weight: 600; text-decoration: none; background: {% if filter_mode == 'all' %}var(--gov-primary){% else %}var(--gov-surface){% endif %}; color: {% if filter_mode == 'all' %}#FFFFFF{% else %}var(--gov-text){% endif %};">
-          Tất cả (All)
+          Tất cả
         </a>
       </div>
 
       <!-- Search input -->
       <div style="flex: 1 1 240px; min-width: 200px;">
-        <label for="operator-search-input" class="sr-only">Tìm kiếm Request theo ID, Ticket hoặc Tiêu đề</label>
+        <label for="operator-search-input" class="sr-only">Tìm kiếm yêu cầu theo ID, mã phiếu hoặc tiêu đề</label>
         <input
           id="operator-search-input"
           type="search"
           name="q"
           value="{{ query_q|default:'' }}"
-          placeholder="Tìm ID (ID123), ticket (ticket:TCK-1) hoặc tiêu đề..."
+          placeholder="Tìm ID (ID123), phiếu (TCK-1) hoặc tiêu đề..."
           class="gov-touch-target"
           style="width: 100%; padding: 8px 12px; border: 1px solid var(--gov-border-strong); border-radius: 4px; font-size: 13px;"
         >
@@ -104,7 +104,7 @@
   <div class="gov-card">
     <div class="gov-card-header">
       <h2 class="gov-card-title" style="font-size: 16px;">
-        Hàng Đợi Yêu Cầu (Incoming Requests Queue)
+        Hàng Đợi Tiếp Nhận Yêu Cầu
       </h2>
       <span style="font-size: 12px; color: var(--gov-text-muted);">
         Hiển thị trang {{ current_page|default:1 }} &bull; Tối đa 20 bản ghi/trang
@@ -118,10 +118,10 @@
           <caption>Danh sách yêu cầu khách hàng trong phạm vi</caption>
           <thead>
             <tr>
-              <th scope="col">Ticket / ID</th>
-              <th scope="col">Tiêu đề Yêu Cầu (Request Title)</th>
-              <th scope="col">Nguồn / Loại (Source / Type)</th>
-              <th scope="col">Trạng thái (Status)</th>
+              <th scope="col">Mã phiếu / ID</th>
+              <th scope="col">Tiêu đề yêu cầu</th>
+              <th scope="col">Nguồn / Loại</th>
+              <th scope="col">Trạng thái</th>
               <th scope="col" class="gov-col-optional">Khách hàng / Công ty</th>
               <th scope="col" class="gov-col-optional">Thời gian tạo</th>
               <th scope="col" style="text-align: center;">Thao tác</th>
@@ -142,7 +142,7 @@
                   {% if req.verification_required %}
                     <br>
                     <span class="gov-badge gov-badge-unavailable" style="font-size: 10px; margin-top: 4px;">
-                      ⚠️ Cần xác minh thủ công (Verification Required)
+                      ⚠️ Cần xác minh thủ công
                     </span>
                   {% endif %}
                 </td>
@@ -173,8 +173,8 @@
                     Chi tiết
                   </a>
                   {% if req.admin_url %}
-                    <a href="{{ req.admin_url }}" class="gov-btn gov-btn-outline gov-btn-sm" target="_blank" rel="noopener noreferrer" title="Mở trong Django Admin">
-                      Admin &nearr;
+                    <a href="{{ req.admin_url }}" class="gov-btn gov-btn-outline gov-btn-sm" target="_blank" rel="noopener noreferrer" title="Mở trong trang Quản trị">
+                      Quản trị &nearr;
                     </a>
                   {% endif %}
                 </td>

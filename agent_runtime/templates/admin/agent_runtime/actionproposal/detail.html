@@ -536,8 +536,8 @@
 
 {% block usertools %}
 <div id="user-tools" class="gov-cockpit">
-  <span style="padding: 0 8px;">Actor: <strong>{{ actor_username }}</strong> ({{ actor_role }})</span>
-  <a href="{{ queue_url }}" class="gov-btn" style="margin-left: 8px;">&larr; Back to Queue</a>
+  <span style="padding: 0 8px;">Tác nhân: <strong>{{ actor_username }}</strong> ({{ actor_role }})</span>
+  <a href="{{ queue_url }}" class="gov-btn" style="margin-left: 8px;">&larr; Quay lại Hàng đợi</a>
 </div>
 {% endblock %}
 
@@ -545,9 +545,9 @@
 <div class="breadcrumbs gov-cockpit">
   <a href="{% url 'admin:index' %}">{% translate 'Home' %}</a>
   &rsaquo;
-  <a href="{{ queue_url }}">Governance Queue</a>
+  <a href="{{ queue_url }}">Hàng đợi Quản trị</a>
   &rsaquo;
-  <span>Proposal {{ proposal.id }}</span>
+  <span>Đề xuất {{ proposal.id }}</span>
 </div>
 {% endblock %}
 
@@ -555,17 +555,17 @@
 <div class="gov-cockpit" id="governance-detail-root">
   {% if governance_error_banner %}
     <div class="gov-kill-switch-banner" role="alert" data-testid="governance-error-banner" style="margin-bottom: 16px;">
-      <strong>Governance Action Rejected:</strong> {{ governance_error_banner }}
+      <strong>Hành động Quản trị bị Từ chối:</strong> {{ governance_error_banner }}
     </div>
   {% endif %}
   <div class="gov-top-nav">
-    <a href="{{ queue_url }}" class="gov-btn" data-testid="back-to-queue-link">&larr; Back to Proposal Queue</a>
+    <a href="{{ queue_url }}" class="gov-btn" data-testid="back-to-queue-link">&larr; Quay lại Hàng đợi Đề xuất</a>
     <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center;">
       {% if run_admin_url %}
-        <a href="{{ run_admin_url }}" class="gov-btn">Inspect AgentRun</a>
+        <a href="{{ run_admin_url }}" class="gov-btn">Kiểm tra AgentRun</a>
       {% endif %}
       {% if target_admin_url %}
-        <a href="{{ target_admin_url }}" class="gov-btn">Open Target CRM Object</a>
+        <a href="{{ target_admin_url }}" class="gov-btn">Mở Đối tượng CRM Đích</a>
       {% endif %}
     </div>
   </div>
@@ -573,48 +573,48 @@
   <!-- Proposal Metadata Summary -->
   <section class="gov-section" aria-labelledby="proposal-metadata-heading">
     <div class="gov-section-header">
-      <h2 id="proposal-metadata-heading" class="gov-section-title">Proposal Metadata &amp; Policy Contract</h2>
+      <h2 id="proposal-metadata-heading" class="gov-section-title">Siêu dữ liệu Đề xuất &amp; Hợp đồng Chính sách</h2>
       <div style="display: flex; flex-wrap: wrap; gap: 8px;">
         <span class="gov-badge {% if proposal.risk_tier == 'LOW' %}gov-badge-success{% elif proposal.risk_tier == 'MEDIUM' %}gov-badge-warning{% else %}gov-badge-danger{% endif %}">
-          Risk: {{ proposal.risk_tier }}
+          Mức rủi ro: {{ proposal.risk_tier }}
         </span>
         <span class="gov-badge {% if is_needs_attention %}gov-badge-danger{% elif proposal.status == 'APPROVED' or proposal.status == 'EXECUTED' %}gov-badge-success{% elif proposal.status == 'REJECTED' %}gov-badge-danger{% else %}gov-badge-warning{% endif %}">
-          Status: {% if is_needs_attention %}NEEDS_ATTENTION ({{ proposal.status }}){% else %}{{ proposal.status }}{% endif %}
+          Trạng thái: {% if is_needs_attention %}CẦN CHÚ Ý ({{ proposal.status }}){% else %}{{ proposal.status }}{% endif %}
         </span>
       </div>
     </div>
 
     <div class="gov-meta-grid">
       <div class="gov-meta-item">
-        <div class="gov-meta-label">Proposal ID</div>
+        <div class="gov-meta-label">Mã Đề xuất (Proposal ID)</div>
         <div class="gov-meta-value"><code>{{ proposal.id }}</code></div>
       </div>
       <div class="gov-meta-item">
-        <div class="gov-meta-label">Agent Run ID</div>
+        <div class="gov-meta-label">Mã Lượt chạy (Agent Run ID)</div>
         <div class="gov-meta-value">
           <code>{{ proposal.run_id }}</code>
           {% if run_status %}<span>({{ run_status }})</span>{% endif %}
         </div>
       </div>
       <div class="gov-meta-item">
-        <div class="gov-meta-label">Action Key</div>
+        <div class="gov-meta-label">Khóa Hành động (Action Key)</div>
         <div class="gov-meta-value">{{ proposal.action_key }}</div>
       </div>
       <div class="gov-meta-item">
-        <div class="gov-meta-label">Target Object &amp; Revision</div>
+        <div class="gov-meta-label">Đối tượng Đích &amp; Phiên bản</div>
         <div class="gov-meta-value">
           {{ proposal.target_content_type|default:"—" }} #{{ proposal.target_object_id|default:"—" }}
           <div style="font-size: 11px; color: var(--gov-text-muted);">
-            Target Rev: {{ proposal.target_revision|default:"—" }} | Proposal Rev: v{{ proposal.revision }}
+            Phiên bản đích: {{ proposal.target_revision|default:"—" }} | Phiên bản đề xuất: v{{ proposal.revision }}
           </div>
         </div>
       </div>
       <div class="gov-meta-item">
-        <div class="gov-meta-label">Department &amp; Release</div>
-        <div class="gov-meta-value">{{ department_display }} | Release: {{ release_version }}</div>
+        <div class="gov-meta-label">Phòng ban &amp; Bản phát hành</div>
+        <div class="gov-meta-value">{{ department_display }} | Bản phát hành: {{ release_version }}</div>
       </div>
       <div class="gov-meta-item">
-        <div class="gov-meta-label">Policy Verdict &amp; Reason Code</div>
+        <div class="gov-meta-label">Phán quyết Chính sách &amp; Mã Lý do</div>
         <div class="gov-meta-value">
           {{ proposal.policy_verdict|default:"PENDING" }}
           {% if proposal.policy_reason_code %}
@@ -623,7 +623,7 @@
         </div>
       </div>
       <div class="gov-meta-item">
-        <div class="gov-meta-label">Evidence Revisions</div>
+        <div class="gov-meta-label">Phiên bản Bằng chứng (Evidence)</div>
         <div class="gov-meta-value">
           {% if proposal.evidence_revision_ids %}
             {{ proposal.evidence_revision_ids|join:", " }}
@@ -633,13 +633,13 @@
         </div>
       </div>
       <div class="gov-meta-item">
-        <div class="gov-meta-label">Claim &amp; Resolution</div>
+        <div class="gov-meta-label">Tiếp nhận &amp; Xử lý</div>
         <div class="gov-meta-value">
-          Claimed by: {{ proposal.claimed_by_username|default:"Unclaimed" }}
+          Tiếp nhận bởi: {{ proposal.claimed_by_username|default:"Chưa tiếp nhận" }}
           {% if proposal.approved_by_username %}
-            | Approved by: {{ proposal.approved_by_username }}
+            | Phê duyệt bởi: {{ proposal.approved_by_username }}
           {% elif proposal.rejected_by_username %}
-            | Rejected by: {{ proposal.rejected_by_username }}
+            | Từ chối bởi: {{ proposal.rejected_by_username }}
           {% endif %}
         </div>
       </div>

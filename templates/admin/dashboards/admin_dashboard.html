@@ -4,7 +4,7 @@
   {# Header #}
   <div class="workspace-header">
     <div class="workspace-title-group">
-      <h2 class="workspace-title">{% translate "Bàn làm việc Quản trị (Admin Operations)" %}</h2>
+      <h2 class="workspace-title">{% translate "Không gian làm việc Quản trị (Admin Operations)" %}</h2>
       <span class="workspace-scope-badge">{{ dashboard.scope }}</span>
     </div>
     <span class="system-status-indicator"><span class="status-dot dot-live"></span> {% translate "Hệ thống Trực tuyến" %}</span>
@@ -15,19 +15,19 @@
       {# 1. Stat Tiles #}
       <div class="workspace-stats-row">
         <div class="stat-tile">
-          <span class="stat-tile-label">{% translate "Tổng Giao dịch Hệ thống" %}</span>
+          <span class="stat-tile-label">{% translate "Tổng Thương vụ Hệ thống" %}</span>
           <div class="stat-tile-val-row">
             <strong class="stat-tile-value">{{ admin.total_deals }}</strong>
-            <span class="stat-tile-unit">{% translate "deals" %}</span>
+            <span class="stat-tile-unit">{% translate "thương vụ" %}</span>
           </div>
-          <span class="stat-tile-hint">{% translate "Toàn bộ giao dịch CRM" %}</span>
+          <span class="stat-tile-hint">{% translate "Toàn bộ thương vụ CRM" %}</span>
         </div>
 
         <div class="stat-tile">
           <span class="stat-tile-label">{% translate "Tổng Nhiệm vụ" %}</span>
           <div class="stat-tile-val-row">
             <strong class="stat-tile-value">{{ admin.total_tasks }}</strong>
-            <span class="stat-tile-unit">{% translate "tasks" %}</span>
+            <span class="stat-tile-unit">{% translate "nhiệm vụ" %}</span>
           </div>
           <span class="stat-tile-hint">{% translate "Nhiệm vụ trên hệ thống" %}</span>
         </div>
@@ -36,7 +36,7 @@
           <span class="stat-tile-label">{% translate "Khách hàng tiềm năng" %}</span>
           <div class="stat-tile-val-row">
             <strong class="stat-tile-value">{{ admin.total_leads }}</strong>
-            <span class="stat-tile-unit">{% translate "leads" %}</span>
+            <span class="stat-tile-unit">{% translate "tiềm năng" %}</span>
           </div>
           <span class="stat-tile-hint">{% translate "Tổng Leads toàn hệ thống" %}</span>
         </div>

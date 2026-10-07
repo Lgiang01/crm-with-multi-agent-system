@@ -1,8 +1,8 @@
 {# Immutable Audit Timeline Component #}
 <section class="gov-section gov-timeline-section" aria-labelledby="audit-timeline-heading">
   <div class="gov-section-header">
-    <h2 id="audit-timeline-heading" class="gov-section-title">Immutable Audit Timeline</h2>
-    <span class="gov-badge gov-badge-neutral">Append-Only Ledger</span>
+    <h2 id="audit-timeline-heading" class="gov-section-title" data-en="Immutable Audit Timeline">Dòng thời gian Kiểm toán Bất biến <!-- Immutable Audit Timeline --></h2>
+    <span class="gov-badge gov-badge-neutral">Sổ cái Chỉ ghi thêm (Append-Only Ledger)</span>
   </div>
 
   {% if audit_timeline %}
@@ -16,7 +16,7 @@
               <span class="gov-badge gov-badge-neutral">{{ event.badge }}</span>
             </div>
             <div class="gov-timeline-meta">
-              <span>Actor: <strong>{{ event.actor }}</strong></span>
+              <span>Tác nhân: <strong>{{ event.actor }}</strong></span>
               <span>&bull;</span>
               <time datetime="{{ event.timestamp|date:'c' }}">
                 {{ event.timestamp|date:"Y-m-d H:i:s" }}
@@ -29,7 +29,7 @@
     </ol>
   {% else %}
     <div class="gov-empty-state">
-      <p>No audit events recorded.</p>
+      <p>Chưa có sự kiện kiểm toán nào được ghi nhận.</p>
     </div>
   {% endif %}
 </section>

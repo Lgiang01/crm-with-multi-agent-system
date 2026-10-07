@@ -4,7 +4,7 @@
   {# Header #}
   <div class="workspace-header">
     <div class="workspace-title-group">
-      <h2 class="workspace-title">{% translate "Bàn làm việc Điều hành (Executive Desk)" %}</h2>
+      <h2 class="workspace-title">{% translate "Không gian làm việc Điều hành (Executive Desk)" %}</h2>
       <span class="workspace-scope-badge">{{ dashboard.scope }}</span>
     </div>
   </div>
@@ -14,19 +14,19 @@
       {# 1. Stat Tiles #}
       <div class="workspace-stats-row">
         <div class="stat-tile">
-          <span class="stat-tile-label">{% translate "Tổng Giao dịch Phòng ban" %}</span>
+          <span class="stat-tile-label">{% translate "Tổng Thương vụ Phòng ban" %}</span>
           <div class="stat-tile-val-row">
             <strong class="stat-tile-value">{{ chief.total_deals }}</strong>
-            <span class="stat-tile-unit">{% translate "deals" %}</span>
+            <span class="stat-tile-unit">{% translate "thương vụ" %}</span>
           </div>
-          <span class="stat-tile-hint">{% translate "Toàn bộ giao dịch trong phạm vi" %}</span>
+          <span class="stat-tile-hint">{% translate "Toàn bộ thương vụ trong phạm vi" %}</span>
         </div>
 
         <div class="stat-tile">
           <span class="stat-tile-label">{% translate "Khách hàng tiềm năng" %}</span>
           <div class="stat-tile-val-row">
             <strong class="stat-tile-value">{{ chief.total_leads }}</strong>
-            <span class="stat-tile-unit">{% translate "leads" %}</span>
+            <span class="stat-tile-unit">{% translate "tiềm năng" %}</span>
           </div>
           <span class="stat-tile-hint">{% translate "Trong phạm vi phòng ban" %}</span>
         </div>
@@ -75,13 +75,13 @@
       {% if chief.recent_deals %}
         <div class="workspace-card-panel">
           <div class="panel-header">
-            <h3 class="panel-title">{% translate "Giao dịch Phòng ban Gần đây" %}</h3>
+            <h3 class="panel-title">{% translate "Thương vụ Phòng ban Gần đây" %}</h3>
             <span class="panel-meta">{% translate "Mới nhất theo thời điểm tạo" %}</span>
           </div>
           <table class="workspace-table">
             <thead>
               <tr>
-                <th>{% translate "Giao dịch" %}</th>
+                <th>{% translate "Thương vụ" %}</th>
                 <th>{% translate "Người phụ trách" %}</th>
                 <th>{% translate "Giai đoạn" %}</th>
                 <th>{% translate "Giá trị" %}</th>

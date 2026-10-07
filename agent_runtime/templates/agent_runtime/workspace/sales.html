@@ -1,11 +1,11 @@
 {% extends "agent_runtime/workspace/base.html" %}
 {% load i18n static %}
 
-{% block title %}Sales My Work — Axiom CRM Workspace{% endblock %}
+{% block title %}Kinh doanh của tôi — Không gian làm việc Axiom CRM{% endblock %}
 
 {% block breadcrumbs %}
   <span class="gov-breadcrumbs-sep">/</span>
-  <span aria-current="page" style="font-weight: 600; color: var(--gov-text);">Sales My Work</span>
+  <span aria-current="page" style="font-weight: 600; color: var(--gov-text);">Kinh doanh của tôi</span>
 {% endblock %}
 
 {% block content %}
@@ -15,25 +15,25 @@
     <div class="gov-card-header" style="border-bottom: none; margin-bottom: 0; padding-bottom: 0;">
       <div>
         <h1 class="gov-card-title" style="font-size: 22px; display: flex; align-items: center; gap: 10px;">
-          <span>Sales My Work</span>
+          <span>Kinh doanh của tôi</span>
           <span class="gov-badge gov-badge-info" style="font-size: 11px;">
-            Scope: {{ scope_label|default:"Own & Co-owned" }}
+            Phạm vi: {{ scope_label|default:"Phụ trách & Đồng phụ trách" }}
           </span>
         </h1>
         <p style="margin: 4px 0 0; color: var(--gov-text-muted); font-size: 13px;">
-          Danh sách cơ hội bán hàng (Deals) và đầu mối tiềm năng (Leads) được gán thẩm quyền trong phạm vi phòng ban.
+          Danh sách thương vụ và khách hàng tiềm năng được phân quyền trong phạm vi phòng ban.
         </p>
       </div>
 
       <!-- Quick Metrics Counters -->
       <div style="display: flex; gap: 16px; align-items: center;">
         <div style="text-align: right;">
-          <div style="font-size: 11px; text-transform: uppercase; color: var(--gov-text-muted); font-weight: 600;">Tổng số Deals</div>
+          <div style="font-size: 11px; text-transform: uppercase; color: var(--gov-text-muted); font-weight: 600;">Tổng số thương vụ</div>
           <div style="font-size: 20px; font-weight: 700; color: var(--gov-text);">{{ total_deals|default:"0" }}</div>
         </div>
         <div style="height: 32px; width: 1px; background: var(--gov-border);"></div>
         <div style="text-align: right;">
-          <div style="font-size: 11px; text-transform: uppercase; color: var(--gov-text-muted); font-weight: 600;">Leads trong phạm vi</div>
+          <div style="font-size: 11px; text-transform: uppercase; color: var(--gov-text-muted); font-weight: 600;">Khách hàng tiềm năng</div>
           <div style="font-size: 20px; font-weight: 700; color: var(--gov-text);">{{ total_leads|default:"0" }}</div>
         </div>
       </div>
@@ -43,7 +43,7 @@
   <!-- AI Features Roadmap Notice (Unavailable in Phase 06) -->
   <div class="gov-card" style="padding: 14px 18px; margin-bottom: 16px; background: var(--gov-surface-muted);">
     <div style="font-size: 12px; font-weight: 700; text-transform: uppercase; color: var(--gov-text-muted); margin-bottom: 8px;">
-      Trạng thái tính năng AI (Phase 06 Read-Only Boundary)
+      Trạng thái tính năng AI (Phạm vi chỉ đọc)
     </div>
     <div style="display: flex; flex-wrap: wrap; gap: 8px;">
       {% for feat_key, feat in ai_features.items %}
@@ -52,10 +52,10 @@
           <span>{{ feat.description }} (Phase {{ feat.target_phase }})</span>
         </span>
       {% empty %}
-        <span class="gov-badge gov-badge-unavailable">Knowledge Citation Badge (Phase 9)</span>
-        <span class="gov-badge gov-badge-unavailable">Smart Reply Draft (Phase 9)</span>
-        <span class="gov-badge gov-badge-unavailable">Deal Stage Proposals (Phase 10)</span>
-        <span class="gov-badge gov-badge-unavailable">NLQ Analytics (Phase 12)</span>
+        <span class="gov-badge gov-badge-unavailable">Huy hiệu trích dẫn tri thức (Phase 9)</span>
+        <span class="gov-badge gov-badge-unavailable">Bản thảo phản hồi thông minh (Phase 9)</span>
+        <span class="gov-badge gov-badge-unavailable">Đề xuất giai đoạn thương vụ (Phase 10)</span>
+        <span class="gov-badge gov-badge-unavailable">Phân tích truy vấn tự nhiên NLQ (Phase 12)</span>
       {% endfor %}
     </div>
   </div>
@@ -64,16 +64,16 @@
   {% if funnel %}
   <div class="gov-card">
     <div class="gov-card-header">
-      <h2 class="gov-card-title" style="font-size: 16px;">Phễu Bán Hàng Đa Tiền Tệ (Pipeline Funnel)</h2>
+      <h2 class="gov-card-title" style="font-size: 16px;">Phễu Bán Hàng Đa Tiền Tệ</h2>
       <span style="font-size: 12px; color: var(--gov-text-muted);">
-        Sắp xếp theo thứ tự giai đoạn cấu hình (Configured Stages)
+        Sắp xếp theo thứ tự giai đoạn cấu hình
       </span>
     </div>
 
     <!-- Visual Stage Progress Bar -->
     <div style="display: flex; gap: 4px; margin-bottom: 16px; height: 12px; border-radius: 6px; overflow: hidden; background: var(--gov-border);">
       {% for stage in funnel %}
-        <div style="flex: {{ stage.count|default:1 }}; background: var(--gov-spruce); opacity: 0.8;" title="{{ stage.stage|default:stage.stage_name }}: {{ stage.count }} deals"></div>
+        <div style="flex: {{ stage.count|default:1 }}; background: var(--gov-spruce); opacity: 0.8;" title="{{ stage.stage|default:stage.stage_name }}: {{ stage.count }} thương vụ"></div>
       {% endfor %}
     </div>
 
@@ -83,9 +83,9 @@
         <caption>Bảng dữ liệu phễu bán hàng theo giai đoạn và tiền tệ</caption>
         <thead>
           <tr>
-            <th scope="col">Giai đoạn (Stage)</th>
-            <th scope="col" style="text-align: right;">Số lượng Deals</th>
-            <th scope="col" style="text-align: right;">Tổng giá trị theo tiền tệ (Amount by Currency)</th>
+            <th scope="col">Giai đoạn</th>
+            <th scope="col" style="text-align: right;">Số lượng thương vụ</th>
+            <th scope="col" style="text-align: right;">Tổng giá trị theo tiền tệ</th>
           </tr>
         </thead>
         <tbody>
@@ -94,7 +94,7 @@
               <td>
                 <strong>{{ stage.stage|default:stage.stage_name }}</strong>
                 {% if stage.is_success %}
-                  <span class="gov-badge gov-badge-unlocked" style="font-size: 10px; margin-left: 6px;">Win / Closed</span>
+                  <span class="gov-badge gov-badge-unlocked" style="font-size: 10px; margin-left: 6px;">Thành công / Đã đóng</span>
                 {% endif %}
               </td>
               <td style="text-align: right; font-weight: 600;">{{ stage.count }}</td>
@@ -128,13 +128,13 @@
     <form method="get" action="/workspace/sales" class="gov-filter-group" style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center;">
       <!-- Search input -->
       <div style="flex: 1 1 240px; min-width: 200px;">
-        <label for="search-input" class="sr-only">Tìm kiếm Deals theo ID, Ticket hoặc Tên</label>
+        <label for="search-input" class="sr-only">Tìm kiếm thương vụ theo ID, mã phiếu hoặc tên</label>
         <input
           id="search-input"
           type="search"
           name="q"
           value="{{ query_q|default:'' }}"
-          placeholder="Tìm ID (ID123), ticket (ticket:TCK-1) hoặc tên deal..."
+          placeholder="Tìm ID (ID123), phiếu (TCK-1) hoặc tên thương vụ..."
           class="gov-touch-target"
           style="width: 100%; padding: 8px 12px; border: 1px solid var(--gov-border-strong); border-radius: 4px; font-size: 13px;"
         >
@@ -187,7 +187,7 @@
   <div class="gov-card">
     <div class="gov-card-header">
       <h2 class="gov-card-title" style="font-size: 16px;">
-        Danh sách Cơ hội Bán hàng (My Deals)
+        Danh sách thương vụ của tôi
       </h2>
       <span style="font-size: 12px; color: var(--gov-text-muted);">
         Hiển thị trang {{ current_page|default:1 }} &bull; Tối đa 20 bản ghi/trang
@@ -198,16 +198,16 @@
       <!-- Desktop Data Table (dense workbench) -->
       <div class="gov-table-container">
         <table class="gov-table">
-          <caption>Danh sách cơ hội bán hàng trong phạm vi</caption>
+          <caption>Danh sách thương vụ trong phạm vi</caption>
           <thead>
             <tr>
-              <th scope="col">Ticket / ID</th>
-              <th scope="col">Tên Cơ Hội (Deal Name)</th>
-              <th scope="col">Giai đoạn (Stage)</th>
-              <th scope="col" style="text-align: right;">Giá trị (Amount)</th>
-              <th scope="col" class="gov-col-optional">Phụ trách (Owner)</th>
-              <th scope="col" class="gov-col-optional">Bước tiếp theo (Next Step)</th>
-              <th scope="col" class="gov-col-optional">Hạn xử lý (Next Date)</th>
+              <th scope="col">Mã phiếu / ID</th>
+              <th scope="col">Tên thương vụ</th>
+              <th scope="col">Giai đoạn</th>
+              <th scope="col" style="text-align: right;">Giá trị</th>
+              <th scope="col" class="gov-col-optional">Người phụ trách</th>
+              <th scope="col" class="gov-col-optional">Bước tiếp theo</th>
+              <th scope="col" class="gov-col-optional">Hạn xử lý</th>
               <th scope="col" style="text-align: center;">Thao tác</th>
             </tr>
           </thead>
@@ -221,7 +221,7 @@
                 </td>
                 <td style="font-weight: 600;">
                   <a href="/workspace/detail/deal/{{ deal.id }}" style="color: var(--gov-text); text-decoration: none;">
-                    {{ deal.name|default:"Deal Không Tên" }}
+                    {{ deal.name|default:"Thương vụ chưa đặt tên" }}
                   </a>
                 </td>
                 <td>
@@ -235,7 +235,7 @@
                 <td class="gov-col-optional" style="color: var(--gov-text-muted);">
                   {{ deal.owner_username|default:"—" }}
                   {% if deal.co_owner_username %}
-                    <br><small style="color: var(--gov-text-muted);">(Đồng: {{ deal.co_owner_username }})</small>
+                    <br><small style="color: var(--gov-text-muted);">(Đồng phụ trách: {{ deal.co_owner_username }})</small>
                   {% endif %}
                 </td>
                 <td class="gov-col-optional">
@@ -255,8 +255,8 @@
                     Chi tiết
                   </a>
                   {% if deal.admin_url %}
-                    <a href="{{ deal.admin_url }}" class="gov-btn gov-btn-outline gov-btn-sm" target="_blank" rel="noopener noreferrer" title="Mở trong Django Admin">
-                      Admin &nearr;
+                    <a href="{{ deal.admin_url }}" class="gov-btn gov-btn-outline gov-btn-sm" target="_blank" rel="noopener noreferrer" title="Mở trong trang Quản trị">
+                      Quản trị &nearr;
                     </a>
                   {% endif %}
                 </td>
@@ -286,7 +286,7 @@
       {% endif %}
 
     {% else %}
-      {% include "agent_runtime/workspace/components/empty.html" with empty_title="Không tìm thấy Deals nào" empty_message="Không có cơ hội bán hàng nào trong phạm vi được chỉ định hoặc không khớp với bộ lọc tìm kiếm hiện tại." reset_url="/workspace/sales" %}
+      {% include "agent_runtime/workspace/components/empty.html" with empty_title="Không tìm thấy thương vụ nào" empty_message="Không có thương vụ nào trong phạm vi được chỉ định hoặc không khớp với bộ lọc tìm kiếm hiện tại." reset_url="/workspace/sales" %}
     {% endif %}
   </div>
 </div>
