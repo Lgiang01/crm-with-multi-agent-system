@@ -43,15 +43,19 @@ def get_currency_info(request: WSGIRequest) -> Tuple[str, str, str]:
     currencies = Currency.objects.filter(
         Q(is_marketing_currency=True) | Q(is_state_currency=True)
     )
-    try:
-        marketing_currency = currencies.get(is_marketing_currency=True)
-    except Currency.DoesNotExist:
-        marketing_currency = Currency.objects.first()
+    marketing_currency = (
+        currencies.filter(is_marketing_currency=True).first()
+        or Currency.objects.first()
+    )
+    state_currency = (
+        currencies.filter(is_state_currency=True).order_by('-id').first()
+        or Currency.objects.first()
+    )
 
-    try:
-        state_currency = currencies.get(is_state_currency=True)
-    except Currency.DoesNotExist:
-        state_currency = Currency.objects.first()
+    if not marketing_currency:
+        return 'USD', 'rate_to_marketing_currency', ''
+    if not state_currency:
+        state_currency = marketing_currency
 
     rate_field_name = request.session.get('rate_field_name', 'rate_to_marketing_currency')
     button_title = f"{marketing_currency.name} > {state_currency.name}"

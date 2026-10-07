@@ -74,18 +74,32 @@
         --task-bg: rgba(134, 61, 28, 0.04);
     }
 
+    /* Guarantee 100% Unified Clean Light Theme across all modes */
     [data-theme="dark"] {
-        --body-bg: var(--color-spruce-abyss);
-        --body-fg: #e2f4ff;
-        --body-quiet-color: var(--color-spruce-200);
-        --body-loud-color: #ffffff;
-        --header-bg: #011417;
+        --body-bg: var(--color-cream-warm);
+        --body-fg: var(--color-spruce-900);
+        --body-quiet-color: var(--color-spruce-mist);
+        --body-loud-color: var(--color-spruce-900);
+        --header-bg: var(--color-spruce-900);
         --header-color: #ffffff;
         --header-branding-color: #ffffff;
-        --darkened-bg: #072b30;
-        --border-color: #0e3a40;
-        --hairline-color: #0e3a40;
-        --breadcrumbs-bg: #06282d;
-        --breadcrumbs-fg: var(--color-spruce-200);
+        --darkened-bg: #ffffff;
+        --border-color: var(--color-charcoal-100);
+        --hairline-color: var(--color-charcoal-100);
+        --breadcrumbs-bg: var(--color-verdant-whisper);
+        --breadcrumbs-fg: var(--color-spruce-mist);
+        --breadcrumbs-link-fg: var(--color-spruce-900);
+    }
+
+    /* Unified Clean Titles - Eliminate Black/Overlapping Backgrounds on Titles */
+    fieldset h2, .module h2, .inline-group h2, .module caption, h2, h3 {
+        background: var(--color-verdant-whisper) !important;
+        color: var(--color-spruce-900) !important;
+        text-shadow: none !important;
+        box-shadow: none !important;
+    }
+    fieldset h2 a, .module h2 a, .module caption a {
+        background: transparent !important;
+        color: var(--color-spruce-900) !important;
     }
 </style>

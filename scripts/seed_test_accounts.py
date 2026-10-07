@@ -246,3 +246,4 @@ def seed_test_accounts():
 
 if __name__ == "__main__":
     seed_test_accounts()
+
