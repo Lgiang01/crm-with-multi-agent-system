@@ -20,11 +20,27 @@ class RunStatus(models.TextChoices):
 class ProposalStatus(models.TextChoices):
     """Lifecycle statuses for ActionProposal approval."""
     PROPOSED = 'PROPOSED', _('Proposed')
+    PARTIALLY_APPROVED = 'PARTIALLY_APPROVED', _('Partially Approved')
     APPROVED = 'APPROVED', _('Approved')
     REJECTED = 'REJECTED', _('Rejected')
     EXECUTED = 'EXECUTED', _('Executed')
     CANCELLED = 'CANCELLED', _('Cancelled')
     EXPIRED = 'EXPIRED', _('Expired')
+
+
+class ApprovalRole(models.TextChoices):
+    """Approval roles for dual-party governance (INVAR-P10-01)."""
+    CHIEF = 'CHIEF', _('Chief')
+    RECORD_OWNER = 'RECORD_OWNER', _('Record Owner')
+    ADMIN = 'ADMIN', _('Admin')
+
+
+class StageClassification(models.TextChoices):
+    """Stage governance classification for deals (INVAR-P10-03, INVAR-P10-04)."""
+    ORDINARY = 'ORDINARY', _('Ordinary')
+    SUCCESS_STAGE = 'SUCCESS_STAGE', _('Success Stage')
+    CONDITIONAL_SUCCESS_STAGE = 'CONDITIONAL_SUCCESS_STAGE', _('Conditional Success Stage')
+
 
 
 class RiskTier(models.TextChoices):

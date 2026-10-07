@@ -176,3 +176,19 @@ def close_deal(actor: ActorContext, dto: UpdateDealDTO) -> CommandResult:
         message=_("Deal closed successfully."),
         revision=get_revision(deal),
     )
+
+
+def get_deal_department_id(deal: Any) -> int:
+    """
+    Returns the department ID associated with a Deal or Deal ID.
+    Enforces DEAL-04 department boundary queries.
+    """
+    if isinstance(deal, Deal):
+        return deal.department_id
+    if isinstance(deal, int):
+        deal_obj = Deal.objects.only('department_id').get(id=deal)
+        return deal_obj.department_id
+    if hasattr(deal, 'department_id'):
+        return deal.department_id
+    raise ValueError(f"Cannot resolve department ID from deal: {deal}")
+

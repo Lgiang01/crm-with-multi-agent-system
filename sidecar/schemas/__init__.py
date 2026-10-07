@@ -34,6 +34,15 @@ from sidecar.schemas.sales import (
     SalesGuidancePayloadDTO,
     compute_context_hash,
 )
+from sidecar.schemas.deal import (
+    DealQueryType,
+    DealGuidanceStatus,
+    DealNextStepDraftDTO,
+    DealStageProposalDTO,
+    DealCloseProposalDTO,
+    DealGuidanceRequestDTO,
+    DealGuidanceResponseDTO,
+)
 
 __all__ = [
     "SidecarAgentType",
@@ -58,4 +67,12 @@ __all__ = [
     "ProductFitDraftDTO",
     "SalesGuidancePayloadDTO",
     "compute_context_hash",
+    "DealQueryType",
+    "DealGuidanceStatus",
+    "DealNextStepDraftDTO",
+    "DealStageProposalDTO",
+    "DealCloseProposalDTO",
+    "DealGuidanceRequestDTO",
+    "DealGuidanceResponseDTO",
 ]
+

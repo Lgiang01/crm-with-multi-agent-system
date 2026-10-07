@@ -54,11 +54,28 @@ def _filter_dto_kwargs(dto_cls: Any, data: Dict[str, Any]) -> Dict[str, Any]:
 def _normalize_command_name(name: str) -> str:
     """Normalize command names by stripping common prefixes and lowercasing."""
     cleaned = name.strip().lower()
-    for prefix in ('crm.services.requests.', 'crm.services.deals.', 'tasks.services.tasks.', 'crm.', 'tasks.'):
+    for prefix in (
+        'crm.services.requests.',
+        'crm.services.deals.',
+        'tasks.services.tasks.',
+        'crm.',
+        'tasks.',
+        'crm_',
+        'tasks_',
+        'deal.',
+        'deal_',
+        'request.',
+        'request_',
+    ):
         if cleaned.startswith(prefix):
             cleaned = cleaned[len(prefix):]
             break
+    if cleaned == 'update_stage':
+        cleaned = 'update_deal_stage'
+    elif cleaned == 'close':
+        cleaned = 'close_deal'
     return cleaned
+
 
 
 def resolve_actor_context(actor: Any) -> ActorContext:

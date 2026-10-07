@@ -12,6 +12,9 @@ class ActionProposal(models.Model):
     """
     Proposed tool action emitted by an Agent, subject to deterministic policy checks
     and Human-in-the-Loop (HITL) approval before execution.
+
+    Reverse Relations:
+    - approvals: RelatedManager[ProposalApproval] for dual-party governance records.
     """
     id = models.UUIDField(
         primary_key=True,
@@ -172,3 +175,20 @@ class ActionProposal(models.Model):
 
     def __str__(self):
         return f"ActionProposal {self.id} ({self.action_key} - {self.status})"
+
+    @property
+    def requires_dual_approval(self) -> bool:
+        """
+        Server-side evaluation of whether this proposal requires dual-party approval (INVAR-P10-01).
+        Terminal deal closings, or stage transitions into SUCCESS/CONDITIONAL_SUCCESS strictly require dual approval.
+        """
+        if self.action_key in ('CRM_CLOSE_DEAL', 'crm.close_deal', 'deal.close'):
+            return True
+        if isinstance(self.sanitized_input, dict):
+            if self.sanitized_input.get('requires_dual_approval') is True:
+                return True
+            classification = self.sanitized_input.get('classification')
+            if classification in ('SUCCESS_STAGE', 'CONDITIONAL_SUCCESS_STAGE'):
+                return True
+        return False
+

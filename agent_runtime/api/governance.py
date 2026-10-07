@@ -48,6 +48,7 @@ from agent_runtime.services.exceptions import (
     ProposalNotClaimable,
     RevisionConflict,
 )
+from crm.services.dto import InvariantViolationError
 from agent_runtime.ledger.exceptions import (
     AmbiguousExecutionError,
     ConflictError,
@@ -454,6 +455,8 @@ class GovernanceProposalApproveView(View):
             request.headers.get('Idempotency-Key')
             or payload.get('idempotency_key')
         )
+        role = payload.get('role')
+        note = str(payload.get('note') or '')
 
         try:
             result = ApprovalService.approve_proposal(
@@ -461,10 +464,18 @@ class GovernanceProposalApproveView(View):
                 actor=actor_ctx,
                 expected_revision=expected_revision,
                 idempotency_key=idempotency_key,
+                role=role,
+                note=note,
             )
         except (CrossDepartmentAccess, InsufficientPermission) as exc:
             return api_error(
                 code="FORBIDDEN",
+                message=str(exc),
+                status_code=403,
+            )
+        except InvariantViolationError as exc:
+            return api_error(
+                code="INVARIANT_VIOLATION",
                 message=str(exc),
                 status_code=403,
             )
@@ -501,6 +512,16 @@ class GovernanceProposalApproveView(View):
                 message=str(exc),
                 status_code=422,
             )
+        except ValueError as exc:
+            return api_error(
+                code="VALIDATION_ERROR",
+                message=str(exc),
+                status_code=400,
+            )
+
+        if not result.get('is_partially_approved'):
+            result['status'] = ProposalStatus.APPROVED.value
+            result['is_partially_approved'] = False
 
         return api_success(data=result, status_code=200)
 
@@ -509,7 +530,8 @@ class GovernanceProposalApproveView(View):
 class GovernanceProposalRejectView(View):
     """
     POST /api/v1/governance/proposals/<uuid:proposal_id>/reject
-    Atomically rejects proposal via RejectionService with Zero Domain Mutation (INVAR-P05-04).
+    Atomically rejects proposal via ApprovalService with Fast-Fail (INVAR-P10-02)
+    and Zero Domain Mutation (INVAR-P05-04).
     """
 
     def post(self, request, proposal_id, *args, **kwargs):
@@ -539,11 +561,16 @@ class GovernanceProposalRejectView(View):
                     status_code=400,
                 )
 
+        role = payload.get('role')
+        note = str(payload.get('note') or '')
+
         try:
-            result = RejectionService.reject_proposal(
+            result = ApprovalService.reject_proposal(
                 proposal_id=proposal_id,
                 actor=actor_ctx,
                 rejection_reason=rejection_reason,
+                role=role,
+                note=note,
                 expected_revision=expected_revision,
             )
         except InvalidRejectionReason as exc:
@@ -555,6 +582,12 @@ class GovernanceProposalRejectView(View):
         except (CrossDepartmentAccess, InsufficientPermission) as exc:
             return api_error(
                 code="FORBIDDEN",
+                message=str(exc),
+                status_code=403,
+            )
+        except InvariantViolationError as exc:
+            return api_error(
+                code="INVARIANT_VIOLATION",
                 message=str(exc),
                 status_code=403,
             )
@@ -572,6 +605,12 @@ class GovernanceProposalRejectView(View):
             if "does not exist" in str(exc):
                 return api_error(code="NOT_FOUND", message=str(exc), status_code=404)
             return api_error(code="INVALID_STATE", message=str(exc), status_code=409)
+        except ValueError as exc:
+            return api_error(
+                code="VALIDATION_ERROR",
+                message=str(exc),
+                status_code=400,
+            )
 
         return api_success(data=result, status_code=200)
 

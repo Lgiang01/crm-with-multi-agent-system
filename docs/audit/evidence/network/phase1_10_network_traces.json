@@ -1,0 +1,324 @@
+[
+  {
+    "timestamp": "2026-10-07T00:43:43.333372",
+    "user": "anonymous",
+    "method": "GET",
+    "url": "http://127.0.0.1:8000/favicon.ico",
+    "status_code": 200,
+    "request_body": null,
+    "response_body": null
+  },
+  {
+    "timestamp": "2026-10-07T00:43:43.335045",
+    "user": "anonymous",
+    "method": "GET",
+    "url": "http://127.0.0.1:8001/healthz",
+    "status_code": 200,
+    "request_body": null,
+    "response_body": {
+      "status": "healthy",
+      "service": "ai-reasoning-sidecar",
+      "version": "1.0.0"
+    }
+  },
+  {
+    "timestamp": "2026-10-07T00:43:43.674954",
+    "user": "admin",
+    "method": "POST",
+    "url": "http://127.0.0.1:8000/vi/123/789-login/",
+    "status_code": 200,
+    "request_body": {
+      "username": "admin"
+    },
+    "response_body": "Redirect/Login"
+  },
+  {
+    "timestamp": "2026-10-07T00:43:44.048354",
+    "user": "garry_chief",
+    "method": "POST",
+    "url": "http://127.0.0.1:8000/vi/123/789-login/",
+    "status_code": 200,
+    "request_body": {
+      "username": "garry_chief"
+    },
+    "response_body": "Redirect/Login"
+  },
+  {
+    "timestamp": "2026-10-07T00:43:44.393210",
+    "user": "alice_sales",
+    "method": "POST",
+    "url": "http://127.0.0.1:8000/vi/123/789-login/",
+    "status_code": 200,
+    "request_body": {
+      "username": "alice_sales"
+    },
+    "response_body": "Redirect/Login"
+  },
+  {
+    "timestamp": "2026-10-07T00:43:44.741946",
+    "user": "test_operator",
+    "method": "POST",
+    "url": "http://127.0.0.1:8000/vi/123/789-login/",
+    "status_code": 200,
+    "request_body": {
+      "username": "test_operator"
+    },
+    "response_body": "Redirect/Login"
+  },
+  {
+    "timestamp": "2026-10-07T00:43:44.781906",
+    "user": "admin",
+    "method": "GET",
+    "url": "http://127.0.0.1:8000/vi/123/",
+    "status_code": 200,
+    "request_body": null,
+    "response_body": "Dashboard HTML"
+  },
+  {
+    "timestamp": "2026-10-07T00:43:44.827267",
+    "user": "alice_sales",
+    "method": "GET",
+    "url": "http://127.0.0.1:8000/vi/123/crm/deal/",
+    "status_code": 200,
+    "request_body": null,
+    "response_body": null
+  },
+  {
+    "timestamp": "2026-10-07T00:43:44.919302",
+    "user": "alice_sales",
+    "method": "GET",
+    "url": "http://127.0.0.1:8000/vi/123/crm/deal/101/change/",
+    "status_code": 200,
+    "request_body": null,
+    "response_body": null
+  },
+  {
+    "timestamp": "2026-10-07T00:43:44.985563",
+    "user": "test_operator",
+    "method": "GET",
+    "url": "http://127.0.0.1:8000/vi/123/crm/request/1/change/",
+    "status_code": 200,
+    "request_body": null,
+    "response_body": null
+  },
+  {
+    "timestamp": "2026-10-07T00:43:45.011574",
+    "user": "admin",
+    "method": "GET",
+    "url": "http://127.0.0.1:8000/api/v1/cockpit/sidecar-health",
+    "status_code": 200,
+    "request_body": null,
+    "response_body": "{\"success\": true, \"data\": {\"sidecar_enabled\": true, \"base_url\": \"http://127.0.0.1:8001\", \"kill_switch_active\": false, \"reachable\": true, \"latency_ms\": 14.67, \"healthz\": {\"status\": \"healthy\", \"service\": \"ai-reasoning-sidecar\", \"version\": \"1.0.0\"}, \"readyz\": {\"status\": \"ready\", \"model\": \"gemini-3.6-flash\", \"region\": \"asia-southeast1\"}}, \"error\": null, \"meta\": {}}"
+  },
+  {
+    "timestamp": "2026-10-07T00:43:45.063176",
+    "user": "admin",
+    "method": "POST",
+    "url": "http://127.0.0.1:8000/api/v1/agent-runs",
+    "status_code": 201,
+    "request_body": {
+      "trigger": "operator_manual_eval",
+      "context_record": {
+        "type": "deal",
+        "id": 101
+      }
+    },
+    "response_body": "{\"success\": true, \"data\": {\"run_id\": \"3cb7cfcf-48aa-4490-96c5-87626fd5d6df\", \"status\": \"RECEIVED\", \""
+  },
+  {
+    "timestamp": "2026-10-07T00:43:45.127096",
+    "user": "admin",
+    "method": "GET",
+    "url": "http://127.0.0.1:8000/api/v1/governance/proposals",
+    "status_code": 200,
+    "request_body": null,
+    "response_body": "{\"success\": true, \"data\": {\"proposals\": [{\"id\": \"73223d1e-1a5e-41e5-aac1-f2ab709513a0\", \"run_id\": \"c"
+  },
+  {
+    "timestamp": "2026-10-07T00:43:45.186030",
+    "user": "alice_sales",
+    "method": "GET",
+    "url": "http://127.0.0.1:8000/api/v1/workspace/bootstrap",
+    "status_code": 200,
+    "request_body": null,
+    "response_body": "{\"success\": true, \"data\": {\"kind\": \"sales\", \"capabilities\": [\"deals:read\", \"sales:pipeline\", \"worksp"
+  },
+  {
+    "timestamp": "2026-10-07T00:43:45.240075",
+    "user": "alice_sales",
+    "method": "GET",
+    "url": "http://127.0.0.1:8000/api/v1/workspace/deals",
+    "status_code": 200,
+    "request_body": null,
+    "response_body": "{\"success\": true, \"data\": {\"state\": \"ready\", \"total_deals\": 2, \"total_leads\": 0, \"funnel\": [{\"stage\""
+  },
+  {
+    "timestamp": "2026-10-07T00:43:45.249291",
+    "user": "test_operator",
+    "method": "GET",
+    "url": "http://127.0.0.1:8000/api/v1/workspace/requests",
+    "status_code": 200,
+    "request_body": null,
+    "response_body": "{\"success\": true, \"data\": {\"state\": \"ready\", \"total_requests\": 1, \"items\": [{\"id\": 1, \"ticket\": \"REQ"
+  },
+  {
+    "timestamp": "2026-10-07T00:43:45.305063",
+    "user": "alice_sales",
+    "method": "GET",
+    "url": "http://127.0.0.1:8000/api/v1/workspace/deal/101",
+    "status_code": 200,
+    "request_body": null,
+    "response_body": "{\"success\": true, \"data\": {\"record_type\": \"deal\", \"record_id\": \"101\", \"data\": {\"id\": 101, \"name\": \"F"
+  },
+  {
+    "timestamp": "2026-10-07T00:43:45.319217",
+    "user": "admin",
+    "method": "POST",
+    "url": "http://127.0.0.1:8000/internal/v1/graphrag/retrieve",
+    "status_code": 200,
+    "request_body": {
+      "query": "SLA uptime policy 24/7",
+      "top_k": 3
+    },
+    "response_body": "{\"success\": true, \"data\": {\"status\": \"NO_RELEVANT_KNOWLEDGE\", \"reason_code\": \"NO_RELEVANT_CHUNKS\", \""
+  },
+  {
+    "timestamp": "2026-10-07T00:43:45.332776",
+    "user": "test_operator",
+    "method": "GET",
+    "url": "http://127.0.0.1:8000/api/v1/operator/intake/context?request_id=1",
+    "status_code": 200,
+    "request_body": null,
+    "response_body": "{\"success\": true, \"data\": {\"request_id\": 1, \"ticket\": \"REQ-2026-001\", \"request_for\": \"T\\u01b0 v\\u1ea"
+  },
+  {
+    "timestamp": "2026-10-07T00:43:45.383285",
+    "user": "test_operator",
+    "method": "POST",
+    "url": "http://127.0.0.1:8000/api/v1/operator/dedup/evaluate",
+    "status_code": 200,
+    "request_body": {
+      "request_id": 1
+    },
+    "response_body": "{\"success\": true, \"data\": {\"request_id\": 1, \"rollout_mode\": \"DRAFT\", \"candidates\": [], \"generated_at"
+  },
+  {
+    "timestamp": "2026-10-07T00:43:45.391321",
+    "user": "alice_sales",
+    "method": "GET",
+    "url": "http://127.0.0.1:8000/api/v1/sales/guidance/context?deal_id=101",
+    "status_code": 200,
+    "request_body": null,
+    "response_body": "{\"success\": true, \"data\": {\"id\": 101, \"title\": \"Fortune 500 Cloud Migration\", \"name\": \"Fortune 500 C"
+  },
+  {
+    "timestamp": "2026-10-07T00:43:45.443895",
+    "user": "alice_sales",
+    "method": "POST",
+    "url": "http://127.0.0.1:8000/api/v1/sales/guidance/query",
+    "status_code": 200,
+    "request_body": {
+      "query": "Chính sách cam kết SLA hỗ trợ 24/7",
+      "deal_id": 101
+    },
+    "response_body": "{\"success\": true, \"data\": {\"status\": \"NO_RELEVANT_KNOWLEDGE\", \"answer_text\": null, \"citations\": [], "
+  },
+  {
+    "timestamp": "2026-10-07T00:43:45.493014",
+    "user": "alice_sales",
+    "method": "POST",
+    "url": "http://127.0.0.1:8000/api/v1/sales/guidance/recommendations",
+    "status_code": 200,
+    "request_body": {
+      "deal_id": 101
+    },
+    "response_body": "{\"success\": true, \"data\": {\"deal_id\": 101, \"request_id\": null, \"is_draft\": true, \"draft_status\": \"DR"
+  },
+  {
+    "timestamp": "2026-10-07T00:43:45.542120",
+    "user": "alice_sales",
+    "method": "GET",
+    "url": "http://127.0.0.1:8000/deals/101/ai-brief",
+    "status_code": 200,
+    "request_body": null,
+    "response_body": "{\"success\": true, \"data\": {\"deal_id\": 101, \"name\": \"Fortune 500 Cloud Migration\", \"ticket\": \"TKT-ENT"
+  },
+  {
+    "timestamp": "2026-10-07T00:43:45.592973",
+    "user": "alice_sales",
+    "method": "POST",
+    "url": "http://127.0.0.1:8000/deals/101/next-step-drafts",
+    "status_code": 200,
+    "request_body": {},
+    "response_body": "{\"success\": true, \"data\": {\"deal_id\": 101, \"proposed_action\": \"SCHEDULE_NEXT_STEP\", \"recommended_ste"
+  },
+  {
+    "timestamp": "2026-10-07T00:43:45.644941",
+    "user": "alice_sales",
+    "method": "POST",
+    "url": "http://127.0.0.1:8000/deals/101/stage-proposals",
+    "status_code": 201,
+    "request_body": {
+      "target_stage_id": 26,
+      "reason": "Completed discovery review with enterprise architecture stakeholders"
+    },
+    "response_body": "{\"success\": true, \"data\": {\"proposal_id\": \"ffa02571-7516-4f85-8521-e985738df51f\", \"run_id\": \"30ef8da"
+  },
+  {
+    "timestamp": "2026-10-07T00:43:45.695137",
+    "user": "alice_sales",
+    "method": "POST",
+    "url": "http://127.0.0.1:8000/deals/101/close-proposals",
+    "status_code": 201,
+    "request_body": {
+      "success_reason": true,
+      "close_reason_id": 11,
+      "reason": "Enterprise Master Services Agreement fully executed by legal."
+    },
+    "response_body": "{\"success\": true, \"data\": {\"proposal_id\": \"b3002983-4740-4615-8669-0293aec50b57\", \"run_id\": \"90e6ca0"
+  },
+  {
+    "timestamp": "2026-10-07T00:43:45.711037",
+    "user": "garry_chief",
+    "method": "POST",
+    "url": "http://127.0.0.1:8000/proposals/b3002983-4740-4615-8669-0293aec50b57/approve",
+    "status_code": 200,
+    "request_body": {
+      "notes": "Approved by Chief Garry"
+    },
+    "response_body": "{\"success\": true, \"data\": {\"status\": \"PARTIALLY_APPROVED\", \"is_partially_approved\": true, \"proposal_"
+  },
+  {
+    "timestamp": "2026-10-07T00:43:45.766050",
+    "user": "garry_chief",
+    "method": "POST",
+    "url": "http://127.0.0.1:8000/proposals/b3002983-4740-4615-8669-0293aec50b57/approve",
+    "status_code": 403,
+    "request_body": {
+      "notes": "Approved by Chief Garry"
+    },
+    "response_body": "{\"success\": false, \"data\": null, \"error\": {\"code\": \"INVARIANT_VIOLATION\", \"message\": \"INVAR-P10-01/I"
+  },
+  {
+    "timestamp": "2026-10-07T00:43:45.803949",
+    "user": "alice_sales",
+    "method": "POST",
+    "url": "http://127.0.0.1:8000/proposals/b3002983-4740-4615-8669-0293aec50b57/approve",
+    "status_code": 200,
+    "request_body": {
+      "notes": "Final sign-off"
+    },
+    "response_body": "{\"success\": true, \"data\": {\"status\": \"APPROVED\", \"success\": true, \"result\": {\"success\": true, \"data\""
+  },
+  {
+    "timestamp": "2026-10-07T00:43:45.881544",
+    "user": "garry_chief",
+    "method": "POST",
+    "url": "http://127.0.0.1:8000/proposals/82f20fb8-6ba4-4e5d-84a2-7dd2833a82b1/reject",
+    "status_code": 200,
+    "request_body": {
+      "reason": "Rejected due to insufficient budget verification"
+    },
+    "response_body": "{\"success\": true, \"data\": {\"status\": \"REJECTED\", \"proposal_id\": \"82f20fb8-6ba4-4e5d-84a2-7dd2833a82b"
+  }
+]

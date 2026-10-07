@@ -25,6 +25,12 @@ from agent_runtime.dto.sales_guidance_dtos import (
     scrub_pii,
     validate_clean_string,
 )
+from agent_runtime.dto.deal_guidance_dtos import (
+    DealSummaryDTO,
+    NextStepDraftDTO,
+    DealStageProposalDTO,
+    DealCloseProposalDTO,
+)
 
 __all__ = [
     # Sidecar DTOs
@@ -48,4 +54,10 @@ __all__ = [
     "SalesGuidanceResponseDTO",
     "scrub_pii",
     "validate_clean_string",
+    # Phase 10 Deal Guidance DTOs
+    "DealSummaryDTO",
+    "NextStepDraftDTO",
+    "DealStageProposalDTO",
+    "DealCloseProposalDTO",
 ]
+

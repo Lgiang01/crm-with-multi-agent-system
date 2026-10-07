@@ -93,7 +93,7 @@
                   <td class="col-deal-name">
                     <a href="{% url 'site:crm_deal_change' deal.pk %}" class="table-record-link">{{ deal.name }}</a>
                   </td>
-                  <td>{{ deal.owner.get_full_name|default:deal.owner.username }}</td>
+                  <td>{% if deal.owner %}{{ deal.owner.get_full_name|default:deal.owner.username }}{% else %}—{% endif %}</td>
                   <td><span class="badge-stage">{{ deal.stage.name|default:"—" }}</span></td>
                   <td>{{ deal.amount|floatformat:0 }} {{ deal.currency.symbol|default:"" }}</td>
                 </tr>
