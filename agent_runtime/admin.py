@@ -39,11 +39,11 @@ class AgentRunAdmin(ReadOnlyControlPlaneAdmin):
 
     def id_short(self, obj):
         return str(obj.id)[:8] + '...'
-    id_short.short_description = 'Run ID'
+    id_short.short_description = _('Run ID')
 
     def actor_display(self, obj):
         return obj.actor.username if obj.actor else '—'
-    actor_display.short_description = 'Actor'
+    actor_display.short_description = _('Actor')
 
     def status_badge(self, obj):
         status_colors = {
@@ -61,15 +61,15 @@ class AgentRunAdmin(ReadOnlyControlPlaneAdmin):
         }
         fg, bg = status_colors.get(obj.status, ('#374151', '#F9FAFB'))
         return self.render_badge(obj.status, fg, bg)
-    status_badge.short_description = 'Status'
+    status_badge.short_description = _('Status')
 
     def target_revision_display(self, obj):
         return obj.target_revision or '—'
-    target_revision_display.short_description = 'Revision'
+    target_revision_display.short_description = _('Revision')
 
     def proposals_count(self, obj):
         return obj.proposals.count()
-    proposals_count.short_description = 'Proposals'
+    proposals_count.short_description = _('Proposals')
 
 
 @admin.register(ActionProposal)
@@ -84,11 +84,11 @@ class ActionProposalAdmin(GovernanceControlPlaneAdmin):
 
     def id_short(self, obj):
         return str(obj.id)[:8] + '...'
-    id_short.short_description = 'Proposal ID'
+    id_short.short_description = _('Proposal ID')
 
     def run_short(self, obj):
         return str(obj.run_id)[:8] + '...' if obj.run_id else '—'
-    run_short.short_description = 'Run ID'
+    run_short.short_description = _('Run ID')
 
     def risk_tier_badge(self, obj):
         tier_colors = {
@@ -99,7 +99,7 @@ class ActionProposalAdmin(GovernanceControlPlaneAdmin):
         }
         fg, bg = tier_colors.get(obj.risk_tier, ('#374151', '#F9FAFB'))
         return self.render_badge(obj.risk_tier, fg, bg)
-    risk_tier_badge.short_description = 'Risk Tier'
+    risk_tier_badge.short_description = _('Risk Tier')
 
     def status_badge(self, obj):
         status_colors = {
@@ -112,7 +112,7 @@ class ActionProposalAdmin(GovernanceControlPlaneAdmin):
         }
         fg, bg = status_colors.get(obj.status, ('#374151', '#F9FAFB'))
         return self.render_badge(obj.status, fg, bg)
-    status_badge.short_description = 'Status'
+    status_badge.short_description = _('Status')
 
 
 if ActionProposal not in crm_site._registry:
@@ -132,11 +132,11 @@ class PolicyDecisionAdmin(ReadOnlyControlPlaneAdmin):
 
     def id_short(self, obj):
         return str(obj.id)[:8] + '...'
-    id_short.short_description = 'Decision ID'
+    id_short.short_description = _('Decision ID')
 
     def run_short(self, obj):
         return str(obj.run_id)[:8] + '...' if obj.run_id else '—'
-    run_short.short_description = 'Run ID'
+    run_short.short_description = _('Run ID')
 
     def verdict_badge(self, obj):
         verdict_colors = {
@@ -147,7 +147,7 @@ class PolicyDecisionAdmin(ReadOnlyControlPlaneAdmin):
         }
         fg, bg = verdict_colors.get(obj.verdict, ('#374151', '#F9FAFB'))
         return self.render_badge(obj.verdict, fg, bg)
-    verdict_badge.short_description = 'Verdict'
+    verdict_badge.short_description = _('Verdict')
 
 
 @admin.register(ToolInvocation)
@@ -162,19 +162,19 @@ class ToolInvocationAdmin(ReadOnlyControlPlaneAdmin):
 
     def id_short(self, obj):
         return str(obj.id)[:8] + '...'
-    id_short.short_description = 'Invocation ID'
+    id_short.short_description = _('Invocation ID')
 
     def run_short(self, obj):
         return str(obj.run_id)[:8] + '...' if obj.run_id else '—'
-    run_short.short_description = 'Run ID'
+    run_short.short_description = _('Run ID')
 
     def status_badge(self, obj):
         return self.render_badge(obj.status)
-    status_badge.short_description = 'Status'
+    status_badge.short_description = _('Status')
 
     def result_hash_short(self, obj):
         return obj.result_payload_hash[:12] + '...' if obj.result_payload_hash else '—'
-    result_hash_short.short_description = 'Result Hash'
+    result_hash_short.short_description = _('Result Hash')
 
 
 @admin.register(OutboxEvent)
@@ -189,7 +189,7 @@ class OutboxEventAdmin(ReadOnlyControlPlaneAdmin):
 
     def event_id_short(self, obj):
         return str(obj.event_id)[:8] + '...'
-    event_id_short.short_description = 'Event ID'
+    event_id_short.short_description = _('Event ID')
 
     def status_badge(self, obj):
         colors = {
@@ -201,7 +201,7 @@ class OutboxEventAdmin(ReadOnlyControlPlaneAdmin):
         }
         fg, bg = colors.get(obj.status, ('#374151', '#F9FAFB'))
         return self.render_badge(obj.status, fg, bg)
-    status_badge.short_description = 'Status'
+    status_badge.short_description = _('Status')
 
 
 @admin.register(AgentRelease)
@@ -219,7 +219,7 @@ class HandoffCaseAdmin(ReadOnlyControlPlaneAdmin):
 
     def run_short(self, obj):
         return str(obj.run_id)[:8] + '...' if obj.run_id else '—'
-    run_short.short_description = 'Run ID'
+    run_short.short_description = _('Run ID')
 
 
 @admin.register(KnowledgeIndexRun)
@@ -236,7 +236,7 @@ class KnowledgeIndexRunAdmin(KnowledgeGovernanceAdmin, ReadOnlyControlPlaneAdmin
 
     def id_short(self, obj):
         return str(obj.id)[:8] + '...'
-    id_short.short_description = 'Run ID'
+    id_short.short_description = _('Run ID')
 
     def slot_badge(self, obj):
         colors = {
@@ -245,7 +245,7 @@ class KnowledgeIndexRunAdmin(KnowledgeGovernanceAdmin, ReadOnlyControlPlaneAdmin
         }
         fg, bg = colors.get(obj.slot, ('#374151', '#F9FAFB'))
         return self.render_badge(obj.slot, fg, bg)
-    slot_badge.short_description = 'Slot'
+    slot_badge.short_description = _('Slot')
 
     def status_badge(self, obj):
         colors = {
@@ -258,19 +258,19 @@ class KnowledgeIndexRunAdmin(KnowledgeGovernanceAdmin, ReadOnlyControlPlaneAdmin
         }
         fg, bg = colors.get(obj.status, ('#374151', '#F9FAFB'))
         return self.render_badge(obj.status, fg, bg)
-    status_badge.short_description = 'Status'
+    status_badge.short_description = _('Status')
 
     def chunks_count(self, obj):
         return obj.chunks.count()
-    chunks_count.short_description = 'Chunks'
+    chunks_count.short_description = _('Chunks')
 
     def entities_count(self, obj):
         return obj.entities.count()
-    entities_count.short_description = 'Entities'
+    entities_count.short_description = _('Entities')
 
     def relations_count(self, obj):
         return obj.relations.count()
-    relations_count.short_description = 'Relations'
+    relations_count.short_description = _('Relations')
 
     @admin.action(description=_('Promote selected run to ACTIVE (CAS)'))
     def promote_to_active(self, request, queryset):
@@ -370,11 +370,11 @@ class KnowledgeActivePointerAdmin(ReadOnlyControlPlaneAdmin):
             except NoReverseMatch:
                 url = f"/admin/agent_runtime/knowledgeindexrun/{obj.active_run_id}/change/"
         return format_html('<a href="{}">{}</a>', url, str(obj.active_run_id)[:8] + '...')
-    active_run_link.short_description = 'Active Run'
+    active_run_link.short_description = _('Active Run')
 
     def version_token_short(self, obj):
         return str(obj.version_token)[:8] + '...' if obj.version_token else '—'
-    version_token_short.short_description = 'Version Token'
+    version_token_short.short_description = _('Version Token')
 
 
 @admin.register(GraphRAGChunk)
@@ -388,7 +388,7 @@ class GraphRAGChunkAdmin(ReadOnlyControlPlaneAdmin):
 
     def id_short(self, obj):
         return str(obj.id)[:8] + '...'
-    id_short.short_description = 'Chunk ID'
+    id_short.short_description = _('Chunk ID')
 
 
 @admin.register(GraphRAGEntity)
