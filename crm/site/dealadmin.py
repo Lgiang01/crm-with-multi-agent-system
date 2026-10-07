@@ -204,14 +204,15 @@ class DealAdmin(CrmModelAdmin):
         success_deals_url = ''
         if request.user.department_id:
             deals_url = reverse("site:crm_deal_changelist")
-            success_reason_id = ClosingReason.objects.get(
+            success_reason = ClosingReason.objects.filter(
                 success_reason=True,
                 department=request.user.department_id
-            ).id
-            query_dict = request.GET.copy()
-            query_dict['active'] = 'no'
-            query_dict['closing_reason__id__exact'] = success_reason_id
-            success_deals_url = f"{deals_url}?{query_dict.urlencode()}"
+            ).first()
+            if success_reason:
+                query_dict = request.GET.copy()
+                query_dict['active'] = 'no'
+                query_dict['closing_reason__id__exact'] = success_reason.id
+                success_deals_url = f"{deals_url}?{query_dict.urlencode()}"
         extra_context['success_deals_url'] = success_deals_url
 
         func = getattr(self.__class__, 'dynamic_name')
@@ -448,16 +449,15 @@ class DealAdmin(CrmModelAdmin):
             obj.active = not bool(obj.closing_reason)
             if obj.closing_reason:
                 obj.closing_date = today
-                if obj.closing_reason == ClosingReason.objects.get(
-                        success_reason=True,
-                        department=obj.department
-                ):
-                    obj.stage = Stage.objects.get(
+                if getattr(obj.closing_reason, 'success_reason', False):
+                    success_stage = Stage.objects.filter(
                         success_stage=True,
                         department=obj.department
-                    )
-                    obj.change_stage_data(formatted_today)
-                    obj.win_closing_date = now
+                    ).first()
+                    if success_stage:
+                        obj.stage = success_stage
+                        obj.change_stage_data(formatted_today)
+                        obj.win_closing_date = now
             else:
                 obj.closing_date = None
         if 'stage' in form.changed_data:
