@@ -139,21 +139,24 @@ class DealAdmin(CrmModelAdmin):
 
     def _create_formsets(self, request, obj, change):
         formsets, inline_instances = super()._create_formsets(request, obj, change)
-        p = Payment.objects.filter(deal=obj).last()
-        if p:
-            # change initial data for an empty inline form of payment
-            d = formsets[1].empty_form.base_fields
-            d['amount'].initial = p.amount
-            d['contract_number'].initial = p.contract_number
-            d['invoice_number'].initial = p.invoice_number
-            d['order_number'].initial = p.order_number
-            if settings.MARK_PAYMENTS_THROUGH_REP:
-                d['through_representation'].initial = p.through_representation
-        signal_queryset = formsets[2].empty_form.base_fields['signal'].queryset
-        weights = signal_queryset.values_list('id', 'weight')
-        weight_str = ",".join([f'"{w[0]}":"{w[1]}"' for w in weights])
-        formsets[2].empty_form.base_fields[
-            'signal'].widget.attrs['initial_weights'] = f'{{{weight_str}}}'
+        for formset, inline in zip(formsets, inline_instances):
+            if isinstance(inline, PaymentInline):
+                p = Payment.objects.filter(deal=obj).last()
+                if p and hasattr(formset, 'empty_form') and 'amount' in formset.empty_form.base_fields:
+                    d = formset.empty_form.base_fields
+                    d['amount'].initial = p.amount
+                    d['contract_number'].initial = p.contract_number
+                    d['invoice_number'].initial = p.invoice_number
+                    d['order_number'].initial = p.order_number
+                    if getattr(settings, 'MARK_PAYMENTS_THROUGH_REP', False) and 'through_representation' in d:
+                        d['through_representation'].initial = p.through_representation
+            elif isinstance(inline, TransactionQualityEventInline):
+                if hasattr(formset, 'empty_form') and 'signal' in formset.empty_form.base_fields:
+                    signal_field = formset.empty_form.base_fields['signal']
+                    if hasattr(signal_field, 'queryset') and signal_field.queryset is not None:
+                        weights = signal_field.queryset.values_list('id', 'weight')
+                        weight_str = ",".join([f'"{w[0]}":"{w[1]}"' for w in weights])
+                        signal_field.widget.attrs['initial_weights'] = f'{{{weight_str}}}'
         return formsets, inline_instances
 
     def change_view(self, request, object_id, form_url='', extra_context=None):
@@ -389,7 +392,7 @@ class DealAdmin(CrmModelAdmin):
             'connections_to_mobile', 'closed',
             'paid', 'expected', 'attachment', 'deal_counter'
         ]
-        if request.user.is_chief:
+        if getattr(request.user, 'is_chief', False):
             readonly_fields.extend((
                 'name', 'relevant', 'active',
                 'closing_reason', 'stage',
